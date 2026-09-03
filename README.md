@@ -83,7 +83,7 @@ frontend-react-nextjs-roadmap/
 ## Контакты
 
 - GitHub: [antoshkin-dev-works](https://github.com/antoshkin-dev-works)
-- Портфолио: [antoshkindev.ru](https://antoshkindev.ru)
+- Портфолио: [antoshkindev.ru](https://antoshkindev.ru/?lang=ru)
 
 ## Лицензия
 
