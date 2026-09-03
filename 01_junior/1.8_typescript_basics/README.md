@@ -8,14 +8,17 @@
 - Функции с типами, введение в generics
 
 ## Файлы (план)
-- `01_basic_types.demo.tsx`
-- `02_basic_types.task.tsx`
-- `03_interfaces_vs_types.demo.tsx`
-- `04_interfaces_vs_types.task.tsx`
-- `05_functions_typed.demo.tsx`
-- `06_functions_typed.task.tsx`
-- `07_generics_intro.demo.tsx`
-- `08_generics_intro.task.tsx`
+- `01_basic_types.demo.ts`
+- `02_basic_types.task.ts`
+- `03_interfaces_vs_types.demo.ts`
+- `04_interfaces_vs_types.task.ts`
+- `05_functions_typed.demo.ts`
+- `06_functions_typed.task.ts`
+- `07_generics_intro.demo.ts`
+- `08_generics_intro.task.ts`
+
+> Расширение `.ts`, не `.tsx` — этот блок про TypeScript без React-компонентов
+> (React начинается с Блока 1.9). См. ROADMAP.md → Часть 0 → naming convention.
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока).

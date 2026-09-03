@@ -8,7 +8,8 @@
 
 **Длительность (ориентир):** 18–24 месяца при 10–15 ч/неделю
 **Формат:** 3 уровня × N блоков × demo/task файлы × ассессменты по блокам
-**Целевой стек:** React 19, Next.js (App Router), TypeScript 5+, Tailwind CSS, TanStack Query,
+**Целевой стек:** React 19, Next.js (App Router), TypeScript 5+, CSS3 → CSS Modules
+(без Tailwind — осознанный выбор, см. Блок 1.2 и Блок 2.7), TanStack Query,
 Zustand/Redux Toolkit, Prisma, Vitest/Playwright, Vercel/Docker
 
 ---
@@ -72,8 +73,10 @@ frontend-react-nextjs-course/
 - Блоки 1.1 (HTML5) и 1.2 (CSS3) идут до JavaScript (Блок 1.3) и до React (Блок 1.9) —
   React-компонентов там быть не может. Файлы этих двух блоков — `NN_topic.demo.html` /
   `NN_topic.task.html` (при необходимости с `<style>` для 1.2), открываются прямо в
-  браузере без сборки. Начиная с Блока 1.3 (чистый JS) — `.ts`/`.js`, начиная с
-  Блока 1.9 (React) — `.tsx`, как описано выше.
+  браузере без сборки.
+- Блоки 1.3–1.7 (чистый JavaScript, до TypeScript в Блоке 1.8) — расширение `.js`.
+  Блок 1.8 (TypeScript, ещё до React) — расширение `.ts`. Начиная с Блока 1.9
+  (React) — `.tsx`, как описано выше.
 
 ### Формат assessment-файлов
 
@@ -132,6 +135,8 @@ frontend-react-nextjs-course/
 
 ### Блок 1.2. CSS3, Flexbox/Grid, адаптивность (3 недели) `[ ]`
 - Box model, каскад и специфичность, Flexbox, CSS Grid, медиа-запросы, CSS-переменные
+- Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека перед переходом
+  на CSS Modules в React/Next.js (Блок 2.7)
 - Файлы: `01_box_model`, `02_flexbox`, `03_grid`, `04_responsive_design`
 
 ### Блок 1.3. JavaScript: основы (3 недели) `[ ]`
@@ -219,7 +224,9 @@ CI/CD.
 - Server Actions, SSR/SSG/ISR, streaming и Suspense, стратегии выбора data fetching
 
 ### Блок 2.7. Стилизация в продакшене (2 недели) `[ ]`
-- Tailwind CSS, CSS Modules, дизайн-токены, компонентные библиотеки (shadcn/ui)
+- CSS Modules (scoped-стили в React/Next.js), дизайн-токены через CSS custom properties,
+  архитектура стилей на масштаб приложения, headless UI-библиотеки под кастомную
+  стилизацию (например, Radix UI — без готовой Tailwind-обвязки, см. Часть 0 → стек)
 
 ### Блок 2.8. Тестирование (3 недели) `[ ]`
 - Vitest/Jest (unit), React Testing Library (component), Playwright (E2E), тестовые стратегии/пирамида

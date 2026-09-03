@@ -8,12 +8,15 @@
 - localStorage/sessionStorage
 
 ## Файлы (план)
-- `01_dom_manipulation.demo.tsx`
-- `02_dom_manipulation.task.tsx`
-- `03_events.demo.tsx`
-- `04_events.task.tsx`
-- `05_storage_apis.demo.tsx`
-- `06_storage_apis.task.tsx`
+- `01_dom_manipulation.demo.js`
+- `02_dom_manipulation.task.js`
+- `03_events.demo.js`
+- `04_events.task.js`
+- `05_storage_apis.demo.js`
+- `06_storage_apis.task.js`
+
+> Расширение `.js`, не `.tsx` — этот блок идёт до TypeScript (Блок 1.8) и до
+> React (Блок 1.9). См. ROADMAP.md → Часть 0 → naming convention.
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_6.md` (создать при прохождении блока).

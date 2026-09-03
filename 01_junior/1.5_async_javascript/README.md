@@ -8,12 +8,15 @@
 - async/await, обработка ошибок
 
 ## Файлы (план)
-- `01_event_loop.demo.tsx`
-- `02_event_loop.task.tsx`
-- `03_promises.demo.tsx`
-- `04_promises.task.tsx`
-- `05_async_await.demo.tsx`
-- `06_async_await.task.tsx`
+- `01_event_loop.demo.js`
+- `02_event_loop.task.js`
+- `03_promises.demo.js`
+- `04_promises.task.js`
+- `05_async_await.demo.js`
+- `06_async_await.task.js`
+
+> Расширение `.js`, не `.tsx` — этот блок идёт до TypeScript (Блок 1.8) и до
+> React (Блок 1.9). См. ROADMAP.md → Часть 0 → naming convention.
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_5.md` (создать при прохождении блока).

@@ -8,12 +8,15 @@
 - Функции (объявления/выражения/стрелочные)
 
 ## Файлы (план)
-- `01_types_and_operators.demo.tsx`
-- `02_types_and_operators.task.tsx`
-- `03_control_flow.demo.tsx`
-- `04_control_flow.task.tsx`
-- `05_functions.demo.tsx`
-- `06_functions.task.tsx`
+- `01_types_and_operators.demo.js`
+- `02_types_and_operators.task.js`
+- `03_control_flow.demo.js`
+- `04_control_flow.task.js`
+- `05_functions.demo.js`
+- `06_functions.task.js`
+
+> Расширение `.js`, не `.tsx` — этот блок идёт до TypeScript (Блок 1.8) и до
+> React (Блок 1.9). См. ROADMAP.md → Часть 0 → naming convention.
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_3.md` (создать при прохождении блока).
