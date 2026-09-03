@@ -1,0 +1,13 @@
+# Normalize line endings to LF for every text file, regardless of the
+# contributor's OS or editor settings — avoids CRLF/LF diff noise and
+# keeps the repo identical on Windows, macOS and Linux (incl. CI).
+* text=auto eol=lf
+
+# Never attempt line-ending conversion on binaries.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

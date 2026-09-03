@@ -19,7 +19,7 @@
 > React (Блок 1.9). См. ROADMAP.md → Часть 0 → naming convention.
 
 ## Ассессмент
-См. `assessments/ASSESSMENT_Block_1_4.md` (создать при прохождении блока).
+См. `assessments/ASSESSMENT_Block_1_4.md`.
 
 ## Статус
-Актуальный статус — только в [ROADMAP.md](../../ROADMAP.md#часть-2-уровень-junior-0--junior-ориентир-5–7-месяцев) (чек-бокс блока) и [PROGRESS.md](../../PROGRESS.md). Этот файл не дублирует статус.
+Актуальный статус — только в [ROADMAP.md](../../ROADMAP.md#часть-2-уровень-junior-0--junior-ориентир-57-месяцев) (чек-бокс блока) и [PROGRESS.md](../../PROGRESS.md). Этот файл не дублирует статус.
