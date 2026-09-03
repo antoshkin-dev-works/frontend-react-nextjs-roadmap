@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.1 · Тема 2: Формы и поля ввода — demo</title>
+</head>
+<body>
+
+  <!--
+    Блок 1.1 · Тема 2: Формы и поля ввода
+
+    ГЛАВНАЯ ИДЕЯ: форма — не просто набор полей, а контракт с браузером и
+    со скринридером. Каждое поле должно быть однозначно связано со своей
+    подписью (<label>), тип input определяет клавиатуру на мобильных и
+    встроенную валидацию, а группировка через <fieldset> объясняет
+    пользователю, что несколько полей относятся к одному вопросу.
+
+    Открой файл в браузере: попробуй Tab между полями и клик по подписям.
+  -->
+
+  <h2>1. label ↔ input: связь через for/id, а не через вложенность или "рядом"</h2>
+  <form>
+    <!-- ПЛОХО: placeholder — не замена label. Placeholder исчезает при
+         вводе текста, не читается частью скринридеров как подпись, и не
+         виден людям с плохой памятью, когда поле уже заполнено. -->
+    <!-- <input placeholder="Имя" /> -->
+
+    <!-- ХОРОШО: явная связь через for ↔ id. Клик по подписи фокусирует
+         поле — это не косметика, а требование доступности (WCAG). -->
+    <div>
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" placeholder="Иван" />
+    </div>
+
+    <!-- Альтернатива без for/id — обернуть input в label. Работает так же,
+         но менее гибко в вёрстке (сложнее стилизовать раздельно). -->
+    <label>
+      Email
+      <input name="email" type="email" />
+    </label>
+  </form>
+
+  <hr />
+
+  <h2>2. Типы input — не только "текст"</h2>
+  <!-- Тип меняет клавиатуру, валидацию, поведение браузера бесплатно, без
+       единой строчки JS. -->
+  <form>
+    <div>
+      <label for="email2">Email</label>
+      <!-- type="email" — мобильная клавиатура с "@", браузер проверяет
+           формат при submit без единой строчки кода -->
+      <input id="email2" type="email" required />
+    </div>
+
+    <div>
+      <label for="password">Пароль</label>
+      <!-- type="password" — символы скрыты точками -->
+      <input id="password" type="password" required minlength="8" />
+    </div>
+
+    <div>
+      <label for="age">Возраст</label>
+      <!-- type="number" — числовая клавиатура на мобильных, стрелки
+           инкремента, браузер отклоняет нечисловой ввод -->
+      <input id="age" type="number" min="0" max="120" />
+    </div>
+
+    <div>
+      <label for="birthday">Дата рождения</label>
+      <!-- type="date" — нативный date picker без сторонних библиотек -->
+      <input id="birthday" type="date" />
+    </div>
+
+    <div>
+      <label for="phone">Телефон</label>
+      <!-- type="tel" — телефонная клавиатура на мобильных (цифры + *#) -->
+      <input id="phone" type="tel" />
+    </div>
+
+    <div>
+      <!-- checkbox — независимый переключатель, у каждого своя label -->
+      <input id="subscribe" type="checkbox" name="subscribe" />
+      <label for="subscribe">Подписаться на рассылку</label>
+    </div>
+  </form>
+
+  <hr />
+
+  <h2>3. Радио-группа и fieldset/legend</h2>
+  <form>
+    <!-- <fieldset> группирует связанные поля визуально (рамка) И
+         семантически: скринридер объявляет <legend> при переходе к
+         первому полю группы, поясняя "это про что". Без fieldset три
+         радио-кнопки — три несвязанных вопроса для скринридера. -->
+    <fieldset>
+      <legend>Выберите тарифный план</legend>
+
+      <div>
+        <!-- Один name="plan" у всех radio — это то, что делает их
+             взаимоисключающей группой. Разные name = независимые кнопки. -->
+        <input id="plan-free" type="radio" name="plan" value="free" checked />
+        <label for="plan-free">Бесплатный</label>
+      </div>
+
+      <div>
+        <input id="plan-pro" type="radio" name="plan" value="pro" />
+        <label for="plan-pro">Pro</label>
+      </div>
+
+      <div>
+        <input id="plan-team" type="radio" name="plan" value="team" />
+        <label for="plan-team">Команда</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <hr />
+
+  <h2>4. select и textarea</h2>
+  <form>
+    <div>
+      <label for="country">Страна</label>
+      <select id="country" name="country">
+        <!-- Пустое значение как placeholder-опция: disabled и selected, чтобы
+             её нельзя было выбрать осознанно повторно после выбора реальной -->
+        <option value="" disabled selected>Выберите страну</option>
+        <option value="ru">Россия</option>
+        <option value="kz">Казахстан</option>
+        <option value="by">Беларусь</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="comment">Комментарий</label>
+      <textarea id="comment" name="comment" rows="4" maxlength="500"></textarea>
+    </div>
+  </form>
+
+  <hr />
+
+  <h2>5. Кнопки: type имеет значение</h2>
+  <form>
+    <input type="text" name="query" />
+
+    <!-- type="submit" — единственная кнопка, отправляющая форму (по
+         умолчанию, если тип не указан, <button> внутри <form> ТОЖЕ ведёт
+         себя как submit — частая случайная ошибка) -->
+    <button type="submit">Найти</button>
+
+    <!-- type="button" — ничего не делает сама по себе, требует JS
+         (см. Блок 1.6 DOM API и события). Обязателен для кнопок внутри
+         формы, которые НЕ должны её отправлять (например, "Очистить поле") -->
+    <button type="button">Очистить</button>
+  </form>
+
+  <!--
+    Ожидаемое поведение:
+    — клик по <label> любого поля выше переводит фокус в само поле;
+    — попытка отправить форму с пустым required email покажет нативную
+      подсказку браузера, без единой строчки валидационного JS;
+    — Tab последовательно проходит все поля в порядке их расположения в DOM.
+  -->
+
+</body>
+</html>
