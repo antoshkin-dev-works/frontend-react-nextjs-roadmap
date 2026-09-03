@@ -60,6 +60,8 @@ cd frontend-react-nextjs-roadmap
 
 ```
 frontend-react-nextjs-roadmap/
+├── .github/workflows/    — CI (markdown link-check)
+├── .claude/skills/       — commit, senior-frontend (менторский скилл)
 ├── 01_junior/            — блоки 1.1–1.12 + review/ (спейсд-репетишн)
 │   └── 1.1_html5_semantics_a11y/
 │       ├── 01_semantic_html.demo.html
@@ -73,6 +75,7 @@ frontend-react-nextjs-roadmap/
 ├── STYLE_GUIDE.md        — ESLint/Prettier + TypeScript naming conventions
 ├── TOOLING_GUIDE.md      — порядок проверки: eslint → prettier → tsc → тесты → dev-сервер
 ├── ROADMAP.md            — полная программа курса
+├── .gitattributes        — LF везде, независимо от ОС контрибьютора
 ├── LICENSE
 └── README.md
 ```
