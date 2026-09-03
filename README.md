@@ -36,8 +36,10 @@ Next.js (App Router) с тестами, CI/CD и архитектурой на �
 ## Стек
 
 - **Языки:** HTML5, CSS3, JavaScript, TypeScript (strict mode с первого дня)
-- **Библиотеки/фреймворки:** React 19, Next.js (App Router), Tailwind CSS,
-  TanStack Query, Zustand / Redux Toolkit, Prisma
+- **Библиотеки/фреймворки:** React 19, Next.js (App Router), TanStack Query,
+  Zustand / Redux Toolkit, Prisma
+- **Стилизация:** нативный CSS3 (Блок 1.2) → CSS Modules в React/Next.js
+  (Блок 2.7). Без Tailwind — осознанный выбор, см. [ROADMAP.md](ROADMAP.md)
 - **Тестирование:** Vitest/Jest, React Testing Library, Playwright
 - **Инструменты и деплой:** Vite, ESLint/Prettier, Git, GitHub Actions,
   Vercel/Docker

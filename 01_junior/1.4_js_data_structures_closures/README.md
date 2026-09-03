@@ -8,12 +8,15 @@
 - Замыкания
 
 ## Файлы (план)
-- `01_arrays_methods.demo.tsx`
-- `02_arrays_methods.task.tsx`
-- `03_objects_destructuring.demo.tsx`
-- `04_objects_destructuring.task.tsx`
-- `05_closures.demo.tsx`
-- `06_closures.task.tsx`
+- `01_arrays_methods.demo.js`
+- `02_arrays_methods.task.js`
+- `03_objects_destructuring.demo.js`
+- `04_objects_destructuring.task.js`
+- `05_closures.demo.js`
+- `06_closures.task.js`
+
+> Расширение `.js`, не `.tsx` — этот блок идёт до TypeScript (Блок 1.8) и до
+> React (Блок 1.9). См. ROADMAP.md → Часть 0 → naming convention.
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_4.md` (создать при прохождении блока).
