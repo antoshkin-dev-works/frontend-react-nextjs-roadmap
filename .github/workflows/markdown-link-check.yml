@@ -11,8 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: gaurav-nelson/github-action-markdown-link-check@v1
+
+      # Runs markdown-link-check directly (not the marketplace action wrapper)
+      # so the whole check can be retried on transient network/DNS failures
+      # (e.g. a real external site being briefly unreachable from CI)
+      # without silently ignoring the link forever.
+      - uses: nick-fields/retry@v3
         with:
-          use-quiet-mode: 'yes'
-          use-verbose-mode: 'yes'
-          config-file: '.github/mlc_config.json'
+          timeout_minutes: 5
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: |
+            npx --yes markdown-link-check --config .github/mlc_config.json $(find . -name '*.md' -not -path './node_modules/*')
