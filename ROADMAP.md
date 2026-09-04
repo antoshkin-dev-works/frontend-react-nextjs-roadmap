@@ -1,13 +1,13 @@
-# 🗺️ Frontend Backend Developer Roadmap: React / Next.js / TypeScript
+# 🗺️ Frontend Developer Roadmap: React / Next.js / TypeScript
 
 > От 0 до Senior Frontend Developer на современном стеке **React + Next.js + TypeScript**.
-> Этот документ — образец организации учебного репозитория, построенный по паттернам
-> реального работающего курса (`python-practice`, локальный соседний проект): три уровня
-> (Junior → Middle → Senior), пронумерованные блоки, чек-боксы прогресса, gate-критерии
-> перехода между уровнями и единый источник истины для статуса.
+> Этот документ — план учебного репозитория, построенный по паттернам реального работающего
+> курса (`python-practice`, локальный соседний проект): три уровня (Junior → Middle → Senior),
+> пронумерованные блоки с чек-боксами тем внутри, gate-критерии перехода между уровнями и
+> единый источник истины для статуса.
 
 **Длительность (ориентир):** 18–24 месяца при 10–15 ч/неделю
-**Формат:** 3 уровня × N блоков × demo/task файлы × ассессменты по блокам
+**Формат:** 3 уровня × N блоков × темы с чек-боксами × demo/task файлы × ассессменты по блокам
 **Целевой стек:** React 19, Next.js (App Router), TypeScript 5+, CSS3 → CSS Modules
 (без Tailwind — осознанный выбор, см. Блок 1.2 и Блок 2.7), TanStack Query,
 Zustand/Redux Toolkit, Prisma, Vitest/Playwright, Vercel/Docker
@@ -28,19 +28,16 @@ Zustand/Redux Toolkit, Prisma, Vitest/Playwright, Vercel/Docker
 
 ## Часть 0. Как организован этот курс
 
-Этот роадмап — **план**, а не сам курс. Если/когда его материализуют в рабочий репозиторий,
-рекомендуется в точности повторить структуру, доказавшую себя в `python-practice`:
+Структура репозитория повторяет паттерны, доказавшие себя в `python-practice`:
 
 ```
-frontend-react-nextjs-course/
+frontend-react-nextjs-roadmap/
 ├── 01_junior/
-│   ├── 1.1_html_css/
-│   │   ├── 01_semantic_html.demo.tsx
-│   │   ├── 02_semantic_html.task.tsx
-│   │   ├── 03_flexbox_grid.demo.tsx
-│   │   ├── 04_flexbox_grid.task.tsx
-│   │   └── README.md
-│   ├── 1.2_javascript_fundamentals/
+│   ├── 1.1_html5_semantics_a11y/
+│   │   ├── 01_semantic_html.demo.html
+│   │   ├── 02_semantic_html.task.html
+│   │   ├── 03_forms_and_inputs.demo.html
+│   │   └── ...
 │   ├── ...
 │   ├── review/                     # спейсд-репетишн: YYYY-MM-DD_review.task.tsx
 │   └── README.md                   # только указатели на ROADMAP/PROGRESS, без дублирования статуса
@@ -48,6 +45,8 @@ frontend-react-nextjs-course/
 │   └── README.md                   # на старте — только README-заглушка (вход/выход из уровня)
 ├── 03_senior/
 │   └── README.md                   # аналогично, заглушка
+├── practice/                       # свободная практика вне блочной структуры (аналог programms/
+│   └── README.md                   # в python-practice) — basic/intermediate/advanced создаются по мере наполнения
 ├── assessments/
 │   ├── ASSESSMENT_Block_1_1.md
 │   └── REASSESSMENT_Block_1_1.md
@@ -67,8 +66,10 @@ frontend-react-nextjs-course/
   WHY, ожидаемое поведение/вывод в комментариях рядом с кодом.
 - **`NN_topic.task.tsx`** — практика: 6–12 упражнений, банер `// ЗАДАНИЕ N: ...`, плейсхолдер
   `// YOUR CODE HERE` на месте решения, сложность растёт от простого к комплексному.
-- Числа — сквозные внутри блока (`01`, `02`, `03`...), с буквенными суффиксами (`03b`, `03c`)
-  для вставки новой темы без переномерации.
+- Числа — сквозные внутри блока, каждая тема занимает два соседних номера — нечётный под
+  `.demo`, чётный под парный `.task` (`01_topic.demo` / `02_topic.task`, `03_next_topic.demo` /
+  `04_next_topic.task`...), с буквенными суффиксами (`03b`) для вставки новой темы без
+  переномерации.
 - Файлы без React-компонента (чистая TS-логика, алгоритмы, типы) — расширение `.ts`, не `.tsx`.
 - Блоки 1.1 (HTML5) и 1.2 (CSS3) идут до JavaScript (Блок 1.3) и до React (Блок 1.9) —
   React-компонентов там быть не может. Файлы этих двух блоков — `NN_topic.demo.html` /
@@ -100,9 +101,16 @@ frontend-react-nextjs-course/
 - `[~]` — в процессе (демо готово, практика не вся, или наоборот)
 - `[x]` — завершено (≥80% на ассессменте блока)
 
+Чек-боксы есть на двух уровнях:
+- **Уровень блока** (`### Блок 1.1. ...`) — итоговый статус блока, ставится `[x]` только
+  после прохождения ассессмента блока (≥80%).
+- **Уровень темы** (внутри блока) — отмечается `[x]`, когда для темы написаны и пройдены
+  demo/task файлы, независимо от того, пройден ли уже ассессмент всего блока. Так видно,
+  что именно сделано внутри блока, а не только факт «блок начат».
+
 > 🔴 **ВАЖНО — единый источник истины.** Статус прогресса живёт **только** в `PROGRESS.md`
-> (дневник сессий) и чек-боксах `ROADMAP.md`. `README.md` — не более чем короткая таблица
-> с указателем на эти два файла. В `python-practice` был антипаттерн: файл
+> (дневник сессий) и чек-боксах `ROADMAP.md` (блоки и темы). `README.md` — не более чем
+> короткая таблица с указателем на эти два файла. В `python-practice` был антипаттерн: файл
 > `PROJECT_STATUS.md` с собственными процентами и версиями, который со временем разошёлся
 > с реальным состоянием и вводил в заблуждение. **Не создавайте второй файл со статусом.**
 
@@ -134,57 +142,89 @@ frontend-react-nextjs-course/
 > внимания к ARIA/доступности в Блоке 1.1. Блоки 1.7 и 1.8 проходятся полностью (первый —
 > обязательная настройка окружения, второй — TS изучался, но не использовался в проде).
 > Полноценная практика — с Блока 1.9, с усиленным вниманием к Блоку 1.10 (хуки) и Блоку 1.12
-> (REST API). Детали решения и обоснование — в `PROGRESS.md` (запись «Fast-track план»).
+> (REST API). Детали решения и обоснование — в `PROGRESS.md` (запись «Fast-track план»). Темы
+> ниже отмечаются `[x]` только когда для них реально написаны и пройдены demo/task-файлы —
+> в фаст-треке блоков 1.2–1.6 это, как правило, не происходит, темы там закрываются только
+> ассессментом блока целиком.
 
 ### Блок 1.1. HTML5 и семантика, основы доступности (2 недели) `[~]`
-- Семантические теги, структура документа, формы, доступные атрибуты (ARIA-основы)
-- Файлы: `01_semantic_html`, `02_forms_and_inputs`, `03_a11y_basics`
+- [x] Семантические теги, структура документа — `01_semantic_html.demo.html`, `02_semantic_html.task.html`
+- [x] Формы и поля ввода — `03_forms_and_inputs.demo.html`, `04_forms_and_inputs.task.html`
+- [x] Доступные атрибуты (ARIA-основы) — `05_a11y_basics.demo.html`, `06_a11y_basics.task.html`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_1.md`, порог ≥80%
 
 ### Блок 1.2. CSS3, Flexbox/Grid, адаптивность (3 недели) `[ ]`
-- Box model, каскад и специфичность, Flexbox, CSS Grid, медиа-запросы, CSS-переменные
-- Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека перед переходом
-  на CSS Modules в React/Next.js (Блок 2.7)
-- Файлы: `01_box_model`, `02_flexbox`, `03_grid`, `04_responsive_design`
+- [ ] Box model, каскад и специфичность — `01_box_model.demo.html`, `02_box_model.task.html`
+- [ ] Flexbox — `03_flexbox.demo.html`, `04_flexbox.task.html`
+- [ ] CSS Grid — `05_grid.demo.html`, `06_grid.task.html`
+- [ ] Медиа-запросы, CSS-переменные, адаптивная вёрстка — `07_responsive_design.demo.html`, `08_responsive_design.task.html`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_2.md`, порог ≥80% (фаст-трек)
+
+Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека перед переходом
+на CSS Modules в React/Next.js (Блок 2.7).
 
 ### Блок 1.3. JavaScript: основы (3 недели) `[ ]`
-- Типы данных, операторы, условия, циклы, функции (объявления/выражения/стрелочные)
-- Файлы: `01_types_and_operators`, `02_control_flow`, `03_functions`
+- [ ] Типы данных, операторы — `01_types_and_operators.demo.js`, `02_types_and_operators.task.js`
+- [ ] Условия, циклы — `03_control_flow.demo.js`, `04_control_flow.task.js`
+- [ ] Функции (объявления/выражения/стрелочные) — `05_functions.demo.js`, `06_functions.task.js`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_3.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.4. JavaScript: структуры данных и замыкания (2 недели) `[ ]`
-- Массивы и методы (`map`/`filter`/`reduce`), объекты, деструктуризация, spread/rest, замыкания
-- Файлы: `01_arrays_methods`, `02_objects_destructuring`, `03_closures`
+- [ ] Массивы и методы (`map`/`filter`/`reduce`) — `01_arrays_methods.demo.js`, `02_arrays_methods.task.js`
+- [ ] Объекты, деструктуризация, spread/rest — `03_objects_destructuring.demo.js`, `04_objects_destructuring.task.js`
+- [ ] Замыкания — `05_closures.demo.js`, `06_closures.task.js`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_4.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.5. Асинхронный JavaScript (2 недели) `[ ]`
-- Event loop, callbacks, Promise, async/await, обработка ошибок
-- Файлы: `01_event_loop`, `02_promises`, `03_async_await`
+- [ ] Event loop, callbacks — `01_event_loop.demo.js`, `02_event_loop.task.js`
+- [ ] Promise — `03_promises.demo.js`, `04_promises.task.js`
+- [ ] async/await, обработка ошибок — `05_async_await.demo.js`, `06_async_await.task.js`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_5.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.6. DOM API и работа с браузером (1 неделя) `[ ]`
-- Выборка/изменение DOM, события и делегирование, localStorage/sessionStorage
-- Файлы: `01_dom_manipulation`, `02_events`, `03_storage_apis`
+- [ ] Выборка/изменение DOM — `01_dom_manipulation.demo.js`, `02_dom_manipulation.task.js`
+- [ ] События и делегирование — `03_events.demo.js`, `04_events.task.js`
+- [ ] localStorage/sessionStorage — `05_storage_apis.demo.js`, `06_storage_apis.task.js`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_6.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.7. Инструменты и Git-workflow (1 неделя) `[ ]`
-- Git/GitHub (branch/PR/commit conventions), npm/pnpm, Vite, базовый ESLint/Prettier
-- Файлы: только demo + README (инструментальная тема — без task-файлов и коммитов-упражнений)
+- [ ] Git/GitHub (branch/PR/commit conventions) — `01_git_github_workflow.demo.js`
+- [ ] npm/pnpm, Vite — `02_package_managers_vite.demo.js`
+- [ ] Базовый ESLint/Prettier — `03_eslint_prettier.demo.js`
+- [ ] Без формального ассессмента — инструментальная тема, только demo, без task-файлов и
+      коммитов-упражнений
 
 ### Блок 1.8. TypeScript: основы (2 недели) `[ ]`
-- Примитивные типы, интерфейсы vs type alias, union/intersection, функции с типами, введение в generics
-- Файлы: `01_basic_types`, `02_interfaces_vs_types`, `03_functions_typed`, `04_generics_intro`
+- [ ] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
+- [ ] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
+- [ ] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
+- [ ] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.9. React: основы (3 недели) `[ ]`
-- JSX, компоненты (функциональные), props, `useState`, обработка событий, условный рендеринг, списки/keys
-- Файлы: `01_jsx_and_components`, `02_props`, `03_state_basics`, `04_lists_and_keys`
+- [ ] JSX, функциональные компоненты — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
+- [ ] Props — `03_props.demo.tsx`, `04_props.task.tsx`
+- [ ] `useState`, обработка событий — `05_state_basics.demo.tsx`, `06_state_basics.task.tsx`
+- [ ] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.10. React хуки (2 недели) `[ ]`
-- `useEffect` (жизненный цикл, cleanup), `useRef`, `useMemo`/`useCallback`, правила хуков
-- Файлы: `01_useEffect`, `02_useRef`, `03_useMemo_useCallback`, `04_rules_of_hooks`
+- [ ] `useEffect` (жизненный цикл, cleanup) — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
+- [ ] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
+- [ ] `useMemo`/`useCallback` — `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
+- [ ] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.11. Формы и валидация (1 неделя) `[ ]`
-- Controlled vs uncontrolled компоненты, базовая клиентская валидация
-- Файлы: `01_controlled_forms`, `02_validation_basics`
+- [ ] Controlled vs uncontrolled компоненты — `01_controlled_forms.demo.tsx`, `02_controlled_forms.task.tsx`
+- [ ] Базовая клиентская валидация — `03_validation_basics.demo.tsx`, `04_validation_basics.task.tsx`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.12. Работа с REST API (2 недели) `[ ]`
-- `fetch`/`axios`, `useEffect` + запросы, loading/error states, отмена запросов
-- Файлы: `01_fetch_basics`, `02_loading_error_states`, `03_data_fetching_patterns`
+- [ ] `fetch`/`axios` — `01_fetch_basics.demo.tsx`, `02_fetch_basics.task.tsx`
+- [ ] `useEffect` + запросы, loading/error states — `03_loading_error_states.demo.tsx`, `04_loading_error_states.task.tsx`
+- [ ] Отмена запросов, паттерны data fetching — `05_data_fetching_patterns.demo.tsx`, `06_data_fetching_patterns.task.tsx`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md` (создать при прохождении блока), порог ≥80%
 
 ### Pet-проекты Junior
 1. Адаптивная лендинг-страница (чистые HTML/CSS/JS)
@@ -212,46 +252,91 @@ frontend-react-nextjs-course/
 на Next.js, разбираться в стратегиях рендеринга, писать тесты, деплоить и поддерживать
 CI/CD.
 
+> Как и на Junior-уровне, `02_middle/` на старте — только README-заглушка (см. CLAUDE.md).
+> Подпапки блоков 2.x и demo/task-файлы разворачиваются только после перехода с Junior —
+> но темы и содержание блоков размечены целиком уже сейчас, как ориентир программы.
+
 ### Блок 2.1. TypeScript продвинутый (2 недели) `[ ]`
-- Generics глубже, utility types (`Partial`/`Pick`/`Omit`/`Record` и др.), discriminated unions, type narrowing, mapped/conditional types
+- [ ] Generics глубже: constraints, defaults, generic-компоненты и хуки
+- [ ] Utility types: `Partial`, `Pick`, `Omit`, `Record`, `Readonly` и другие из коробки
+- [ ] Discriminated unions и exhaustive checking (`never`)
+- [ ] Type narrowing: type guards, `in`, `instanceof`, пользовательские предикаты
+- [ ] Mapped types и conditional types
 
 ### Блок 2.2. React продвинутый (3 недели) `[ ]`
-- Context API, кастомные хуки, компаунд-компоненты, render props, паттерны композиции, `React.memo`
+- [ ] Context API: избегание prop drilling, несколько независимых контекстов
+- [ ] Кастомные хуки: выделение логики, конвенции именования
+- [ ] Компаунд-компоненты (compound components)
+- [ ] Render props и паттерны композиции (composition over inheritance)
+- [ ] `React.memo`, мемоизация компонентов и её границы
 
 ### Блок 2.3. State management (2 недели) `[ ]`
-- Zustand vs Redux Toolkit — когда что выбирать, нормализация состояния, selectors
+- [ ] Zustand: простые сторы, middleware (persist, devtools)
+- [ ] Redux Toolkit: slices, `createAsyncThunk`, RTK Query обзорно
+- [ ] Когда выбирать Zustand, а когда Redux Toolkit — критерии
+- [ ] Нормализация состояния, selectors, избегание лишних ре-рендеров
 
 ### Блок 2.4. Server state: TanStack Query (2 недели) `[ ]`
-- Кэширование, инвалидация, mutations, optimistic updates, отличие server state от client state
+- [ ] Отличие server state от client state — зачем отдельная библиотека
+- [ ] Кэширование: query keys, `staleTime`/`cacheTime`
+- [ ] Инвалидация кэша и рефетчинг
+- [ ] Mutations и optimistic updates
+- [ ] Обработка ошибок и retry-стратегии
 
 ### Блок 2.5. Next.js: основы App Router (3 недели) `[ ]`
-- Файловая маршрутизация, layouts/templates, Server Components vs Client Components, метаданные
+- [ ] Файловая маршрутизация App Router: `page`, `layout`, `loading`, `error`, `not-found`
+- [ ] Layouts и templates, вложенные роуты, route groups
+- [ ] Server Components vs Client Components — где граница и `"use client"`
+- [ ] Метаданные, `generateMetadata`, SEO-основы Next.js
 
 ### Блок 2.6. Next.js: данные и рендеринг (3 недели) `[ ]`
-- Server Actions, SSR/SSG/ISR, streaming и Suspense, стратегии выбора data fetching
+- [ ] Server Actions: мутации данных без отдельного API-слоя
+- [ ] SSR/SSG/ISR — отличия и когда что выбирать
+- [ ] Streaming и `Suspense` на сервере
+- [ ] Стратегии выбора data fetching под конкретную страницу
 
 ### Блок 2.7. Стилизация в продакшене (2 недели) `[ ]`
-- CSS Modules (scoped-стили в React/Next.js), дизайн-токены через CSS custom properties,
-  архитектура стилей на масштаб приложения, headless UI-библиотеки под кастомную
-  стилизацию (например, Radix UI — без готовой Tailwind-обвязки, см. Часть 0 → стек)
+- [ ] CSS Modules: scoped-стили, композиция классов
+- [ ] Дизайн-токены через CSS custom properties
+- [ ] Архитектура стилей на масштаб приложения (соглашения по неймингу, структуре)
+- [ ] Headless UI-библиотеки (например, Radix UI) под кастомную стилизацию — без готовой
+      Tailwind-обвязки, см. Часть 0 → стек
 
 ### Блок 2.8. Тестирование (3 недели) `[ ]`
-- Vitest/Jest (unit), React Testing Library (component), Playwright (E2E), тестовые стратегии/пирамида
+- [ ] Unit-тесты: Vitest/Jest
+- [ ] Component-тесты: React Testing Library (запросы по ролям, `user-event`)
+- [ ] E2E-тесты: Playwright
+- [ ] Пирамида тестирования и баланс unit/component/E2E
 
 ### Блок 2.9. Формы продакшн-уровня (1 неделя) `[ ]`
-- React Hook Form + Zod, сложная/асинхронная валидация, wizard-формы
+- [ ] React Hook Form: производительные controlled-формы
+- [ ] Zod-схемы для валидации и вывод типов из схемы
+- [ ] Асинхронная/серверная валидация
+- [ ] Многошаговые (wizard) формы
 
 ### Блок 2.10. Аутентификация и авторизация (2 недели) `[ ]`
-- Auth.js/NextAuth, JWT vs сессии, OAuth-провайдеры, RBAC на уровне UI и middleware
+- [ ] Auth.js/NextAuth: настройка, провайдеры
+- [ ] JWT vs сессии — модель хранения токенов
+- [ ] OAuth-провайдеры (Google, GitHub и т.д.)
+- [ ] RBAC: разграничение доступа на уровне UI и middleware Next.js
 
 ### Блок 2.11. Backend-интеграция (2 недели) `[ ]`
-- REST vs GraphQL, tRPC (типобезопасный API-слой), Prisma ORM — базовые CRUD и миграции
+- [ ] REST vs GraphQL — trade-offs для фронтенда
+- [ ] tRPC: типобезопасный API-слой без кодогенерации
+- [ ] Prisma ORM: схема, клиент, базовые CRUD
+- [ ] Миграции Prisma
 
 ### Блок 2.12. Производительность (2 недели) `[ ]`
-- Core Web Vitals, code-splitting/lazy loading, оптимизация изображений/шрифтов, React Profiler
+- [ ] Core Web Vitals (LCP, CLS, INP) — что мерить и как
+- [ ] Code-splitting и lazy loading (`next/dynamic`, `React.lazy`)
+- [ ] Оптимизация изображений (`next/image`) и шрифтов (`next/font`)
+- [ ] Профилирование через React Profiler, поиск лишних ре-рендеров
 
 ### Блок 2.13. CI/CD и деплой (1 неделя) `[ ]`
-- GitHub Actions (lint/test/build gate), деплой на Vercel, Docker-контейнеризация, preview environments
+- [ ] GitHub Actions: lint/test/build как gate перед мерджем
+- [ ] Деплой на Vercel
+- [ ] Docker-контейнеризация Next.js-приложения
+- [ ] Preview environments для PR
 
 ### Pet-проекты Middle
 1. Fullstack-приложение на Next.js (auth + БД + CRUD) — например, трекер задач с командами
@@ -276,32 +361,64 @@ CI/CD.
 **Цель уровня:** проектировать архитектуру фронтенд-платформ на масштаб команды/компании,
 принимать решения по производительности и надёжности, растить других разработчиков.
 
+> Как и `02_middle/`, `03_senior/` на старте — только README-заглушка. Темы блоков размечены
+> целиком заранее как ориентир программы, подпапки разворачиваются только после перехода
+> с Middle.
+
 ### Блок 3.1. Архитектура фронтенд-приложений (3 недели) `[ ]`
-- Feature-sliced design, монорепозитории (Turborepo/Nx), границы модулей, shared packages
+- [ ] Feature-sliced design — слои и границы
+- [ ] Монорепозитории: Turborepo/Nx
+- [ ] Границы модулей, public API фич
+- [ ] Shared packages между приложениями монорепо
 
 ### Блок 3.2. Дизайн-системы и component libraries (2 недели) `[ ]`
-- Storybook, токенизация дизайна, публикация npm-пакетов, версионирование (semver)
+- [ ] Storybook: изолированная разработка компонентов
+- [ ] Токенизация дизайна (design tokens) на уровне системы
+- [ ] Публикация npm-пакетов
+- [ ] Версионирование по semver, breaking changes
 
 ### Блок 3.3. Продвинутая производительность (3 недели) `[ ]`
-- React Server Components в деталях, streaming SSR, edge runtime, bundle-анализ на уровне графа зависимостей
+- [ ] React Server Components в деталях — модель рендеринга
+- [ ] Streaming SSR
+- [ ] Edge runtime — ограничения и применимость
+- [ ] Bundle-анализ на уровне графа зависимостей
 
 ### Блок 3.4. Микрофронтенды (2 недели) `[ ]`
-- Module federation, стратегии интеграции нескольких команд/репозиториев в одно приложение
+- [ ] Module federation — как это работает
+- [ ] Стратегии интеграции нескольких команд/репозиториев в одно приложение
+- [ ] Разделение общих зависимостей между микрофронтендами
+- [ ] Trade-offs микрофронтендов vs монорепо
 
 ### Блок 3.5. Наблюдаемость (2 недели) `[ ]`
-- Error tracking (Sentry), Real User Monitoring, продуктовая аналитика, алертинг
+- [ ] Error tracking: Sentry
+- [ ] Real User Monitoring (RUM)
+- [ ] Продуктовая аналитика на фронтенде
+- [ ] Алертинг на регрессии производительности/ошибок
 
 ### Блок 3.6. Безопасность фронтенда (2 недели) `[ ]`
-- XSS/CSRF, Content Security Policy, безопасное хранение токенов, OWASP для SPA/SSR
+- [ ] XSS: векторы атак и защита
+- [ ] CSRF и защита форм/мутаций
+- [ ] Content Security Policy
+- [ ] Безопасное хранение токенов (httpOnly cookies vs localStorage)
+- [ ] OWASP Top 10 применительно к SPA/SSR
 
 ### Блок 3.7. DevOps для фронтенда (2 недели) `[ ]`
-- Multi-environment инфраструктура, feature flags, A/B тестирование, canary-релизы
+- [ ] Multi-environment инфраструктура (dev/staging/prod)
+- [ ] Feature flags
+- [ ] A/B тестирование
+- [ ] Canary-релизы
 
 ### Блок 3.8. System design для фронтенда (3 недели) `[ ]`
-- Кейсы: real-time чат (WebSocket/SSE), дашборд с большими данными (виртуализация), offline-first (Service Workers)
+- [ ] Real-time чат: WebSocket/SSE
+- [ ] Дашборд с большими данными: виртуализация списков/таблиц
+- [ ] Offline-first: Service Workers, кэширование ресурсов
+- [ ] Компромиссы между этими кейсами на реальных собеседованиях
 
 ### Блок 3.9. Менторство и техническое лидерство (ongoing) `[ ]`
-- Культура код-ревью, RFC/ADR-процессы, онбординг новых разработчиков, публичные технические доклады
+- [ ] Культура код-ревью — как давать и принимать замечания
+- [ ] RFC/ADR-процессы — писать и читать
+- [ ] Онбординг новых разработчиков
+- [ ] Публичные технические доклады
 
 ### Pet/портфолио-проекты Senior
 1. Open-source библиотека/дизайн-система с документацией и CI
@@ -372,4 +489,5 @@ CI/CD.
 
 ---
 
-*Последнее обновление: —  ·  Версия: 1.0  ·  Статус: шаблон/образец, курс не запущен*
+*Версия: 1.1 · Актуальный статус прогресса — только в PROGRESS.md и чек-боксах выше (см.
+Часть 0 → единый источник истины), в этом футере статус намеренно не дублируется.*

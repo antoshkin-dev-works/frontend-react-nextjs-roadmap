@@ -69,6 +69,8 @@ frontend-react-nextjs-roadmap/
 │       └── ...
 ├── 02_middle/            — заглушка, разворачивается после перехода с Junior
 ├── 03_senior/            — заглушка, разворачивается после перехода с Middle
+├── practice/             — свободная практика вне блочной структуры (аналог programms/
+│                           в python-practice), не участвует в гейтах перехода
 ├── assessments/          — ASSESSMENT_Block_X_Y.md / REASSESSMENT_Block_X_Y.md
 ├── CLAUDE.md             — конвенции для AI-ассистента
 ├── PROGRESS.md           — дневник сессий (источник статуса)
