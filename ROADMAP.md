@@ -48,8 +48,9 @@ frontend-react-nextjs-roadmap/
 ├── practice/                       # свободная практика вне блочной структуры (аналог programms/
 │   └── README.md                   # в python-practice) — basic/intermediate/advanced создаются по мере наполнения
 ├── assessments/
+│   ├── README.md                    # механика прохождения — см. Часть 0 → «Формат assessment-файлов»
 │   ├── ASSESSMENT_Block_1_1.md
-│   └── REASSESSMENT_Block_1_1.md
+│   └── REASSESSMENT_Block_X_Y.md    # создаётся только при необходимости (итог < 80%)
 ├── CLAUDE.md / AGENTS.md           # конвенции для AI-ассистента, если используется
 ├── PROGRESS.md                     # хронологический дневник сессий (единственный источник статуса)
 ├── STYLE_GUIDE.md                  # ESLint/Prettier + TypeScript naming conventions
