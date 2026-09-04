@@ -7,6 +7,8 @@
 - Flexbox
 - CSS Grid
 - Медиа-запросы, CSS-переменные, адаптивная вёрстка
+- Изображения и графика: форматы (JPEG/PNG/SVG/WebP/AVIF), `srcset`/`sizes`/`<picture>`,
+  retina/DPR, `object-fit`
 
 > Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека.
 > CSS Modules в React/Next.js появятся позже, в Блоке 2.7 (см. ROADMAP.md).
@@ -20,13 +22,17 @@
 - `06_grid.task.html`
 - `07_responsive_design.demo.html`
 - `08_responsive_design.task.html`
+- `09_images_and_graphics.demo.html`
+- `10_images_and_graphics.task.html`
 
 > Расширение `.html` (со встроенным `<style>`), не `.tsx` — этот блок идёт до
 > JavaScript (Блок 1.3) и до React (Блок 1.9). См. ROADMAP.md → Часть 0 →
 > naming convention.
 
 ## Ассессмент
-См. `assessments/ASSESSMENT_Block_1_2.md`.
+Часть единого фаст-трек ассессмента на Блоки 1.1–1.6 — см.
+`assessments/ASSESSMENT_Blocks_1_1-1_6.md`. Практическая часть — в
+`01_junior/1.1-1.6_fasttrack/`, не в этой папке.
 
 ## Статус
 Актуальный статус — только в [ROADMAP.md](../../ROADMAP.md#часть-2-уровень-junior-0--junior-ориентир-57-месяцев) (чек-бокс блока) и [PROGRESS.md](../../PROGRESS.md). Этот файл не дублирует статус.
