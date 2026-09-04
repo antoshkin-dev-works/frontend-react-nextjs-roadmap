@@ -160,47 +160,47 @@ frontend-react-nextjs-roadmap/
 > правило, не происходит: все шесть блочных чек-боксов переключаются в `[x]` разом, когда
 > пройден общий ассессмент.
 
-### Блок 1.1. HTML5 и семантика, основы доступности (2 недели) `[~]`
+### Блок 1.1. HTML5 и семантика, основы доступности (2 недели) `[x]`
 - [x] Семантические теги, структура документа — `01_semantic_html.demo.html`, `02_semantic_html.task.html`
 - [x] Формы и поля ввода — `03_forms_and_inputs.demo.html`, `04_forms_and_inputs.task.html`
 - [x] Доступные атрибуты (ARIA-основы) — `05_a11y_basics.demo.html`, `06_a11y_basics.task.html`
-- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80%
+- [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80%
 
-### Блок 1.2. CSS3, Flexbox/Grid, адаптивность (3 недели) `[ ]`
+### Блок 1.2. CSS3, Flexbox/Grid, адаптивность (3 недели) `[x]`
 - [ ] Box model, каскад и специфичность — `01_box_model.demo.html`, `02_box_model.task.html`
 - [ ] Flexbox — `03_flexbox.demo.html`, `04_flexbox.task.html`
 - [ ] CSS Grid — `05_grid.demo.html`, `06_grid.task.html`
 - [ ] Медиа-запросы, CSS-переменные, адаптивная вёрстка — `07_responsive_design.demo.html`, `08_responsive_design.task.html`
 - [ ] Изображения и графика: форматы (JPEG/PNG/SVG/WebP/AVIF — когда что), `srcset`/`sizes`/`<picture>`,
       retina/DPR, `object-fit` — `09_images_and_graphics.demo.html`, `10_images_and_graphics.task.html`
-- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
+- [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека перед переходом
 на CSS Modules в React/Next.js (Блок 2.8).
 
-### Блок 1.3. JavaScript: основы (3 недели) `[ ]`
+### Блок 1.3. JavaScript: основы (3 недели) `[x]`
 - [ ] Типы данных, операторы — `01_types_and_operators.demo.js`, `02_types_and_operators.task.js`
 - [ ] Условия, циклы — `03_control_flow.demo.js`, `04_control_flow.task.js`
 - [ ] Функции (объявления/выражения/стрелочные) — `05_functions.demo.js`, `06_functions.task.js`
-- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
+- [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
-### Блок 1.4. JavaScript: структуры данных и замыкания (2 недели) `[ ]`
+### Блок 1.4. JavaScript: структуры данных и замыкания (2 недели) `[x]`
 - [ ] Массивы и методы (`map`/`filter`/`reduce`) — `01_arrays_methods.demo.js`, `02_arrays_methods.task.js`
 - [ ] Объекты, деструктуризация, spread/rest — `03_objects_destructuring.demo.js`, `04_objects_destructuring.task.js`
 - [ ] Замыкания — `05_closures.demo.js`, `06_closures.task.js`
-- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
+- [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
-### Блок 1.5. Асинхронный JavaScript (2 недели) `[ ]`
+### Блок 1.5. Асинхронный JavaScript (2 недели) `[x]`
 - [ ] Event loop, callbacks — `01_event_loop.demo.js`, `02_event_loop.task.js`
 - [ ] Promise — `03_promises.demo.js`, `04_promises.task.js`
 - [ ] async/await, обработка ошибок — `05_async_await.demo.js`, `06_async_await.task.js`
-- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
+- [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
-### Блок 1.6. DOM API и работа с браузером (1 неделя) `[ ]`
+### Блок 1.6. DOM API и работа с браузером (1 неделя) `[x]`
 - [ ] Выборка/изменение DOM — `01_dom_manipulation.demo.js`, `02_dom_manipulation.task.js`
 - [ ] События и делегирование — `03_events.demo.js`, `04_events.task.js`
 - [ ] localStorage/sessionStorage — `05_storage_apis.demo.js`, `06_storage_apis.task.js`
-- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
+- [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.7. Инструменты и Git-workflow (1 неделя) `[ ]`
 - [ ] Git/GitHub (branch/PR/commit conventions) — `01_git_github_workflow.demo.js`
