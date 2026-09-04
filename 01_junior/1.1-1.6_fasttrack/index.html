@@ -4,33 +4,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Список задач</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <header class="main-header">
-    <h1>Страница с формой добавления задачи</h1>
+
+  <header class="app-header">
+    <h1>Мои задачи</h1>
   </header>
 
-  <main class="content">
-    <form class="main-form">
-      <div>
-        <input id="add-task" type="text" name="add-task">
-        <label for="add-task">Добавить задачу</label>
-      </div>
+  <main class="app-main">
 
-      <button type="submit">Отправить</button>
+    <!-- Шаг 1: форма добавления задачи -->
+    <form id="task-form" class="task-form" novalidate>
+      <label for="task-input" class="sr-only">Название новой задачи</label>
+      <input type="text" id="task-input" name="task" class="task-input" placeholder="Например: купить молоко"
+        autocomplete="off">
+      <button type="submit" class="btn btn--primary">Добавить</button>
     </form>
 
-    <p class="status" aria-live="polite"></p>
+    <!-- Шаг 3: состояния загрузки/ошибки -->
+    <div id="loading-state" class="state-message" role="status">
+      <p>Загрузка задач…</p>
+    </div>
 
-    <ul class="task-list"></ul>
+    <div id="error-state" class="state-message state-message--error" role="alert" hidden>
+      <p class="error-message"></p>
+      <button type="button" id="retry-btn" class="btn">Повторить попытку</button>
+    </div>
+
+    <!-- Шаг 5: фильтры -->
+    <div class="filters" role="group" aria-label="Фильтр задач">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все</button>
+      <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Активные</button>
+      <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Выполненные</button>
+    </div>
+
+    <!-- Шаг 4: список задач, рендерится через DOM API -->
+    <ul id="task-list" class="task-list"></ul>
+
+    <p id="empty-state" class="empty-state" hidden>Задач по выбранному фильтру нет</p>
+
+    <!-- Шаг 7: доступный счётчик -->
+    <p id="task-counter" class="task-counter" aria-live="polite"></p>
+
   </main>
 
-  <footer class="main-footer">
-    Футер
+  <footer class="app-footer">
+    <p>Данные сохраняются в localStorage вашего браузера.</p>
   </footer>
+
   <script src="app.js"></script>
 </body>
 
