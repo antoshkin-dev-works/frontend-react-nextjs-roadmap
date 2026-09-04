@@ -39,6 +39,7 @@ frontend-react-nextjs-roadmap/
 │   │   ├── 03_forms_and_inputs.demo.html
 │   │   └── ...
 │   ├── ...
+│   ├── 1.1-1.6_fasttrack/           # практика единого фаст-трек ассессмента на Блоки 1.1–1.6
 │   ├── review/                     # спейсд-репетишн: YYYY-MM-DD_review.task.tsx
 │   └── README.md                   # только указатели на ROADMAP/PROGRESS, без дублирования статуса
 ├── 02_middle/
@@ -49,7 +50,8 @@ frontend-react-nextjs-roadmap/
 │   └── README.md                   # в python-practice) — basic/intermediate/advanced создаются по мере наполнения
 ├── assessments/
 │   ├── README.md                    # механика прохождения — см. Часть 0 → «Формат assessment-файлов»
-│   ├── ASSESSMENT_Block_1_1.md
+│   ├── ASSESSMENT_Blocks_1_1-1_6.md # единый фаст-трек ассессмент на 6 блоков сразу
+│   ├── ASSESSMENT_Block_1_7.md      # с Блока 1.7 — снова один ассессмент на один блок
 │   └── REASSESSMENT_Block_X_Y.md    # создаётся только при необходимости (итог < 80%)
 ├── CLAUDE.md / AGENTS.md           # конвенции для AI-ассистента, если используется
 ├── PROGRESS.md                     # хронологический дневник сессий (единственный источник статуса)
@@ -86,6 +88,11 @@ frontend-react-nextjs-roadmap/
 `assessments/README.md`**: коротко, микровопросы (Часть 1) отвечаются устно, в диалоге с
 `/senior-frontend`, а не письменно в `.md`-файле; код практической части (Часть 2) кладётся
 в папку блока, рядом с `demo`/`task` файлами, без числового префикса `NN_`.
+
+Обычно один ассессмент = один блок (`ASSESSMENT_Block_X_Y.md`). Исключение — фаст-трек
+Блоков 1.1–1.6 (см. Часть 2 ниже): для менти с уже подтверждённым опытом один общий
+ассессмент (`ASSESSMENT_Blocks_1_1-1_6.md`) может закрывать сразу несколько блоков, чтобы
+не превращать подтверждение уже известного в отдельный учебный цикл на каждую тему.
 
 - **Часть 1: Микровопросы** — не «что выведется», а «что произойдёт и почему» (объяснение
   через понимание, не угадывание).
@@ -142,27 +149,29 @@ frontend-react-nextjs-roadmap/
 задачах.
 
 > 🟡 **Персональный фаст-трек (есть коммерческий опыт до старта курса).** Блоки 1.1–1.6
-> закрываются через ассессмент (≥80%), без полного прохождения demo/task — кроме отдельного
-> внимания к ARIA/доступности в Блоке 1.1. Блоки 1.7 и 1.8 проходятся полностью (первый —
+> закрываются одним общим ассессментом — `assessments/ASSESSMENT_Blocks_1_1-1_6.md`
+> (≥80%), без полного прохождения demo/task — кроме отдельного внимания к
+> ARIA/доступности в Блоке 1.1. Блоки 1.7 и 1.8 проходятся полностью (первый —
 > обязательная настройка окружения, второй — TS изучался, но не использовался в проде).
 > Полноценная практика — с Блока 1.9, с усиленным вниманием к Блоку 1.10 (хуки) и Блоку 1.12
-> (REST API). Детали решения и обоснование — в `PROGRESS.md` (запись «Fast-track план»). Темы
-> ниже отмечаются `[x]` только когда для них реально написаны и пройдены demo/task-файлы —
-> в фаст-треке блоков 1.2–1.6 это, как правило, не происходит, темы там закрываются только
-> ассессментом блока целиком.
+> (REST API). Детали решения и обоснование — в `PROGRESS.md` (записи «Fast-track план» и
+> «Консолидация ассессмента 1.1–1.6»). Темы ниже отмечаются `[x]` только когда для них
+> реально написаны и пройдены demo/task-файлы — в фаст-треке блоков 1.2–1.6 это, как
+> правило, не происходит: все шесть блочных чек-боксов переключаются в `[x]` разом, когда
+> пройден общий ассессмент.
 
 ### Блок 1.1. HTML5 и семантика, основы доступности (2 недели) `[~]`
 - [x] Семантические теги, структура документа — `01_semantic_html.demo.html`, `02_semantic_html.task.html`
 - [x] Формы и поля ввода — `03_forms_and_inputs.demo.html`, `04_forms_and_inputs.task.html`
 - [x] Доступные атрибуты (ARIA-основы) — `05_a11y_basics.demo.html`, `06_a11y_basics.task.html`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_1.md`, порог ≥80%
+- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80%
 
 ### Блок 1.2. CSS3, Flexbox/Grid, адаптивность (3 недели) `[ ]`
 - [ ] Box model, каскад и специфичность — `01_box_model.demo.html`, `02_box_model.task.html`
 - [ ] Flexbox — `03_flexbox.demo.html`, `04_flexbox.task.html`
 - [ ] CSS Grid — `05_grid.demo.html`, `06_grid.task.html`
 - [ ] Медиа-запросы, CSS-переменные, адаптивная вёрстка — `07_responsive_design.demo.html`, `08_responsive_design.task.html`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_2.md`, порог ≥80% (фаст-трек)
+- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека перед переходом
 на CSS Modules в React/Next.js (Блок 2.7).
@@ -171,25 +180,25 @@ frontend-react-nextjs-roadmap/
 - [ ] Типы данных, операторы — `01_types_and_operators.demo.js`, `02_types_and_operators.task.js`
 - [ ] Условия, циклы — `03_control_flow.demo.js`, `04_control_flow.task.js`
 - [ ] Функции (объявления/выражения/стрелочные) — `05_functions.demo.js`, `06_functions.task.js`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_3.md`, порог ≥80% (фаст-трек)
+- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.4. JavaScript: структуры данных и замыкания (2 недели) `[ ]`
 - [ ] Массивы и методы (`map`/`filter`/`reduce`) — `01_arrays_methods.demo.js`, `02_arrays_methods.task.js`
 - [ ] Объекты, деструктуризация, spread/rest — `03_objects_destructuring.demo.js`, `04_objects_destructuring.task.js`
 - [ ] Замыкания — `05_closures.demo.js`, `06_closures.task.js`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_4.md`, порог ≥80% (фаст-трек)
+- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.5. Асинхронный JavaScript (2 недели) `[ ]`
 - [ ] Event loop, callbacks — `01_event_loop.demo.js`, `02_event_loop.task.js`
 - [ ] Promise — `03_promises.demo.js`, `04_promises.task.js`
 - [ ] async/await, обработка ошибок — `05_async_await.demo.js`, `06_async_await.task.js`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_5.md`, порог ≥80% (фаст-трек)
+- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.6. DOM API и работа с браузером (1 неделя) `[ ]`
 - [ ] Выборка/изменение DOM — `01_dom_manipulation.demo.js`, `02_dom_manipulation.task.js`
 - [ ] События и делегирование — `03_events.demo.js`, `04_events.task.js`
 - [ ] localStorage/sessionStorage — `05_storage_apis.demo.js`, `06_storage_apis.task.js`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_6.md`, порог ≥80% (фаст-трек)
+- [ ] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 ### Блок 1.7. Инструменты и Git-workflow (1 неделя) `[ ]`
 - [ ] Git/GitHub (branch/PR/commit conventions) — `01_git_github_workflow.demo.js`
