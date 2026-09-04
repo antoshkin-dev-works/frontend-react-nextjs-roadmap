@@ -5,7 +5,7 @@
 ![Stack](https://img.shields.io/badge/stack-React%20%7C%20Next.js%20%7C%20TypeScript-61DAFB)
 ![Status](https://img.shields.io/badge/status-active-success)
 
-Пошаговый путь фронтенд-разработчика: от нуля до Senior. Три уровня, 34 блока,
+Пошаговый путь фронтенд-разработчика: от нуля до Senior. Три уровня, 36 блоков,
 gate-критерии перехода и единый источник истины для прогресса — вместо
 абстрактного списка тем.
 
@@ -25,8 +25,8 @@ Next.js (App Router) с тестами, CI/CD и архитектурой на �
 | Уровень | Блоки | Статус |
 |---|---|---|
 | 0 → Junior | [`01_junior`](01_junior) (1.1–1.12 + review/) | 🔄 в процессе |
-| Junior → Middle | [`02_middle`](02_middle) (2.1–2.13) | ⏳ заблокировано (см. критерии перехода) |
-| Middle → Senior | [`03_senior`](03_senior) (3.1–3.9) | ⏳ заблокировано (см. критерии перехода) |
+| Junior → Middle | [`02_middle`](02_middle) (2.1–2.14) | ⏳ заблокировано (см. критерии перехода) |
+| Middle → Senior | [`03_senior`](03_senior) (3.1–3.10) | ⏳ заблокировано (см. критерии перехода) |
 
 ✅ завершено · 🔄 в процессе · ⏳ запланировано/заблокировано
 
@@ -39,7 +39,7 @@ Next.js (App Router) с тестами, CI/CD и архитектурой на �
 - **Библиотеки/фреймворки:** React 19, Next.js (App Router), TanStack Query,
   Zustand / Redux Toolkit, Prisma
 - **Стилизация:** нативный CSS3 (Блок 1.2) → CSS Modules в React/Next.js
-  (Блок 2.7). Без Tailwind — осознанный выбор, см. [ROADMAP.md](ROADMAP.md)
+  (Блок 2.8). Без Tailwind — осознанный выбор, см. [ROADMAP.md](ROADMAP.md)
 - **Тестирование:** Vitest/Jest, React Testing Library, Playwright
 - **Инструменты и деплой:** Vite, ESLint/Prettier, Git, GitHub Actions,
   Vercel/Docker
