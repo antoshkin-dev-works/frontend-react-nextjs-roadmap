@@ -1,3 +1,28 @@
+:root {
+  --gap: 20px;
+  --color-text: #e5e5e5;
+  --color-bg: #efefef;
+  --color-primary: #565656;
+}
+
 body {
-  background-color: black;
+  background-color: var(--color-bg);
+}
+
+.main-form {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.task-list {
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (max-width: 480px) {
+  .main-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
