@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- ЗАДАНИЕ 1: Одного важного тега в <head> не хватает — без него на
+       телефоне браузер притворится шириной 980px, отмасштабирует страницу
+       целиком и НИ ОДИН медиа-запрос ниже не сработает. Допишите его. -->
+  <!-- YOUR MARKUP HERE -->
+  <title>Блок 1.2 · Тема 4: Медиа-запросы, CSS-переменные, адаптивность — practice</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 4: Медиа-запросы, CSS-переменные, адаптивность — практика
+
+      Как решать: дописывайте код на местах // YOUR CODE HERE (и один раз
+      YOUR MARKUP HERE выше). Разметку в <body> не меняйте.
+      Проверяйте через DevTools → Toggle device toolbar (Ctrl+Shift+M):
+      там видно текущую ширину в пикселях.
+      Не подглядывайте в 07_responsive_design.demo.html, пока не попробуете.
+    */
+
+    /* ЗАДАНИЕ 2: Объявите в :root четыре токена:
+         --space: 12px, --radius: 8px, --color-accent: #2563eb,
+         --card-min: 200px
+       и используйте их в правилах ниже там, где сейчас захардкожены
+       значения (помечено комментарием «→ токен»). */
+    :root {
+      /* YOUR CODE HERE */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0 auto; max-width: 1100px;
+           padding: 12px; /* → токен */ }
+    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+    .card { border: 1px solid #2563eb; /* → токен */
+            border-radius: 8px;        /* → токен */
+            padding: 12px;             /* → токен */
+            background: #dbeafe; }
+    .frame { border: 2px dashed #94a3b8; padding: 12px; }
+
+
+    /* ЗАДАНИЕ 3: Не переписывая ни одного правила выше, сделайте так, чтобы
+       на ширине ≥768px все отступы стали 20px, а --card-min стал 240px.
+       Подсказка: переопределяются ТОКЕНЫ, а не правила. */
+    /* YOUR CODE HERE */
+
+
+    /* ЗАДАНИЕ 4: .t4 сейчас сломает мобильный экран горизонтальной
+       прокруткой. Почините одной заменой свойства — блок должен быть НЕ
+       ШИРЕ 800px, но свободно сужаться. Центрирование по горизонтали
+       сохраните. */
+    .t4 {
+      width: 800px;          /* YOUR CODE HERE — почините */
+      margin-left: auto;
+      margin-right: auto;
+      background: #f1f5f9;
+      padding: 12px;
+    }
+
+
+    /* ЗАДАНИЕ 5: Mobile-first раскладка. Базово (без медиа-запроса) — одна
+       колонка. На ≥600px — две равные. На ≥900px — сайдбар 240px + контент.
+       Пишите именно mobile-first: базовые стили без @media, дальше только
+       min-width. */
+    .t5 {
+      display: grid;
+      gap: 12px; /* → токен */
+      /* YOUR CODE HERE — базовая (мобильная) раскладка */
+    }
+    /* YOUR CODE HERE — два медиа-запроса */
+
+
+    /* ЗАДАНИЕ 6: Каркас страницы. На мобильном порядок сверху вниз:
+       header → main → sidebar → footer. На ≥800px: header во всю ширину,
+       под ним sidebar (220px) слева и main справа, внизу footer во всю
+       ширину.
+       Ограничение: разметку менять нельзя (в HTML sidebar идёт ДО main),
+       и grid-area у элементов должен быть объявлен ОДИН раз — меняется
+       только grid-template-areas. */
+    .t6 {
+      display: grid;
+      gap: 8px;
+      /* YOUR CODE HERE — мобильные columns + areas */
+    }
+    /* YOUR CODE HERE — @media (min-width: 800px) с новыми columns + areas */
+
+    .t6 > * { padding: 12px; border-radius: 8px; /* → токен */ }
+    .t6__header  { background: #1e293b; color: #fff; /* YOUR CODE HERE — grid-area */ }
+    .t6__sidebar { background: #fde68a; /* YOUR CODE HERE */ }
+    .t6__main    { background: #dcfce7; /* YOUR CODE HERE */ }
+    .t6__footer  { background: #e2e8f0; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 7: Галерея, которая перестраивается БЕЗ единого медиа-запроса:
+       карточки не уже, чем --card-min, число колонок подбирается само.
+       Обратите внимание: --card-min меняется на 768px (задание 3), значит
+       поведение сетки поменяется без изменения самого правила сетки. */
+    .t7 {
+      display: grid;
+      gap: 12px; /* → токен */
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 8: Сделайте размер заголовка резиновым: не меньше 1.5rem,
+       не больше 2.5rem, между ними растёт вместе с шириной окна.
+       Обязательно оставьте в формуле часть в rem — в комментарии объясните,
+       почему чистые vw здесь недопустимы. */
+    .t8 {
+      /* YOUR CODE HERE */
+    }
+    /*
+      YOUR ANSWER HERE (почему нельзя чистый vw):
+      ...
+    */
+
+
+    /* ЗАДАНИЕ 9: Уважьте системную настройку «уменьшить движение» — при
+       prefers-reduced-motion: reduce анимации и переходы должны стать
+       практически мгновенными. */
+    .t9 {
+      background: #dbeafe;
+      padding: 12px;
+      transition: transform 400ms ease;
+    }
+    .t9:hover { transform: translateX(24px); }
+    /* YOUR CODE HERE */
+
+
+    /* ЗАДАНИЕ 10 (сложнее): Тёмная тема на двух уровнях:
+       а) по системной настройке (prefers-color-scheme: dark);
+       б) принудительно — для любого поддерева с классом .theme--dark,
+          независимо от системной настройки.
+       Ограничение: правила .card и body переписывать нельзя — только
+       переопределять токены. Понадобятся токены --color-bg и --color-text:
+       добавьте их в :root (задание 2) и примените в body/.card. */
+    /* YOUR CODE HERE */
+
+
+    /* ЗАДАНИЕ 11 (сложнее): На тач-устройствах hover-эффекты «залипают»
+       (нет курсора — нет ухода мыши). Сделайте так, чтобы эффект наведения
+       у .t11 применялся ТОЛЬКО там, где реальный hover доступен. */
+    .t11 { background: #dbeafe; padding: 12px; }
+    .t11:hover { background: #2563eb; color: white; }
+    /* YOUR CODE HERE — оберните hover-правило в нужное медиа-условие */
+  </style>
+</head>
+<body>
+
+  <h2>Задания 2–3: токены</h2>
+  <div class="card">Отступы и радиус — из переменных. На ≥768px меняются сами.</div>
+
+  <h2>Задание 4</h2>
+  <div class="t4">Не шире 800px, но сужаюсь</div>
+
+  <h2>Задание 5</h2>
+  <div class="t5">
+    <div class="card">колонка A</div>
+    <div class="card">колонка B</div>
+  </div>
+
+  <h2>Задание 6</h2>
+  <div class="t6">
+    <header class="t6__header">header</header>
+    <aside class="t6__sidebar">sidebar</aside>
+    <main class="t6__main">main</main>
+    <footer class="t6__footer">footer</footer>
+  </div>
+
+  <h2>Задание 7</h2>
+  <div class="t7">
+    <div class="card">1</div><div class="card">2</div>
+    <div class="card">3</div><div class="card">4</div>
+  </div>
+
+  <h2 class="t8">Задание 8: резиновый заголовок</h2>
+
+  <h2>Задание 9</h2>
+  <div class="t9">Наведи на меня — я уезжаю вправо</div>
+
+  <h2>Задание 10</h2>
+  <div class="theme--dark card">Принудительно тёмный блок</div>
+
+  <h2>Задание 11</h2>
+  <div class="t11">Наведи — цвет меняется только там, где есть мышь</div>
+
+  <hr />
+
+  <!-- ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без
+       документации), почему брейкпоинты выбирают по контенту, а не по
+       списку популярных устройств. Приведите пример, когда «стандартные»
+       768/1024 дадут плохой результат на конкретном блоке.
+       Запишите ответ прямо в комментарии ниже — это часть
+       "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+</body>
+</html>

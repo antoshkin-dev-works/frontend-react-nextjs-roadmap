@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 5: Изображения и графика — practice</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 5: Изображения и графика — практика
+
+      Как решать: дописывайте разметку и CSS на местах // YOUR CODE HERE и
+      <!-- YOUR MARKUP HERE -->. Картинки берите с picsum.photos — он
+      отдаёт любой размер по URL вида:
+        https://picsum.photos/id/1015/800/500        (JPEG)
+        https://picsum.photos/id/1015/800/500.webp   (WebP)
+      Проверяйте себя в DevTools → Network: там видно, КАКОЙ файл реально
+      скачался. Не подглядывайте в 09_images_and_graphics.demo.html, пока
+      не попробуете сами.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ЗАДАНИЕ 1: Одно правило, которое обязано быть в любом проекте:
+       картинка никогда не шире контейнера, пропорции не ломаются,
+       под ней не остаётся «призрачный» отступ от inline-строки.
+       Три свойства на селекторе img. */
+    img {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 6: Коробка 200×200 для демонстрации object-fit. Задайте
+       размеры и рамку — без заданных размеров object-fit не работает
+       вообще (важно понять почему). */
+    .fit-box {
+      /* YOUR CODE HERE */
+    }
+    .fit-contain { /* YOUR CODE HERE */ }
+    .fit-cover   { /* YOUR CODE HERE */ }
+    /* ЗАДАНИЕ 7: Обрезка cover, но сохраняется ВЕРХ кадра (лица на фото не
+       должны срезаться снизу-вверх — типичная задача для аватарок). */
+    .fit-cover-top { /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 8: Блок под баннер с соотношением 16:9 на всю ширину
+       контейнера, картинка внутри заполняет его без искажений.
+       Без хака с padding-top: 56.25% — есть современное свойство. */
+    .banner {
+      width: 100%;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 9: Hero-секция с ФОНОВОЙ картинкой (не <img>):
+       — картинка покрывает блок целиком, не повторяется, центрирована;
+       — поверх неё лежит затемняющий слой, чтобы белый текст читался
+         (подсказка: background-image принимает несколько слоёв через
+         запятую, первый — верхний);
+       — высота минимум 220px, текст по центру.
+       URL: https://picsum.photos/id/1015/1200/400 */
+    .hero {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      color: white;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 10: Иконка-SVG должна краситься тем же цветом, что и текст
+       рядом, — чтобы одну и ту же иконку можно было переиспользовать в
+       любом контексте без второго файла. Задайте размер 24×24 и цвет
+       через специальное ключевое слово (не хардкод). */
+    .icon { /* YOUR CODE HERE */ }
+    .icon-row { color: #dc2626; }
+  </style>
+</head>
+<body>
+
+  <h2>Задание 2: srcset + sizes</h2>
+  <!-- ЗАДАНИЕ 2: Вставьте <img> с тремя вариантами одного кадра
+       (400w, 800w, 1600w — id/1015) и атрибутом sizes, описывающим
+       раскладку:
+         — на экранах ≥900px картинка занимает ровно 800px;
+         — на экранах ≥600px — половину ширины вьюпорта;
+         — иначе — всю ширину вьюпорта.
+       Обязательно: src как фолбэк, width/height, осмысленный alt.
+       После — проверьте в DevTools → Network, что при разной ширине окна
+       (с перезагрузкой!) скачивается разный файл. -->
+  <div class="frame">
+    <!-- YOUR MARKUP HERE -->
+  </div>
+
+
+  <h2>Задание 3: ретина через дескриптор x</h2>
+  <!-- ЗАДАНИЕ 3: Аватар размером ровно 100×100 в макете. Отдайте три
+       варианта под DPR 1x/2x/3x (id/237, размеры 100, 200, 300).
+       Здесь sizes НЕ нужен — объясните в комментарии почему. -->
+  <div class="frame">
+    <!-- YOUR MARKUP HERE -->
+  </div>
+  <!--
+    YOUR ANSWER HERE (почему для 1x/2x/3x не нужен sizes):
+    ...
+  -->
+
+
+  <h2>Задание 4: &lt;picture&gt; — выбор формата</h2>
+  <!-- ЗАДАНИЕ 4: Соберите <picture>, который отдаёт WebP браузерам с его
+       поддержкой и JPEG всем остальным (id/1025, 800×500).
+       Не забудьте: <img> внутри обязателен, alt и width/height живут
+       именно на нём, а не на <source>. -->
+  <div class="frame">
+    <!-- YOUR MARKUP HERE -->
+  </div>
+
+
+  <h2>Задание 5: арт-дирекшн</h2>
+  <!-- ЗАДАНИЕ 5: На широком экране (≥700px) нужен горизонтальный кадр
+       1200×400 (id/1043), на узком — вертикальный 600×700 того же сюжета.
+       Это НЕ решается через srcset — объясните в комментарии, почему
+       именно, одной фразой. -->
+  <div class="frame">
+    <!-- YOUR MARKUP HERE -->
+  </div>
+  <!--
+    YOUR ANSWER HERE (почему srcset здесь не подходит):
+    ...
+  -->
+
+
+  <h2>Задания 6–7: object-fit</h2>
+  <div class="row">
+    <figure>
+      <img class="fit-box fit-contain" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>contain</code></figcaption>
+    </figure>
+    <figure>
+      <img class="fit-box fit-cover" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>cover</code></figcaption>
+    </figure>
+    <figure>
+      <img class="fit-box fit-cover-top" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>cover</code> сверху</figcaption>
+    </figure>
+  </div>
+  <!-- Обратите внимание: у этих трёх картинок alt="" — и это правильно.
+       В комментарии ответьте, чем alt="" отличается от полностью
+       отсутствующего alt для скринридера. -->
+  <!--
+    YOUR ANSWER HERE (alt="" против отсутствующего alt):
+    ...
+  -->
+
+
+  <h2>Задание 8: баннер 16:9</h2>
+  <!-- ЗАДАНИЕ 8 (продолжение): вставьте сюда картинку id/1035 (1200×675)
+       внутрь .banner. Добавьте атрибуты, которые:
+         а) резервируют место до загрузки, чтобы текст ниже не прыгал;
+         б) откладывают загрузку, потому что блок далеко от первого экрана;
+         в) не блокируют отрисовку декодированием. -->
+  <div class="frame">
+    <!-- YOUR MARKUP HERE — <img class="banner" ...> -->
+  </div>
+  <p>Текст под баннером. При throttling «Slow 3G» он не должен прыгать вниз
+     в момент загрузки картинки.</p>
+
+
+  <h2>Задание 9: hero с фоном</h2>
+  <div class="hero"><h3>Заголовок поверх фона</h3></div>
+
+
+  <h2>Задание 10: инлайн-SVG</h2>
+  <p class="icon-row">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" aria-hidden="true" focusable="false">
+      <path d="M12 2 2 22h20L12 2z" />
+    </svg>
+    Иконка должна быть того же цвета, что и этот текст.
+  </p>
+
+  <!-- ЗАДАНИЕ 11: Ниже — кнопка-иконка БЕЗ текста. Сейчас скринридер
+       объявит её как «кнопка» без всякого смысла. Почините доступность,
+       не добавляя видимого текста. Подсказка: у иконки есть
+       aria-hidden="true" — и это правильно, чинить надо саму кнопку. -->
+  <button type="button">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" aria-hidden="true" focusable="false">
+      <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M6 6l1 14h10l1-14" />
+    </svg>
+  </button>
+
+
+  <hr />
+
+  <!-- ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без
+       документации), в чём разница между srcset и <picture> и по какому
+       признаку вы выбираете один или другой. Отдельно: почему
+       loading="lazy" НЕ стоит вешать на картинку в первом экране —
+       какую метрику это ухудшит и почему.
+       Запишите ответ прямо в комментарии ниже — это часть
+       "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+</body>
+</html>

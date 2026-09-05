@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 5: Изображения и графика — demo</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 5: Изображения и графика
+
+      ГЛАВНАЯ ИДЕЯ: картинки — это почти всегда самая тяжёлая часть страницы.
+      Задача фронтендера не «вставить <img>», а отдать КАЖДОМУ устройству
+      ровно тот файл, который ему нужен: не больше по размеру, чем экран
+      способен показать, и в том формате, который браузер умеет распаковать.
+      Всё остальное в теме — инструменты для этого:
+
+        srcset + sizes  — один и тот же кадр в разных РАЗМЕРАХ
+                          (браузер сам выбирает по ширине и DPR)
+        <picture>       — разные ФАЙЛЫ: другой формат (AVIF/WebP) или
+                          другой кадр (арт-дирекшн)
+        object-fit      — как картинка ведёт себя в заданной коробке
+        width/height    — резервирование места, чтобы страница не прыгала
+
+      Картинки в этом файле — внешние (picsum.photos) и SVG прямо в разметке.
+      Открой файл в браузере и смотри DevTools → Network: там видно, КАКОЙ
+      файл браузер реально скачал. Меняй ширину окна и DPR
+      (DevTools → ⋮ → More tools → Rendering → Emulate device pixel ratio).
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+
+    /* Базовое правило, которое стоит в любом проекте: картинка никогда не
+       шире своего контейнера. Без него одна большая картинка ломает
+       адаптивную вёрстку горизонтальной прокруткой. */
+    img { max-width: 100%; height: auto; display: block; }
+
+    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
+
+    /* object-fit работает только когда у элемента ЗАДАНЫ размеры коробки */
+    .fit-box { width: 200px; height: 200px; border: 1px solid #2563eb; }
+    .fit-fill    { object-fit: fill; }     /* растянуть, пропорции ломаются */
+    .fit-contain { object-fit: contain; }  /* влезть целиком, останутся поля */
+    .fit-cover   { object-fit: cover; }    /* заполнить, края обрежутся */
+    .fit-cover-top { object-fit: cover; object-position: top; } /* что обрезать */
+
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Соотношение сторон без хаков с padding-top: 56.25% */
+    .ratio-16-9 { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
+
+    /* Фоновая картинка: декор, не контент — поэтому у неё нет alt и её не
+       увидит скринридер. Это и критерий выбора: смысловое изображение —
+       <img> с alt; узор/градиент/подложка — background-image. */
+    .hero {
+      background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+                        url("https://picsum.photos/id/1015/1200/400");
+      background-size: cover;      /* cover/contain/100% auto */
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      color: white;
+      border-radius: 8px;
+    }
+
+    /* Инлайн-SVG наследует цвет текста через currentColor — иконку можно
+       перекрашивать из CSS, чего нельзя сделать с <img src="icon.svg">. */
+    .icon { width: 24px; height: 24px; color: #2563eb; vertical-align: middle; }
+    .icon--danger { color: #dc2626; }
+  </style>
+</head>
+<body>
+
+  <h1>1. Форматы: когда что</h1>
+  <!--
+    JPEG — фотографии. Много цветов, плавные переходы, прозрачности нет.
+    PNG  — скриншоты, графика с резкими краями, нужна прозрачность.
+           Для фотографий — плохой выбор: файл в разы тяжелее JPEG.
+    SVG  — векторная графика: иконки, логотипы, схемы. Масштабируется
+           без потерь на любой DPR, стилизуется CSS, обычно легче растра.
+           Не для фотографий.
+    WebP — современная замена JPEG и PNG: тот же кадр примерно на 25–35%
+           легче, есть прозрачность и анимация. Поддержка — все актуальные
+           браузеры.
+    AVIF — ещё легче WebP на фотографиях, но медленнее кодируется и чуть
+           хуже с поддержкой у старых версий. Поэтому его отдают ПЕРВЫМ
+           вариантом в <picture> с откатом на WebP/JPEG.
+    GIF  — легаси. Для анимации сегодня <video> или анимированный WebP:
+           тот же ролик весит в разы меньше.
+  -->
+  <p>Правило по умолчанию 2026 года: <strong>AVIF → WebP → JPEG/PNG</strong>
+     как цепочка откатов, иконки и логотипы — <strong>SVG</strong>.</p>
+
+  <hr />
+
+  <h1>2. srcset + sizes — один кадр в разных размерах</h1>
+
+  <!--
+    ПЛОХО: одна картинка 1600px на все случаи. Телефон с экраном 360px
+    скачает те же ~400 КБ и выбросит 80% пикселей.
+  -->
+
+  <!--
+    ХОРОШО: srcset перечисляет ВАРИАНТЫ с их РЕАЛЬНОЙ шириной в пикселях
+    (дескриптор w), а sizes сообщает браузеру, какую ширину картинка займёт
+    В МАКЕТЕ при разных условиях. Браузер сам умножает на DPR устройства и
+    выбирает файл.
+
+    Важно: sizes — это про CSS-пиксели ВЁРСТКИ, а не про размер файла.
+    Браузер обязан выбрать файл ДО того, как посчитает CSS, поэтому и
+    приходится описывать раскладку словами.
+
+    Порядок в sizes — как в медиа-запросах: первое совпавшее условие
+    выигрывает, последнее значение без условия — вариант по умолчанию.
+  -->
+  <img
+    src="https://picsum.photos/id/1015/800/500"
+    srcset="
+      https://picsum.photos/id/1015/400/250   400w,
+      https://picsum.photos/id/1015/800/500   800w,
+      https://picsum.photos/id/1015/1600/1000 1600w"
+    sizes="(min-width: 900px) 800px,
+           (min-width: 600px) 50vw,
+           100vw"
+    width="800" height="500"
+    alt="Горный пейзаж с озером на рассвете"
+  />
+
+  <p>DevTools → Network → колонка URL: при разной ширине окна и DPR
+     скачивается разный файл. Обнови страницу после изменения ширины —
+     браузер не «понижает» уже загруженный вариант.</p>
+
+  <!--
+    Дескриптор x — упрощённый вариант, когда размер в макете фиксирован
+    (иконка, аватар): вариантов немного и sizes не нужен.
+  -->
+  <img
+    src="https://picsum.photos/id/237/100/100"
+    srcset="https://picsum.photos/id/237/100/100 1x,
+            https://picsum.photos/id/237/200/200 2x,
+            https://picsum.photos/id/237/300/300 3x"
+    width="100" height="100"
+    alt="Аватар пользователя: чёрный щенок"
+  />
+  <p><code>1x/2x/3x</code> — ретина: на экране с DPR 2 один CSS-пиксель
+     состоит из четырёх физических, поэтому картинка 100×100 без
+     2x-варианта выглядит мылом.</p>
+
+  <hr />
+
+  <h1>3. &lt;picture&gt; — разные ФАЙЛЫ</h1>
+
+  <h2>3.1. Выбор формата с откатом</h2>
+  <!--
+    Браузер идёт по <source> сверху вниз и берёт ПЕРВЫЙ поддерживаемый тип.
+    <img> внутри обязателен — это и фолбэк, и носитель alt/width/height.
+  -->
+  <!--
+    В боевом проекте первой строкой идёт AVIF:
+      <source srcset="photo.avif" type="image/avif" />
+    Здесь её нет намеренно: демо-картинки отдаёт picsum.photos, который
+    AVIF не генерирует, а 404 у ПОДДЕРЖИВАЕМОГО типа не откатывается на
+    следующий <source> — браузер уже выбрал ветку и покажет битую картинку.
+    Это, кстати, и есть главная ловушка <picture>: фолбэк работает по
+    ПОДДЕРЖКЕ ФОРМАТА, а не по доступности файла.
+  -->
+  <picture>
+    <source srcset="https://picsum.photos/id/1025/800/500.webp" type="image/webp" />
+    <img src="https://picsum.photos/id/1025/800/500.jpg"
+         width="800" height="500"
+         alt="Мопс в жёлтой панаме" />
+  </picture>
+
+  <h2>3.2. Арт-дирекшн — другой КАДР, а не другой размер</h2>
+  <!--
+    Это единственное, чего srcset принципиально не умеет: там всегда один
+    и тот же кадр. Здесь на узком экране отдаётся вертикальная обрезка,
+    где герой крупно, а не уменьшенный широкий кадр, где он превращается
+    в точку.
+  -->
+  <picture>
+    <source media="(min-width: 700px)" srcset="https://picsum.photos/id/1043/1200/400" />
+    <img src="https://picsum.photos/id/1043/600/700"
+         width="600" height="700"
+         alt="Лес в тумане" style="max-height: 320px; object-fit: cover" />
+  </picture>
+  <p>Сузь окно ниже 700px и обнови страницу — меняется композиция кадра,
+     а не только его размер.</p>
+
+  <hr />
+
+  <h1>4. object-fit: как картинка живёт в заданной коробке</h1>
+  <div class="row">
+    <figure>
+      <img class="fit-box fit-fill" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>fill</code> — пропорции сломаны</figcaption>
+    </figure>
+    <figure>
+      <img class="fit-box fit-contain" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>contain</code> — влезло целиком, есть поля</figcaption>
+    </figure>
+    <figure>
+      <img class="fit-box fit-cover" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>cover</code> — заполнило, края обрезаны</figcaption>
+    </figure>
+    <figure>
+      <img class="fit-box fit-cover-top" src="https://picsum.photos/id/1024/600/400" alt="" />
+      <figcaption><code>cover</code> + <code>object-position: top</code></figcaption>
+    </figure>
+  </div>
+  <p><code>alt=""</code> у этих четырёх — намеренно: одна и та же
+     иллюстрация повторена ради демонстрации CSS, для скринридера она шум.
+     Пустой alt — это «декоративное, пропусти», а отсутствие alt — «я забыл
+     подписать», и читалка начнёт диктовать имя файла.</p>
+
+  <hr />
+
+  <h1>5. Резервирование места и ленивая загрузка</h1>
+  <!--
+    width/height в разметке — не «размер на экране» (его задаёт CSS), а
+    ПРОПОРЦИЯ. Браузер по ним резервирует место до загрузки файла, и текст
+    под картинкой не прыгает вниз. Это метрика CLS из Core Web Vitals
+    (Блок 2.13) — и одна из самых дешёвых оптимизаций вообще.
+
+    loading="lazy" — не грузить, пока не подъедет к вьюпорту. Для картинок
+    В ПЕРВОМ ЭКРАНЕ его ставить НЕ надо: это отложит самый важный кадр и
+    ухудшит LCP.
+    decoding="async" — не блокировать отрисовку декодированием.
+  -->
+  <img src="https://picsum.photos/id/1035/1200/675"
+       class="ratio-16-9"
+       width="1200" height="675"
+       loading="lazy" decoding="async"
+       alt="Заснеженные горы под облаками" />
+
+  <hr />
+
+  <h1>6. Фон против контента</h1>
+  <div class="hero"><h2>Фоновая картинка — это декор</h2></div>
+  <p>У фона нет alt и он не попадает в accessibility tree. Если картинка
+     несёт смысл (график, фото товара, скриншот) — это <code>&lt;img&gt;</code>.
+     Если это подложка/узор — <code>background-image</code>.</p>
+
+  <hr />
+
+  <h1>7. SVG: инлайн против &lt;img&gt;</h1>
+  <p>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" aria-hidden="true" focusable="false">
+      <path d="M12 2 2 22h20L12 2z" />
+      <path d="M12 9v5" /><path d="M12 18h.01" />
+    </svg>
+    Инлайн-SVG наследует <code>currentColor</code> —
+    <svg class="icon icon--danger" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" aria-hidden="true" focusable="false">
+      <path d="M12 2 2 22h20L12 2z" />
+    </svg>
+    та же иконка другим цветом без второго файла.
+  </p>
+  <!--
+    aria-hidden="true" — иконка декоративная, смысл несёт текст рядом.
+    Если иконка САМА является кнопкой без текста, ей нужен доступный
+    вариант: <button aria-label="Удалить"> вокруг, либо <title> внутри svg.
+    focusable="false" — старый IE/Edge иначе ловил на неё Tab.
+
+    Когда что:
+      инлайн-SVG      — иконки, которые нужно красить/анимировать из CSS;
+                        минус — раздувает HTML, не кэшируется отдельно
+      <img src=".svg"> — большие иллюстрации: кэшируется как файл,
+                        но внутрь CSS не достаёт
+      SVG-спрайт      — много иконок сразу (тема Блока 3.2)
+  -->
+
+  <hr />
+
+  <h2>8. Мини-шпаргалка</h2>
+  <!--
+    ВЫБОР ФОРМАТА:
+      фото            → AVIF → WebP → JPEG (цепочка через <picture>)
+      прозрачность    → AVIF/WebP → PNG
+      иконки, логотипы→ SVG
+      анимация        → <video> или анимированный WebP, не GIF
+
+    ОДИН КАДР, РАЗНЫЕ РАЗМЕРЫ:
+      srcset="a.jpg 400w, b.jpg 800w, c.jpg 1600w"
+      sizes="(min-width: 900px) 800px, 100vw"
+      srcset="a.png 1x, a@2x.png 2x"     — когда размер в макете фиксирован
+
+    РАЗНЫЕ ФАЙЛЫ:
+      <picture>
+        <source type="image/avif" srcset="...">   — выбор формата
+        <source media="(min-width: 700px)" srcset="..."> — арт-дирекшн
+        <img src="fallback.jpg" alt="...">        — обязателен
+      </picture>
+
+    CSS:
+      img { max-width: 100%; height: auto; display: block; }  — базовое правило
+      object-fit: cover | contain | fill | none | scale-down
+      object-position: top | center | 50% 20%
+      aspect-ratio: 16 / 9
+
+    ПРОИЗВОДИТЕЛЬНОСТЬ И A11Y:
+      width + height в разметке   — резерв места, борьба с CLS
+      loading="lazy"              — всё, КРОМЕ первого экрана
+      decoding="async"
+      alt="осмысленное описание"  — смысловая картинка
+      alt=""                      — декоративная (не «забыл alt»!)
+      background-image            — только декор, alt не существует
+  -->
+
+  <!--
+    Ожидаемое поведение при открытии файла в браузере:
+    — DevTools → Network показывает, что в разделе 2 скачан ОДИН вариант из
+      трёх, и он меняется при смене ширины окна/DPR с последующей
+      перезагрузкой;
+    — в разделе 3.2 при ширине <700px приходит вертикальный кадр, при
+      большей — горизонтальный;
+    — в разделе 4 четыре одинаковые коробки 200×200 показывают картинку
+      по-разному: растянутой, вписанной с полями, обрезанной по краям и
+      обрезанной снизу;
+    — при медленном соединении (DevTools → Network → throttling Slow 3G)
+      текст под картинкой раздела 5 НЕ прыгает: место зарезервировано
+      через width/height;
+    — иконки в разделе 7 окрашены в синий и красный при одном и том же
+      SVG-коде.
+  -->
+
+</body>
+</html>

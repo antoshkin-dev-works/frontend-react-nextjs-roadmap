@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 3: CSS Grid — demo</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 3: CSS Grid
+
+      ГЛАВНАЯ ИДЕЯ: Grid — раскладка в ДВУХ измерениях сразу. Ты сначала
+      объявляешь сетку (колонки и строки), а потом расставляешь по ней
+      элементы. Flexbox распределяет место вдоль одной оси и «не знает»
+      о соседних строках; Grid знает и про строки, и про колонки
+      одновременно — поэтому колонки в разных строках у него выравниваются,
+      а у flex-wrap — нет.
+
+      Правило выбора на практике:
+        Flexbox — раскладка ПО СОДЕРЖИМОМУ (сколько элементов — столько и
+                  влезло: навбар, панель кнопок, тулбар);
+        Grid    — раскладка ПО МАКЕТУ (сетка задана дизайном заранее:
+                  каркас страницы, галерея, таблица карточек).
+      Они не конкуренты: типичная страница — Grid снаружи, Flexbox внутри
+      ячеек.
+
+      Открой файл в браузере. В DevTools у grid-контейнера есть бейдж
+      "grid" — он рисует линии сетки и их номера прямо на странице.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+    .frame { border: 2px dashed #94a3b8; margin-bottom: 12px; }
+    .cell { background: #dbeafe; border: 1px solid #2563eb; padding: 12px; text-align: center; }
+
+    /* ================================================================
+       1. АНТИПАТТЕРН: каркас страницы на flex-wrap
+       ================================================================ */
+    .old-layout { display: flex; flex-wrap: wrap; gap: 8px; }
+    .old-layout > * { flex: 1 1 200px; }
+    /*
+      WHY антипаттерн: строки здесь независимы друг от друга. Элемент во
+      второй строке НЕ знает, какой ширины колонки в первой, поэтому
+      вертикального выравнивания между строками не возникает — «сетка»
+      получается только визуально и только пока элементы одинаковые.
+    */
+
+    /* ================================================================
+       2. ОБЪЯВЛЕНИЕ СЕТКИ
+       ================================================================ */
+
+    /* fr — доля СВОБОДНОГО места в grid-контейнере. 1fr 1fr 1fr = три
+       равные колонки, и, в отличие от 33.33%, gap уже учтён:
+       проценты + gap дают переполнение, fr — нет. */
+    .g-basic {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* repeat() — то же самое, но без копипасты */
+    .g-repeat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    /* Смешивание единиц: фиксированная колонка + резиновая */
+    .g-mixed { display: grid; grid-template-columns: 240px 1fr; gap: 12px; }
+
+    /* minmax() — колонка не уже 150px, но растягивается до 1fr */
+    .g-minmax { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 12px; }
+
+    /*
+      АВТОАДАПТИВНАЯ ГАЛЕРЕЯ БЕЗ МЕДИА-ЗАПРОСОВ — главный трюк Grid:
+        auto-fit  — «схлопывает» пустые треки, поэтому существующие
+                    карточки растягиваются на всю ширину;
+        auto-fill — оставляет пустые треки, карточки сохраняют размер,
+                    справа остаётся пустое место.
+      Разницу видно, только когда элементов меньше, чем помещается колонок.
+    */
+    .g-autofit  { display: grid; grid-template-columns: repeat(auto-fit,  minmax(200px, 1fr)); gap: 12px; }
+    .g-autofill { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+    /* ================================================================
+       3. РАЗМЕЩЕНИЕ ЭЛЕМЕНТОВ ПО ЛИНИЯМ
+       ================================================================ */
+
+    /*
+      Нумеруются НЕ ячейки, а ЛИНИИ между ними: у трёх колонок четыре линии
+      (1, 2, 3, 4), а -1 — всегда последняя. Поэтому «на всю ширину» —
+      это grid-column: 1 / -1, независимо от числа колонок.
+    */
+    .g-lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .span-2   { grid-column: span 2; }        /* занять две колонки от своего места */
+    .full-row { grid-column: 1 / -1; background: #fde68a; }
+    .tall     { grid-row: span 2; background: #dcfce7; }
+
+    /* ================================================================
+       4. ИМЕНОВАННЫЕ ОБЛАСТИ — каркас страницы
+       ================================================================ */
+
+    /*
+      grid-template-areas — единственный способ описать раскладку так,
+      что она читается как ASCII-схема прямо в CSS. Ценность в том, что
+      при смене макета (например, на мобильном) переписывается только эта
+      «картинка», а разметка и правила элементов не трогаются вообще —
+      см. тему 4 (медиа-запросы).
+    */
+    .page {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header  header"
+        "sidebar main"
+        "footer  footer";
+      gap: 8px;
+      min-height: 320px;
+    }
+    .page__header  { grid-area: header;  background: #1e293b; color: white; padding: 12px; }
+    .page__sidebar { grid-area: sidebar; background: #fde68a; padding: 12px; }
+    .page__main    { grid-area: main;    background: #dcfce7; padding: 12px; }
+    .page__footer  { grid-area: footer;  background: #e2e8f0; padding: 12px; }
+
+    /* ================================================================
+       5. ВЫРАВНИВАНИЕ ВНУТРИ СЕТКИ
+       ================================================================ */
+
+    /*
+      justify-* — по горизонтали (вдоль строки, inline-ось)
+      align-*   — по вертикали (вдоль колонки, block-ось)
+        *-items   — как содержимое лежит ВНУТРИ своих ячеек
+        *-content — как вся СЕТКА лежит внутри контейнера (если она уже него)
+        *-self    — переопределение для одного элемента
+      place-items: center — сокращение для align-items + justify-items,
+      самое короткое центрирование в CSS.
+    */
+    .g-align { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+               height: 140px; place-items: center; background: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <h1>1. Каркас на flex-wrap (антипаттерн для макетной сетки)</h1>
+  <div class="frame old-layout">
+    <div class="cell">1</div><div class="cell">2</div>
+    <div class="cell">3</div><div class="cell">длинный элемент 4</div>
+    <div class="cell">5</div>
+  </div>
+  <p>Сузь окно: элементы второй строки не выравниваются по колонкам первой —
+     строки живут независимо.</p>
+
+  <hr />
+
+  <h1>2. Объявление сетки</h1>
+
+  <h2><code>grid-template-columns: 1fr 1fr 1fr</code></h2>
+  <div class="frame g-basic"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+
+  <h2><code>repeat(4, 1fr)</code></h2>
+  <div class="frame g-repeat"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div></div>
+
+  <h2><code>240px 1fr</code> — фиксированная + резиновая</h2>
+  <div class="frame g-mixed"><div class="cell">240px</div><div class="cell">всё остальное</div></div>
+
+  <h2><code>repeat(3, minmax(150px, 1fr))</code></h2>
+  <div class="frame g-minmax"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+
+  <h2><code>auto-fit</code> — карточки растягиваются на всю ширину</h2>
+  <div class="frame g-autofit"><div class="cell">1</div><div class="cell">2</div></div>
+
+  <h2><code>auto-fill</code> — пустые треки сохраняются, справа пусто</h2>
+  <div class="frame g-autofill"><div class="cell">1</div><div class="cell">2</div></div>
+  <p>Меняй ширину окна: обе сетки перестраиваются <strong>без единого
+     медиа-запроса</strong>.</p>
+
+  <hr />
+
+  <h1>3. Размещение по линиям</h1>
+  <div class="frame g-lines">
+    <div class="cell span-2">grid-column: span 2</div>
+    <div class="cell">обычная</div>
+    <div class="cell tall">grid-row: span 2</div>
+    <div class="cell">обычная</div>
+    <div class="cell">обычная</div>
+    <div class="cell full-row">grid-column: 1 / -1 — на всю ширину</div>
+  </div>
+
+  <hr />
+
+  <h1>4. Каркас страницы через grid-template-areas</h1>
+  <div class="page">
+    <header class="page__header">header</header>
+    <aside class="page__sidebar">sidebar</aside>
+    <main class="page__main">main</main>
+    <footer class="page__footer">footer</footer>
+  </div>
+  <p>Раскладка описана «картинкой» в CSS. Порядок элементов в HTML при этом
+     остаётся логичным — важно для скринридера и клавиатурной навигации.</p>
+
+  <hr />
+
+  <h1>5. place-items: center</h1>
+  <div class="frame g-align"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+
+  <hr />
+
+  <h2>6. Мини-шпаргалка</h2>
+  <!--
+    НА КОНТЕЙНЕРЕ:
+      display: grid | inline-grid
+      grid-template-columns / grid-template-rows
+        единицы: px | % | fr (доля свободного места) | auto | min-content | max-content
+        repeat(3, 1fr)                       — повтор
+        minmax(150px, 1fr)                   — «не уже, но резиновая»
+        repeat(auto-fit,  minmax(200px,1fr)) — адаптив без медиа-запросов, треки схлопываются
+        repeat(auto-fill, minmax(200px,1fr)) — то же, но пустые треки остаются
+      gap / row-gap / column-gap
+      grid-template-areas — ASCII-схема раскладки
+      grid-auto-flow: row (по умолч.) | column | dense
+      justify-items / align-items / place-items — содержимое внутри ячеек
+      justify-content / align-content           — вся сетка внутри контейнера
+
+    НА ЭЛЕМЕНТЕ:
+      grid-column: 2 / 4  |  span 2  |  1 / -1 (во всю ширину)
+      grid-row:    аналогично для строк
+      grid-area: header — привязка к именованной области
+      justify-self / align-self / place-self
+
+    ЗАПОМНИТЬ:
+      нумеруются ЛИНИИ, не ячейки; -1 — последняя линия;
+      fr учитывает gap, проценты — нет (частая причина переполнения);
+      Grid — по макету, Flexbox — по содержимому; обычно Grid снаружи,
+      Flexbox внутри.
+  -->
+
+  <!--
+    Ожидаемое поведение при открытии файла в браузере:
+    — в разделе 1 при изменении ширины окна колонки строк «разъезжаются»
+      относительно друг друга; в grid-разделах — никогда;
+    — auto-fit растягивает две карточки на всю ширину, auto-fill оставляет
+      пустое место справа — разница видна именно на неполном ряду;
+    — в разделе 3 жёлтый блок занимает всю ширину при любом числе колонок,
+      зелёный — две строки по высоте;
+    — в разделе 4 header и footer тянутся на обе колонки, сайдбар ровно
+      200px, main забирает остаток;
+    — в DevTools бейдж "grid" рисует линии с номерами: проверь, что
+      grid-column: 1 / -1 действительно идёт от первой линии до последней.
+  -->
+
+</body>
+</html>

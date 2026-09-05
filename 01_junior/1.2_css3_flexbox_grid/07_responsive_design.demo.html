@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 4: Медиа-запросы, CSS-переменные, адаптивность — demo</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 4: Медиа-запросы, CSS-переменные, адаптивная вёрстка
+
+      ГЛАВНАЯ ИДЕЯ: адаптивность — это не «сделать отдельную мобильную
+      версию», а не мешать странице течь. HTML по умолчанию уже адаптивен:
+      блоки занимают доступную ширину и переносятся. Ломаем это мы сами —
+      фиксированными width, отступами в px и вёрсткой «по макету 1440».
+      Медиа-запрос нужен только там, где течение перестаёт работать, а не
+      на каждый чих.
+
+      Три опоры темы:
+        1) <meta name="viewport"> — без него мобильный браузер притворяется
+           широким (980px) и просто уменьшает страницу, медиа-запросы не
+           срабатывают вообще;
+        2) mobile-first — базовые стили пишем для узкого экрана, а
+           @media (min-width: ...) ДОБАВЛЯЕТ возможности при росте ширины;
+        3) CSS-переменные (custom properties) — одна точка правки для
+           значений, которые меняются на брейкпоинте или в теме.
+
+      Открой файл в браузере и меняй ширину окна. DevTools → Toggle device
+      toolbar (Ctrl+Shift+M) показывает ширину в пикселях, чтобы видеть,
+      на какой отметке срабатывает какой брейкпоинт.
+    */
+
+    /* ================================================================
+       1. CSS-ПЕРЕМЕННЫЕ (CUSTOM PROPERTIES)
+       ================================================================ */
+
+    /*
+      :root — псевдокласс корневого <html>, обычное место для глобальных
+      токенов. В отличие от переменных препроцессора (SCSS), эти живут в
+      рантайме: наследуются, переопределяются в любом селекторе и в
+      медиа-запросе, читаются и меняются из JS. Именно поэтому на них
+      делают темы и дизайн-токены (тема Блока 2.7).
+    */
+    :root {
+      --space: 12px;
+      --radius: 8px;
+      --font-size-base: 16px;
+      --color-bg: #ffffff;
+      --color-text: #1e293b;
+      --color-accent: #2563eb;
+      --card-min: 200px;     /* пригодится для адаптивной сетки ниже */
+    }
+
+    /* Переопределение переменной в медиа-запросе: правила ниже не
+       переписываются вообще — меняется только значение токена. */
+    @media (min-width: 768px) {
+      :root { --space: 20px; --font-size-base: 17px; --card-min: 240px; }
+    }
+
+    /* Переопределение в поддереве: всё внутри .theme--dark получает
+       другие цвета, потому что переменные наследуются. */
+    .theme--dark {
+      --color-bg: #0f172a;
+      --color-text: #e2e8f0;
+      --color-accent: #38bdf8;
+    }
+
+    /* var() со вторым аргументом — значение по умолчанию, если переменная
+       не определена: var(--gap, 8px) */
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      font-size: var(--font-size-base);
+      background: var(--color-bg);
+      color: var(--color-text);
+      padding: var(--space);
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+
+    hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+
+    .card {
+      background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius);
+      padding: var(--space);
+    }
+
+    /* ================================================================
+       2. АНТИПАТТЕРН: вёрстка «по макету»
+       ================================================================ */
+    .fixed-bad {
+      width: 900px;          /* на телефоне даст горизонтальную прокрутку */
+      margin-left: 40px;
+      margin-right: 40px;
+    }
+    /*
+      WHY: width — это «ровно столько», а не «не больше». Правильный
+      резиновый вариант — max-width + width: 100% (или просто max-width,
+      т.к. блочный элемент и так занимает доступную ширину).
+    */
+    .fluid-good {
+      max-width: 900px;      /* «не шире, чем», но сузиться может */
+      margin-inline: auto;   /* логическое свойство: left+right сразу */
+      padding-inline: var(--space);
+    }
+
+    /* ================================================================
+       3. MOBILE-FIRST И БРЕЙКПОИНТЫ
+       ================================================================ */
+
+    /*
+      Базовые стили — для самого узкого экрана, без медиа-запроса вообще.
+      Дальше только ДОБАВЛЯЕМ через min-width. Так стилей меньше, а мобильная
+      версия (самая нагруженная по трафику) получает самый простой CSS.
+
+      Брейкпоинты выбираются по КОНТЕНТУ («на этой ширине текст стал слишком
+      длинным / карточки слишком узкими»), а не по моделям устройств:
+      список моделей устаревает каждый год, а контент — нет.
+    */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;   /* мобильный: одна колонка */
+      gap: var(--space);
+    }
+    @media (min-width: 600px) {
+      .layout { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .layout { grid-template-columns: 220px 1fr; }
+    }
+
+    /* Смена каркаса через переопределение areas — разметка не трогается */
+    .page {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "main"
+        "sidebar"
+        "footer";
+    }
+    @media (min-width: 800px) {
+      .page {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas:
+          "header  header"
+          "sidebar main"
+          "footer  footer";
+      }
+    }
+    .page > * { padding: 12px; border-radius: var(--radius); }
+    .page__header  { grid-area: header;  background: #1e293b; color: #fff; }
+    .page__sidebar { grid-area: sidebar; background: #fde68a; color: #1e293b; }
+    .page__main    { grid-area: main;    background: #dcfce7; color: #1e293b; }
+    .page__footer  { grid-area: footer;  background: #e2e8f0; color: #1e293b; }
+
+    /* ================================================================
+       4. АДАПТИВ БЕЗ МЕДИА-ЗАПРОСОВ
+       ================================================================ */
+
+    /* auto-fit + minmax — сетка перестраивается сама (тема 3) */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+      gap: var(--space);
+    }
+
+    /* clamp(min, предпочтительное, max) — «резиновая» типографика:
+       растёт вместе с шириной окна, но не выходит за границы.
+       1rem + 2vw — часть в rem обязательна: чистые vw ломают
+       масштабирование страницы пользователем (проблема доступности). */
+    .fluid-title { font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+
+    /* min()/max() — то же самое для размеров */
+    .fluid-width { width: min(100%, 640px); background: #f1f5f9; padding: var(--space); }
+
+    /* ================================================================
+       5. ДРУГИЕ МЕДИА-УСЛОВИЯ (не только ширина)
+       ================================================================ */
+
+    /* Уважение к системной настройке «уменьшить движение» — базовая
+       доступность, а не опция (тема 1.1 → a11y). */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Тёмная тема по системной настройке — на CSS-переменных это три строки */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme--light) {
+        --color-bg: #0f172a;
+        --color-text: #e2e8f0;
+        --color-accent: #38bdf8;
+      }
+    }
+
+    /* Печать: скрыть навигацию — классика */
+    @media print {
+      nav, .no-print { display: none; }
+    }
+
+    .demo-frame { border: 2px dashed #94a3b8; padding: var(--space); border-radius: var(--radius); }
+  </style>
+</head>
+<body>
+
+  <h1>1. CSS-переменные</h1>
+  <p>Отступы, размер шрифта и минимальная ширина карточки на этой странице
+     заданы токенами в <code>:root</code>. На ширине ≥768px значения
+     переопределяются одним блоком — остальные правила не меняются.</p>
+
+  <div class="card">Карточка на токенах: padding = var(--space)</div>
+
+  <div class="theme--dark card" style="margin-top: var(--space); background: var(--color-bg); color: var(--color-text)">
+    Тот же класс, но внутри <code>.theme--dark</code> — переменные
+    переопределены, правила те же.
+  </div>
+
+  <hr />
+
+  <h1>2. Фиксированная ширина против резиновой</h1>
+  <div class="demo-frame fluid-good">
+    <code>max-width: 900px</code> — сужается вместе с окном.
+  </div>
+  <p><code>width: 900px</code> в той же ситуации дал бы горизонтальную
+     прокрутку на телефоне (в демо намеренно не применён, чтобы не сломать
+     страницу — раскомментируй <code>.fixed-bad</code> и повесь класс, если
+     хочешь увидеть).</p>
+
+  <hr />
+
+  <h1>3. Mobile-first: 1 → 2 → сайдбар+контент</h1>
+  <div class="layout">
+    <div class="card">1</div>
+    <div class="card">2</div>
+  </div>
+  <p>Тяни окно: одна колонка → две (600px) → 220px + остаток (900px).</p>
+
+  <h2>Смена каркаса через grid-template-areas</h2>
+  <div class="page">
+    <header class="page__header">header</header>
+    <aside class="page__sidebar">sidebar</aside>
+    <main class="page__main">main</main>
+    <footer class="page__footer">footer</footer>
+  </div>
+  <p>На мобильном сайдбар уходит ПОД контент, хотя в HTML он идёт до него —
+     переставлять разметку не понадобилось.</p>
+
+  <hr />
+
+  <h1>4. Адаптив без медиа-запросов</h1>
+
+  <h2 class="fluid-title">Заголовок на clamp() — тяни окно</h2>
+
+  <div class="gallery">
+    <div class="card">1</div><div class="card">2</div>
+    <div class="card">3</div><div class="card">4</div>
+  </div>
+
+  <p class="fluid-width" style="margin-top: var(--space)">
+    <code>width: min(100%, 640px)</code> — та же идея, что max-width, но
+    одним выражением.
+  </p>
+
+  <hr />
+
+  <h2>5. Мини-шпаргалка</h2>
+  <!--
+    ОБЯЗАТЕЛЬНО В <head>:
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      без него медиа-запросы на мобильном не работают
+
+    MOBILE-FIRST:
+      базовые стили — для узкого экрана, без @media
+      @media (min-width: 600px) { ... }   — добавляем при росте ширины
+      (desktop-first — это max-width, читается хуже и даёт больше правил)
+
+    БРЕЙКПОИНТЫ:
+      выбираются по контенту, а не по моделям устройств
+      типичные опорные точки: ~600px, ~900px, ~1200px
+
+    CSS-ПЕРЕМЕННЫЕ:
+      :root { --space: 12px; }        объявление (обычно в :root)
+      padding: var(--space);          использование
+      var(--gap, 8px)                 значение по умолчанию
+      наследуются, работают в рантайме, доступны из JS
+      переопределяются в @media и в любом поддереве (темы)
+
+    РЕЗИНОВЫЕ ЗНАЧЕНИЯ:
+      max-width вместо width
+      clamp(min, предпочт., max)  — типографика и отступы
+      min(100%, 640px) / max(...)
+      margin-inline / padding-inline — логические свойства
+      в clamp/vw всегда добавляй часть в rem — иначе ломается зум
+
+    ДРУГИЕ УСЛОВИЯ:
+      @media (prefers-reduced-motion: reduce)
+      @media (prefers-color-scheme: dark)
+      @media print
+      @media (hover: hover)  — не вешать hover-логику на тач-устройства
+  -->
+
+  <!--
+    Ожидаемое поведение при открытии файла в браузере:
+    — при пересечении 768px отступы и размер шрифта скачком увеличиваются
+      (переопределение токенов в :root), при этом ни одно правило,
+      использующее var(--space), не переписывалось;
+    — блок .layout меняет раскладку на 600px и 900px;
+    — .page на ширине <800px выстраивает sidebar ПОД main, хотя в HTML
+      sidebar идёт первым;
+    — заголовок с clamp() плавно меняет размер при перетаскивании края окна,
+      но упирается в границы 1.5rem и 2.5rem;
+    — если в системе включена тёмная тема, страница откроется тёмной
+      (prefers-color-scheme);
+    — DevTools → Toggle device toolbar показывает текущую ширину: сверяй с
+      брейкпоинтами.
+  -->
+
+</body>
+</html>

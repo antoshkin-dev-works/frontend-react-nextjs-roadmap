@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 3: CSS Grid — practice</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 3: CSS Grid — практика
+
+      Как решать: дописывайте CSS на местах // YOUR CODE HERE. Разметку не
+      меняйте. Не подглядывайте в 05_grid.demo.html, пока не попробуете
+      сами. Включите в DevTools бейдж "grid" у контейнера — он покажет
+      номера линий, по которым вы расставляете элементы.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+    .frame { border: 2px dashed #94a3b8; }
+    .cell { background: #dbeafe; border: 1px solid #2563eb; padding: 12px; text-align: center; }
+
+    /* ЗАДАНИЕ 1: Три равные колонки с промежутком 16px. Используйте fr,
+       не проценты. В комментарии ответьте, почему `33.33% 33.33% 33.33%`
+       вместе с gap: 16px даст горизонтальную прокрутку, а `1fr 1fr 1fr` —
+       нет. */
+    .t1 {
+      /* YOUR CODE HERE */
+    }
+    /*
+      YOUR ANSWER HERE (почему % + gap переполняет, а fr — нет):
+      ...
+    */
+
+
+    /* ЗАДАНИЕ 2: Шесть равных колонок, промежуток 8px. Запишите без
+       копипасты — через repeat(). */
+    .t2 {
+      display: grid;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 3: Двухколоночная раскладка: левая колонка ровно 260px,
+       правая занимает всё оставшееся место. */
+    .t3 {
+      display: grid;
+      gap: 12px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 4: Три колонки, каждая не уже 180px, но резиновая вверх.
+       Одно значение через minmax() внутри repeat(). */
+    .t4 {
+      display: grid;
+      gap: 12px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 5: Адаптивная галерея БЕЗ медиа-запросов: карточки не уже
+       200px, число колонок подбирается автоматически под ширину экрана,
+       и когда карточек в последнем ряду мало — они РАСТЯГИВАЮТСЯ на всю
+       ширину (то есть пустых треков не остаётся).
+       Выберите между auto-fit и auto-fill осознанно. */
+    .t5 {
+      display: grid;
+      gap: 12px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 6: Тот же адаптив, но противоположное поведение: карточки в
+       неполном ряду сохраняют «штатную» ширину, а справа остаётся пустое
+       место. Отличается ровно одним словом от задания 5. */
+    .t6 {
+      display: grid;
+      gap: 12px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 7: В сетке из трёх колонок: сделайте .t7__wide шириной в две
+       колонки, а .t7__full — во всю ширину сетки так, чтобы правило НЕ
+       пришлось переписывать, если завтра колонок станет пять.
+       Подсказка: думайте о линиях, а не о ячейках. */
+    .t7 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .t7__wide { background: #dcfce7; /* YOUR CODE HERE */ }
+    .t7__full { background: #fde68a; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 8: Элемент .t8__tall должен занимать две строки по высоте,
+       оставаясь в своей колонке. */
+    .t8 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .t8__tall { background: #dcfce7; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 9: Каркас страницы через ИМЕНОВАННЫЕ ОБЛАСТИ:
+         header  — на всю ширину
+         sidebar — левая колонка 220px
+         main    — правая колонка, занимает остаток
+         footer  — на всю ширину
+       Высота каркаса — минимум 320px, строка с main тянется по высоте.
+       Разметка внизу уже готова, менять её нельзя. */
+    .t9 {
+      display: grid;
+      gap: 8px;
+      min-height: 320px;
+      /* YOUR CODE HERE — columns, rows, areas */
+    }
+    .t9__header  { background: #1e293b; color: white; padding: 12px; /* YOUR CODE HERE */ }
+    .t9__sidebar { background: #fde68a; padding: 12px; /* YOUR CODE HERE */ }
+    .t9__main    { background: #dcfce7; padding: 12px; /* YOUR CODE HERE */ }
+    .t9__footer  { background: #e2e8f0; padding: 12px; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 10: Отцентруйте содержимое всех ячеек по обеим осям одним
+       сокращённым свойством (не двумя отдельными). */
+    .t10 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+           height: 140px; background: #f1f5f9; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 11 (сложнее): Карточка товара — Grid снаружи, Flexbox внутри.
+       Сетка: картинка слева (120px), справа — колонка с заголовком, описанием
+       и строкой действий, прижатой к низу карточки.
+       Ограничение: внешняя раскладка — только Grid, внутренняя колонка с
+       прижатием кнопок к низу — только Flexbox. Это и есть типичное
+       разделение ролей из демо. */
+    .t11 { border: 2px solid #94a3b8; padding: 12px; min-height: 180px;
+           /* YOUR CODE HERE */ }
+    .t11__img  { background: #cbd5e1; /* YOUR CODE HERE */ }
+    .t11__body { /* YOUR CODE HERE */ }
+    .t11__actions { /* YOUR CODE HERE */ }
+  </style>
+</head>
+<body>
+
+  <h2>Задание 1</h2>
+  <div class="frame t1"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+
+  <h2>Задание 2</h2>
+  <div class="frame t2"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div></div>
+
+  <h2>Задание 3</h2>
+  <div class="frame t3"><div class="cell">260px</div><div class="cell">остаток</div></div>
+
+  <h2>Задание 4</h2>
+  <div class="frame t4"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+
+  <h2>Задание 5 (auto-fit / auto-fill — растягиваются)</h2>
+  <div class="frame t5"><div class="cell">1</div><div class="cell">2</div></div>
+
+  <h2>Задание 6 (то же, но не растягиваются)</h2>
+  <div class="frame t6"><div class="cell">1</div><div class="cell">2</div></div>
+
+  <h2>Задания 7</h2>
+  <div class="frame t7">
+    <div class="cell t7__wide">две колонки</div>
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+    <div class="cell t7__full">во всю ширину</div>
+  </div>
+
+  <h2>Задание 8</h2>
+  <div class="frame t8">
+    <div class="cell t8__tall">две строки</div>
+    <div class="cell">1</div><div class="cell">2</div>
+    <div class="cell">3</div><div class="cell">4</div>
+  </div>
+
+  <h2>Задание 9</h2>
+  <div class="t9">
+    <header class="t9__header">header</header>
+    <aside class="t9__sidebar">sidebar</aside>
+    <main class="t9__main">main</main>
+    <footer class="t9__footer">footer</footer>
+  </div>
+
+  <h2>Задание 10</h2>
+  <div class="frame t10"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+
+  <h2>Задание 11</h2>
+  <article class="t11">
+    <div class="t11__img">120px</div>
+    <div class="t11__body">
+      <h3>Механическая клавиатура</h3>
+      <p>Короткое описание товара.</p>
+      <div class="t11__actions">
+        <button type="button">В корзину</button>
+        <button type="button">В избранное</button>
+      </div>
+    </div>
+  </article>
+
+  <hr />
+
+  <!-- ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без
+       документации), по какому признаку вы выбираете Grid, а не Flexbox,
+       для конкретного блока. Приведите один пример, где Flexbox
+       принципиально не справится, и один — где Grid будет избыточен.
+       Запишите ответ прямо в комментарии ниже — это часть
+       "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+</body>
+</html>

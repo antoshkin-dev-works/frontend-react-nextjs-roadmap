@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 2: Flexbox — practice</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 2: Flexbox — практика
+
+      Как решать: дописывайте CSS на местах // YOUR CODE HERE. Разметку
+      менять нельзя — вся задача решается стилями (это и есть навык:
+      верстать раскладку, не подгоняя под неё HTML). Не подглядывайте в
+      03_flexbox.demo.html, пока не попробуете сами.
+      В DevTools у flex-контейнера есть бейдж "flex" — включите его,
+      чтобы видеть оси.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+    .frame { border: 2px dashed #94a3b8; min-height: 60px; }
+    .box { background: #dbeafe; border: 1px solid #2563eb; padding: 12px; text-align: center; }
+
+    /* ЗАДАНИЕ 1: Выстройте три .box в строку с расстоянием 16px между ними.
+       Отступа от краёв контейнера быть не должно — используйте свойство,
+       предназначенное именно для промежутков, а не margin у детей. */
+    .t1 {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 2: Разведите элементы так, чтобы первый прижался к левому
+       краю, последний — к правому, а свободное место распределилось между
+       ними. Одно свойство. */
+    .t2 {
+      display: flex;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 3: Отцентруйте единственный .box строго по центру контейнера
+       по ОБЕИМ осям (контейнер уже имеет высоту 160px). */
+    .t3 {
+      display: flex;
+      height: 160px;
+      background: #f1f5f9;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 4: В контейнере три карточки с текстом разной длины. Добейтесь,
+       чтобы все три были ОДИНАКОВОЙ высоты — по самой высокой. Подсказка:
+       нужное значение align-items стоит по умолчанию, но здесь оно сбито
+       строкой ниже. Исправьте её, не удаляя. */
+    .t4 {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;   /* YOUR CODE HERE — почините это значение */
+    }
+
+
+    /* ЗАДАНИЕ 5: Сделайте вертикальную раскладку: элементы идут сверху вниз,
+       прижаты — первый к верху, последний к низу, и все отцентрованы по
+       горизонтали. Контейнер уже имеет высоту 220px.
+       Внимание: при column оси меняются местами — подумайте, какое свойство
+       теперь отвечает за вертикаль, а какое за горизонталь. */
+    .t5 {
+      height: 220px;
+      background: #f1f5f9;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 6: Пять карточек по 220px должны переноситься на новую строку
+       при нехватке места, а не сжиматься. Расстояние между ними — 12px по
+       обеим осям. Проверьте, сузив окно браузера. */
+    .t6 {
+      display: flex;
+      /* YOUR CODE HERE */
+    }
+    .t6 .box { width: 220px; }
+
+
+    /* ЗАДАНИЕ 7: Три колонки должны делить ширину как 1 : 2 : 1.
+       Используйте сокращение flex на элементах. */
+    .t7 { display: flex; gap: 8px; }
+    .t7__a { /* YOUR CODE HERE */ }
+    .t7__b { /* YOUR CODE HERE */ }
+    .t7__c { /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 8: Классическая пара «сайдбар + контент»: сайдбар ровно 240px
+       и никогда не сжимается, контент занимает всё остальное.
+       Подсказка: одного width: 240px мало — по умолчанию flex-элементы
+       умеют сжиматься. */
+    .t8 { display: flex; gap: 16px; }
+    .t8__sidebar { background: #fde68a; padding: 12px; /* YOUR CODE HERE */ }
+    .t8__content { background: #dcfce7; padding: 12px; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 9: Навбар. Логотип прижат к левому краю, ссылки — к правому,
+       всё выровнено по центру по вертикали. Сделайте это БЕЗ
+       justify-content: space-between — приёмом с auto-отступом на нужном
+       элементе (так layout не сломается, если между ними добавят ещё один
+       блок). */
+    .t9 {
+      display: flex;
+      gap: 16px;
+      background: #1e293b;
+      color: white;
+      padding: 12px 16px;
+      /* YOUR CODE HERE */
+    }
+    .t9__links {
+      display: flex;
+      gap: 12px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 10 (сложнее): «Липкий футер» — карточка фиксированной высоты
+       400px, внутри неё шапка, тело переменной высоты и футер, который
+       всегда прижат к низу карточки, даже когда текста в теле мало.
+       Без position: absolute — только flex. */
+    .t10 {
+      height: 400px;
+      border: 2px solid #94a3b8;
+      /* YOUR CODE HERE */
+    }
+    .t10__header { background: #e2e8f0; padding: 12px; }
+    .t10__body   { padding: 12px; /* YOUR CODE HERE */ }
+    .t10__footer { background: #e2e8f0; padding: 12px; }
+
+
+    /* ЗАДАНИЕ 11 (сложнее): Галерея карточек. Карточки шириной минимум
+       240px, переносятся при нехватке места, и — ключевое — ПОСЛЕДНЯЯ
+       неполная строка не должна растягивать свои карточки на всю ширину:
+       они остаются той же ширины, что и в полных строках.
+       Подумайте, какая комбинация flex-basis / flex-grow / wrap это даёт
+       и почему у Flexbox здесь есть принципиальное ограничение по
+       сравнению с Grid (следующая тема). */
+    .t11 { display: flex; /* YOUR CODE HERE */ }
+    .t11 .box { /* YOUR CODE HERE */ }
+  </style>
+</head>
+<body>
+
+  <h2>Задание 1</h2>
+  <div class="frame t1"><div class="box">1</div><div class="box">2</div><div class="box">3</div></div>
+
+  <h2>Задание 2</h2>
+  <div class="frame t2"><div class="box">лево</div><div class="box">центр</div><div class="box">право</div></div>
+
+  <h2>Задание 3</h2>
+  <div class="frame t3"><div class="box">я по центру</div></div>
+
+  <h2>Задание 4</h2>
+  <div class="frame t4">
+    <div class="box">коротко</div>
+    <div class="box">текст<br>подлиннее<br>в три строки</div>
+    <div class="box">средний текст</div>
+  </div>
+
+  <h2>Задание 5</h2>
+  <div class="frame t5"><div class="box">верх</div><div class="box">середина</div><div class="box">низ</div></div>
+
+  <h2>Задание 6</h2>
+  <div class="frame t6">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+    <div class="box">4</div><div class="box">5</div>
+  </div>
+
+  <h2>Задание 7</h2>
+  <div class="frame t7">
+    <div class="box t7__a">1 доля</div>
+    <div class="box t7__b">2 доли</div>
+    <div class="box t7__c">1 доля</div>
+  </div>
+
+  <h2>Задание 8</h2>
+  <div class="frame t8">
+    <div class="t8__sidebar">сайдбар 240px</div>
+    <div class="t8__content">контент — всё остальное</div>
+  </div>
+
+  <h2>Задание 9</h2>
+  <nav class="t9">
+    <strong>Логотип</strong>
+    <div class="t9__links">
+      <a href="/" style="color:white">Главная</a>
+      <a href="/about" style="color:white">О нас</a>
+    </div>
+  </nav>
+
+  <h2>Задание 10</h2>
+  <div class="t10">
+    <div class="t10__header">Шапка</div>
+    <div class="t10__body">Тело (текста мало, но футер всё равно внизу)</div>
+    <div class="t10__footer">Футер</div>
+  </div>
+
+  <h2>Задание 11</h2>
+  <div class="frame t11">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+    <div class="box">4</div><div class="box">5</div>
+  </div>
+
+  <hr />
+
+  <!-- ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без
+       документации), в чём разница между `flex: 1` и `width: 33.33%` для
+       трёх колонок в ряд. Какой из двух вариантов сломается, если у одной
+       колонки окажется очень длинное слово без пробелов — и почему?
+       Запишите ответ прямо в комментарии ниже — это часть
+       "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+</body>
+</html>

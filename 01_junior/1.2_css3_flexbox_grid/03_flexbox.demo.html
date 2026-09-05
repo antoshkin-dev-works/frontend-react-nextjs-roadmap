@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 2: Flexbox — demo</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 2: Flexbox
+
+      ГЛАВНАЯ ИДЕЯ: Flexbox — раскладка в ОДНОМ измерении (строка ИЛИ
+      колонка). Ты не расставляешь элементы по координатам, а описываешь
+      правило распределения свободного места вдоль оси. Отсюда два набора
+      свойств: одни живут на контейнере (как распределять), другие — на
+      элементах (как этот конкретный элемент реагирует на распределение).
+
+      Ключ ко всему — две оси:
+        main axis  (главная)     — задаётся flex-direction
+        cross axis (поперечная)  — всегда перпендикулярна главной
+      justify-content работает по ГЛАВНОЙ оси, align-items — по ПОПЕРЕЧНОЙ.
+      При flex-direction: column они меняются местами — это источник
+      половины путаницы у новичков.
+
+      Открой файл в браузере (двойной клик). В DevTools → Elements рядом с
+      display: flex есть значок «flex» — он подсвечивает оси прямо на странице.
+    */
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+
+    /* Общий вид «коробочек», чтобы видеть раскладку */
+    .row { border: 2px dashed #94a3b8; margin-bottom: 12px; min-height: 60px; }
+    .item {
+      background: #dbeafe;
+      border: 1px solid #2563eb;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* ================================================================
+       1. АНТИПАТТЕРН: горизонтальная раскладка до Flexbox
+       ================================================================ */
+
+    .old-way::after { content: ""; display: table; clear: both; } /* clearfix */
+    .old-way .item {
+      float: left;
+      width: 33.333%;
+    }
+    /*
+      WHY антипаттерн: float придуман для обтекания картинки текстом, а не
+      для колонок. Приходится вручную считать проценты, добавлять clearfix,
+      а вертикальное выравнивание и одинаковая высота колонок вообще не
+      решаются без хаков. Flexbox делает всё это одним свойством.
+    */
+
+    /* ================================================================
+       2. СВОЙСТВА КОНТЕЙНЕРА
+       ================================================================ */
+
+    .flex { display: flex; }
+
+    /* gap — расстояние между элементами. Заменяет margin у детей: не даёт
+       лишнего отступа с краёв и не требует :last-child { margin: 0 }. */
+    .flex--gap { display: flex; gap: 12px; }
+
+    /* justify-content — распределение по ГЛАВНОЙ оси (свободное место
+       между/вокруг элементов) */
+    .jc-start   { display: flex; gap: 8px; justify-content: flex-start; }
+    .jc-center  { display: flex; gap: 8px; justify-content: center; }
+    .jc-between { display: flex; gap: 8px; justify-content: space-between; }
+    .jc-around  { display: flex; gap: 8px; justify-content: space-around; }
+
+    /* align-items — выравнивание по ПОПЕРЕЧНОЙ оси.
+       Значение по умолчанию — stretch: поэтому колонки во flex сами по себе
+       получаются одинаковой высоты, без единой строчки кода. */
+    .ai-demo { display: flex; gap: 8px; height: 120px; }
+    .ai-stretch  { align-items: stretch; }
+    .ai-center   { align-items: center; }
+    .ai-flex-end { align-items: flex-end; }
+
+    /* flex-direction: column — главная ось становится вертикальной.
+       ВНИМАНИЕ: теперь justify-content управляет вертикалью,
+       а align-items — горизонталью. */
+    .dir-column { display: flex; flex-direction: column; gap: 8px; height: 200px;
+                  justify-content: space-between; align-items: center; }
+
+    /* flex-wrap: wrap — разрешает перенос на новую строку. Без него элементы
+       будут сжиматься до бесконечности вместо переноса. */
+    .wrap-demo { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wrap-demo .item { width: 200px; }
+
+    /* ================================================================
+       3. СВОЙСТВА ЭЛЕМЕНТОВ
+       ================================================================ */
+
+    /*
+      flex — сокращение для трёх свойств: flex-grow flex-shrink flex-basis
+        flex-grow   — во сколько долей делить ИЗБЫТОК места (0 = не расти)
+        flex-shrink — во сколько долей отдавать НЕДОСТАТОК (0 = не сжиматься)
+        flex-basis  — стартовый размер по главной оси до раздачи/отъёма
+
+      Частые шорткаты:
+        flex: 1      → 1 1 0    — равные колонки, стартовый размер игнорируется
+        flex: auto   → 1 1 auto — растут, но пропорционально своему контенту
+        flex: none   → 0 0 auto — жёсткий размер, не растёт и не сжимается
+    */
+    .grow-demo { display: flex; gap: 8px; }
+    .grow-1 { flex: 1; }
+    .grow-2 { flex: 2; }   /* получит вдвое больше ИЗБЫТКА, а не вдвое шире */
+    .no-shrink { flex: none; width: 120px; }
+
+    /* align-self — переопределяет align-items для одного элемента */
+    .self-demo { display: flex; gap: 8px; height: 120px; align-items: flex-start; }
+    .self-end { align-self: flex-end; }
+
+    /* Классический layout: логотип слева, меню справа. margin-left: auto
+       съедает всё свободное место и отталкивает элемент к краю — приём,
+       который заменяет justify-content, когда нужно развести только часть
+       элементов. */
+    .navbar { display: flex; align-items: center; gap: 16px;
+              background: #1e293b; color: white; padding: 12px 16px; }
+    .navbar__spacer { margin-left: auto; }
+
+    /* Идеальное центрирование — то, ради чего когда-то писали
+       position: absolute; top: 50%; transform: translateY(-50%) */
+    .center-both { display: flex; justify-content: center; align-items: center;
+                   height: 140px; background: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <h1>1. Как это делали до Flexbox (антипаттерн)</h1>
+  <div class="row old-way">
+    <div class="item">float 33.3%</div>
+    <div class="item">float 33.3%</div>
+    <div class="item">float 33.3%</div>
+  </div>
+  <p>Ручные проценты, clearfix, невозможность выровнять по вертикали.</p>
+
+  <hr />
+
+  <h1>2. Свойства контейнера</h1>
+
+  <h2>display: flex + gap</h2>
+  <div class="row flex--gap">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div>
+  </div>
+
+  <h2>justify-content — по главной оси</h2>
+  <p><code>flex-start</code></p>
+  <div class="row jc-start"><div class="item">1</div><div class="item">2</div></div>
+  <p><code>center</code></p>
+  <div class="row jc-center"><div class="item">1</div><div class="item">2</div></div>
+  <p><code>space-between</code> — крайние прижаты к краям</p>
+  <div class="row jc-between"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div>
+  <p><code>space-around</code> — у крайних остаётся полуотступ</p>
+  <div class="row jc-around"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div>
+
+  <h2>align-items — по поперечной оси</h2>
+  <p><code>stretch</code> (по умолчанию) — колонки одной высоты бесплатно</p>
+  <div class="row ai-demo ai-stretch"><div class="item">1</div><div class="item">строка<br>длиннее</div></div>
+  <p><code>center</code></p>
+  <div class="row ai-demo ai-center"><div class="item">1</div><div class="item">строка<br>длиннее</div></div>
+  <p><code>flex-end</code></p>
+  <div class="row ai-demo ai-flex-end"><div class="item">1</div><div class="item">строка<br>длиннее</div></div>
+
+  <h2>flex-direction: column — оси меняются местами</h2>
+  <div class="row dir-column">
+    <div class="item">верх</div><div class="item">центр</div><div class="item">низ</div>
+  </div>
+  <p>Здесь <code>justify-content</code> развёл по вертикали, а
+     <code>align-items</code> отцентровал по горизонтали — ровно наоборот
+     относительно примеров выше.</p>
+
+  <h2>flex-wrap: wrap — перенос вместо сжатия</h2>
+  <div class="row wrap-demo">
+    <div class="item">200px</div><div class="item">200px</div>
+    <div class="item">200px</div><div class="item">200px</div>
+    <div class="item">200px</div>
+  </div>
+  <p>Сузь окно браузера — элементы переносятся, а не сжимаются в кашу.</p>
+
+  <hr />
+
+  <h1>3. Свойства элементов</h1>
+
+  <h2>flex: 1 против flex: 2</h2>
+  <div class="row grow-demo">
+    <div class="item grow-1">flex: 1</div>
+    <div class="item grow-2">flex: 2</div>
+    <div class="item grow-1">flex: 1</div>
+  </div>
+
+  <h2>flex: none — элемент, который нельзя сжимать</h2>
+  <div class="row grow-demo">
+    <div class="item no-shrink">flex: none, 120px</div>
+    <div class="item grow-1">flex: 1 — забирает остальное</div>
+  </div>
+
+  <h2>align-self — исключение для одного элемента</h2>
+  <div class="row self-demo">
+    <div class="item">align-items: flex-start</div>
+    <div class="item self-end">align-self: flex-end</div>
+  </div>
+
+  <hr />
+
+  <h1>4. Два боевых паттерна</h1>
+
+  <h2>Навбар: логотип слева, меню справа (margin-left: auto)</h2>
+  <nav class="navbar">
+    <strong>Логотип</strong>
+    <span class="navbar__spacer"></span>
+    <a href="/" style="color:white">Главная</a>
+    <a href="/about" style="color:white">О нас</a>
+  </nav>
+
+  <h2>Центрирование по обеим осям</h2>
+  <div class="center-both"><div class="item">я по центру</div></div>
+
+  <hr />
+
+  <h2>5. Мини-шпаргалка</h2>
+  <!--
+    НА КОНТЕЙНЕРЕ:
+      display: flex | inline-flex
+      flex-direction: row (по умолч.) | column | row-reverse | column-reverse
+      justify-content: — по ГЛАВНОЙ оси
+        flex-start | center | flex-end | space-between | space-around | space-evenly
+      align-items: — по ПОПЕРЕЧНОЙ оси
+        stretch (по умолч.) | flex-start | center | flex-end | baseline
+      flex-wrap: nowrap (по умолч.) | wrap
+      gap: — расстояние между элементами (заменяет margin у детей)
+      align-content: — выравнивание СТРОК, работает только при wrap
+
+    НА ЭЛЕМЕНТЕ:
+      flex: <grow> <shrink> <basis>
+        flex: 1     = 1 1 0    — равные колонки
+        flex: auto  = 1 1 auto — растут по контенту
+        flex: none  = 0 0 auto — фиксированный
+      align-self: — переопределяет align-items для себя
+      order: — визуальный порядок (осторожно: не меняет порядок для
+              скринридера и Tab — источник a11y-багов)
+
+    ЗАПОМНИТЬ:
+      justify — вдоль главной оси, align — поперёк;
+      при flex-direction: column они меняются местами;
+      margin-left/right: auto — «съесть» свободное место и прижать к краю.
+  -->
+
+  <!--
+    Ожидаемое поведение при открытии файла в браузере:
+    — раздел 1 выглядит похоже на flex-версию, но при добавлении контента
+      разной высоты колонки «поплывут» (в отличие от flex со stretch);
+    — в разделе justify-content видно четыре разных распределения;
+    — в блоке align-items: stretch обе коробки одинаковой высоты, хотя
+      текста в них разное количество;
+    — flex: 2 забирает вдвое больше СВОБОДНОГО места, а не становится вдвое
+      шире соседа — сравни ширины линейкой DevTools;
+    — при сужении окна wrap-блок переносит элементы, а не сжимает их;
+    — в DevTools у flex-контейнера есть бейдж "flex" — клик по нему рисует
+      оси и распределение поверх страницы.
+  -->
+
+</body>
+</html>
