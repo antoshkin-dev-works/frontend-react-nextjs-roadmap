@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.6 · Стенд для demo/task-файлов</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      margin: 0 auto;
+      padding: 24px;
+      max-width: 900px;
+    }
+    #app { margin-top: 16px; }
+    .harness-note {
+      background: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+    }
+    code { background: #e2e8f0; padding: 2px 5px; border-radius: 3px; }
+    /* Утилитарные классы, которыми пользуются demo/task-файлы блока */
+    .box { background: #dbeafe; border: 1px solid #2563eb; padding: 12px; border-radius: 6px; }
+    .box--done { background: #dcfce7; border-color: #16a34a; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <h1>Блок 1.6 · Стенд</h1>
+
+  <div class="harness-note">
+    <p><strong>Зачем этот файл.</strong> Файлы блока 1.6 работают с DOM,
+       поэтому <code>node</code> их не запустит — нужна страница. Этот стенд
+       и есть такая страница: он ничего не делает сам, только подключает
+       один из файлов блока.</p>
+    <p><strong>Как пользоваться.</strong> Откройте <code>index.html</code>
+       в браузере (двойной клик, билд не нужен), откройте DevTools (F12) →
+       Console. Внизу этого файла — список <code>&lt;script&gt;</code>:
+       раскомментируйте ОДИН, обновите страницу.</p>
+    <p>Каждый demo/task-файл сам создаёт нужную ему разметку внутри
+       <code>#app</code>, поэтому стенд один на все шесть файлов.</p>
+  </div>
+
+  <!-- Сюда demo/task-файлы вставляют свою разметку -->
+  <div id="app"></div>
+
+  <!--
+    Раскомментируйте ровно один скрипт и обновите страницу.
+    defer не нужен: скрипты стоят в конце body, DOM к этому моменту готов.
+  -->
+  <script src="01_dom_manipulation.demo.js"></script>
+  <!-- <script src="02_dom_manipulation.task.js"></script> -->
+  <!-- <script src="03_events.demo.js"></script> -->
+  <!-- <script src="04_events.task.js"></script> -->
+  <!-- <script src="05_storage_apis.demo.js"></script> -->
+  <!-- <script src="06_storage_apis.task.js"></script> -->
+
+</body>
+</html>
