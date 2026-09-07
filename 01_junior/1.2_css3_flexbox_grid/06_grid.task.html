@@ -26,11 +26,16 @@
        вместе с gap: 16px даст горизонтальную прокрутку, а `1fr 1fr 1fr` —
        нет. */
     .t1 {
-      /* YOUR CODE HERE */
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
     }
     /*
       YOUR ANSWER HERE (почему % + gap переполняет, а fr — нет):
-      ...
+      33.33% считается от полной ширины контейнера БЕЗ учёта gap — три
+      колонки уже дают 100%, и добавленные сверху 2 промежутка по 16px
+      переполняют контейнер. fr, наоборот, делит только то место, что
+      осталось ПОСЛЕ вычитания gap, поэтому переполнения не возникает.
     */
 
 
@@ -38,7 +43,8 @@
        копипасты — через repeat(). */
     .t2 {
       display: grid;
-      /* YOUR CODE HERE */
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
     }
 
 
@@ -47,7 +53,7 @@
     .t3 {
       display: grid;
       gap: 12px;
-      /* YOUR CODE HERE */
+      grid-template-columns: 260px 1fr;
     }
 
 
@@ -56,7 +62,7 @@
     .t4 {
       display: grid;
       gap: 12px;
-      /* YOUR CODE HERE */
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
     }
 
 
@@ -68,7 +74,7 @@
     .t5 {
       display: grid;
       gap: 12px;
-      /* YOUR CODE HERE */
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
 
 
@@ -78,7 +84,7 @@
     .t6 {
       display: grid;
       gap: 12px;
-      /* YOUR CODE HERE */
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
 
 
