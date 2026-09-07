@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Блок 1.1 · Тема 2: Формы и поля ввода — practice</title>
 </head>
+
 <body>
 
   <!--
@@ -18,8 +20,8 @@
   <!-- ЗАДАНИЕ 1: Свяжите label с input через for/id (сейчас связи нет —
        клик по подписи "Имя пользователя" не фокусирует поле). -->
   <div>
-    <label>Имя пользователя</label>
-    <input type="text" name="username" />
+    <label for="username">Имя пользователя</label>
+    <input id="username" type="text" name="username" />
   </div>
 
   <hr />
@@ -27,7 +29,8 @@
   <!-- ЗАДАНИЕ 2: Замените placeholder-как-подпись на настоящий <label>,
        сохранив placeholder только как пример формата ввода. -->
   <div>
-    <input type="email" placeholder="Email" />
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" placeholder="name@example.com" />
   </div>
 
   <hr />
@@ -37,7 +40,7 @@
        нечисловой ввод. -->
   <div>
     <label for="age">Возраст</label>
-    <input id="age" type="text" name="age" />
+    <input id="age" type="number" name="age" min="0" max="120" />
   </div>
 
   <hr />
@@ -46,7 +49,7 @@
        браузер показал нативный date picker. -->
   <div>
     <label for="dob">Дата рождения</label>
-    <input id="dob" type="text" name="dob" />
+    <input id="dob" type="date" name="dob" />
   </div>
 
   <hr />
@@ -55,7 +58,7 @@
        JS) — браузер должен сам блокировать submit пустой формы. -->
   <form>
     <label for="req-email">Email</label>
-    <input id="req-email" type="email" name="email" />
+    <input id="req-email" type="email" name="email" required />
     <button type="submit">Отправить</button>
   </form>
 
@@ -67,15 +70,15 @@
        (без добавления новых элементов). -->
   <form>
     <div>
-      <input id="d-courier" type="radio" name="delivery-courier" value="courier" />
+      <input id="d-courier" type="radio" name="delivery" value="courier" />
       <label for="d-courier">Курьер</label>
     </div>
     <div>
-      <input id="d-pickup" type="radio" name="delivery-pickup" value="pickup" />
+      <input id="d-pickup" type="radio" name="delivery" value="pickup" />
       <label for="d-pickup">Самовывоз</label>
     </div>
     <div>
-      <input id="d-post" type="radio" name="delivery-post" value="post" />
+      <input id="d-post" type="radio" name="delivery" value="post" />
       <label for="d-post">Почта</label>
     </div>
   </form>
@@ -85,13 +88,15 @@
   <!-- ЗАДАНИЕ 7: Оберните две radio-кнопки ниже в <fieldset> с <legend>,
        поясняющим суть группы для скринридера. -->
   <form>
-    <div>
+    <fieldset>
+      <legend>Способы оплаты:</legend>
+
       <input id="pay-card" type="radio" name="payment" value="card" />
       <label for="pay-card">Карта</label>
 
       <input id="pay-cash" type="radio" name="payment" value="cash" />
       <label for="pay-cash">Наличные</label>
-    </div>
+    </fieldset>
   </form>
 
   <hr />
@@ -102,7 +107,10 @@
   <div>
     <label for="city">Город</label>
     <select id="city" name="city">
-      <!-- YOUR MARKUP HERE -->
+      <option value="" disabled selected>Выберите город</option>
+      <option value="Москва">Москва</option>
+      <option value="Казань">Казань</option>
+      <option value="Новосибирск">Новосибирск</option>
     </select>
   </div>
 
@@ -133,4 +141,5 @@
   </form>
 
 </body>
+
 </html>
