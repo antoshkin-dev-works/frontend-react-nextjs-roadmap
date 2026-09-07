@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,11 +16,36 @@
       номера линий, по которым вы расставляете элементы.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    .frame { border: 2px dashed #94a3b8; }
-    .cell { background: #dbeafe; border: 1px solid #2563eb; padding: 12px; text-align: center; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+    }
+
+    .cell {
+      background: #dbeafe;
+      border: 1px solid #2563eb;
+      padding: 12px;
+      text-align: center;
+    }
 
     /* ЗАДАНИЕ 1: Три равные колонки с промежутком 16px. Используйте fr,
        не проценты. В комментарии ответьте, почему `33.33% 33.33% 33.33%`
@@ -30,6 +56,7 @@
       grid-template-columns: 1fr 1fr 1fr;
       gap: 16px;
     }
+
     /*
       YOUR ANSWER HERE (почему % + gap переполняет, а fr — нет):
       33.33% считается от полной ширины контейнера БЕЗ учёта gap — три
@@ -92,15 +119,35 @@
        колонки, а .t7__full — во всю ширину сетки так, чтобы правило НЕ
        пришлось переписывать, если завтра колонок станет пять.
        Подсказка: думайте о линиях, а не о ячейках. */
-    .t7 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .t7__wide { background: #dcfce7; grid-column: span 2; }
-    .t7__full { background: #fde68a; grid-column: 1 / -1; }
+    .t7 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .t7__wide {
+      background: #dcfce7;
+      grid-column: span 2;
+    }
+
+    .t7__full {
+      background: #fde68a;
+      grid-column: 1 / -1;
+    }
 
 
     /* ЗАДАНИЕ 8: Элемент .t8__tall должен занимать две строки по высоте,
        оставаясь в своей колонке. */
-    .t8 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .t8__tall { background: #dcfce7; grid-row: span 2; }
+    .t8 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .t8__tall {
+      background: #dcfce7;
+      grid-row: span 2;
+    }
 
 
     /* ЗАДАНИЕ 9: Каркас страницы через ИМЕНОВАННЫЕ ОБЛАСТИ:
@@ -121,16 +168,43 @@
         "sidebar main"
         "footer  footer";
     }
-    .t9__header  { background: #1e293b; color: white; padding: 12px; grid-area: header; }
-    .t9__sidebar { background: #fde68a; padding: 12px; grid-area: sidebar; }
-    .t9__main    { background: #dcfce7; padding: 12px; grid-area: main; }
-    .t9__footer  { background: #e2e8f0; padding: 12px; grid-area: footer; }
+
+    .t9__header {
+      background: #1e293b;
+      color: white;
+      padding: 12px;
+      grid-area: header;
+    }
+
+    .t9__sidebar {
+      background: #fde68a;
+      padding: 12px;
+      grid-area: sidebar;
+    }
+
+    .t9__main {
+      background: #dcfce7;
+      padding: 12px;
+      grid-area: main;
+    }
+
+    .t9__footer {
+      background: #e2e8f0;
+      padding: 12px;
+      grid-area: footer;
+    }
 
 
     /* ЗАДАНИЕ 10: Отцентруйте содержимое всех ячеек по обеим осям одним
        сокращённым свойством (не двумя отдельными). */
-    .t10 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-           height: 140px; background: #f1f5f9; place-items: center; }
+    .t10 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      height: 140px;
+      background: #f1f5f9;
+      place-items: center;
+    }
 
 
     /* ЗАДАНИЕ 11 (сложнее): Карточка товара — Grid снаружи, Flexbox внутри.
@@ -139,32 +213,77 @@
        Ограничение: внешняя раскладка — только Grid, внутренняя колонка с
        прижатием кнопок к низу — только Flexbox. Это и есть типичное
        разделение ролей из демо. */
-    .t11 { border: 2px solid #94a3b8; padding: 12px; min-height: 180px;
-           /* YOUR CODE HERE */ }
-    .t11__img  { background: #cbd5e1; /* YOUR CODE HERE */ }
-    .t11__body { /* YOUR CODE HERE */ }
-    .t11__actions { /* YOUR CODE HERE */ }
+    .t11 {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      min-height: 180px;
+      padding: 12px;
+      border: 2px solid #94a3b8;
+    }
+
+    .t11__img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #cbd5e1;
+    }
+
+    .t11__body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .t11__actions {
+      margin-top: auto;
+    }
   </style>
 </head>
+
 <body>
 
   <h2>Задание 1</h2>
-  <div class="frame t1"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+  <div class="frame t1">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+  </div>
 
   <h2>Задание 2</h2>
-  <div class="frame t2"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div></div>
+  <div class="frame t2">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+    <div class="cell">4</div>
+    <div class="cell">5</div>
+    <div class="cell">6</div>
+  </div>
 
   <h2>Задание 3</h2>
-  <div class="frame t3"><div class="cell">260px</div><div class="cell">остаток</div></div>
+  <div class="frame t3">
+    <div class="cell">260px</div>
+    <div class="cell">остаток</div>
+  </div>
 
   <h2>Задание 4</h2>
-  <div class="frame t4"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+  <div class="frame t4">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+  </div>
 
   <h2>Задание 5 (auto-fit / auto-fill — растягиваются)</h2>
-  <div class="frame t5"><div class="cell">1</div><div class="cell">2</div></div>
+  <div class="frame t5">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+  </div>
 
   <h2>Задание 6 (то же, но не растягиваются)</h2>
-  <div class="frame t6"><div class="cell">1</div><div class="cell">2</div></div>
+  <div class="frame t6">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+  </div>
 
   <h2>Задания 7</h2>
   <div class="frame t7">
@@ -178,8 +297,10 @@
   <h2>Задание 8</h2>
   <div class="frame t8">
     <div class="cell t8__tall">две строки</div>
-    <div class="cell">1</div><div class="cell">2</div>
-    <div class="cell">3</div><div class="cell">4</div>
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+    <div class="cell">4</div>
   </div>
 
   <h2>Задание 9</h2>
@@ -191,7 +312,11 @@
   </div>
 
   <h2>Задание 10</h2>
-  <div class="frame t10"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+  <div class="frame t10">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+  </div>
 
   <h2>Задание 11</h2>
   <article class="t11">
@@ -220,4 +345,5 @@
   -->
 
 </body>
+
 </html>
