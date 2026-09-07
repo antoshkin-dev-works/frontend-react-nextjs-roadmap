@@ -114,18 +114,23 @@
       display: grid;
       gap: 8px;
       min-height: 320px;
-      /* YOUR CODE HERE — columns, rows, areas */
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header  header"
+        "sidebar main"
+        "footer  footer";
     }
-    .t9__header  { background: #1e293b; color: white; padding: 12px; /* YOUR CODE HERE */ }
-    .t9__sidebar { background: #fde68a; padding: 12px; /* YOUR CODE HERE */ }
-    .t9__main    { background: #dcfce7; padding: 12px; /* YOUR CODE HERE */ }
-    .t9__footer  { background: #e2e8f0; padding: 12px; /* YOUR CODE HERE */ }
+    .t9__header  { background: #1e293b; color: white; padding: 12px; grid-area: header; }
+    .t9__sidebar { background: #fde68a; padding: 12px; grid-area: sidebar; }
+    .t9__main    { background: #dcfce7; padding: 12px; grid-area: main; }
+    .t9__footer  { background: #e2e8f0; padding: 12px; grid-area: footer; }
 
 
     /* ЗАДАНИЕ 10: Отцентруйте содержимое всех ячеек по обеим осям одним
        сокращённым свойством (не двумя отдельными). */
     .t10 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-           height: 140px; background: #f1f5f9; /* YOUR CODE HERE */ }
+           height: 140px; background: #f1f5f9; place-items: center; }
 
 
     /* ЗАДАНИЕ 11 (сложнее): Карточка товара — Grid снаружи, Flexbox внутри.
