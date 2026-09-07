@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,11 +18,37 @@
       чтобы видеть оси.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    .frame { border: 2px dashed #94a3b8; min-height: 60px; }
-    .box { background: #dbeafe; border: 1px solid #2563eb; padding: 12px; text-align: center; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      min-height: 60px;
+    }
+
+    .box {
+      background: #dbeafe;
+      border: 1px solid #2563eb;
+      padding: 12px;
+      text-align: center;
+    }
 
     /* ЗАДАНИЕ 1: Выстройте три .box в строку с расстоянием 16px между ними.
        Отступа от краёв контейнера быть не должно — используйте свойство,
@@ -86,24 +113,52 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .t6 .box { width: 220px; }
+
+    .t6 .box {
+      width: 220px;
+    }
 
 
     /* ЗАДАНИЕ 7: Три колонки должны делить ширину как 1 : 2 : 1.
        Используйте сокращение flex на элементах. */
-    .t7 { display: flex; gap: 8px; }
-    .t7__a { flex: 1; }
-    .t7__b { flex: 2; }
-    .t7__c { flex: 1; }
+    .t7 {
+      display: flex;
+      gap: 8px;
+    }
+
+    .t7__a {
+      flex: 1;
+    }
+
+    .t7__b {
+      flex: 2;
+    }
+
+    .t7__c {
+      flex: 1;
+    }
 
 
     /* ЗАДАНИЕ 8: Классическая пара «сайдбар + контент»: сайдбар ровно 240px
        и никогда не сжимается, контент занимает всё остальное.
        Подсказка: одного width: 240px мало — по умолчанию flex-элементы
        умеют сжиматься. */
-    .t8 { display: flex; gap: 16px; }
-    .t8__sidebar { background: #fde68a; padding: 12px; flex: 0 0 240px; }
-    .t8__content { background: #dcfce7; padding: 12px; flex: 1; }
+    .t8 {
+      display: flex;
+      gap: 16px;
+    }
+
+    .t8__sidebar {
+      background: #fde68a;
+      padding: 12px;
+      flex: 0 0 240px;
+    }
+
+    .t8__content {
+      background: #dcfce7;
+      padding: 12px;
+      flex: 1;
+    }
 
 
     /* ЗАДАНИЕ 9: Навбар. Логотип прижат к левому краю, ссылки — к правому,
@@ -119,6 +174,7 @@
       padding: 12px 16px;
       align-items: center;
     }
+
     .t9__links {
       display: flex;
       gap: 12px;
@@ -136,9 +192,21 @@
       display: flex;
       flex-direction: column;
     }
-    .t10__header { background: #e2e8f0; padding: 12px; }
-    .t10__body   { padding: 12px; flex: 1; }
-    .t10__footer { background: #e2e8f0; padding: 12px; }
+
+    .t10__header {
+      background: #e2e8f0;
+      padding: 12px;
+    }
+
+    .t10__body {
+      padding: 12px;
+      flex: 1;
+    }
+
+    .t10__footer {
+      background: #e2e8f0;
+      padding: 12px;
+    }
 
 
     /* ЗАДАНИЕ 11 (сложнее): Галерея карточек. Карточки шириной минимум
@@ -148,20 +216,38 @@
        Подумайте, какая комбинация flex-basis / flex-grow / wrap это даёт
        и почему у Flexbox здесь есть принципиальное ограничение по
        сравнению с Grid (следующая тема). */
-    .t11 { display: flex; flex-wrap: wrap; gap: 12px; }
-    .t11 .box { flex: 0 0 240px; }
+    .t11 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .t11 .box {
+      flex: 0 0 240px;
+    }
   </style>
 </head>
+
 <body>
 
   <h2>Задание 1</h2>
-  <div class="frame t1"><div class="box">1</div><div class="box">2</div><div class="box">3</div></div>
+  <div class="frame t1">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+  </div>
 
   <h2>Задание 2</h2>
-  <div class="frame t2"><div class="box">лево</div><div class="box">центр</div><div class="box">право</div></div>
+  <div class="frame t2">
+    <div class="box">лево</div>
+    <div class="box">центр</div>
+    <div class="box">право</div>
+  </div>
 
   <h2>Задание 3</h2>
-  <div class="frame t3"><div class="box">я по центру</div></div>
+  <div class="frame t3">
+    <div class="box">я по центру</div>
+  </div>
 
   <h2>Задание 4</h2>
   <div class="frame t4">
@@ -171,12 +257,19 @@
   </div>
 
   <h2>Задание 5</h2>
-  <div class="frame t5"><div class="box">верх</div><div class="box">середина</div><div class="box">низ</div></div>
+  <div class="frame t5">
+    <div class="box">верх</div>
+    <div class="box">середина</div>
+    <div class="box">низ</div>
+  </div>
 
   <h2>Задание 6</h2>
   <div class="frame t6">
-    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
-    <div class="box">4</div><div class="box">5</div>
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
   </div>
 
   <h2>Задание 7</h2>
@@ -210,8 +303,11 @@
 
   <h2>Задание 11</h2>
   <div class="frame t11">
-    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
-    <div class="box">4</div><div class="box">5</div>
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
   </div>
 
   <hr />
@@ -224,8 +320,10 @@
        "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+    
+     Разница в том, что `flex: 1` распределяет пространство пропорционально внутри flex-контейнера, позволяя элементам сжиматься и растягиваться, а `width: 33.33%` жёстко фиксирует треть ширины родителя, не участвуя в гибком перераспределении. Оба варианта ломаются при очень длинном слове без пробелов, но по-разному: с `width: 33.33%` колонка сохранит свою ширину, а слово просто вылезет за её границу (наедет на соседнюю колонку или вызовет горизонтальный скролл), тогда как с `flex: 1` из-за скрытого правила `min-width: auto` flex-элемент не сможет сжаться меньше ширины содержимого, поэтому колонка с длинным словом раздуется и нарушит пропорцию 1:1:1, оттеснив соседние колонки. На практике для flex-элементов часто задают `min-width: 0`, чтобы вернуть им способность сжиматься и сохранять заданные пропорции.
   -->
 
 </body>
+
 </html>
