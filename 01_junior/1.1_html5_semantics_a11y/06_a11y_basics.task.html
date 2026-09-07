@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Блок 1.1 · Тема 3: Доступные атрибуты — practice</title>
 </head>
+
 <body>
 
   <!--
@@ -114,8 +116,11 @@
        — область под ценой с role="status" и aria-live="polite", как
          выглядела бы ПОСЛЕ клика на кнопку "В корзину" (текст
          "Добавлено в корзину" внутри статически, без JS). -->
-  <article>
-    <!-- YOUR MARKUP HERE -->
+  <article class="product-card">
+    <img class="card-image" src="#" alt="Механическая клавиатура">
+    <p class="card-price">145 ₽</p>
+    <button class="card-button" type="button" aria-label="Добавить в избранное">❤️</button>
+    <p role="status" aria-live="polite">Добавлено в корзину</p>
   </article>
 
   <hr />
@@ -130,4 +135,5 @@
   -->
 
 </body>
+
 </html>
