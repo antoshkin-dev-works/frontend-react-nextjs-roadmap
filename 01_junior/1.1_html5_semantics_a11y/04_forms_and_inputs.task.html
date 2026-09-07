@@ -138,17 +138,17 @@
   -->
   <form>
     <div>
-      <label for="username"></label>
+      <label for="username">Имя</label>
       <input id="username" type="text" name="username" placeholder="Вася" required>
     </div>
 
     <div>
-      <label for="useremail"></label>
-      <input id="useremail" type="email" name="useremail" placeholder="example@example.com">
+      <label for="useremail">Email</label>
+      <input id="useremail" type="email" name="useremail" placeholder="example@example.com" required>
     </div>
 
     <div>
-      <label for="userpassword"></label>
+      <label for="userpassword">Пароль</label>
       <input id="userpassword" type="password" name="userpassword" minlength="8" required>
     </div>
 
@@ -156,27 +156,28 @@
       <legend>Выбор пола:</legend>
 
       <div>
-        <label for="gender"></label>
-        <input id="gender" type="checkbox" name="gender">
+        <label for="male">Мужской</label>
+        <input id="male" type="radio" name="gender" value="male">
       </div>
 
       <div>
-        <label for="gender"></label>
-        <input id="gender" type="checkbox" name="gender">
+        <label for="female">Женский</label>
+        <input id="female" type="radio" name="gender" value="female">
       </div>
     </fieldset>
 
     <div>
-      <label for="country"></label>
-      <select name="country" id="country" placeholder="">
-        <option value=""></option>
-        <option value=""></option>
-        <option value=""></option>
+      <label for="country">Страны</label>
+      <select id="country" name="country">
+        <option value="" disabled>Выберите страну</option>
+        <option value="Россия">Россия</option>
+        <option value="Монголия">Монголия</option>
+        <option value="Казахстан">Казахстан</option>
       </select>
     </div>
 
     <div>
-      <input id="agreement" type="checkbox" name="agreement" />
+      <input id="agreement" type="checkbox" name="agreement" required />
       <label for="agreement">Согласен с условиями</label>
     </div>
 
