@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,13 +23,20 @@
       padding: 24px;
       max-width: 900px;
     }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
 
     /* ЗАДАНИЕ 1: Сделайте так, чтобы у ВСЕХ элементов на странице (включая
        псевдоэлементы ::before и ::after) width включал padding и border.
        Это первое правило, с которого начинается почти любой реальный
        CSS-файл. */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -67,10 +75,12 @@
       background: #fde68a;
       margin-bottom: 30px;
     }
+
     .gap-b {
       background: #fcd34d;
       margin-top: 50px;
     }
+
     /*
       YOUR ANSWER HERE (реальный зазор и почему):
       Реальный зазор будет 50px. Соседние вертикальные margin схлопываются
@@ -96,16 +106,32 @@
        текст стал зелёным (#16a34a) — усильте нужный селектор
        специфичностью. Рядом в комментарии выпишите итоговую тройку
        (id, class, tag) вашего селектора. */
-    #target { color: #7c3aed; }         /* (1,0,0) */
-    p.hero { color: #dc2626; }          /* (0,1,1) */
-    /* YOUR CODE HERE — селектор с зелёным цветом, тройка: (?,?,?) */
+    #target {
+      color: #7c3aed;
+    }
 
+    /* (1,0,0) */
+    p.hero {
+      color: #dc2626;
+    }
+
+    #target.hero {
+      color: #16a34a;
+    }
+
+    /* (1,1,0) — сильнее #target (1,0,0) */
 
     /* ЗАДАНИЕ 7: Два правила ниже имеют одинаковую специфичность. Не трогая
        селекторы и не добавляя !important, сделайте так, чтобы .swap стал
        синим (#2563eb), а не красным. */
-    .swap { color: #dc2626; }
-    .swap { color: #16a34a; }
+    .swap {
+      color: #dc2626;
+    }
+
+    .swap {
+      color: #16a34a;
+    }
+
     /* YOUR CODE HERE */
 
 
@@ -119,6 +145,7 @@
       border-radius: 4px;
       /* YOUR CODE HERE */
     }
+
     /*
       YOUR ANSWER HERE (почему аварийный приём и чем заменить):
       ...
@@ -133,6 +160,7 @@
       padding: 12px;
       /* YOUR CODE HERE */
     }
+
     /*
       YOUR ANSWER HERE (что унаследуется, что нет, почему):
       ...
@@ -147,14 +175,17 @@
     .media {
       /* YOUR CODE HERE */
     }
+
     .media__avatar {
       /* YOUR CODE HERE */
     }
+
     .media__body {
       /* YOUR CODE HERE */
     }
   </style>
 </head>
+
 <body>
 
   <h2>Задания 2–3: точная ширина</h2>
@@ -192,7 +223,7 @@
     <div class="media__body">
       <strong>Имя пользователя</strong>
       <p>Текст комментария, который должен обтекать аватар справа и не
-         заезжать под него при переносе на вторую строку.</p>
+        заезжать под него при переносе на вторую строку.</p>
     </div>
   </div>
 
@@ -210,4 +241,5 @@
   -->
 
 </body>
+
 </html>
