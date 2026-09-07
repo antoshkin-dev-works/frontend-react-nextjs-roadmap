@@ -83,7 +83,8 @@
        обеим осям. Проверьте, сузив окно браузера. */
     .t6 {
       display: flex;
-      /* YOUR CODE HERE */
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .t6 .box { width: 220px; }
 
@@ -91,9 +92,9 @@
     /* ЗАДАНИЕ 7: Три колонки должны делить ширину как 1 : 2 : 1.
        Используйте сокращение flex на элементах. */
     .t7 { display: flex; gap: 8px; }
-    .t7__a { /* YOUR CODE HERE */ }
-    .t7__b { /* YOUR CODE HERE */ }
-    .t7__c { /* YOUR CODE HERE */ }
+    .t7__a { flex: 1; }
+    .t7__b { flex: 2; }
+    .t7__c { flex: 1; }
 
 
     /* ЗАДАНИЕ 8: Классическая пара «сайдбар + контент»: сайдбар ровно 240px
@@ -101,8 +102,8 @@
        Подсказка: одного width: 240px мало — по умолчанию flex-элементы
        умеют сжиматься. */
     .t8 { display: flex; gap: 16px; }
-    .t8__sidebar { background: #fde68a; padding: 12px; /* YOUR CODE HERE */ }
-    .t8__content { background: #dcfce7; padding: 12px; /* YOUR CODE HERE */ }
+    .t8__sidebar { background: #fde68a; padding: 12px; flex: 0 0 240px; }
+    .t8__content { background: #dcfce7; padding: 12px; flex: 1; }
 
 
     /* ЗАДАНИЕ 9: Навбар. Логотип прижат к левому краю, ссылки — к правому,
