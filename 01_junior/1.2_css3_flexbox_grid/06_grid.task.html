@@ -93,14 +93,14 @@
        пришлось переписывать, если завтра колонок станет пять.
        Подсказка: думайте о линиях, а не о ячейках. */
     .t7 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .t7__wide { background: #dcfce7; /* YOUR CODE HERE */ }
-    .t7__full { background: #fde68a; /* YOUR CODE HERE */ }
+    .t7__wide { background: #dcfce7; grid-column: span 2; }
+    .t7__full { background: #fde68a; grid-column: 1 / -1; }
 
 
     /* ЗАДАНИЕ 8: Элемент .t8__tall должен занимать две строки по высоте,
        оставаясь в своей колонке. */
     .t8 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .t8__tall { background: #dcfce7; /* YOUR CODE HERE */ }
+    .t8__tall { background: #dcfce7; grid-row: span 2; }
 
 
     /* ЗАДАНИЕ 9: Каркас страницы через ИМЕНОВАННЫЕ ОБЛАСТИ:
