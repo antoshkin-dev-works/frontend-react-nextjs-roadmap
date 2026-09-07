@@ -180,15 +180,23 @@
        свойствах этой темы: display: inline-block, ширины, margin, padding,
        vertical-align. Разметка — .media внизу файла, менять её нельзя. */
     .media {
-      /* YOUR CODE HERE */
+      border: 1px solid #ccc;
+      padding: 16px;
+      font-size: 0;
     }
 
     .media__avatar {
-      /* YOUR CODE HERE */
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 12px;
     }
 
     .media__body {
-      /* YOUR CODE HERE */
+      display: inline-block;
+      vertical-align: top;
+      width: calc(100% - 64px - 12px);
+      font-size: 16px;
+      box-sizing: border-box;
     }
   </style>
 </head>
