@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Блок 1.1 · Тема 3: Доступные атрибуты — practice</title>
 </head>
+
 <body>
 
   <!--
@@ -18,21 +20,21 @@
 
   <!-- ЗАДАНИЕ 1: Изображение информативное (график роста продаж). Добавьте
        alt, описывающий смысл, а не имя файла. -->
-  <img src="growth-chart-2026.png" />
+  <img src="growth-chart-2026.png" alt="Продажи выросли на 30% в 2026 году" />
 
   <hr />
 
   <!-- ЗАДАНИЕ 2: Это декоративная разделительная линия-картинка, не
        несущая информации. Скройте её от скринридера правильным способом
        (не удаляя атрибут alt вовсе). -->
-  <img src="divider.svg" />
+  <img src="divider.svg" alt="" />
 
   <hr />
 
   <!-- ЗАДАНИЕ 3: Кнопка-иконка "🗑️" без видимого текста. Скринридер сейчас
        прочитает просто "button". Дайте ей доступное имя, поясняющее
        действие. -->
-  <button>🗑️</button>
+  <button aria-label="Удалить">🗑️</button>
 
   <hr />
 
@@ -41,7 +43,7 @@
        её доступного имени, не дублируя текст в новом атрибуте. -->
   <div>
     <h2 id="profile-title">Профиль пользователя</h2>
-    <button>✏️</button>
+    <button aria-labelledby="profile-title">✏️</button>
   </div>
 
   <hr />
@@ -50,7 +52,7 @@
        зачитывал текст подсказки сразу после подписи поля. -->
   <div>
     <label for="email">Email</label>
-    <input id="email" type="email" />
+    <input id="email" type="email" aria-describedby="email-hint" />
     <p id="email-hint">Мы никогда не передадим ваш email третьим лицам</p>
   </div>
 
@@ -61,7 +63,7 @@
        состояние поля. -->
   <div>
     <label for="code">Промокод</label>
-    <input id="code" type="text" value="WRONG-CODE" />
+    <input id="code" type="text" value="WRONG-CODE" aria-invalid="true" />
     <p>Промокод не найден</p>
   </div>
 
@@ -71,7 +73,7 @@
        Спрячьте декоративную звёздочку от скринридера, чтобы не звучало
        "звезда, новое, новое". -->
   <span>
-    <span>★</span> Новое
+    <span aria-hidden="true">★</span> Новое
   </span>
 
   <hr />
@@ -82,7 +84,7 @@
        чтобы такое сообщение объявлялось скринридером автоматически, когда
        оно появится. -->
   <button type="button">Добавить в корзину</button>
-  <p>Добавлено!</p>
+  <p role="status" aria-live="polite">Добавлено!</p>
 
   <hr />
 
@@ -90,6 +92,8 @@
        страницы, ведущий на #main-content, чтобы пользователь клавиатуры
        мог пропустить длинное меню навигации. -->
   <div>
+    <a href="#main-content">Перейти к основному контенту</a>
+
     <nav aria-label="Основная навигация">
       <ul>
         <li>Пункт 1</li>
@@ -112,8 +116,11 @@
        — область под ценой с role="status" и aria-live="polite", как
          выглядела бы ПОСЛЕ клика на кнопку "В корзину" (текст
          "Добавлено в корзину" внутри статически, без JS). -->
-  <article>
-    <!-- YOUR MARKUP HERE -->
+  <article class="product-card">
+    <img class="card-image" src="#" alt="Механическая клавиатура">
+    <p class="card-price">145 ₽</p>
+    <button class="card-button" type="button" aria-label="Добавить в избранное">❤️</button>
+    <p role="status" aria-live="polite">Добавлено в корзину</p>
   </article>
 
   <hr />
@@ -124,8 +131,14 @@
        клавиатуры. Запишите ответ прямо в комментарии ниже. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+    aria-hidden скрывает элемент от скринридера, но не убирает его из
+    последовательности табуляции — фокус остаётся доступным с клавиатуры.
+    В результате пользователь клавиатуры/скринридера доходит Tab'ом до
+    кнопки, но скринридер о ней ничего не объявляет: фокус есть, а озвучки
+    нет. Это "фокус-призрак" — человек не понимает, где он на странице и
+    что произойдёт при нажатии Enter/Space.
   -->
 
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,13 +23,22 @@
       padding: 24px;
       max-width: 900px;
     }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
 
     /* ЗАДАНИЕ 1: Сделайте так, чтобы у ВСЕХ элементов на странице (включая
        псевдоэлементы ::before и ::after) width включал padding и border.
        Это первое правило, с которого начинается почти любой реальный
        CSS-файл. */
-    /* YOUR CODE HERE */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
 
     /* ЗАДАНИЕ 2: У .card-a задайте ширину так, чтобы блок занимал на экране
@@ -41,7 +51,7 @@
       padding: 24px;
       border: 4px solid #2563eb;
       background: #dbeafe;
-      /* YOUR CODE HERE — width: ?px */
+      width: 244px;
     }
 
 
@@ -52,7 +62,8 @@
       padding: 24px;
       border: 4px solid #16a34a;
       background: #dcfce7;
-      /* YOUR CODE HERE */
+      box-sizing: border-box;
+      width: 300px;
     }
 
 
@@ -62,15 +73,19 @@
        почему. */
     .gap-a {
       background: #fde68a;
-      /* YOUR CODE HERE */
+      margin-bottom: 30px;
     }
+
     .gap-b {
       background: #fcd34d;
-      /* YOUR CODE HERE */
+      margin-top: 50px;
     }
+
     /*
       YOUR ANSWER HERE (реальный зазор и почему):
-      ...
+      Реальный зазор будет 50px. Соседние вертикальные margin схлопываются
+      в один, и побеждает больший из двух — margin-bottom: 30px просто
+      "поглощается" margin-top: 50px, а не складывается с ним.
     */
 
 
@@ -81,7 +96,8 @@
        в .gap-wrap. */
     .gap-wrap {
       border: 1px dashed #ca8a04;
-      /* YOUR CODE HERE */
+      display: flex;
+      flex-direction: column;
     }
 
 
@@ -90,17 +106,35 @@
        текст стал зелёным (#16a34a) — усильте нужный селектор
        специфичностью. Рядом в комментарии выпишите итоговую тройку
        (id, class, tag) вашего селектора. */
-    #target { color: #7c3aed; }         /* (1,0,0) */
-    p.hero { color: #dc2626; }          /* (0,1,1) */
-    /* YOUR CODE HERE — селектор с зелёным цветом, тройка: (?,?,?) */
+    #target {
+      color: #7c3aed;
+    }
 
+    /* (1,0,0) */
+    p.hero {
+      color: #dc2626;
+    }
+
+    #target.hero {
+      color: #16a34a;
+    }
+
+    /* (1,1,0) — сильнее #target (1,0,0) */
 
     /* ЗАДАНИЕ 7: Два правила ниже имеют одинаковую специфичность. Не трогая
        селекторы и не добавляя !important, сделайте так, чтобы .swap стал
        синим (#2563eb), а не красным. */
-    .swap { color: #dc2626; }
-    .swap { color: #16a34a; }
-    /* YOUR CODE HERE */
+    .swap {
+      color: #dc2626;
+    }
+
+    .swap {
+      color: #16a34a;
+    }
+
+    .swap {
+      color: #2563eb;
+    }
 
 
     /* ЗАДАНИЕ 8: У .badge стоит инлайн-стиль в разметке (посмотрите ниже).
@@ -111,13 +145,14 @@
       color: white;
       padding: 4px 10px;
       border-radius: 4px;
-      /* YOUR CODE HERE */
+      background: #0891b2 !important;
     }
+
     /*
       YOUR ANSWER HERE (почему аварийный приём и чем заменить):
-      ...
+      
+      !important перебивает инлайн-стиль, но это аварийный приём, потому что он ломает естественную каскадность и специфичность CSS, делая код трудным для поддержки и отладки; вместо этого следует убрать инлайн-стиль из разметки и задать фон через обычное правило в таблице стилей
     */
-
 
     /* ЗАДАНИЕ 9: У .inherit-box задайте color: #b91c1c, font-style: italic
        и border: 2px solid #b91c1c. Не добавляя правил для вложенного <p>,
@@ -125,11 +160,17 @@
        а что нет — и почему. */
     .inherit-box {
       padding: 12px;
-      /* YOUR CODE HERE */
+      color: #b91c1c;
+      font-style: italic;
+      border: 2px solid #b91c1c;
     }
+
     /*
       YOUR ANSWER HERE (что унаследуется, что нет, почему):
-      ...
+      Вложенный <p> получит color и font-style — это типографские свойства,
+      они наследуются по умолчанию. Border не унаследуется — это свойство
+      коробки, оно не наследуется, иначе каждый вложенный элемент получал бы
+      рамку родителя.
     */
 
 
@@ -139,16 +180,27 @@
        свойствах этой темы: display: inline-block, ширины, margin, padding,
        vertical-align. Разметка — .media внизу файла, менять её нельзя. */
     .media {
-      /* YOUR CODE HERE */
+      border: 1px solid #ccc;
+      padding: 16px;
+      font-size: 0;
     }
+
     .media__avatar {
-      /* YOUR CODE HERE */
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 12px;
     }
+
     .media__body {
-      /* YOUR CODE HERE */
+      display: inline-block;
+      vertical-align: top;
+      width: calc(100% - 64px - 12px);
+      font-size: 16px;
+      box-sizing: border-box;
     }
   </style>
 </head>
+
 <body>
 
   <h2>Задания 2–3: точная ширина</h2>
@@ -186,7 +238,7 @@
     <div class="media__body">
       <strong>Имя пользователя</strong>
       <p>Текст комментария, который должен обтекать аватар справа и не
-         заезжать под него при переносе на вторую строку.</p>
+        заезжать под него при переносе на вторую строку.</p>
     </div>
   </div>
 
@@ -200,8 +252,9 @@
        "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+      !important - ломает базовую каскадность и через полгода не разобрать уже какое свойсво главнее, и как нам переопредлелить, то что поменялось, и как перебить каскад (эскалация — "чиним !important новым !important"). А id имеет слишком высокую спечифичность селектора, которая сложнее переопределяется, если ее задать 
   -->
 
 </body>
+
 </html>
