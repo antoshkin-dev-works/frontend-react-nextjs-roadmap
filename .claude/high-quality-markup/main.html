@@ -92,17 +92,17 @@
               <b class="places__found">312 places to stay in Amsterdam</b>
               <form class="places__sorting" action="#" method="get">
                 <span class="places__sorting-caption">Sort by</span>
-                <span class="places__sorting-type" tabindex="0">
+                <span class="places__sorting-type" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="true" aria-label="Sort by: Popular">
                   Popular
-                  <svg class="places__sorting-arrow" width="7" height="4">
+                  <svg class="places__sorting-arrow" width="7" height="4" aria-hidden="true">
                     <use xlink:href="#icon-arrow-select"></use>
                   </svg>
                 </span>
-                <ul class="places__options places__options--custom places__options--opened">
-                  <li class="places__option places__option--active" tabindex="0">Popular</li>
-                  <li class="places__option" tabindex="0">Price: low to high</li>
-                  <li class="places__option" tabindex="0">Price: high to low</li>
-                  <li class="places__option" tabindex="0">Top rated first</li>
+                <ul class="places__options places__options--custom places__options--opened" role="listbox" aria-label="Sort by">
+                  <li class="places__option places__option--active" tabindex="0" role="option" aria-selected="true">Popular</li>
+                  <li class="places__option" tabindex="0" role="option" aria-selected="false">Price: low to high</li>
+                  <li class="places__option" tabindex="0" role="option" aria-selected="false">Price: high to low</li>
+                  <li class="places__option" tabindex="0" role="option" aria-selected="false">Top rated first</li>
                 </ul>
               </form>
               <div class="cities__places-list places__list tabs__content">
@@ -112,7 +112,7 @@
                   </div>
                   <div class="cities__image-wrapper place-card__image-wrapper">
                     <a href="#">
-                      <img class="place-card__image" src="img/apartment-01.jpg" width="260" height="200" alt="Place image">
+                      <img class="place-card__image" src="img/apartment-01.jpg" width="260" height="200" alt="Beautiful and luxurious apartment at great location">
                     </a>
                   </div>
                   <div class="place-card__info">
@@ -121,7 +121,7 @@
                         <b class="place-card__price-value">&euro;120</b>
                         <span class="place-card__price-text">&#47;&nbsp;night</span>
                       </div>
-                      <button class="place-card__bookmark-button button" type="button">
+                      <button class="place-card__bookmark-button button" type="button" aria-pressed="false">
                         <svg class="place-card__bookmark-icon" width="18" height="19">
                           <use xlink:href="#icon-bookmark"></use>
                         </svg>
@@ -131,12 +131,12 @@
                     <div class="place-card__rating rating">
                       <div class="place-card__stars rating__stars">
                         <span style="width: 80%"></span>
-                        <span class="visually-hidden">Rating</span>
+                        <span class="visually-hidden">Rating: 4 out of 5</span>
                       </div>
                     </div>
-                    <h2 class="place-card__name">
+                    <h3 class="place-card__name">
                       <a href="#">Beautiful &amp; luxurious apartment at great location</a>
-                    </h2>
+                    </h3>
                     <p class="place-card__type">Apartment</p>
                   </div>
                 </article>
@@ -144,7 +144,7 @@
                 <article class="cities__card place-card">
                   <div class="cities__image-wrapper place-card__image-wrapper">
                     <a href="#">
-                      <img class="place-card__image" src="img/room.jpg" width="260" height="200" alt="Place image">
+                      <img class="place-card__image" src="img/room.jpg" width="260" height="200" alt="Cozy room in a wood and stone building">
                     </a>
                   </div>
                   <div class="place-card__info">
@@ -153,7 +153,7 @@
                         <b class="place-card__price-value">&euro;80</b>
                         <span class="place-card__price-text">&#47;&nbsp;night</span>
                       </div>
-                      <button class="place-card__bookmark-button place-card__bookmark-button--active button" type="button">
+                      <button class="place-card__bookmark-button place-card__bookmark-button--active button" type="button" aria-pressed="true">
                         <svg class="place-card__bookmark-icon" width="18" height="19">
                           <use xlink:href="#icon-bookmark"></use>
                         </svg>
@@ -163,12 +163,12 @@
                     <div class="place-card__rating rating">
                       <div class="place-card__stars rating__stars">
                         <span style="width: 80%"></span>
-                        <span class="visually-hidden">Rating</span>
+                        <span class="visually-hidden">Rating: 4 out of 5</span>
                       </div>
                     </div>
-                    <h2 class="place-card__name">
+                    <h3 class="place-card__name">
                       <a href="#">Wood and stone place</a>
-                    </h2>
+                    </h3>
                     <p class="place-card__type">Room</p>
                   </div>
                 </article>
@@ -176,7 +176,7 @@
                 <article class="cities__card place-card">
                   <div class="cities__image-wrapper place-card__image-wrapper">
                     <a href="#">
-                      <img class="place-card__image" src="img/apartment-02.jpg" width="260" height="200" alt="Place image">
+                      <img class="place-card__image" src="img/apartment-02.jpg" width="260" height="200" alt="Apartment with a canal view on Prinsengracht">
                     </a>
                   </div>
                   <div class="place-card__info">
@@ -185,7 +185,7 @@
                         <b class="place-card__price-value">&euro;132</b>
                         <span class="place-card__price-text">&#47;&nbsp;night</span>
                       </div>
-                      <button class="place-card__bookmark-button button" type="button">
+                      <button class="place-card__bookmark-button button" type="button" aria-pressed="false">
                         <svg class="place-card__bookmark-icon" width="18" height="19">
                           <use xlink:href="#icon-bookmark"></use>
                         </svg>
@@ -195,12 +195,12 @@
                     <div class="place-card__rating rating">
                       <div class="place-card__stars rating__stars">
                         <span style="width: 80%"></span>
-                        <span class="visually-hidden">Rating</span>
+                        <span class="visually-hidden">Rating: 4 out of 5</span>
                       </div>
                     </div>
-                    <h2 class="place-card__name">
+                    <h3 class="place-card__name">
                       <a href="#">Canal View Prinsengracht</a>
-                    </h2>
+                    </h3>
                     <p class="place-card__type">Apartment</p>
                   </div>
                 </article>
@@ -211,7 +211,7 @@
                   </div>
                   <div class="cities__image-wrapper place-card__image-wrapper">
                     <a href="#">
-                      <img class="place-card__image" src="img/apartment-03.jpg" width="260" height="200" alt="Place image">
+                      <img class="place-card__image" src="img/apartment-03.jpg" width="260" height="200" alt="Nice, cozy apartment with a big bed">
                     </a>
                   </div>
                   <div class="place-card__info">
@@ -220,7 +220,7 @@
                         <b class="place-card__price-value">&euro;180</b>
                         <span class="place-card__price-text">&#47;&nbsp;night</span>
                       </div>
-                      <button class="place-card__bookmark-button button" type="button">
+                      <button class="place-card__bookmark-button button" type="button" aria-pressed="false">
                         <svg class="place-card__bookmark-icon" width="18" height="19">
                           <use xlink:href="#icon-bookmark"></use>
                         </svg>
@@ -230,12 +230,12 @@
                     <div class="place-card__rating rating">
                       <div class="place-card__stars rating__stars">
                         <span style="width: 100%"></span>
-                        <span class="visually-hidden">Rating</span>
+                        <span class="visually-hidden">Rating: 5 out of 5</span>
                       </div>
                     </div>
-                    <h2 class="place-card__name">
+                    <h3 class="place-card__name">
                       <a href="#">Nice, cozy, warm big bed apartment</a>
-                    </h2>
+                    </h3>
                     <p class="place-card__type">Apartment</p>
                   </div>
                 </article>
@@ -243,7 +243,7 @@
                 <article class="cities__card place-card">
                   <div class="cities__image-wrapper place-card__image-wrapper">
                     <a href="#">
-                      <img class="place-card__image" src="img/room.jpg" width="260" height="200" alt="Place image">
+                      <img class="place-card__image" src="img/room.jpg" width="260" height="200" alt="Cozy room in a wood and stone building">
                     </a>
                   </div>
                   <div class="place-card__info">
@@ -252,7 +252,7 @@
                         <b class="place-card__price-value">&euro;80</b>
                         <span class="place-card__price-text">&#47;&nbsp;night</span>
                       </div>
-                      <button class="place-card__bookmark-button place-card__bookmark-button--active button" type="button">
+                      <button class="place-card__bookmark-button place-card__bookmark-button--active button" type="button" aria-pressed="true">
                         <svg class="place-card__bookmark-icon" width="18" height="19">
                           <use xlink:href="#icon-bookmark"></use>
                         </svg>
@@ -262,12 +262,12 @@
                     <div class="place-card__rating rating">
                       <div class="place-card__stars rating__stars">
                         <span style="width: 80%"></span>
-                        <span class="visually-hidden">Rating</span>
+                        <span class="visually-hidden">Rating: 4 out of 5</span>
                       </div>
                     </div>
-                    <h2 class="place-card__name">
+                    <h3 class="place-card__name">
                       <a href="#">Wood and stone place</a>
-                    </h2>
+                    </h3>
                     <p class="place-card__type">Room</p>
                   </div>
                 </article>
