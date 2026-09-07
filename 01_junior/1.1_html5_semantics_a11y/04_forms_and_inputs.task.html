@@ -137,7 +137,50 @@
        — button type="submit" "Зарегистрироваться"
   -->
   <form>
-    <!-- YOUR MARKUP HERE -->
+    <div>
+      <label for="username"></label>
+      <input id="username" type="text" name="username" placeholder="Вася" required>
+    </div>
+
+    <div>
+      <label for="useremail"></label>
+      <input id="useremail" type="email" name="useremail" placeholder="example@example.com">
+    </div>
+
+    <div>
+      <label for="userpassword"></label>
+      <input id="userpassword" type="password" name="userpassword" minlength="8" required>
+    </div>
+
+    <fieldset>
+      <legend>Выбор пола:</legend>
+
+      <div>
+        <label for="gender"></label>
+        <input id="gender" type="checkbox" name="gender">
+      </div>
+
+      <div>
+        <label for="gender"></label>
+        <input id="gender" type="checkbox" name="gender">
+      </div>
+    </fieldset>
+
+    <div>
+      <label for="country"></label>
+      <select name="country" id="country" placeholder="">
+        <option value=""></option>
+        <option value=""></option>
+        <option value=""></option>
+      </select>
+    </div>
+
+    <div>
+      <input id="agreement" type="checkbox" name="agreement" />
+      <label for="agreement">Согласен с условиями</label>
+    </div>
+
+    <button type="submit">Зарегистрироваться</button>
   </form>
 
 </body>
