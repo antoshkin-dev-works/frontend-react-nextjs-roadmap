@@ -27,7 +27,8 @@
        Отступа от краёв контейнера быть не должно — используйте свойство,
        предназначенное именно для промежутков, а не margin у детей. */
     .t1 {
-      /* YOUR CODE HERE */
+      display: flex;
+      gap: 16px;
     }
 
 
@@ -36,7 +37,7 @@
        ними. Одно свойство. */
     .t2 {
       display: flex;
-      /* YOUR CODE HERE */
+      justify-content: space-between;
     }
 
 
@@ -46,7 +47,8 @@
       display: flex;
       height: 160px;
       background: #f1f5f9;
-      /* YOUR CODE HERE */
+      justify-content: center;
+      align-items: center;
     }
 
 
@@ -57,7 +59,7 @@
     .t4 {
       display: flex;
       gap: 12px;
-      align-items: flex-start;   /* YOUR CODE HERE — почините это значение */
+      align-items: stretch;
     }
 
 
@@ -69,7 +71,10 @@
     .t5 {
       height: 220px;
       background: #f1f5f9;
-      /* YOUR CODE HERE */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
     }
 
 
