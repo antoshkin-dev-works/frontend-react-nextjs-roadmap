@@ -1,19 +1,32 @@
 # Блок 1.12. Работа с REST API
 
-**Длительность:** 2 недели · **Статус:** `[ ]` не начато
+**Длительность:** 2 недели
 
 ## Темы
+- HTTP и браузер: методы и коды ответов, заголовки, CORS и preflight, куки vs токен
+  в заголовке
 - `fetch`/`axios`
-- `useEffect` + запросы, loading/error states
-- Отмена запросов
+- `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
+  рендера
+- Отмена запросов, паттерны data fetching
 
 ## Файлы (план)
-- `01_fetch_basics.demo.tsx`
-- `02_fetch_basics.task.tsx`
-- `03_loading_error_states.demo.tsx`
-- `04_loading_error_states.task.tsx`
-- `05_data_fetching_patterns.demo.tsx`
-- `06_data_fetching_patterns.task.tsx`
+- `01_http_and_cors.demo.tsx`
+- `02_http_and_cors.task.tsx`
+- `03_fetch_basics.demo.tsx`
+- `04_fetch_basics.task.tsx`
+- `05_loading_error_states.demo.tsx`
+- `06_loading_error_states.task.tsx`
+- `07_data_fetching_patterns.demo.tsx`
+- `08_data_fetching_patterns.task.tsx`
+
+> HTTP/CORS и Error Boundary добавлены аудитом программы 2026-09-08. HTTP идёт **первой**
+> темой, до `fetch`: запрос, упавший на preflight или отсутствующем
+> `Access-Control-Allow-Origin`, — самая частая причина «ничего не работает» у джуна на
+> реальном бэкенде, и чинится она во вкладке Network (Блок 1.7), а не в коде компонента.
+> Error Boundary разбирается вместе с loading/error states — это тот же вопрос «что видит
+> пользователь, когда сломалось», только на уровне рендера. Блок ещё не начат, поэтому
+> нумерация плана переставлена свободно, без буквенных суффиксов.
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_12.md` (создать при прохождении блока).

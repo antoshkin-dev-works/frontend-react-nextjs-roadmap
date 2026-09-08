@@ -1,6 +1,6 @@
 # Блок 1.2. CSS3, Flexbox/Grid, адаптивность
 
-**Длительность:** 3 недели · **Статус:** `[ ]` не начато
+**Длительность:** 3 недели
 
 ## Темы
 - Box model, каскад и специфичность
@@ -9,9 +9,13 @@
 - Медиа-запросы, CSS-переменные, адаптивная вёрстка
 - Изображения и графика: форматы (JPEG/PNG/SVG/WebP/AVIF), `srcset`/`sizes`/`<picture>`,
   retina/DPR, `object-fit`
+- Позиционирование и контекст наложения: `position`, `z-index`, stacking context,
+  псевдоэлементы `::before`/`::after` — *доп. после ассессмента*
+- Переходы и анимации: `transition`, `transform`, `@keyframes`,
+  `prefers-reduced-motion` — *доп. после ассессмента*
 
 > Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека.
-> CSS Modules в React/Next.js появятся позже, в Блоке 2.7 (см. ROADMAP.md).
+> CSS Modules в React/Next.js появятся позже, в Блоке 2.8 (см. ROADMAP.md).
 
 ## Файлы (план)
 - `01_box_model.demo.html`
@@ -24,6 +28,15 @@
 - `08_responsive_design.task.html`
 - `09_images_and_graphics.demo.html`
 - `10_images_and_graphics.task.html`
+- `11_positioning_stacking.demo.html`
+- `12_positioning_stacking.task.html`
+- `13_transitions_animations.demo.html`
+- `14_transitions_animations.task.html`
+
+> Темы 11–14 добавлены аудитом программы 2026-09-08, уже после фаст-трек-ассессмента:
+> без позиционирования и переходов не собирается ни модалка, ни дропдаун, ни липкая
+> шапка. Блочный `[x]` в ROADMAP сохранён — см. ROADMAP.md → Часть 0 → «Темы,
+> добавленные после закрытия блока».
 
 > Расширение `.html` (со встроенным `<style>`), не `.tsx` — этот блок идёт до
 > JavaScript (Блок 1.3) и до React (Блок 1.9). См. ROADMAP.md → Часть 0 →
