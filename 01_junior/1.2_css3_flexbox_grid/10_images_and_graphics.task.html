@@ -73,21 +73,24 @@
        размеры и рамку — без заданных размеров object-fit не работает
        вообще (важно понять почему). */
     .fit-box {
-      /* YOUR CODE HERE */
+      width: 200px;
+      height: 200px;
+      border: 2px solid #94a3b8;
     }
 
     .fit-contain {
-      /* YOUR CODE HERE */
+      object-fit: contain;
     }
 
     .fit-cover {
-      /* YOUR CODE HERE */
+      object-fit: cover;
     }
 
     /* ЗАДАНИЕ 7: Обрезка cover, но сохраняется ВЕРХ кадра (лица на фото не
        должны срезаться снизу-вверх — типичная задача для аватарок). */
     .fit-cover-top {
-      /* YOUR CODE HERE */
+      object-fit: cover;
+      object-position: top;
     }
 
 
