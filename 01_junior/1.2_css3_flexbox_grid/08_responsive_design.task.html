@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <!-- ЗАДАНИЕ 1: Одного важного тега в <head> не хватает — без него на
        телефоне браузер притворится шириной 980px, отмасштабирует страницу
        целиком и НИ ОДИН медиа-запрос ниже не сработает. Допишите его. -->
   <!-- YOUR MARKUP HERE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Блок 1.2 · Тема 4: Медиа-запросы, CSS-переменные, адаптивность — practice</title>
 
   <style>
@@ -28,15 +30,41 @@
       /* YOUR CODE HERE */
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0 auto; max-width: 1100px;
-           padding: 12px; /* → токен */ }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    .card { border: 1px solid #2563eb; /* → токен */
-            border-radius: 8px;        /* → токен */
-            padding: 12px;             /* → токен */
-            background: #dbeafe; }
-    .frame { border: 2px dashed #94a3b8; padding: 12px; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 1100px;
+      padding: 12px;
+      /* → токен */
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    .card {
+      border: 1px solid #2563eb;
+      /* → токен */
+      border-radius: 8px;
+      /* → токен */
+      padding: 12px;
+      /* → токен */
+      background: #dbeafe;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      padding: 12px;
+    }
 
 
     /* ЗАДАНИЕ 3: Не переписывая ни одного правила выше, сделайте так, чтобы
@@ -50,7 +78,8 @@
        ШИРЕ 800px, но свободно сужаться. Центрирование по горизонтали
        сохраните. */
     .t4 {
-      width: 800px;          /* YOUR CODE HERE — почините */
+      width: 800px;
+      /* YOUR CODE HERE — почините */
       margin-left: auto;
       margin-right: auto;
       background: #f1f5f9;
@@ -64,9 +93,11 @@
        min-width. */
     .t5 {
       display: grid;
-      gap: 12px; /* → токен */
+      gap: 12px;
+      /* → токен */
       /* YOUR CODE HERE — базовая (мобильная) раскладка */
     }
+
     /* YOUR CODE HERE — два медиа-запроса */
 
 
@@ -82,13 +113,35 @@
       gap: 8px;
       /* YOUR CODE HERE — мобильные columns + areas */
     }
+
     /* YOUR CODE HERE — @media (min-width: 800px) с новыми columns + areas */
 
-    .t6 > * { padding: 12px; border-radius: 8px; /* → токен */ }
-    .t6__header  { background: #1e293b; color: #fff; /* YOUR CODE HERE — grid-area */ }
-    .t6__sidebar { background: #fde68a; /* YOUR CODE HERE */ }
-    .t6__main    { background: #dcfce7; /* YOUR CODE HERE */ }
-    .t6__footer  { background: #e2e8f0; /* YOUR CODE HERE */ }
+    .t6>* {
+      padding: 12px;
+      border-radius: 8px;
+      /* → токен */
+    }
+
+    .t6__header {
+      background: #1e293b;
+      color: #fff;
+      /* YOUR CODE HERE — grid-area */
+    }
+
+    .t6__sidebar {
+      background: #fde68a;
+      /* YOUR CODE HERE */
+    }
+
+    .t6__main {
+      background: #dcfce7;
+      /* YOUR CODE HERE */
+    }
+
+    .t6__footer {
+      background: #e2e8f0;
+      /* YOUR CODE HERE */
+    }
 
 
     /* ЗАДАНИЕ 7: Галерея, которая перестраивается БЕЗ единого медиа-запроса:
@@ -97,7 +150,8 @@
        поведение сетки поменяется без изменения самого правила сетки. */
     .t7 {
       display: grid;
-      gap: 12px; /* → токен */
+      gap: 12px;
+      /* → токен */
       /* YOUR CODE HERE */
     }
 
@@ -109,6 +163,7 @@
     .t8 {
       /* YOUR CODE HERE */
     }
+
     /*
       YOUR ANSWER HERE (почему нельзя чистый vw):
       ...
@@ -123,7 +178,11 @@
       padding: 12px;
       transition: transform 400ms ease;
     }
-    .t9:hover { transform: translateX(24px); }
+
+    .t9:hover {
+      transform: translateX(24px);
+    }
+
     /* YOUR CODE HERE */
 
 
@@ -140,11 +199,20 @@
     /* ЗАДАНИЕ 11 (сложнее): На тач-устройствах hover-эффекты «залипают»
        (нет курсора — нет ухода мыши). Сделайте так, чтобы эффект наведения
        у .t11 применялся ТОЛЬКО там, где реальный hover доступен. */
-    .t11 { background: #dbeafe; padding: 12px; }
-    .t11:hover { background: #2563eb; color: white; }
+    .t11 {
+      background: #dbeafe;
+      padding: 12px;
+    }
+
+    .t11:hover {
+      background: #2563eb;
+      color: white;
+    }
+
     /* YOUR CODE HERE — оберните hover-правило в нужное медиа-условие */
   </style>
 </head>
+
 <body>
 
   <h2>Задания 2–3: токены</h2>
@@ -169,8 +237,10 @@
 
   <h2>Задание 7</h2>
   <div class="t7">
-    <div class="card">1</div><div class="card">2</div>
-    <div class="card">3</div><div class="card">4</div>
+    <div class="card">1</div>
+    <div class="card">2</div>
+    <div class="card">3</div>
+    <div class="card">4</div>
   </div>
 
   <h2 class="t8">Задание 8: резиновый заголовок</h2>
@@ -198,4 +268,5 @@
   -->
 
 </body>
+
 </html>
