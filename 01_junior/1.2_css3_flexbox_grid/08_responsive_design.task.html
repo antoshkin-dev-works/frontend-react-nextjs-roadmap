@@ -100,13 +100,22 @@
        min-width. */
     .t5 {
       display: grid;
-      gap: 12px;
-      /* → токен */
-      /* YOUR CODE HERE — базовая (мобильная) раскладка */
+      gap: var(--space);
+      grid-template-columns: 1fr;
     }
 
     /* YOUR CODE HERE — два медиа-запроса */
+    @media (min-width: 600px) {
+      .t5 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
 
+    @media (min-width: 900px) {
+      .t5 {
+        grid-template-columns: 240px 1fr;
+      }
+    }
 
     /* ЗАДАНИЕ 6: Каркас страницы. На мобильном порядок сверху вниз:
        header → main → sidebar → footer. На ≥800px: header во всю ширину,
