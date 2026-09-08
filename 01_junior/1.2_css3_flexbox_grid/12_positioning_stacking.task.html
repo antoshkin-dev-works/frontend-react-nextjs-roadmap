@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 6: Позиционирование и контекст наложения — practice</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 6: Позиционирование и контекст наложения — практика
+
+      Как решать: дописывайте CSS на местах // YOUR CODE HERE и разметку на
+      местах <!-- YOUR MARKUP HERE -->. Внешние картинки и JS не нужны —
+      всё решается чистым CSS.
+
+      Проверяйте себя в DevTools → Elements: наводите на элемент, смотрите
+      его коробку и вкладку Computed. Для заданий 7–9 полезна панель
+      DevTools → ⋮ → More tools → Layers — она показывает слои в 3D.
+
+      Не подглядывайте в 11_positioning_stacking.demo.html, пока не
+      попробуете сами.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .box { width: 90px; height: 60px; display: grid; place-items: center; color: #fff; font-size: 13px; }
+    .b1 { background: #2563eb; } .b2 { background: #16a34a; } .b3 { background: #dc2626; }
+
+
+    /* ЗАДАНИЕ 1: Сдвиньте зелёный блок на 12px вниз и 30px вправо так, чтобы
+       красный сосед НЕ подвинулся — место в потоке должно остаться занятым.
+       Одно значение position и два офсета. */
+    .shifted {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 2: Бейдж со скидкой должен висеть в правом верхнем углу
+       КАРТОЧКИ и немного выходить за её границу (на 10px вверх и вправо).
+       Две части: якорь на родителе и позиционирование на самом бейдже.
+       Подсказка: без первой части бейдж улетит в угол страницы — проверьте
+       это специально, прежде чем чинить. */
+    .card {
+      width: 220px; padding: 16px;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+      /* YOUR CODE HERE */
+    }
+    .card__badge {
+      background: #dc2626; color: #fff;
+      padding: 4px 8px; border-radius: 999px; font-size: 12px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 3: Отцентрируйте плашку по обеим осям внутри .center-host,
+       НЕ используя flexbox и grid (они здесь запрещены намеренно — приём
+       нужен именно для absolute-элементов, у которых нет родителя-флекса).
+       Подсказка: одних top/left: 50% мало — подумайте, какая точка элемента
+       окажется в центре. */
+    .center-host { position: relative; height: 120px; background: #f1f5f9; }
+    .center-me {
+      background: #0f172a; color: #fff; padding: 8px 12px; border-radius: 6px;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 4: Полупрозрачный слой должен закрывать .overlay-host целиком,
+       от края до края, а текст внутри — стоять по центру.
+       Растяжку задайте ОДНИМ свойством, а не четырьмя. */
+    .overlay-host { position: relative; height: 120px; background: #94a3b8; }
+    .overlay {
+      background: rgba(15,23,42,.55); color: #fff;
+      display: grid; place-items: center;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 5: Кнопка «Наверх» — прибита к правому нижнему углу ОКНА
+       (20px от края), не двигается при прокрутке страницы, лежит поверх
+       остального контента. */
+    .fab {
+      background: #0f172a; color: #fff; border: 0;
+      padding: 10px 14px; border-radius: 999px; cursor: pointer;
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 6: Липкая шапка внутри прокручиваемого блока .scroller:
+       залипает у верхнего края и не даёт контенту проехать поверх себя.
+       Три свойства. */
+    .scroller { height: 200px; overflow-y: auto; border: 1px solid #cbd5e1; }
+    .sticky-head {
+      background: #0f172a; color: #fff; padding: 8px 12px; margin: 0;
+      /* YOUR CODE HERE */
+    }
+    .tall { height: 400px; background: linear-gradient(#fff, #cbd5e1); padding: 8px; }
+
+    /* ЗАДАНИЕ 7 (диагностика): у второй шапки те же стили, но она НЕ
+       залипает. Причина — одно свойство у обёртки .kills-sticky ниже.
+       Найдите его, объясните механизм в комментарии в разметке и
+       ЗАКОММЕНТИРУЙТЕ строку, чтобы шапка заработала. */
+    .kills-sticky { overflow: hidden; }
+
+
+    /* ЗАДАНИЕ 8: Сейчас сверху лежит красный блок (он последний в разметке).
+       Сделайте так, чтобы поверх всех оказался СИНИЙ, не меняя порядок
+       элементов в HTML. Одно свойство. */
+    .stack-host { position: relative; height: 130px; }
+    .stack-host > div { position: absolute; }
+    .s-a { top: 0;  left: 0;  width: 160px; height: 90px; background: #2563eb; }
+    .s-b { top: 25px; left: 60px; width: 160px; height: 90px; background: #16a34a; }
+    .s-c { top: 50px; left: 120px; width: 160px; height: 90px; background: #dc2626; }
+    .s-a {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 9 (главное в теме): зелёный блок с z-index: 9999 всё равно
+       оказывается ПОД оранжевым, у которого z-index вообще не задан.
+       а) Найдите строку в .trap-a, которая это вызывает.
+       б) Почините — так, чтобы зелёный оказался сверху.
+       в) Ответьте в комментарии в разметке, что именно произошло.
+       Запрещено: увеличивать 9999 и трогать .trap-b. */
+    .trap-host { position: relative; height: 130px; }
+    .trap-a {
+      position: absolute; top: 0; left: 0; width: 220px; height: 110px;
+      background: #bbf7d0;
+      opacity: 0.99;
+      filter: none;
+      will-change: auto;
+    }
+    .trap-a__child {
+      position: absolute; top: 20px; left: 20px; width: 180px; height: 70px;
+      z-index: 9999;
+      background: #16a34a; color: #fff; display: grid; place-items: center;
+    }
+    .trap-b {
+      position: absolute; top: 45px; left: 60px; width: 220px; height: 70px;
+      background: #f59e0b; display: grid; place-items: center;
+    }
+
+
+    /* ЗАДАНИЕ 10: Цитата — серая открывающая кавычка «, нарисованная из CSS,
+       без единого лишнего элемента в разметке. Кавычка стоит слева вверху,
+       текст цитаты её не обтекает и не наезжает на неё.
+       Не забудьте свойство, без которого псевдоэлемент не появится вообще. */
+    .quote {
+      padding: 12px 12px 12px 28px;
+      background: #f8fafc; border-radius: 6px;
+      /* YOUR CODE HERE (что нужно родителю, чтобы кавычку можно было
+         позиционировать?) */
+    }
+    .quote::before {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 11: Затемняющий градиент снизу «фотографии» — тоже из CSS,
+       без лишнего <div>. Требования:
+         — слой закрывает .photo целиком;
+         — градиент: прозрачный сверху → rgba(0,0,0,.7) снизу;
+         — подпись остаётся ЧИТАЕМОЙ, то есть поверх градиента.
+       Второе требование — это отдельная строчка для .photo > span,
+       подумайте, почему без неё текст пропадёт. */
+    .photo {
+      position: relative; height: 110px; border-radius: 8px; overflow: hidden;
+      background: repeating-linear-gradient(45deg, #64748b 0 10px, #475569 10px 20px);
+      display: grid; place-items: center; color: #fff;
+    }
+    .photo::after {
+      /* YOUR CODE HERE */
+    }
+    .photo > span {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 12: Выпадающее меню под кнопкой:
+         — скрыто по умолчанию, появляется при наведении НА ВЕСЬ .dropdown;
+         — появляется также, когда фокус попал внутрь с клавиатуры (Tab) —
+           это не :hover, у псевдокласса другое имя;
+         — прижато к левому краю кнопки и отстоит от неё на 4px ВНИЗ при
+           любой высоте кнопки (не хардкодьте высоту в пикселях —
+           есть способ через calc);
+         — лежит поверх текста под ним. */
+    .dropdown { display: inline-block; }
+    .dropdown__menu {
+      min-width: 180px; padding: 6px; margin: 0; list-style: none;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+      display: none;
+      /* YOUR CODE HERE */
+    }
+    /* YOUR CODE HERE (селекторы, показывающие меню) */
+    .dropdown__menu li { padding: 6px 10px; border-radius: 4px; }
+    .dropdown__menu li:hover { background: #f1f5f9; }
+
+
+    /* ЗАДАНИЕ 13: Тултип целиком на псевдоэлементе:
+         — текст берётся из атрибута data-tip (есть специальная функция);
+         — всплывает НАД словом, по центру относительно него;
+         — появляется по наведению и при фокусе с клавиатуры;
+         — пока скрыт — не должен перехватывать мышь (иначе невидимый
+           прямоугольник будет ловить клики; есть свойство ровно про это). */
+    .tip { border-bottom: 1px dashed #64748b; cursor: help; }
+    .tip::after {
+      background: #0f172a; color: #fff; padding: 4px 8px; border-radius: 4px;
+      font-size: 13px; white-space: nowrap;
+      /* YOUR CODE HERE */
+    }
+    /* YOUR CODE HERE (селекторы, показывающие тултип) */
+  </style>
+</head>
+<body>
+
+  <h2>Задание 1: relative</h2>
+  <div class="frame row">
+    <div class="box b1">обычный</div>
+    <div class="box b2 shifted">сдвинут</div>
+    <div class="box b3">обычный</div>
+  </div>
+  <p>Красный блок не должен сдвинуться с места.</p>
+
+
+  <h2>Задание 2: бейдж на карточке</h2>
+  <div class="frame">
+    <div class="card">
+      <span class="card__badge">−30%</span>
+      <strong>Товар</strong>
+      <p style="margin:6px 0 0">Бейдж — в правом верхнем углу карточки.</p>
+    </div>
+  </div>
+
+
+  <h2>Задания 3–4: центрирование и оверлей</h2>
+  <div class="frame row">
+    <div class="center-host" style="flex:1">
+      <div class="center-me">по центру</div>
+    </div>
+    <div class="overlay-host" style="flex:1">
+      <div class="overlay">оверлей на всю коробку</div>
+    </div>
+  </div>
+
+
+  <h2>Задание 5: кнопка «Наверх»</h2>
+  <p>Прокрутите страницу — кнопка должна остаться в правом нижнем углу окна.</p>
+  <button class="fab" type="button">↑ Наверх</button>
+
+
+  <h2>Задание 6: липкая шапка</h2>
+  <div class="frame">
+    <div class="scroller">
+      <h3 class="sticky-head">Эта шапка должна залипать</h3>
+      <div class="tall">Прокрути блок ↓</div>
+    </div>
+  </div>
+
+
+  <h2>Задание 7: почему вторая шапка не залипает</h2>
+  <div class="frame">
+    <div class="scroller">
+      <div class="kills-sticky">
+        <h3 class="sticky-head">А эта — нет</h3>
+        <div class="tall">Прокрути блок ↓</div>
+      </div>
+    </div>
+  </div>
+  <!--
+    YOUR ANSWER HERE (какое свойство у .kills-sticky виновато и почему
+    sticky перестаёт работать):
+    ...
+  -->
+
+
+  <h2>Задание 8: порядок наложения</h2>
+  <div class="frame stack-host">
+    <div class="s-a">синий — должен быть сверху</div>
+    <div class="s-b">зелёный</div>
+    <div class="s-c">красный</div>
+  </div>
+
+
+  <h2>Задание 9: z-index: 9999 не работает</h2>
+  <div class="frame trap-host">
+    <div class="trap-a">
+      <div class="trap-a__child">z-index: 9999</div>
+    </div>
+    <div class="trap-b">z-index не задан</div>
+  </div>
+  <!--
+    YOUR ANSWER HERE (какая строка в .trap-a виновата; что она создаёт;
+    почему число 9999 при этом не имеет значения снаружи):
+    ...
+  -->
+  <!--
+    YOUR ANSWER HERE (дополнительно): назовите ещё три любых свойства,
+    которые дают тот же эффект, что и найденное вами. Проверьте догадку
+    в DevTools: подставьте свойство вместо исходного и посмотрите,
+    сохранится ли поломка.
+    ...
+  -->
+
+
+  <h2>Задания 10–11: псевдоэлементы</h2>
+  <div class="frame">
+    <p class="quote">Псевдоэлемент — это дочерний элемент, созданный из CSS.</p>
+    <div class="photo"><span>Подпись должна остаться читаемой</span></div>
+  </div>
+
+
+  <h2>Задание 12: дропдаун</h2>
+  <div class="frame">
+    <div class="dropdown">
+      <button type="button">Сортировка ▾</button>
+      <ul class="dropdown__menu">
+        <li>Сначала дешёвые</li>
+        <li>Сначала дорогие</li>
+        <li>По рейтингу</li>
+      </ul>
+    </div>
+    <p>Этот текст меню должно перекрывать, а не раздвигать.</p>
+  </div>
+
+
+  <h2>Задание 13: тултип</h2>
+  <div class="frame">
+    <p>Наведи мышь или дойди табом до
+       <span class="tip" tabindex="0" data-tip="Подсказка из атрибута">этого слова</span>.</p>
+  </div>
+
+
+  <h2>Задание 14: модалка</h2>
+  <!-- ЗАДАНИЕ 14: Соберите разметку модального окна внутри .modal-demo:
+       — затемняющий слой на всю площадь .modal-demo (здесь absolute,
+         а не fixed — чтобы демо не залило всю страницу);
+       — белое окно по центру затемнения, шириной 260px, с заголовком
+         и кнопкой «Понятно»;
+       — окно лежит ПОВЕРХ затемнения, а всё вместе — поверх текста снизу.
+       Классы придумайте сами и опишите их в <style> выше, в конце.
+       Открытие/закрытие здесь не нужно — это JavaScript (Блок 1.6). -->
+  <div class="frame modal-demo" style="position:relative; height:200px; overflow:hidden">
+    <p style="padding:12px">Контент страницы под затемнением.</p>
+    <!-- YOUR MARKUP HERE -->
+  </div>
+
+
+  <hr />
+
+  <!-- ЗАДАНИЕ 15 (ревью-вопрос, без кода): Ответьте своими словами, без
+       документации:
+       1) В чём разница между relative и absolute с точки зрения ПОТОКА, и
+          почему relative чаще всего ставят родителю, а не тому элементу,
+          который надо подвинуть?
+       2) Что такое stacking context в одном предложении и почему z-index
+          внутри него не сравнивается с z-index снаружи?
+       3) Коллега прислал баг: «модалка прокручивается вместе со страницей
+          вместо того, чтобы стоять на месте». У модалки position: fixed,
+          в её собственных стилях всё верно. Где будете искать причину?
+       Запишите ответ прямо в комментарии ниже — это часть
+       "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+</body>
+</html>

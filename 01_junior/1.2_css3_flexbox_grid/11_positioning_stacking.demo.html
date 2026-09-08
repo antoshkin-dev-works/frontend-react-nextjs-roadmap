@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 6: Позиционирование и контекст наложения — demo</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 6: Позиционирование и контекст наложения
+
+      ГЛАВНАЯ ИДЕЯ: Flexbox и Grid раскладывают элементы В ПОТОКЕ — каждый
+      занимает своё место и толкает соседей. Позиционирование нужно там, где
+      элемент должен ЛЕЧЬ ПОВЕРХ другого: бейдж на карточке, выпадающее меню,
+      тултип, модалка с затемнением, липкая шапка.
+
+      Тема состоит из трёх слоёв, и путать их — главный источник боли:
+
+        1. position     — ОТ ЧЕГО считаются координаты элемента
+        2. z-index      — КТО ВЫШЕ, если элементы перекрылись
+        3. stacking     — В КАКОЙ ГРУППЕ этот z-index вообще сравнивается
+           context        (именно здесь ломается «поставил 9999, не помогло»)
+
+      Плюс `::before`/`::after` — «бесплатные» дочерние элементы, которыми
+      делают оверлеи и декор, не засоряя разметку пустыми <span>.
+
+      Открывай файл в браузере и обязательно смотри в DevTools → Elements:
+      наведи на элемент и увидишь его коробку; вкладка Computed покажет
+      реальные значения. Для 3D-картины слоёв: DevTools → ⋮ → More tools →
+      Layers.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
+    .box { width: 90px; height: 60px; display: grid; place-items: center; color: #fff; font-size: 13px; }
+    .b1 { background: #2563eb; } .b2 { background: #16a34a; } .b3 { background: #dc2626; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ---------- 2. relative ---------- */
+    /* Сдвиг от СВОЕГО обычного места. Место в потоке остаётся занятым —
+       соседи не сдвигаются, под элементом остаётся «дырка». */
+    .shifted { position: relative; top: 12px; left: 30px; }
+
+    /* ---------- 3. absolute ---------- */
+    /* Элемент вырван из потока (места не занимает) и считает координаты от
+       ближайшего ПОЗИЦИОНИРОВАННОГО предка — то есть у которого position не
+       static. Если такого нет — от начального containing block (страницы).
+       Отсюда правило-рефлекс: `position: relative` родителю = «якорь». */
+    .card {
+      position: relative;               /* якорь для бейджа */
+      width: 220px; padding: 16px;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+    }
+    .card__badge {
+      position: absolute; top: -10px; right: -10px;
+      background: #dc2626; color: #fff;
+      padding: 4px 8px; border-radius: 999px; font-size: 12px;
+    }
+
+    /* Центрирование через absolute: сдвинуть на 50% контейнера, а потом
+       вернуть на половину СВОЕГО размера — его CSS заранее не знает,
+       поэтому проценты в translate считаются от самого элемента. */
+    .center-host { position: relative; height: 120px; background: #f1f5f9; }
+    .center-me {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: #0f172a; color: #fff; padding: 8px 12px; border-radius: 6px;
+    }
+
+    /* inset: 0 = top/right/bottom/left: 0 — растянуть на весь родитель.
+       Основной приём для оверлеев. */
+    .overlay-host { position: relative; height: 120px; background: #94a3b8; }
+    .overlay { position: absolute; inset: 0; background: rgba(15,23,42,.55);
+               display: grid; place-items: center; color: #fff; }
+
+    /* ---------- 4. fixed ---------- */
+    .fab {
+      position: fixed; right: 20px; bottom: 20px;
+      background: #0f172a; color: #fff; border: 0;
+      padding: 10px 14px; border-radius: 999px; cursor: pointer;
+      z-index: 10;
+    }
+    /* ЛОВУШКА (проверено в Chrome): любой transform / filter / will-change /
+       perspective у ПРЕДКА превращает этого предка в containing block для
+       fixed-потомка. Элемент перестаёт быть «прибитым к экрану» и начинает
+       считать координаты от предка — то есть скроллится вместе со страницей. */
+    .broken-fixed-parent { transform: translateX(0); /* выглядит безобидно! */
+      height: 90px; background: #fee2e2; border: 1px solid #fca5a5; }
+    .broken-fixed { position: fixed; top: 0; left: 0;
+      background: #dc2626; color: #fff; padding: 6px 10px; font-size: 13px; }
+
+    /* ---------- 5. sticky ---------- */
+    /* Гибрид: пока порог не достигнут — ведёт себя как relative (место в
+       потоке занято), после — залипает как fixed, но не вылезает за пределы
+       СВОЕГО РОДИТЕЛЯ. Порог (top/bottom/left/right) обязателен: без него
+       залипать не от чего. */
+    .scroller { height: 220px; overflow-y: auto; border: 1px solid #cbd5e1; }
+    .sticky-head {
+      position: sticky; top: 0;
+      background: #0f172a; color: #fff; padding: 8px 12px; margin: 0;
+      z-index: 1;                       /* иначе контент проедет ПОВЕРХ шапки */
+    }
+    .tall { height: 400px; background: linear-gradient(#fff, #cbd5e1); }
+    /* ЛОВУШКА (проверено): overflow: hidden/auto/scroll у ПРЕДКА делает этого
+       предка скролл-контейнером для sticky. Родитель сам не скроллится —
+       и элемент просто уезжает вверх, не залипнув. */
+    .kills-sticky { overflow: hidden; }
+
+    /* ---------- 6–7. z-index и stacking context ---------- */
+    .stack-host { position: relative; height: 130px; }
+    .stack-host > div { position: absolute; }
+    .s-a { top: 0;  left: 0;  width: 160px; height: 90px; background: #2563eb; }
+    .s-b { top: 25px; left: 60px; width: 160px; height: 90px; background: #16a34a; }
+    .s-c { top: 50px; left: 120px; width: 160px; height: 90px; background: #dc2626; }
+    .lift { z-index: 1; }
+
+    /* ЛОВУШКА, ради которой существует эта тема (проверено в Chrome). */
+    .trap-host { position: relative; height: 130px; }
+    .trap-a {
+      position: absolute; top: 0; left: 0; width: 220px; height: 110px;
+      background: #bbf7d0;
+      opacity: 0.99;        /* ← вот эта строчка всё и ломает */
+    }
+    .trap-a__child {
+      position: absolute; top: 20px; left: 20px; width: 180px; height: 70px;
+      z-index: 9999;        /* ← и это НЕ помогает */
+      background: #16a34a; color: #fff; display: grid; place-items: center;
+    }
+    .trap-b {
+      position: absolute; top: 45px; left: 60px; width: 220px; height: 70px;
+      background: #f59e0b; display: grid; place-items: center;
+    }
+    /* Лечение: не «добавить нулей», а убрать лишний контекст — или, наоборот,
+       поднять весь контекст целиком. */
+    .fixed-host .trap-a { opacity: 1; }
+
+    /* isolation: isolate — способ СОЗНАТЕЛЬНО создать контекст, не меняя
+       внешний вид. Нужен, чтобы z-index внутри компонента не «протекал»
+       наружу и не воевал с z-index соседних компонентов. */
+    .isolated { isolation: isolate; }
+
+    /* ---------- 8. ::before / ::after ---------- */
+    /* Псевдоэлемент — это дочерний элемент, созданный из CSS. Обязателен
+       `content` (хотя бы пустой), иначе элемент не появится вообще.
+       По умолчанию inline — под геометрию почти всегда нужен block/absolute. */
+    .quote {
+      position: relative; padding: 12px 12px 12px 28px;
+      background: #f8fafc; border-radius: 6px;
+    }
+    .quote::before {
+      content: "«";                     /* контент прямо из CSS */
+      position: absolute; left: 6px; top: 2px;
+      font-size: 28px; color: #94a3b8; line-height: 1;
+    }
+    /* Внешняя ссылка со стрелкой: декор не попадает в разметку и его не
+       придётся повторять в каждой ссылке руками. */
+    .external::after { content: " ↗"; font-size: 0.85em; }
+
+    /* Оверлей на карточке без единого лишнего <div> */
+    .photo {
+      position: relative; height: 110px; border-radius: 8px;
+      background: repeating-linear-gradient(45deg, #64748b 0 10px, #475569 10px 20px);
+      display: grid; place-items: center; color: #fff; overflow: hidden;
+    }
+    .photo::after {
+      content: "";                      /* пустой, но обязательный */
+      position: absolute; inset: 0;
+      background: linear-gradient(transparent 40%, rgba(0,0,0,.7));
+    }
+    .photo > span { position: relative; z-index: 1; } /* текст поверх оверлея */
+
+    /* ---------- 9. Продуктовая сборка ---------- */
+    /* Дропдаун: :focus-within держит меню открытым, пока фокус внутри —
+       это работает и с клавиатуры, в отличие от чистого :hover. */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown__menu {
+      position: absolute; top: calc(100% + 4px); left: 0;
+      min-width: 180px; padding: 6px; margin: 0; list-style: none;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+      z-index: 20;
+      display: none;
+    }
+    .dropdown:hover .dropdown__menu,
+    .dropdown:focus-within .dropdown__menu { display: block; }
+    .dropdown__menu li { padding: 6px 10px; border-radius: 4px; }
+    .dropdown__menu li:hover { background: #f1f5f9; }
+
+    /* Тултип целиком на ::after — ни одного лишнего узла в разметке. */
+    .tip { position: relative; border-bottom: 1px dashed #64748b; cursor: help; }
+    .tip::after {
+      content: attr(data-tip);          /* текст берётся из атрибута */
+      position: absolute; bottom: calc(100% + 6px); left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #0f172a; color: #fff; padding: 4px 8px; border-radius: 4px;
+      font-size: 13px;
+      opacity: 0; pointer-events: none;  /* не перехватывает мышь, пока скрыт */
+    }
+    .tip:hover::after, .tip:focus-visible::after { opacity: 1; }
+
+    /* Модалка: фон fixed на весь экран + окно по центру. Здесь она показана
+       ОТКРЫТОЙ статически — открытие/закрытие это JS (Блок 1.6), а перевод
+       фокуса внутрь и focus trap — Блок 2.3. */
+    .modal-demo { position: relative; height: 200px; overflow: hidden;
+                  border: 1px solid #cbd5e1; border-radius: 8px; }
+    .modal-demo__backdrop {
+      position: absolute; inset: 0;      /* в бою — fixed; здесь absolute,
+                                            чтобы не залить весь этот файл */
+      background: rgba(15,23,42,.6);
+      display: grid; place-items: center;
+      z-index: 50;
+    }
+    .modal-demo__window {
+      background: #fff; padding: 20px; border-radius: 10px; width: 260px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.3);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>1. Пять значений <code>position</code></h1>
+  <!--
+    static   — по умолчанию. top/left/right/bottom и z-index ИГНОРИРУЮТСЯ.
+    relative — сдвиг от своего места, место в потоке остаётся занятым.
+    absolute — вырван из потока, координаты от ближайшего позиционированного
+               предка.
+    fixed    — вырван из потока, координаты от вьюпорта (окна).
+    sticky   — relative до порога, дальше «залипает» внутри своего родителя.
+
+    Ключевое различие в одну фразу: relative — «подвинься, но место оставь»,
+    absolute/fixed — «выйди из потока совсем».
+  -->
+
+  <hr />
+
+  <h1>2. relative — сдвиг без потери места</h1>
+  <div class="frame row">
+    <div class="box b1">обычный</div>
+    <div class="box b2 shifted">сдвинут</div>
+    <div class="box b3">обычный</div>
+  </div>
+  <p>Зелёный сдвинут на 12px вниз и 30px вправо, но красный <strong>не
+     подвинулся</strong>: место в потоке за зелёным осталось. Второе (и куда
+     более частое) применение <code>relative</code> — служить якорем для
+     <code>absolute</code>-потомков, см. следующий раздел.</p>
+
+  <hr />
+
+  <h1>3. absolute — вырван из потока</h1>
+
+  <h2>3.1. Бейдж на карточке</h2>
+  <div class="frame">
+    <div class="card">
+      <span class="card__badge">−30%</span>
+      <strong>Товар</strong>
+      <p style="margin:6px 0 0">Бейдж прибит к углу карточки, а не к странице:
+         у <code>.card</code> стоит <code>position: relative</code>.</p>
+    </div>
+  </div>
+  <!--
+    Убери relative у .card — и бейдж улетит в правый верхний угол СТРАНИЦЫ.
+    Это и есть смысл containing block: absolute ищет ближайшего предка с
+    position != static и считает координаты от него.
+  -->
+
+  <h2>3.2. Центрирование и <code>inset: 0</code></h2>
+  <div class="frame row">
+    <div class="center-host" style="flex:1">
+      <div class="center-me">по центру</div>
+    </div>
+    <div class="overlay-host" style="flex:1">
+      <div class="overlay">inset: 0</div>
+    </div>
+  </div>
+  <p><code>top:50%; left:50%</code> ставит по центру <em>левый верхний угол</em>
+     элемента — поэтому нужен <code>translate(-50%,-50%)</code>: проценты в
+     <code>translate</code> считаются от размера самого элемента, который CSS
+     заранее не знает. <code>inset: 0</code> — сокращение для четырёх нулей,
+     базовый приём для оверлеев.</p>
+
+  <hr />
+
+  <h1>4. fixed — прибит к окну</h1>
+  <p>Кнопка «Наверх» в правом нижнем углу — она не двигается при прокрутке
+     страницы.</p>
+
+  <h2>4.1. Ловушка: <code>transform</code> у предка ломает <code>fixed</code></h2>
+  <div class="frame">
+    <div class="broken-fixed-parent">
+      <div class="broken-fixed">я position: fixed, но я здесь</div>
+      <p style="margin:36px 0 0; font-size:14px">У этого блока
+         <code>transform: translateX(0)</code> — сдвиг на ноль, визуально
+         ничего не делает.</p>
+    </div>
+  </div>
+  <!--
+    ПРОВЕРЕНО В БРАУЗЕРЕ: красный элемент имеет position: fixed и top/left: 0,
+    но стоит не в углу экрана, а в углу родителя, и скроллится вместе со
+    страницей.
+
+    Почему: transform (а также filter, backdrop-filter, will-change,
+    perspective, contain: paint) создаёт у элемента новый containing block.
+    Для fixed-потомка это значит «считай координаты от меня, а не от окна».
+
+    Как это выглядит в реальном баге: дизайнер просит анимацию карточки,
+    разработчик вешает transform на контейнер — и в другом конце приложения
+    отваливается прибитая шапка или модалка. Симптом «модалка прокручивается
+    вместе со страницей» почти всегда именно про это.
+  -->
+
+  <hr />
+
+  <h1>5. sticky — липкая шапка</h1>
+  <div class="frame">
+    <div class="scroller">
+      <h3 class="sticky-head">Липкая шапка (position: sticky; top: 0)</h3>
+      <div class="tall" style="padding:8px">Прокрути этот блок ↓</div>
+    </div>
+  </div>
+
+  <h2>5.1. Ловушка: <code>overflow</code> у предка убивает sticky</h2>
+  <div class="frame">
+    <div class="scroller">
+      <div class="kills-sticky">
+        <h3 class="sticky-head">Эта шапка НЕ залипнет</h3>
+        <div class="tall" style="padding:8px">У обёртки <code>overflow: hidden</code></div>
+      </div>
+    </div>
+  </div>
+  <!--
+    ПРОВЕРЕНО В БРАУЗЕРЕ: вторая шапка уезжает вверх и исчезает.
+
+    Почему: sticky липнет относительно ближайшего предка со скроллом. Любой
+    overflow: hidden/auto/scroll делает предка таким контейнером. Этот предок
+    сам никуда не прокручивается — липнуть не к чему.
+
+    Отладка: в DevTools → Elements идти вверх по предкам и в Computed искать
+    overflow != visible. Это самая частая причина «sticky не работает»;
+    вторая — забытый top/bottom.
+  -->
+
+  <hr />
+
+  <h1>6. z-index и порядок отрисовки</h1>
+  <p>Без <code>z-index</code> выигрывает тот, кто <strong>позже в разметке</strong>:</p>
+  <div class="frame stack-host">
+    <div class="s-a">1-й в DOM</div>
+    <div class="s-b">2-й</div>
+    <div class="s-c">3-й — сверху</div>
+  </div>
+
+  <p>С <code>z-index: 1</code> первый поднимается над всеми:</p>
+  <div class="frame stack-host">
+    <div class="s-a lift">1-й, z-index: 1</div>
+    <div class="s-b">2-й</div>
+    <div class="s-c">3-й</div>
+  </div>
+  <!--
+    z-index действует только на ПОЗИЦИОНИРОВАННЫЕ элементы (position != static)
+    — и, как исключение, на прямых детей flex- и grid-контейнера.
+    На обычном static-блоке z-index не делает ничего.
+  -->
+
+  <hr />
+
+  <h1>7. Stacking context — почему <code>z-index: 9999</code> не спасает</h1>
+
+  <div class="frame trap-host">
+    <div class="trap-a">
+      <div class="trap-a__child">z-index: 9999</div>
+    </div>
+    <div class="trap-b">z-index: auto</div>
+  </div>
+  <p>Оранжевый блок без всякого <code>z-index</code> перекрывает зелёный
+     с <code>z-index: 9999</code>. <strong>Это не баг браузера.</strong></p>
+
+  <!--
+    ПРОВЕРЕНО В БРАУЗЕРЕ.
+
+    Что произошло. У светло-зелёного родителя стоит opacity: 0.99 — и этого
+    достаточно, чтобы он создал СВОЙ stacking context. Внутри такого контекста
+    z-index сравнивается только с братьями ВНУТРИ него. Наружу число не
+    «протекает»: снаружи весь родитель со всем содержимым — это один плоский
+    слой, и он сравнивается с оранжевым как целое. Оба имеют z-index auto,
+    поэтому побеждает тот, кто позже в DOM, — оранжевый.
+
+    Полезная аналогия: z-index — не абсолютная высота над уровнем моря, а
+    номер этажа В СВОЁМ ЗДАНИИ. 9999-й этаж пятиэтажки всё равно ниже
+    небоскрёба рядом.
+
+    ЧТО СОЗДАЁТ STACKING CONTEXT (проверено в Chrome на каждом пункте):
+      • position: relative/absolute + z-index != auto
+      • position: fixed или sticky           — ВСЕГДА, даже без z-index
+      • opacity < 1
+      • transform != none
+      • filter / backdrop-filter != none
+      • perspective != none
+      • will-change с любым из этих свойств  — will-change: opacity уже создаёт
+      • mix-blend-mode != normal
+      • isolation: isolate
+      • contain: paint (и layout/strict)
+      • прямой ребёнок flex/grid-контейнера с z-index != auto
+      • корень документа <html>
+
+    Контроль: opacity: 1, transform: none и z-index: auto контекст НЕ создают —
+    то есть дело именно в этих значениях, а не в самих свойствах.
+
+    КАК ЛЕЧИТЬ (в порядке предпочтения):
+      1. Убрать лишний контекст у предка — часто это забытый will-change или
+         opacity: 0.99, оставшийся от анимации.
+      2. Поднять весь контекст целиком: z-index не потомку, а тому предку,
+         который создал контекст.
+      3. Вынести элемент выше по дереву — так работают порталы в React
+         (Блок 2.2): модалка рендерится в конец <body>, чтобы не зависеть от
+         контекстов, созданных где-то по пути.
+      Чего делать НЕ надо: добавлять нули. z-index: 99999999 в чужом коде —
+      верный признак, что человек не понял эту тему.
+
+    ОБРАТНАЯ СТОРОНА — isolation: isolate. Иногда контекст нужен НАМЕРЕННО:
+    он запирает z-index компонента внутри, и внутренние 1, 2, 3 гарантированно
+    не воюют с числами соседних компонентов. В дизайн-системах (Блок 3.3) это
+    стандартный приём.
+  -->
+
+  <hr />
+
+  <h1>8. <code>::before</code> и <code>::after</code></h1>
+
+  <div class="frame">
+    <p class="quote">Псевдоэлемент — это дочерний элемент, созданный из CSS.</p>
+    <p><a class="external" href="https://developer.mozilla.org">Внешняя ссылка</a>
+       — стрелка добавлена из CSS, а не руками в каждой ссылке.</p>
+    <div class="photo"><span>Градиент-оверлей на ::after</span></div>
+  </div>
+  <!--
+    Три правила, которых хватает на 90% случаев:
+      1. `content` ОБЯЗАТЕЛЕН, хотя бы content: "". Без него псевдоэлемента
+         не существует. Это ошибка №1 у новичков.
+      2. По умолчанию псевдоэлемент inline. Под геометрию — display: block
+         или position: absolute (тогда родителю нужен position: relative).
+      3. Он живёт ВНУТРИ элемента, поэтому ::after рисуется поверх текста —
+         чтобы текст остался читаемым, ему дают position: relative и z-index.
+
+    Не работает на replaced-элементах: <img>, <input>, <br>, <video>. У них нет
+    внутреннего содержимого, куда можно что-то вставить, — частая причина
+    «почему на картинке не появляется рамка через ::after» (решение — обёртка).
+
+    А11Y: content попадает в озвучку скринридером. Декоративные символы
+    (стрелки, кавычки, иконки) стоит помечать — например,
+    `content: "↗" / ""` — второе значение это альтернативный текст, здесь
+    пустой: «прочитай как ничего».
+  -->
+
+  <hr />
+
+  <h1>9. Сборка: четыре типовые продуктовые детали</h1>
+
+  <h2>9.1. Дропдаун</h2>
+  <div class="frame">
+    <div class="dropdown">
+      <button type="button">Сортировка ▾</button>
+      <ul class="dropdown__menu">
+        <li>Сначала дешёвые</li>
+        <li>Сначала дорогие</li>
+        <li>По рейтингу</li>
+      </ul>
+    </div>
+    <span style="margin-left:12px">Наведи мышь или дойди до кнопки табом.</span>
+  </div>
+  <!--
+    absolute + top: calc(100% + 4px) — «сразу под кнопкой», при любой её высоте.
+    :focus-within вместо одного :hover — меню открывается и с клавиатуры.
+    Полноценный доступный дропдаун (роли, стрелки, Escape) — Блок 2.3.
+  -->
+
+  <h2>9.2. Тултип</h2>
+  <div class="frame">
+    <p>Наведи на <span class="tip" tabindex="0" data-tip="Текст берётся из data-tip">это слово</span>
+       — подсказка целиком на <code>::after</code>.</p>
+  </div>
+
+  <h2>9.3. Модалка (показана открытой)</h2>
+  <div class="frame modal-demo">
+    <p style="padding:12px">Контент страницы под затемнением.</p>
+    <div class="modal-demo__backdrop">
+      <div class="modal-demo__window">
+        <strong>Подтвердите действие</strong>
+        <p style="margin:8px 0 0; font-size:14px">Фон — <code>inset: 0</code>,
+           окно по центру через grid.</p>
+      </div>
+    </div>
+  </div>
+  <!--
+    В бою у backdrop `position: fixed`, а не absolute — чтобы затемнить весь
+    экран. Здесь absolute только для того, чтобы демо не залило собой файл.
+    И именно здесь чаще всего срабатывает ловушка из раздела 4: если
+    где-то у предка есть transform, fixed-модалка перестанет накрывать экран.
+  -->
+
+  <h2>9.4. Липкая шапка — см. раздел 5</h2>
+
+  <button class="fab" type="button">↑ Наверх</button>
+
+  <hr />
+
+  <h2>10. Мини-шпаргалка</h2>
+  <!--
+    POSITION:
+      static    по умолчанию; офсеты и z-index не работают
+      relative  сдвиг от себя, МЕСТО В ПОТОКЕ ОСТАЁТСЯ; якорь для absolute
+      absolute  вне потока; координаты от ближайшего предка с position != static
+      fixed     вне потока; координаты от вьюпорта
+      sticky    relative → залипает при достижении порога; порог ОБЯЗАТЕЛЕН,
+                липнет только внутри своего родителя
+
+    ЧАСТЫЕ ПРИЁМЫ:
+      .parent { position: relative } + .child { position: absolute }  — якорь
+      inset: 0                                                        — оверлей
+      top:50%; left:50%; transform: translate(-50%,-50%)              — центр
+      top: calc(100% + 4px)                                           — «под кнопкой»
+
+    ЛОВУШКИ (все три проверены в браузере):
+      transform/filter/will-change/perspective у предка → ломает fixed потомка
+      overflow: hidden/auto/scroll у предка             → убивает sticky
+      opacity < 1 (и вся таблица ниже) у предка         → запирает z-index
+
+    Z-INDEX:
+      работает только у позиционированных + у детей flex/grid
+      без z-index выигрывает тот, кто позже в DOM
+      сравнивается ТОЛЬКО внутри своего stacking context
+
+    STACKING CONTEXT создают:
+      position != static + z-index != auto | fixed | sticky |
+      opacity < 1 | transform | filter | backdrop-filter | perspective |
+      will-change (любого из них) | mix-blend-mode | isolation: isolate |
+      contain: paint | flex/grid-ребёнок с z-index | <html>
+
+      Лечение: убрать лишний контекст → поднять контекст целиком → портал.
+      Не лечение: добавить нулей.
+      isolation: isolate — создать контекст НАМЕРЕННО, чтобы запереть z-index
+      внутри компонента.
+
+    ::BEFORE / ::AFTER:
+      content обязателен (хотя бы "")
+      по умолчанию inline → block/absolute под геометрию
+      не работают на <img>, <input>, <br>, <video>
+      content: attr(data-x)  — текст из атрибута
+      content: "↗" / ""      — альтернативный текст для скринридера
+  -->
+
+  <!--
+    Ожидаемое поведение при открытии файла в браузере:
+    — раздел 2: зелёный блок сдвинут, но красный стоит на прежнем месте
+      (в потоке за зелёным осталась «дырка»);
+    — раздел 3.1: бейдж «−30%» висит в правом верхнем углу карточки и
+      выходит за её границу; если в DevTools убрать у .card
+      position: relative — бейдж улетает в угол страницы;
+    — раздел 4.1: красный блок с position: fixed стоит НЕ в углу экрана,
+      а внутри розового родителя, и уезжает при прокрутке страницы;
+    — раздел 5: первая шапка при прокрутке блока залипает сверху, вторая
+      (в обёртке с overflow: hidden) уезжает вверх и пропадает;
+    — раздел 6: в первом примере сверху красный блок, во втором — синий;
+    — раздел 7: оранжевый блок лежит ПОВЕРХ зелёного с z-index: 9999;
+      если в DevTools поставить .trap-a { opacity: 1 } — зелёный выходит
+      наверх;
+    — раздел 8: у цитаты слева серая кавычка, у ссылки — стрелка ↗,
+      на «фото» снизу тёмный градиент, а текст поверх него читаем;
+    — раздел 9.1: меню открывается и по наведению, и при переходе на кнопку
+      клавишей Tab; 9.2: подсказка появляется по наведению и по Tab;
+    — кнопка «↑ Наверх» остаётся в правом нижнем углу окна при прокрутке
+      всей страницы.
+  -->
+
+</body>
+</html>

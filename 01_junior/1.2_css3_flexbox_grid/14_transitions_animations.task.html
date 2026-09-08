@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 7: Переходы и анимации — practice</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 7: Переходы и анимации — практика
+
+      Как решать: дописывайте CSS на местах // YOUR CODE HERE. JavaScript и
+      внешние файлы не нужны — всё делается чистым CSS.
+
+      Проверять результат нужно ГЛАЗАМИ, наводя мышь и нажимая Tab. Полезные
+      инструменты:
+        DevTools → ⋮ → More tools → Animations  — замедлить и отмотать
+        DevTools → ⋮ → More tools → Rendering → Emulate CSS media feature
+                                                 prefers-reduced-motion
+
+      Не подглядывайте в 13_transitions_animations.demo.html, пока не
+      попробуете сами.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+    .frame { border: 2px dashed #94a3b8; padding: 16px; margin-bottom: 12px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .swatch { width: 90px; height: 60px; background: #2563eb; border-radius: 6px;
+              display: grid; place-items: center; color: #fff; font-size: 12px; }
+
+
+    /* ЗАДАНИЕ 1: Плашка при наведении меняет фон на #dc2626 за 300ms с
+       характером ease. Важно: плавным должно быть и НАВЕДЕНИЕ, и ВОЗВРАТ.
+       Подумайте, в какое из двух правил попадает transition — и проверьте,
+       что будет, если ошибиться (специально попробуйте оба варианта). */
+    .t-basic {
+      /* YOUR CODE HERE */
+    }
+    .t-basic:hover {
+      background: #dc2626;
+    }
+
+
+    /* ЗАДАНИЕ 2: Здесь нужно два разных перехода на одном элементе:
+       сдвиг вверх на 6px за 200ms ease-out и смена фона на #16a34a за
+       400ms linear. Одно объявление transition, не два. */
+    .t-multi {
+      /* YOUR CODE HERE */
+    }
+    .t-multi:hover {
+      transform: translateY(-6px);
+      background: #16a34a;
+    }
+
+
+    /* ЗАДАНИЕ 3: Подберите ЗАМЕТНО разный характер движения для трёх плашек,
+       которые едут вправо на 120px за 600ms:
+         .e-a — равномерно, без разгона и торможения;
+         .e-b — быстрый старт, мягкое торможение (так делают ПОЯВЛЕНИЕ);
+         .e-c — с «перелётом» и отскоком назад.
+       Для третьей понадобится функция, у которой одно из значений больше 1. */
+    .e-a { /* YOUR CODE HERE */ }
+    .e-b { /* YOUR CODE HERE */ }
+    .e-c { /* YOUR CODE HERE */ }
+    .e-a:hover, .e-b:hover, .e-c:hover { transform: translateX(120px); }
+
+
+    /* ЗАДАНИЕ 4: Карточка при наведении приподнимается на 8px, увеличивается
+       до 1.03 и слегка поворачивается на -1deg — ОДНИМ свойством transform,
+       плавно за 250ms.
+       Дополнительно ответьте в комментарии в разметке: почему для сдвига
+       здесь взят transform, а не top или margin-top? */
+    .card {
+      width: 200px; padding: 16px; background: #fff;
+      border: 1px solid #cbd5e1; border-radius: 10px;
+      /* YOUR CODE HERE */
+    }
+    .card:hover {
+      /* YOUR CODE HERE */
+    }
+
+
+    /* ЗАДАНИЕ 5: Кнопка с тремя разными состояниями — три разных сообщения
+       пользователю:
+         — наведение: фон темнеет до #1d4ed8, кнопка приподнимается на 2px;
+         — НАЖАТИЕ И УДЕРЖАНИЕ: кнопка «проваливается» вниз на 1px;
+         — переход клавишей Tab: заметное кольцо фокуса
+           (outline 3px #0f172a с отступом 2px).
+       Кольцо НЕ должно появляться при клике мышью — у нужного псевдокласса
+       для этого специальное имя, :focus здесь не подходит.
+       Всё плавное — 150ms. */
+    .btn {
+      background: #2563eb; color: #fff; border: 0;
+      padding: 10px 18px; border-radius: 8px; cursor: pointer;
+      /* YOUR CODE HERE */
+    }
+    .btn:hover { /* YOUR CODE HERE */ }
+    /* YOUR CODE HERE (нажатие) */
+    /* YOUR CODE HERE (клавиатурный фокус) */
+
+
+    /* ЗАДАНИЕ 6: Спиннер — кольцо, у которого закрашен только верхний сегмент,
+       вращается бесконечно и РАВНОМЕРНО, оборот за 800ms.
+       Напишите @keyframes и подключите его.
+       Подсказка: если задать только конечный кадр, начальный браузер
+       возьмёт сам. */
+    /* YOUR CODE HERE (@keyframes) */
+    .spinner {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid #cbd5e1; border-top-color: #2563eb;
+      /* YOUR CODE HERE (animation) */
+    }
+
+
+    /* ЗАДАНИЕ 7: Скелетон загрузки — по серой полоске бесконечно бежит
+       светлый блик слева направо, цикл 1.4s, равномерно.
+       Фон уже задан: это градиент шириной 200% от полоски. Значит,
+       анимировать надо background-position: от исходного положения до
+       "200% 0". */
+    /* YOUR CODE HERE (@keyframes) */
+    .skeleton {
+      height: 14px; border-radius: 4px; margin-bottom: 8px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      /* YOUR CODE HERE (animation) */
+    }
+    .skeleton--short { width: 60%; }
+
+
+    /* ЗАДАНИЕ 8: Появление абзаца при загрузке страницы: из прозрачного и
+       сдвинутого на 12px вниз — в нормальное положение, 400ms, ease-out,
+       ОДИН раз.
+       Обязательное требование: после окончания абзац должен ОСТАТЬСЯ
+       видимым, а не моргнуть обратно в прозрачный. За это отвечает отдельное
+       значение в animation — найдите его.
+       Второму абзацу добавьте задержку 250ms, не переписывая animation
+       целиком. */
+    /* YOUR CODE HERE (@keyframes) */
+    .fade-up { /* YOUR CODE HERE */ }
+    .fade-up--delayed { /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 9: Раскрывающийся блок. Содержимое должно плавно
+       разворачиваться за 300ms при наведении на .acc И при попадании фокуса
+       внутрь (клавиша Tab — у блока есть tabindex).
+       Ограничение: высота содержимого заранее НЕ ИЗВЕСТНА, поэтому
+       max-height с угаданным запасом не подходит, а transition: height тут
+       вообще не сработает — подумайте, почему.
+       Подсказка: .acc__body уже display: grid; анимируйте долю его строки
+       (0fr → 1fr). Внутреннему .acc__inner нужен overflow: hidden. */
+    .acc { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .acc__body {
+      display: grid;
+      /* YOUR CODE HERE */
+    }
+    .acc:hover .acc__body,
+    .acc:focus-within .acc__body {
+      /* YOUR CODE HERE */
+    }
+    .acc__inner { padding: 0 12px; /* YOUR CODE HERE */ }
+
+
+    /* ЗАДАНИЕ 10: Поддержите системную настройку «уменьшить движение».
+       Требования (это НЕ «выключить всё подряд»):
+         — бесконечные анимации (.spinner, .skeleton) остановить полностью;
+         — .fade-up не должен ездить, но абзац обязан остаться ВИДИМЫМ;
+         — переходы (.t-basic, .t-multi, .card, .btn, .e-a/.e-b/.e-c)
+           не убирать, а сжать до 1ms — интерфейс должен остаться отзывчивым;
+         — раскрывашка .acc__body — без анимации.
+       Проверить: DevTools → Rendering → Emulate CSS media feature
+       prefers-reduced-motion: reduce. Индикатор ниже должен покраснеть. */
+    /* YOUR CODE HERE (@media ...) */
+
+
+    /* Индикатор режима — уже готов, трогать не нужно. */
+    .rm-flag::after { content: "выключен (движение разрешено)"; color: #16a34a; }
+    @media (prefers-reduced-motion: reduce) {
+      .rm-flag::after { content: "ВКЛЮЧЁН (движение урезано)"; color: #dc2626; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Задания 1–2: transition</h2>
+  <div class="frame row">
+    <div class="swatch t-basic">цвет</div>
+    <div class="swatch t-multi">цвет + сдвиг</div>
+  </div>
+  <!--
+    YOUR ANSWER HERE (что происходит, если написать transition внутри
+    правила :hover, а не на самом элементе):
+    ...
+  -->
+
+
+  <h2>Задание 3: характер движения</h2>
+  <div class="frame">
+    <div class="swatch e-a" style="margin-bottom:8px">равномерно</div>
+    <div class="swatch e-b" style="margin-bottom:8px">мягкое торможение</div>
+    <div class="swatch e-c">с отскоком</div>
+  </div>
+
+
+  <h2>Задание 4: карточка</h2>
+  <div class="frame">
+    <div class="card">
+      <strong>Карточка товара</strong>
+      <p style="margin:6px 0 0; font-size:14px">Наведи мышь.</p>
+    </div>
+  </div>
+  <!--
+    YOUR ANSWER HERE (почему для подъёма карточки используют transform,
+    а не top / margin-top — что именно делает браузер в каждом случае):
+    ...
+  -->
+
+
+  <h2>Задание 5: состояния кнопки</h2>
+  <div class="frame">
+    <button class="btn" type="button">Нажми меня</button>
+    <span style="margin-left:12px">Наведи, нажми и удержи, дойди табом.</span>
+  </div>
+  <!--
+    YOUR ANSWER HERE (чем :focus-visible отличается от :focus и почему
+    убирать outline у кнопки нельзя):
+    ...
+  -->
+
+
+  <h2>Задания 6–7: спиннер и скелетон</h2>
+  <div class="frame row" style="align-items:center">
+    <div class="spinner" role="status" aria-label="Загрузка"></div>
+    <div style="flex:1; min-width:220px">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton--short"></div>
+    </div>
+  </div>
+  <!-- Обратите внимание: у спиннера уже стоят role="status" и aria-label.
+       В комментарии объясните, зачем они здесь — что «видит» скринридер
+       без них. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+
+  <h2>Задание 8: появление при загрузке</h2>
+  <div class="frame">
+    <p class="fade-up">Первый абзац — появляется сразу.</p>
+    <p class="fade-up fade-up--delayed">Второй — на 250ms позже.
+       Перезагрузите страницу, чтобы посмотреть снова.</p>
+  </div>
+
+
+  <h2>Задание 9: раскрывающийся блок</h2>
+  <div class="frame">
+    <div class="acc" tabindex="0">
+      <div style="padding:10px 12px; background:#f1f5f9"><strong>Наведи или дойди табом</strong></div>
+      <div class="acc__body">
+        <div class="acc__inner">
+          <p>Высота этого текста заранее не известна. Раскрытие всё равно
+             должно быть плавным.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--
+    YOUR ANSWER HERE (почему transition: height не сработал бы здесь —
+    что не так со значением height: auto с точки зрения анимации):
+    ...
+  -->
+
+
+  <h2>Задание 10: prefers-reduced-motion</h2>
+  <p>Режим «уменьшить движение» сейчас <strong class="rm-flag"></strong></p>
+  <p>Включите его в DevTools → Rendering и проверьте, что спиннер и блик
+     остановились, абзацы из задания 8 остались видимыми, а наведения
+     срабатывают мгновенно.</p>
+
+
+  <hr />
+
+  <!-- ЗАДАНИЕ 11 (ревью-вопрос, без кода): Ответьте своими словами, без
+       документации:
+       1) По какому признаку вы выбираете между transition и @keyframes?
+          Приведите по одному примеру, где второй вариант не заменить первым
+          и наоборот.
+       2) Почему рекомендуют анимировать transform и opacity, а не width,
+          height и left? Что именно приходится делать браузеру во втором
+          случае?
+       3) prefers-reduced-motion — это про эстетику или про что-то ещё?
+          Почему правильная реакция на него — не «выключить все анимации»?
+       4) Связь с Темой 6: вы повесили на контейнер transform ради анимации
+          при наведении, и в этот момент в другом месте приложения сломалась
+          прибитая к экрану модалка. Что произошло?
+       Запишите ответ прямо в комментарии ниже — это часть
+       "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
+  <!--
+    YOUR ANSWER HERE:
+    ...
+  -->
+
+</body>
+</html>

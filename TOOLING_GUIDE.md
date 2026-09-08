@@ -12,7 +12,7 @@ eslint → prettier → tsc --noEmit → тесты → dev-сервер
 1. **eslint** — статический анализ, ошибки/предупреждения линтера
 2. **prettier** — форматирование
 3. **tsc** — проверка типов (strict mode)
-4. **тесты** — Vitest/Jest (unit), RTL (component), Playwright (E2E) — с Блока 2.8
+4. **тесты** — Vitest/Jest (unit), RTL (component), Playwright (E2E) — с Блока 2.9
 5. **dev-сервер** — визуальная проверка перед PR
 
 _(TODO: точные команды появятся вместе с настройкой package.json в Блоке 1.7.)_
