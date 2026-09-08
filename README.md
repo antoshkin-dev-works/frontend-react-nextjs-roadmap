@@ -5,7 +5,7 @@
 ![Stack](https://img.shields.io/badge/stack-React%20%7C%20Next.js%20%7C%20TypeScript-61DAFB)
 ![Status](https://img.shields.io/badge/status-active-success)
 
-Пошаговый путь фронтенд-разработчика: от нуля до Senior. Три уровня, 36 блоков,
+Пошаговый путь фронтенд-разработчика: от нуля до Senior. Три уровня, 39 блоков,
 gate-критерии перехода и единый источник истины для прогресса — вместо
 абстрактного списка тем.
 
@@ -24,8 +24,8 @@ Next.js (App Router) с тестами, CI/CD и архитектурой на �
 
 | Уровень | Блоки | Статус |
 |---|---|---|
-| 0 → Junior | [`01_junior`](01_junior) (1.1–1.12 + review/) | 🔄 в процессе |
-| Junior → Middle | [`02_middle`](02_middle) (2.1–2.14) | ⏳ заблокировано (см. критерии перехода) |
+| 0 → Junior | [`01_junior`](01_junior) (1.1–1.13 + review/) | 🔄 в процессе |
+| Junior → Middle | [`02_middle`](02_middle) (2.1–2.16) | ⏳ заблокировано (см. критерии перехода) |
 | Middle → Senior | [`03_senior`](03_senior) (3.1–3.10) | ⏳ заблокировано (см. критерии перехода) |
 
 ✅ завершено · 🔄 в процессе · ⏳ запланировано/заблокировано
@@ -62,7 +62,7 @@ cd frontend-react-nextjs-roadmap
 frontend-react-nextjs-roadmap/
 ├── .github/workflows/    — CI (markdown link-check)
 ├── .claude/skills/       — commit, senior-frontend (менторский скилл)
-├── 01_junior/            — блоки 1.1–1.12 + review/ (спейсд-репетишн)
+├── 01_junior/            — блоки 1.1–1.13 + review/ (спейсд-репетишн)
 │   └── 1.1_html5_semantics_a11y/
 │       ├── 01_semantic_html.demo.html
 │       ├── 02_semantic_html.task.html
@@ -71,6 +71,8 @@ frontend-react-nextjs-roadmap/
 ├── 03_senior/            — заглушка, разворачивается после перехода с Middle
 ├── practice/             — свободная практика вне блочной структуры (аналог programms/
 │                           в python-practice), не участвует в гейтах перехода
+├── projects/             — pet-проекты уровней; в отличие от practice/, участвует
+│                           в гейтах перехода (чек-боксы — в ROADMAP.md)
 ├── assessments/          — ASSESSMENT_Block_X_Y.md / REASSESSMENT_Block_X_Y.md
 ├── CLAUDE.md             — конвенции для AI-ассистента
 ├── PROGRESS.md           — дневник сессий (источник статуса)
