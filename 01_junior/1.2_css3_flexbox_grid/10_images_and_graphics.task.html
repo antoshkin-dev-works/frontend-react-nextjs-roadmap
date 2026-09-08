@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,19 +20,52 @@
       не попробуете сами.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
-    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
-    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    code {
+      background: #f0f0f0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     /* ЗАДАНИЕ 1: Одно правило, которое обязано быть в любом проекте:
        картинка никогда не шире контейнера, пропорции не ломаются,
        под ней не остаётся «призрачный» отступ от inline-строки.
        Три свойства на селекторе img. */
     img {
-      /* YOUR CODE HERE */
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
 
 
@@ -41,11 +75,20 @@
     .fit-box {
       /* YOUR CODE HERE */
     }
-    .fit-contain { /* YOUR CODE HERE */ }
-    .fit-cover   { /* YOUR CODE HERE */ }
+
+    .fit-contain {
+      /* YOUR CODE HERE */
+    }
+
+    .fit-cover {
+      /* YOUR CODE HERE */
+    }
+
     /* ЗАДАНИЕ 7: Обрезка cover, но сохраняется ВЕРХ кадра (лица на фото не
        должны срезаться снизу-вверх — типичная задача для аватарок). */
-    .fit-cover-top { /* YOUR CODE HERE */ }
+    .fit-cover-top {
+      /* YOUR CODE HERE */
+    }
 
 
     /* ЗАДАНИЕ 8: Блок под баннер с соотношением 16:9 на всю ширину
@@ -77,10 +120,16 @@
        рядом, — чтобы одну и ту же иконку можно было переиспользовать в
        любом контексте без второго файла. Задайте размер 24×24 и цвет
        через специальное ключевое слово (не хардкод). */
-    .icon { /* YOUR CODE HERE */ }
-    .icon-row { color: #dc2626; }
+    .icon {
+      /* YOUR CODE HERE */
+    }
+
+    .icon-row {
+      color: #dc2626;
+    }
   </style>
 </head>
+
 <body>
 
   <h2>Задание 2: srcset + sizes</h2>
@@ -169,17 +218,19 @@
     <!-- YOUR MARKUP HERE — <img class="banner" ...> -->
   </div>
   <p>Текст под баннером. При throttling «Slow 3G» он не должен прыгать вниз
-     в момент загрузки картинки.</p>
+    в момент загрузки картинки.</p>
 
 
   <h2>Задание 9: hero с фоном</h2>
-  <div class="hero"><h3>Заголовок поверх фона</h3></div>
+  <div class="hero">
+    <h3>Заголовок поверх фона</h3>
+  </div>
 
 
   <h2>Задание 10: инлайн-SVG</h2>
   <p class="icon-row">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" aria-hidden="true" focusable="false">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+      focusable="false">
       <path d="M12 2 2 22h20L12 2z" />
     </svg>
     Иконка должна быть того же цвета, что и этот текст.
@@ -190,9 +241,11 @@
        не добавляя видимого текста. Подсказка: у иконки есть
        aria-hidden="true" — и это правильно, чинить надо саму кнопку. -->
   <button type="button">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" aria-hidden="true" focusable="false">
-      <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M6 6l1 14h10l1-14" />
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+      focusable="false">
+      <path d="M3 6h18" />
+      <path d="M8 6V4h8v2" />
+      <path d="M6 6l1 14h10l1-14" />
     </svg>
   </button>
 
@@ -212,4 +265,5 @@
   -->
 
 </body>
+
 </html>
