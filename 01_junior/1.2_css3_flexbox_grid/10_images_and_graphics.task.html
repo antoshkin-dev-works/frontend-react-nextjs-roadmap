@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,19 +20,52 @@
       не попробуете сами.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
-    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
-    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    code {
+      background: #f0f0f0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     /* ЗАДАНИЕ 1: Одно правило, которое обязано быть в любом проекте:
        картинка никогда не шире контейнера, пропорции не ломаются,
        под ней не остаётся «призрачный» отступ от inline-строки.
        Три свойства на селекторе img. */
     img {
-      /* YOUR CODE HERE */
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
 
 
@@ -39,13 +73,25 @@
        размеры и рамку — без заданных размеров object-fit не работает
        вообще (важно понять почему). */
     .fit-box {
-      /* YOUR CODE HERE */
+      width: 200px;
+      height: 200px;
+      border: 2px solid #94a3b8;
     }
-    .fit-contain { /* YOUR CODE HERE */ }
-    .fit-cover   { /* YOUR CODE HERE */ }
+
+    .fit-contain {
+      object-fit: contain;
+    }
+
+    .fit-cover {
+      object-fit: cover;
+    }
+
     /* ЗАДАНИЕ 7: Обрезка cover, но сохраняется ВЕРХ кадра (лица на фото не
        должны срезаться снизу-вверх — типичная задача для аватарок). */
-    .fit-cover-top { /* YOUR CODE HERE */ }
+    .fit-cover-top {
+      object-fit: cover;
+      object-position: top;
+    }
 
 
     /* ЗАДАНИЕ 8: Блок под баннер с соотношением 16:9 на всю ширину
@@ -53,7 +99,8 @@
        Без хака с padding-top: 56.25% — есть современное свойство. */
     .banner {
       width: 100%;
-      /* YOUR CODE HERE */
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
 
 
@@ -69,7 +116,12 @@
       display: grid;
       place-items: center;
       color: white;
-      /* YOUR CODE HERE */
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://picsum.photos/id/1015/1200/400');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
 
@@ -77,10 +129,18 @@
        рядом, — чтобы одну и ту же иконку можно было переиспользовать в
        любом контексте без второго файла. Задайте размер 24×24 и цвет
        через специальное ключевое слово (не хардкод). */
-    .icon { /* YOUR CODE HERE */ }
-    .icon-row { color: #dc2626; }
+    .icon {
+      width: 24px;
+      height: 24px;
+      color: currentColor;
+    }
+
+    .icon-row {
+      color: #dc2626;
+    }
   </style>
 </head>
+
 <body>
 
   <h2>Задание 2: srcset + sizes</h2>
@@ -94,7 +154,12 @@
        После — проверьте в DevTools → Network, что при разной ширине окна
        (с перезагрузкой!) скачивается разный файл. -->
   <div class="frame">
-    <!-- YOUR MARKUP HERE -->
+    <img src="https://picsum.photos/id/1015/800/500" srcset="
+        https://picsum.photos/id/1015/400/250 400w,
+        https://picsum.photos/id/1015/800/500 800w,
+        https://picsum.photos/id/1015/1600/1000 1600w
+      " sizes="(min-width: 900px) 800px, (min-width: 600px) 50vw, 100vw" width="800" height="500"
+      alt="Пейзаж — демонстрация srcset и sizes" />
   </div>
 
 
@@ -103,11 +168,19 @@
        варианта под DPR 1x/2x/3x (id/237, размеры 100, 200, 300).
        Здесь sizes НЕ нужен — объясните в комментарии почему. -->
   <div class="frame">
-    <!-- YOUR MARKUP HERE -->
+    <img src="https://picsum.photos/id/237/100/100" srcset="
+        https://picsum.photos/id/237/100/100 1x,
+        https://picsum.photos/id/237/200/200 2x,
+        https://picsum.photos/id/237/300/300 3x
+      " width="100" height="100" alt="Аватар пользователя" />
   </div>
   <!--
     YOUR ANSWER HERE (почему для 1x/2x/3x не нужен sizes):
-    ...
+    Дескриптор x не меняет CSS-размер картинки на странице — она всегда
+    занимает одни и те же 100×100 (это задают width/height), меняется
+    только физическое разрешение выбранного файла под плотность пикселей
+    экрана. sizes нужен, когда CSS-ширина картинки МЕНЯЕТСЯ в зависимости
+    от раскладки (см. задание 2) — здесь этого нет, ширина фиксирована.
   -->
 
 
@@ -117,7 +190,11 @@
        Не забудьте: <img> внутри обязателен, alt и width/height живут
        именно на нём, а не на <source>. -->
   <div class="frame">
-    <!-- YOUR MARKUP HERE -->
+    <picture>
+      <source srcset="https://picsum.photos/id/1025/800/500.webp" type="image/webp" />
+      <img src="https://picsum.photos/id/1025/800/500" width="800" height="500"
+        alt="Фотография — фолбэк JPEG для браузеров без поддержки WebP" />
+    </picture>
   </div>
 
 
@@ -127,11 +204,19 @@
        Это НЕ решается через srcset — объясните в комментарии, почему
        именно, одной фразой. -->
   <div class="frame">
-    <!-- YOUR MARKUP HERE -->
+    <picture>
+      <source media="(min-width: 700px)" srcset="https://picsum.photos/id/1043/1200/400" />
+      <img src="https://picsum.photos/id/1043/600/700" width="600" height="700"
+        alt="Пейзаж: горизонтальный кадр на широких экранах, вертикальный — на узких" />
+    </picture>
   </div>
   <!--
     YOUR ANSWER HERE (почему srcset здесь не подходит):
-    ...
+    
+    srcset умеет выбирать между вариантами ОДНОГО кадра по ширине/плотности,
+    но не может менять пропорции и кадрирование картинки — а здесь нужен
+    разный аспект-рейшн (широкий/вертикальный), это art-direction, задача
+    <picture> + <source media>, а не srcset.
   -->
 
 
@@ -155,7 +240,11 @@
        отсутствующего alt для скринридера. -->
   <!--
     YOUR ANSWER HERE (alt="" против отсутствующего alt):
-    ...
+
+    alt="" явно сообщает скринридеру «картинка декоративная, пропусти её»,
+    и он молча идёт дальше к следующему контенту. Полностью отсутствующий
+    alt — это ошибка разметки: часть скринридеров в этом случае озвучивает
+    имя файла или слово "image", что хуже, чем осмысленная тишина.
   -->
 
 
@@ -166,20 +255,23 @@
          б) откладывают загрузку, потому что блок далеко от первого экрана;
          в) не блокируют отрисовку декодированием. -->
   <div class="frame">
-    <!-- YOUR MARKUP HERE — <img class="banner" ...> -->
+    <img class="banner" src="https://picsum.photos/id/1035/1200/675" width="1200" height="675" alt="Промо-баннер"
+      loading="lazy" decoding="async" />
   </div>
   <p>Текст под баннером. При throttling «Slow 3G» он не должен прыгать вниз
-     в момент загрузки картинки.</p>
+    в момент загрузки картинки.</p>
 
 
   <h2>Задание 9: hero с фоном</h2>
-  <div class="hero"><h3>Заголовок поверх фона</h3></div>
+  <div class="hero">
+    <h3>Заголовок поверх фона</h3>
+  </div>
 
 
   <h2>Задание 10: инлайн-SVG</h2>
   <p class="icon-row">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" aria-hidden="true" focusable="false">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+      focusable="false">
       <path d="M12 2 2 22h20L12 2z" />
     </svg>
     Иконка должна быть того же цвета, что и этот текст.
@@ -189,10 +281,12 @@
        объявит её как «кнопка» без всякого смысла. Почините доступность,
        не добавляя видимого текста. Подсказка: у иконки есть
        aria-hidden="true" — и это правильно, чинить надо саму кнопку. -->
-  <button type="button">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" aria-hidden="true" focusable="false">
-      <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M6 6l1 14h10l1-14" />
+  <button type="button" aria-label="Удалить">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+      focusable="false">
+      <path d="M3 6h18" />
+      <path d="M8 6V4h8v2" />
+      <path d="M6 6l1 14h10l1-14" />
     </svg>
   </button>
 
@@ -208,8 +302,25 @@
        "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+    Разница srcset vs <picture>: srcset (с width- или x-дескриптором)
+    даёт браузеру ВЫБОР между вариантами одного и того же кадра —
+    решение "какой файл скачать" принимает сам браузер по своим правилам
+    (ширина вьюпорта, DPR, скорость сети). <picture> — это принудительное
+    ветвление по формату файла (source type) или по условию раскладки
+    (source media), где я как разработчик диктую, какой ИМЕННО вариант
+    показать в данном случае, вплоть до смены кадрирования. Правило
+    выбора: если варианты — это один и тот же кадр в разных разрешениях
+    → srcset; если нужно сменить формат (WebP/JPEG) или сам кадр
+    (art-direction) → picture.
+
+    loading="lazy" на картинке первого экрана: она и так должна
+    загрузиться немедленно, а lazy-loading добавляет браузеру доп. шаг —
+    дождаться, пока картинка попадёт в область видимости, прежде чем
+    начать её запрос. Для hero/LCP-картинки это откладывает старт загрузки
+    и ухудшает метрику LCP (Largest Contentful Paint) — самый крупный
+    видимый элемент на экране прогружается позже, чем мог бы.
   -->
 
 </body>
+
 </html>
