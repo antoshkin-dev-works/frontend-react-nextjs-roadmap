@@ -124,39 +124,55 @@
        Ограничение: разметку менять нельзя (в HTML sidebar идёт ДО main),
        и grid-area у элементов должен быть объявлен ОДИН раз — меняется
        только grid-template-areas. */
+    /* Смена каркаса через переопределение areas — разметка не трогается */
+
     .t6 {
       display: grid;
       gap: 8px;
-      /* YOUR CODE HERE — мобильные columns + areas */
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "main"
+        "sidebar"
+        "footer";
     }
 
     /* YOUR CODE HERE — @media (min-width: 800px) с новыми columns + areas */
 
+    @media (min-width: 800px) {
+      .t6 {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas:
+          "header  header"
+          "sidebar main"
+          "footer  footer";
+      }
+    }
+
     .t6>* {
-      padding: 12px;
-      border-radius: 8px;
-      /* → токен */
+      padding: var(--space);
+      border-radius: var(--radius);
     }
 
     .t6__header {
       background: #1e293b;
       color: #fff;
-      /* YOUR CODE HERE — grid-area */
+      grid-area: header;
     }
 
     .t6__sidebar {
       background: #fde68a;
-      /* YOUR CODE HERE */
+      grid-area: sidebar;
     }
 
     .t6__main {
       background: #dcfce7;
-      /* YOUR CODE HERE */
+      grid-area: main;
     }
 
     .t6__footer {
       background: #e2e8f0;
-      /* YOUR CODE HERE */
+      grid-area: footer;
     }
 
 
