@@ -31,6 +31,8 @@
       --radius: 8px;
       --color-accent: #2563eb;
       --card-min: 200px;
+      --color-bg: #ffffff;
+      --color-text: #111111;
     }
 
     *,
@@ -45,6 +47,8 @@
       margin: 0 auto;
       max-width: 1100px;
       padding: var(--space);
+      background: var(--color-bg);
+      color: var(--color-text);
     }
 
     hr {
@@ -60,7 +64,8 @@
       /* → токен */
       padding: var(--space);
       /* → токен */
-      background: #dbeafe;
+      background: var(--color-bg);
+      color: var(--color-text);
     }
 
     .frame {
@@ -230,6 +235,18 @@
        переопределять токены. Понадобятся токены --color-bg и --color-text:
        добавьте их в :root (задание 2) и примените в body/.card. */
     /* YOUR CODE HERE */
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #1a1a1a;
+        --color-text: #f0f0f0;
+      }
+    }
+
+    .theme--dark {
+      --color-bg: #1a1a1a;
+      --color-text: #f0f0f0;
+    }
 
 
     /* ЗАДАНИЕ 11 (сложнее): На тач-устройствах hover-эффекты «залипают»
