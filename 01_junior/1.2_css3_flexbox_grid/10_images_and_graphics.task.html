@@ -190,7 +190,11 @@
        Не забудьте: <img> внутри обязателен, alt и width/height живут
        именно на нём, а не на <source>. -->
   <div class="frame">
-    <!-- YOUR MARKUP HERE -->
+    <picture>
+      <source srcset="https://picsum.photos/id/1025/800/500.webp" type="image/webp" />
+      <img src="https://picsum.photos/id/1025/800/500" width="800" height="500"
+        alt="Фотография — фолбэк JPEG для браузеров без поддержки WebP" />
+    </picture>
   </div>
 
 
