@@ -182,9 +182,8 @@
        поведение сетки поменяется без изменения самого правила сетки. */
     .t7 {
       display: grid;
-      gap: 12px;
-      /* → токен */
-      /* YOUR CODE HERE */
+      gap: var(--space);
+      grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
     }
 
 
