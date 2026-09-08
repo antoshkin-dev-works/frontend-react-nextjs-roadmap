@@ -190,11 +190,11 @@ frontend-react-nextjs-roadmap/
 - [x] Медиа-запросы, CSS-переменные, адаптивная вёрстка — `07_responsive_design.demo.html`, `08_responsive_design.task.html`
 - [x] Изображения и графика: форматы (JPEG/PNG/SVG/WebP/AVIF — когда что), `srcset`/`sizes`/`<picture>`,
       retina/DPR, `object-fit` — `09_images_and_graphics.demo.html`, `10_images_and_graphics.task.html`
-- [ ] Позиционирование и контекст наложения: `position` (relative/absolute/fixed/sticky),
+- [~] Позиционирование и контекст наложения: `position` (relative/absolute/fixed/sticky),
       `z-index`, что создаёт stacking context, псевдоэлементы `::before`/`::after` —
       `11_positioning_stacking.demo.html`, `12_positioning_stacking.task.html`
       — доп. после ассессмента
-- [ ] Переходы и анимации: `transition`, `transform`, `@keyframes`, `prefers-reduced-motion` —
+- [~] Переходы и анимации: `transition`, `transform`, `@keyframes`, `prefers-reduced-motion` —
       `13_transitions_animations.demo.html`, `14_transitions_animations.task.html`
       — доп. после ассессмента
 - [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)

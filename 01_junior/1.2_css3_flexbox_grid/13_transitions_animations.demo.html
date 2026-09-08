@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блок 1.2 · Тема 7: Переходы и анимации — demo</title>
+
+  <style>
+    /*
+      Блок 1.2 · Тема 7: Переходы и анимации
+
+      ГЛАВНАЯ ИДЕЯ: движение в интерфейсе — не украшение, а способ ответить
+      на вопрос «что сейчас произошло». Кнопка подтверждает нажатие, панель
+      показывает, откуда взялась, скелетон говорит «данные едут». Всё
+      остальное — вкусовщина, которая мешает.
+
+      Два инструмента, и выбор между ними простой:
+
+        transition  — «из состояния A в состояние B». Нужен ТРИГГЕР:
+                      :hover, :focus, добавленный класс. Одноразовое движение.
+        @keyframes  — покадровый сценарий. Умеет играть сам, циклично,
+        + animation   с промежуточными кадрами. Спиннеры, пульсация, скелетоны.
+
+      И одно правило поверх обоих: анимируем `transform` и `opacity`. Всё
+      остальное (width, height, top, margin) заставляет браузер пересчитывать
+      раскладку каждый кадр — на слабом телефоне это видно как дёрганье.
+      Почему именно так, на уровне пайплайна рендеринга, — Блок 2.13.
+
+      Открывай файл в браузере: движение здесь нужно ВИДЕТЬ. В DevTools есть
+      отдельная панель ⋮ → More tools → Animations — она умеет замедлять
+      анимации и отматывать их покадрово.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
+    hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+    .frame { border: 2px dashed #94a3b8; padding: 16px; margin-bottom: 12px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .swatch { width: 90px; height: 60px; background: #2563eb; border-radius: 6px;
+              display: grid; place-items: center; color: #fff; font-size: 12px; }
+
+    /* ---------- 1. transition ---------- */
+    /* Полная запись: property duration timing-function delay.
+       Читается как «что | сколько | с каким характером | после какой паузы». */
+    .t-full {
+      transition-property: background-color;
+      transition-duration: 300ms;
+      transition-timing-function: ease;
+      transition-delay: 0s;
+    }
+    .t-full:hover { background: #dc2626; }
+
+    /* То же самое сокращением — так пишут в реальном коде. */
+    .t-short { transition: background-color 300ms ease; }
+    .t-short:hover { background: #dc2626; }
+
+    /* Несколько свойств через запятую, у каждого своя длительность. */
+    .t-multi { transition: transform 200ms ease-out, background-color 400ms linear; }
+    .t-multi:hover { transform: translateY(-6px); background: #16a34a; }
+
+    /* transition: all — удобно и потому соблазнительно, но браузер начинает
+       следить за ВСЕМИ свойствами, включая те, что меняются случайно.
+       В продукте это регулярно даёт «почему у меня плавает то, что не должно». */
+
+    /* ---------- 2. Длительность и timing-function ---------- */
+    .d-fast { transition: transform 100ms ease; }
+    .d-mid  { transition: transform 250ms ease; }
+    .d-slow { transition: transform 1000ms ease; }
+    .d-fast:hover, .d-mid:hover, .d-slow:hover { transform: translateX(40px); }
+
+    .e-linear { transition: transform 600ms linear; }
+    .e-ease   { transition: transform 600ms ease; }
+    .e-out    { transition: transform 600ms ease-out; }
+    .e-bezier { transition: transform 600ms cubic-bezier(.34,1.56,.64,1); } /* с «отскоком» */
+    .e-linear:hover, .e-ease:hover, .e-out:hover, .e-bezier:hover { transform: translateX(120px); }
+
+    /* ---------- 3. transform ---------- */
+    .tr-translate:hover { transform: translate(20px, -10px); }
+    .tr-scale:hover     { transform: scale(1.15); }
+    .tr-rotate:hover    { transform: rotate(8deg); }
+    .tr-combo:hover     { transform: translateY(-6px) scale(1.05) rotate(-2deg); }
+    .tr { transition: transform 250ms ease; }
+    /* Порядок функций в transform ЗНАЧИМ: rotate потом translate — это уже
+       сдвиг по повёрнутой оси, результат другой. Читается слева направо. */
+
+    /* transform-origin — точка, вокруг которой всё происходит.
+       По умолчанию центр; для «выезжающих» панелей часто нужен край. */
+    .origin-left { transform-origin: left center; }
+
+    /* ---------- 4. Состояния и доступность ---------- */
+    .btn {
+      background: #2563eb; color: #fff; border: 0;
+      padding: 10px 18px; border-radius: 8px; cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+    .btn:hover { background: #1d4ed8; transform: translateY(-2px);
+                 box-shadow: 0 6px 16px rgba(15,23,42,.22); }
+    /* :active — обратная связь на само нажатие: кнопка «проваливается». */
+    .btn:active { transform: translateY(1px); box-shadow: none; }
+    /* :focus-visible, а не :focus — кольцо фокуса покажется при переходе
+       табом, но не будет мешать при клике мышью. Убирать его нельзя:
+       без него интерфейс непроходим с клавиатуры (тема Блока 1.1). */
+    .btn:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
+
+    /* ---------- 5. @keyframes ---------- */
+    /* from/to — то же, что 0%/100%. Промежуточные кадры дают то, чего
+       transition не умеет в принципе. */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid #cbd5e1; border-top-color: #2563eb;
+      animation: spin 800ms linear infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);    opacity: 1; }
+      50%      { transform: scale(1.12); opacity: .75; }
+    }
+    .pulse { animation: pulse 1.4s ease-in-out infinite; }
+
+    /* Скелетон загрузки — блик, бегущий по серой плашке. */
+    @keyframes shimmer { to { background-position: 200% 0; } }
+    .skeleton {
+      height: 14px; border-radius: 4px; margin-bottom: 8px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+    .skeleton--short { width: 60%; }
+
+    /* Однократное появление. fill-mode: both — «до старта держи первый кадр,
+       после финиша держи последний». Без него элемент моргнёт в исходное
+       состояние в конце — очень частая ошибка. */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fade-up 400ms ease-out both; }
+    .fade-up--delayed { animation-delay: 250ms; }
+
+    /* animation shorthand: name duration timing delay iteration direction fill.
+       Порядок свободный, кроме одного: из двух значений времени ПЕРВОЕ —
+       длительность, второе — задержка. */
+
+    /* ---------- 6. Чего transition не умеет ---------- */
+    /* display и height: auto — «дискретные» значения, между ними нет
+       промежуточных состояний, анимировать нечего.
+       Рабочий обходной приём для «раскрывашки» — анимировать не высоту,
+       а долю строки grid: 0fr → 1fr. Работает при любой высоте контента,
+       без магических max-height. */
+    .acc { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .acc__body {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms ease;
+    }
+    .acc:hover .acc__body, .acc:focus-within .acc__body { grid-template-rows: 1fr; }
+    .acc__inner { overflow: hidden; padding: 0 12px; }
+    /*
+      Оговорка про современный CSS: у Chromium уже есть
+      `interpolate-size: allow-keywords` (анимация до height: auto),
+      `transition-behavior: allow-discrete` (анимация display) и
+      `@starting-style` (стартовые стили для появляющегося элемента) —
+      проверено в этом браузере. Но поддержка по движкам неравномерна,
+      поэтому в 2026-м приём с 0fr → 1fr всё ещё безопаснее по умолчанию.
+      Правило простое: перед использованием проверь поддержку, а не память.
+    */
+
+    /* ---------- 7. prefers-reduced-motion ---------- */
+    /*
+      Это не «галочка для галочки». Для людей с вестибулярными нарушениями
+      крупное движение вызывает тошноту и головокружение — физически.
+      В системе (Windows: Параметры → Специальные возможности → Визуальные
+      эффекты; macOS: Универсальный доступ → Дисплей → Уменьшение движения)
+      человек уже сказал, чего хочет; задача CSS — услышать.
+
+      Правильная реакция — не «выключить всё», а убрать ПЕРЕМЕЩЕНИЕ, оставив
+      смену прозрачности: пользователь всё ещё должен понимать, что состояние
+      изменилось.
+    */
+    @media (prefers-reduced-motion: reduce) {
+      .spinner, .pulse, .skeleton { animation: none; }
+      .fade-up { animation: none; opacity: 1; }
+      .tr, .btn, .d-fast, .d-mid, .d-slow,
+      .e-linear, .e-ease, .e-out, .e-bezier { transition-duration: 1ms; }
+      .acc__body { transition: none; }
+    }
+    /* Индикатор: покажет, включён ли режим прямо сейчас. */
+    .rm-flag::after { content: "выключен (движение разрешено)"; color: #16a34a; }
+    @media (prefers-reduced-motion: reduce) {
+      .rm-flag::after { content: "ВКЛЮЧЁН (движение урезано)"; color: #dc2626; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>1. transition — из состояния A в состояние B</h1>
+  <div class="frame row">
+    <div class="swatch t-full">полная запись</div>
+    <div class="swatch t-short">сокращение</div>
+    <div class="swatch t-multi">два свойства</div>
+  </div>
+  <p>Наведи мышь. Все три ведут себя одинаково по цвету — первые две записи
+     эквивалентны. Третья дополнительно сдвигается вверх.</p>
+  <!--
+    transition живёт НА ЭЛЕМЕНТЕ, а не на :hover. Если написать
+    `.swatch:hover { transition: ... }`, плавным будет только наведение,
+    а возврат — рывком: при уходе мыши правило :hover уже не действует.
+
+    Про `transition: all`: соблазнительно, но браузер начинает отслеживать
+    все свойства подряд, включая изменённые случайно (например, из-за
+    добавленного класса). Перечисляйте свойства явно.
+  -->
+
+  <hr />
+
+  <h1>2. Сколько и с каким характером</h1>
+
+  <h2>2.1. Длительность</h2>
+  <div class="frame row">
+    <div class="swatch d-fast">100ms</div>
+    <div class="swatch d-mid">250ms</div>
+    <div class="swatch d-slow">1000ms</div>
+  </div>
+  <!--
+    Рабочий диапазон интерфейса: 150–300ms. Ниже 100ms движение не
+    считывается — выглядит просто рывком. Выше 400ms интерфейс начинает
+    ощущаться медленным, даже если по цифрам он быстрый: пользователь ждёт
+    окончания анимации, чтобы нажать дальше.
+    Крупные элементы (панель, модалка) — ближе к верхней границе,
+    мелкие (кнопка, чекбокс) — к нижней.
+  -->
+
+  <h2>2.2. timing-function — характер движения</h2>
+  <div class="frame">
+    <div class="swatch e-linear" style="margin-bottom:8px">linear</div>
+    <div class="swatch e-ease" style="margin-bottom:8px">ease</div>
+    <div class="swatch e-out" style="margin-bottom:8px">ease-out</div>
+    <div class="swatch e-bezier">cubic-bezier</div>
+  </div>
+  <!--
+    linear    — равномерно. Годится для бесконечного вращения спиннера,
+                для интерфейсных переходов выглядит механически.
+    ease      — по умолчанию: разгон и торможение.
+    ease-out  — быстрый старт, мягкое торможение. Лучший выбор для
+                ПОЯВЛЕНИЯ элемента: реакция кажется мгновенной.
+    ease-in   — медленный старт. Для ИСЧЕЗНОВЕНИЯ.
+    cubic-bezier(.34,1.56,.64,1) — значение >1 даёт «перелёт» и отскок.
+                Уместно для игрового интерфейса, неуместно для формы оплаты.
+    steps(n)  — рывками, без промежуточных кадров (спрайтовая анимация).
+  -->
+
+  <hr />
+
+  <h1>3. transform — сдвиг, масштаб, поворот</h1>
+  <div class="frame row">
+    <div class="swatch tr tr-translate">translate</div>
+    <div class="swatch tr tr-scale">scale</div>
+    <div class="swatch tr tr-rotate">rotate</div>
+    <div class="swatch tr tr-combo">всё сразу</div>
+  </div>
+  <!--
+    Почему для движения берут transform, а не top/left/margin:
+    transform не меняет раскладку страницы. Браузер не пересчитывает
+    положение соседей и может отдать анимацию видеокарте. Анимация через
+    `left` или `width` заставляет пересчитывать layout каждый кадр — на
+    слабом устройстве это заметное дёрганье.
+
+    Практическое правило Junior-уровня: анимируем transform и opacity;
+    если тянет анимировать что-то другое — сначала ищем способ выразить это
+    через transform. Разбор на уровне рендер-пайплайна и профилирование —
+    Блок 2.13.
+
+    ВАЖНО (связь с Темой 6): transform создаёт stacking context и containing
+    block. Повесив transform ради анимации, можно неожиданно сломать
+    position: fixed у потомка — ровно та ловушка из демо 11.
+  -->
+
+  <hr />
+
+  <h1>4. Состояния кнопки: hover, active, focus-visible</h1>
+  <div class="frame">
+    <button class="btn" type="button">Нажми меня</button>
+    <span style="margin-left:12px">Наведи мышью, нажми и удержи, дойди табом.</span>
+  </div>
+  <!--
+    Три состояния — три разных сообщения:
+      :hover         «сюда можно нажать»
+      :active        «нажатие принято» (реакция на само нажатие)
+      :focus-visible «клавиатура сейчас здесь»
+
+    :hover не существует на тач-устройствах — телефон «залипает» на нём
+    после тапа. Поэтому hover-эффект может быть приятным дополнением,
+    но не должен быть ЕДИНСТВЕННЫМ способом узнать о доступности действия.
+  -->
+
+  <hr />
+
+  <h1>5. @keyframes — сценарий по кадрам</h1>
+
+  <div class="frame row" style="align-items:center">
+    <div class="spinner" role="status" aria-label="Загрузка"></div>
+    <div class="swatch pulse">пульс</div>
+    <div style="flex:1; min-width:200px">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton--short"></div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="fade-up">Этот абзац появился с fade-up.</p>
+    <p class="fade-up fade-up--delayed">А этот — на 250ms позже.
+       Перезагрузи страницу, чтобы увидеть снова.</p>
+  </div>
+  <!--
+    @keyframes spin { to { ... } } — «from» можно опустить: браузер возьмёт
+    текущее состояние элемента.
+
+    animation: name duration timing delay iteration-count direction fill-mode
+      infinite       — бесконечно (спиннер, скелетон)
+      alternate      — играть туда-обратно вместо прыжка в начало
+      both           — держать первый кадр до старта и последний после финиша
+      forwards       — только последний кадр
+
+    Без fill-mode элемент после анимации возвращается к своим обычным стилям —
+    типичный симптом «блок появился и тут же моргнул обратно в прозрачный».
+
+    A11Y спиннера: сама крутилка — это <div> без текста, скринридер её не
+    увидит. role="status" + aria-label дают понятное «Загрузка».
+    Полноценные live-регионы и очереди уведомлений — Блок 2.3.
+  -->
+
+  <hr />
+
+  <h1>6. Чего transition не умеет: раскрывающийся блок</h1>
+  <div class="frame">
+    <div class="acc" tabindex="0">
+      <div style="padding:10px 12px; background:#f1f5f9"><strong>Наведи или дойди табом</strong></div>
+      <div class="acc__body">
+        <div class="acc__inner">
+          <p>Высота этого текста заранее не известна, но раскрытие всё равно
+             плавное: анимируется не height, а доля строки grid —
+             <code>0fr → 1fr</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--
+    Почему нельзя просто transition: height:
+      height: auto — это не число, а «посчитай сам». Между 0 и «посчитай сам»
+      нет промежуточных значений, анимировать нечего. То же с display.
+
+    Что делают вместо:
+      1) grid-template-rows: 0fr → 1fr (в примере выше) — работает при любой
+         высоте контента;
+      2) max-height с запасом — старый приём; плох тем, что при неверно
+         угаданном запасе анимация «висит» лишнее время;
+      3) современные свойства: interpolate-size: allow-keywords,
+         transition-behavior: allow-discrete, @starting-style. В этом
+         браузере они есть (проверено), но поддержка по движкам разная —
+         проверяйте перед применением в проде, а не полагайтесь на память.
+  -->
+
+  <hr />
+
+  <h1>7. prefers-reduced-motion — обязательный блок</h1>
+  <p>Системный режим «уменьшить движение» сейчас <strong class="rm-flag"></strong></p>
+  <!--
+    Проверить эффект, не меняя настройки ОС:
+    DevTools → ⋮ → More tools → Rendering → Emulate CSS media feature
+    prefers-reduced-motion: reduce. После включения спиннер и скелетоны
+    останавливаются, наведения срабатывают мгновенно, а надпись выше
+    становится красной.
+
+    Что здесь сделано и почему именно так:
+      — циклическое движение (спиннер, пульс, скелетон) выключено полностью:
+        именно бесконечное движение переносится хуже всего;
+      — разовые появления оставлены, но без сдвига — элемент просто на месте;
+      — переходы не выключены, а сжаты до 1ms: интерфейс остаётся
+        отзывчивым и не «телепортируется» неожиданно.
+
+    Это Junior-уровень доступности: услышать системную настройку. Аудит всего
+    приложения и тестирование скринридерами — Блок 2.3.
+  -->
+
+  <hr />
+
+  <h2>8. Мини-шпаргалка</h2>
+  <!--
+    TRANSITION (нужен триггер: :hover/:focus/класс)
+      transition: <свойство> <длительность> <характер> <задержка>;
+      transition: transform 200ms ease-out;
+      transition: transform 200ms ease-out, opacity 150ms linear;
+      ставится НА ЭЛЕМЕНТЕ, не внутри :hover
+      transition: all — не надо: браузер следит и за случайными изменениями
+
+    ДЛИТЕЛЬНОСТЬ
+      150–300ms       рабочий диапазон интерфейса
+      <100ms          не считывается, выглядит рывком
+      >400ms          интерфейс ощущается медленным
+
+    TIMING-FUNCTION
+      ease-out        появление (реакция кажется мгновенной)
+      ease-in         исчезновение
+      ease            универсальный по умолчанию
+      linear          бесконечное вращение
+      cubic-bezier(.34,1.56,.64,1)  отскок
+
+    TRANSFORM (порядок функций значим, читается слева направо)
+      translate(x, y) / translateY(-6px)
+      scale(1.05) | rotate(8deg) | skew()
+      transform-origin: left center;
+      ⚠ создаёт stacking context и ломает position: fixed у потомков (Тема 6)
+
+    @KEYFRAMES + ANIMATION
+      @keyframes name { from {} 50% {} to {} }
+      animation: name 800ms linear infinite;
+      animation-fill-mode: both;   — иначе моргнёт в исходное состояние
+      animation-direction: alternate;
+
+    ЧТО АНИМИРОВАТЬ
+      ✔ transform, opacity          — не трогают раскладку
+      ✘ width/height/top/left/margin — пересчёт layout каждый кадр
+      height: auto и display вообще не анимируются →
+        grid-template-rows: 0fr → 1fr (или современные interpolate-size /
+        transition-behavior / @starting-style — проверив поддержку)
+
+    ДОСТУПНОСТЬ
+      @media (prefers-reduced-motion: reduce) — обязателен, не опция
+        циклические анимации → animation: none
+        переходы → transition-duration: 1ms (не убирать совсем)
+      :focus-visible вместо :focus, outline не удалять
+      анимированный статус (спиннер) → role="status" + aria-label
+  -->
+
+  <!--
+    Ожидаемое поведение при открытии файла в браузере:
+    — раздел 1: первые две плашки при наведении одинаково плавно краснеют,
+      третья ещё и приподнимается; при уходе мыши возврат тоже плавный;
+    — раздел 2.1: три плашки уезжают вправо с явно разной скоростью;
+    — раздел 2.2: linear едет равномерно, ease-out резко стартует и мягко
+      тормозит, cubic-bezier проскакивает конечную точку и возвращается;
+    — раздел 3: четыре плашки по-разному реагируют на наведение, последняя
+      совмещает сдвиг, масштаб и поворот;
+    — раздел 4: кнопка приподнимается при наведении, «проваливается» при
+      удержании и получает тёмное кольцо при переходе табом (но не при
+      клике мышью);
+    — раздел 5: спиннер вращается непрерывно, плашка пульсирует, по трём
+      серым полоскам бежит блик; два абзаца появляются снизу вверх, второй
+      с задержкой (видно после перезагрузки);
+    — раздел 6: блок раскрывается плавно при наведении и при переходе табом,
+      несмотря на неизвестную заранее высоту;
+    — раздел 7: надпись зелёная «выключен». После включения в DevTools →
+      Rendering → prefers-reduced-motion: reduce она становится красной,
+      спиннер и блик останавливаются, наведения срабатывают мгновенно.
+  -->
+
+</body>
+</html>
