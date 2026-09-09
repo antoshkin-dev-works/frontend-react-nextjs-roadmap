@@ -272,17 +272,18 @@
 
     .acc__body {
       display: grid;
-      /* YOUR CODE HERE */
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms ease;
     }
 
     .acc:hover .acc__body,
     .acc:focus-within .acc__body {
-      /* YOUR CODE HERE */
+      grid-template-rows: 1fr;
     }
 
     .acc__inner {
       padding: 0 12px;
-      /* YOUR CODE HERE */
+      overflow: hidden;
     }
 
 
@@ -405,7 +406,8 @@
   <!--
     YOUR ANSWER HERE (почему transition: height не сработал бы здесь —
     что не так со значением height: auto с точки зрения анимации):
-    ...
+    
+    transition умеет плавно интерполировать только между двумя конкретными числовыми значениями, а height: auto — это не число, а «вычисли по контенту», поэтому браузер не может построить промежуточные кадры и просто скачком переключает высоту в конце (или начале) перехода.
   -->
 
 
