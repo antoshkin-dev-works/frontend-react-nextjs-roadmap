@@ -298,6 +298,32 @@
        prefers-reduced-motion: reduce. Индикатор ниже должен покраснеть. */
     /* YOUR CODE HERE (@media ...) */
 
+    @media (prefers-reduced-motion: reduce) {
+
+      .spinner,
+      .skeleton {
+        animation: none;
+      }
+
+      .fade-up {
+        animation-duration: 1ms;
+      }
+
+      .t-basic,
+      .t-multi,
+      .card,
+      .btn,
+      .e-a,
+      .e-b,
+      .e-c {
+        transition-duration: 1ms;
+      }
+
+      .acc__body {
+        transition: none;
+      }
+    }
+
 
     /* Индикатор режима — уже готов, трогать не нужно. */
     .rm-flag::after {
