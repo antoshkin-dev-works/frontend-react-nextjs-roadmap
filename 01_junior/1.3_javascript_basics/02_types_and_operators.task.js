@@ -139,12 +139,10 @@ console.log(' ', parseInt('42px', 10));
 // FALSY. Затем допишите список TRUTHY_SURPRISES — значения, которые
 // новички считают ложными, а они истинны (минимум три).
 // ============================================================
-const FALSY = [
-  /* YOUR CODE HERE */
-];
-const TRUTHY_SURPRISES = [
-  /* YOUR CODE HERE */
-];
+
+const FALSY = [false, 0, -0, 0n, '', null, NaN, undefined];
+
+const TRUTHY_SURPRISES = [[], {}, '0', 'false'];
 
 console.log(
   'Задание 7:',
