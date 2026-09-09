@@ -77,16 +77,19 @@ console.log('Задание 3:', defaults.layout.sidebar); // должно ос�
 // ЗАДАНИЕ 4: Предскажите вывод каждой строки ДО запуска.
 // ============================================================
 console.log('Задание 4:');
-console.log(' ', 1 == '1');
-console.log(' ', 0 == false);
-console.log(' ', null == undefined);
-console.log(' ', null === undefined);
-console.log(' ', NaN === NaN);
-console.log(' ', [] == false);
-console.log(' ', { a: 1 } === { a: 1 });
+console.log('', 1 == '1');
+console.log('', 0 == false);
+console.log('', null == undefined);
+console.log('', null === undefined);
+console.log('', NaN === NaN);
+console.log('', [] == false);
+console.log('', { a: 1 } === { a: 1 });
 /*
   YOUR ANSWER HERE (семь значений по порядку + почему пятое такое):
-  ...
+  
+  true, true, true, false, false, true, false
+
+  console.log('', NaN === NaN) тут false потому что NaN не равен инкому, даже самому себе, так сложилось исторически
 */
 
 // ============================================================
