@@ -362,6 +362,7 @@
            есть способ через calc);
          — лежит поверх текста под ним. */
     .dropdown {
+      position: relative;
       display: inline-block;
     }
 
@@ -375,10 +376,17 @@
       border-radius: 8px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
       display: none;
-      /* YOUR CODE HERE */
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 10;
     }
 
-    /* YOUR CODE HERE (селекторы, показывающие меню) */
+    .dropdown:hover .dropdown__menu,
+    .dropdown:focus-within .dropdown__menu {
+      display: block;
+    }
+
     .dropdown__menu li {
       padding: 6px 10px;
       border-radius: 4px;
