@@ -64,7 +64,9 @@ console.log('Задание 2:', x, y, objA.n, objB.n);
 const defaults = { theme: 'dark', layout: { sidebar: true, width: 240 } };
 
 function cloneSettings(settings) {
-  return settings; // YOUR CODE HERE
+  const deepCloned = structuredClone(settings);
+
+  return deepCloned;
 }
 
 const mine = cloneSettings(defaults);
