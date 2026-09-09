@@ -406,6 +406,7 @@
     .tip {
       border-bottom: 1px dashed #64748b;
       cursor: help;
+      position: relative;
     }
 
     .tip::after {
@@ -415,10 +416,21 @@
       border-radius: 4px;
       font-size: 13px;
       white-space: nowrap;
-      /* YOUR CODE HERE */
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s ease;
     }
 
-    /* YOUR CODE HERE (селекторы, показывающие тултип) */
+    .tip:hover::after,
+    .tip:focus::after {
+      opacity: 1;
+    }
   </style>
 </head>
 
