@@ -341,11 +341,15 @@
     }
 
     .photo::after {
-      /* YOUR CODE HERE */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .7));
     }
 
     .photo>span {
-      /* YOUR CODE HERE */
+      position: relative;
+      z-index: 1;
     }
 
 
