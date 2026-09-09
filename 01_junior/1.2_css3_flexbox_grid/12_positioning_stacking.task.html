@@ -98,21 +98,23 @@
        Подсказка: без первой части бейдж улетит в угол страницы — проверьте
        это специально, прежде чем чинить. */
     .card {
+      position: relative;
       width: 220px;
       padding: 16px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #fff;
-      /* YOUR CODE HERE */
     }
 
     .card__badge {
-      background: #dc2626;
-      color: #fff;
+      position: absolute;
+      top: -10px;
+      right: -10px;
       padding: 4px 8px;
-      border-radius: 999px;
       font-size: 12px;
-      /* YOUR CODE HERE */
+      color: #fff;
+      background: #dc2626;
+      border-radius: 999px;
     }
 
 
