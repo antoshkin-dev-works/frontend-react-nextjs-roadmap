@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,14 +23,55 @@
       попробуете сами.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
-    .frame { border: 2px dashed #94a3b8; padding: 16px; margin-bottom: 12px; }
-    .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
-    .swatch { width: 90px; height: 60px; background: #2563eb; border-radius: 6px;
-              display: grid; place-items: center; color: #fff; font-size: 12px; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    code {
+      background: #f0f0f0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .swatch {
+      width: 90px;
+      height: 60px;
+      background: #2563eb;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 12px;
+    }
 
 
     /* ЗАДАНИЕ 1: Плашка при наведении меняет фон на #dc2626 за 300ms с
@@ -37,8 +79,9 @@
        Подумайте, в какое из двух правил попадает transition — и проверьте,
        что будет, если ошибиться (специально попробуйте оба варианта). */
     .t-basic {
-      /* YOUR CODE HERE */
+      transition: background-color 300ms ease;
     }
+
     .t-basic:hover {
       background: #dc2626;
     }
@@ -48,8 +91,9 @@
        сдвиг вверх на 6px за 200ms ease-out и смена фона на #16a34a за
        400ms linear. Одно объявление transition, не два. */
     .t-multi {
-      /* YOUR CODE HERE */
+      transition: transform 200ms ease-out, background-color 400ms linear;
     }
+
     .t-multi:hover {
       transform: translateY(-6px);
       background: #16a34a;
@@ -62,10 +106,23 @@
          .e-b — быстрый старт, мягкое торможение (так делают ПОЯВЛЕНИЕ);
          .e-c — с «перелётом» и отскоком назад.
        Для третьей понадобится функция, у которой одно из значений больше 1. */
-    .e-a { /* YOUR CODE HERE */ }
-    .e-b { /* YOUR CODE HERE */ }
-    .e-c { /* YOUR CODE HERE */ }
-    .e-a:hover, .e-b:hover, .e-c:hover { transform: translateX(120px); }
+    .e-a {
+      transition: transform 600ms linear;
+    }
+
+    .e-b {
+      transition: transform 600ms ease-out;
+    }
+
+    .e-c {
+      transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .e-a:hover,
+    .e-b:hover,
+    .e-c:hover {
+      transform: translateX(120px);
+    }
 
 
     /* ЗАДАНИЕ 4: Карточка при наведении приподнимается на 8px, увеличивается
@@ -74,12 +131,16 @@
        Дополнительно ответьте в комментарии в разметке: почему для сдвига
        здесь взят transform, а не top или margin-top? */
     .card {
-      width: 200px; padding: 16px; background: #fff;
-      border: 1px solid #cbd5e1; border-radius: 10px;
-      /* YOUR CODE HERE */
+      width: 200px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      transition: transform 250ms ease;
     }
+
     .card:hover {
-      /* YOUR CODE HERE */
+      transform: translateY(-8px) scale(1.03) rotate(-1deg);
     }
 
 
@@ -93,13 +154,28 @@
        для этого специальное имя, :focus здесь не подходит.
        Всё плавное — 150ms. */
     .btn {
-      background: #2563eb; color: #fff; border: 0;
-      padding: 10px 18px; border-radius: 8px; cursor: pointer;
-      /* YOUR CODE HERE */
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 150ms, transform 150ms, outline-color 150ms;
     }
-    .btn:hover { /* YOUR CODE HERE */ }
-    /* YOUR CODE HERE (нажатие) */
-    /* YOUR CODE HERE (клавиатурный фокус) */
+
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+    }
 
 
     /* ЗАДАНИЕ 6: Спиннер — кольцо, у которого закрашен только верхний сегмент,
@@ -107,11 +183,19 @@
        Напишите @keyframes и подключите его.
        Подсказка: если задать только конечный кадр, начальный браузер
        возьмёт сам. */
-    /* YOUR CODE HERE (@keyframes) */
     .spinner {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 3px solid #cbd5e1; border-top-color: #2563eb;
-      /* YOUR CODE HERE (animation) */
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid #cbd5e1;
+      border-top-color: #2563eb;
+      animation: spin 800ms linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
 
@@ -120,14 +204,24 @@
        Фон уже задан: это градиент шириной 200% от полоски. Значит,
        анимировать надо background-position: от исходного положения до
        "200% 0". */
-    /* YOUR CODE HERE (@keyframes) */
     .skeleton {
-      height: 14px; border-radius: 4px; margin-bottom: 8px;
+      height: 14px;
+      border-radius: 4px;
+      margin-bottom: 8px;
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
       background-size: 200% 100%;
-      /* YOUR CODE HERE (animation) */
+      animation: shimmer 1.4s linear infinite;
     }
-    .skeleton--short { width: 60%; }
+
+    .skeleton--short {
+      width: 60%;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% 0;
+      }
+    }
 
 
     /* ЗАДАНИЕ 8: Появление абзаца при загрузке страницы: из прозрачного и
@@ -138,9 +232,25 @@
        значение в animation — найдите его.
        Второму абзацу добавьте задержку 250ms, не переписывая animation
        целиком. */
-    /* YOUR CODE HERE (@keyframes) */
-    .fade-up { /* YOUR CODE HERE */ }
-    .fade-up--delayed { /* YOUR CODE HERE */ }
+    .fade-up {
+      animation: fadeUp 400ms ease-out forwards;
+    }
+
+    .fade-up--delayed {
+      animation-delay: 250ms;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
 
     /* ЗАДАНИЕ 9: Раскрывающийся блок. Содержимое должно плавно
@@ -151,16 +261,27 @@
        вообще не сработает — подумайте, почему.
        Подсказка: .acc__body уже display: grid; анимируйте долю его строки
        (0fr → 1fr). Внутреннему .acc__inner нужен overflow: hidden. */
-    .acc { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .acc {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
     .acc__body {
       display: grid;
-      /* YOUR CODE HERE */
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms ease;
     }
+
     .acc:hover .acc__body,
     .acc:focus-within .acc__body {
-      /* YOUR CODE HERE */
+      grid-template-rows: 1fr;
     }
-    .acc__inner { padding: 0 12px; /* YOUR CODE HERE */ }
+
+    .acc__inner {
+      padding: 0 12px;
+      overflow: hidden;
+    }
 
 
     /* ЗАДАНИЕ 10: Поддержите системную настройку «уменьшить движение».
@@ -172,16 +293,48 @@
          — раскрывашка .acc__body — без анимации.
        Проверить: DevTools → Rendering → Emulate CSS media feature
        prefers-reduced-motion: reduce. Индикатор ниже должен покраснеть. */
-    /* YOUR CODE HERE (@media ...) */
+    @media (prefers-reduced-motion: reduce) {
+
+      .spinner,
+      .skeleton {
+        animation: none;
+      }
+
+      .fade-up {
+        animation-duration: 1ms;
+      }
+
+      .t-basic,
+      .t-multi,
+      .card,
+      .btn,
+      .e-a,
+      .e-b,
+      .e-c {
+        transition-duration: 1ms;
+      }
+
+      .acc__body {
+        transition: none;
+      }
+    }
 
 
     /* Индикатор режима — уже готов, трогать не нужно. */
-    .rm-flag::after { content: "выключен (движение разрешено)"; color: #16a34a; }
+    .rm-flag::after {
+      content: "выключен (движение разрешено)";
+      color: #16a34a;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .rm-flag::after { content: "ВКЛЮЧЁН (движение урезано)"; color: #dc2626; }
+      .rm-flag::after {
+        content: "ВКЛЮЧЁН (движение урезано)";
+        color: #dc2626;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <h2>Задания 1–2: transition</h2>
@@ -192,7 +345,8 @@
   <!--
     YOUR ANSWER HERE (что происходит, если написать transition внутри
     правила :hover, а не на самом элементе):
-    ...
+
+    получаем несимметричное поведение — плавно туда, дёргано обратно. Поэтому transition всегда вешают на базовый селектор (.t-basic), а не на :hover — тогда оно действует в обе стороны.
   -->
 
 
@@ -214,7 +368,8 @@
   <!--
     YOUR ANSWER HERE (почему для подъёма карточки используют transform,
     а не top / margin-top — что именно делает браузер в каждом случае):
-    ...
+    
+    transform не трогает layout — браузер просто перерисовывает слой на GPU, а top/margin-top заставляют пересчитывать раскладку всей страницы на каждый кадр.
   -->
 
 
@@ -226,7 +381,8 @@
   <!--
     YOUR ANSWER HERE (чем :focus-visible отличается от :focus и почему
     убирать outline у кнопки нельзя):
-    ...
+    
+    :focus срабатывает на любом получении фокуса (клик, тап, Tab), а :focus-visible — только когда браузер считает, что индикатор реально нужен (обычно клавиатурная навигация), и outline с кнопки убирать нельзя, потому что это единственный ориентир для тех, кто работает с клавиатуры, а не мышью.
   -->
 
 
@@ -244,7 +400,12 @@
        без них. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+    
+    Без role="status" и aria-label пустой <div> для скринридера просто не
+    существует — его не объявят вообще, пользователь не узнает, что что-то
+    грузится. role="status" — «живая» (live) область, которую скринридер
+    объявляет автоматически, не дожидаясь фокуса на ней, а aria-label даёт
+    ей то самое произносимое имя, раз внутри нет текста.
   -->
 
 
@@ -252,7 +413,7 @@
   <div class="frame">
     <p class="fade-up">Первый абзац — появляется сразу.</p>
     <p class="fade-up fade-up--delayed">Второй — на 250ms позже.
-       Перезагрузите страницу, чтобы посмотреть снова.</p>
+      Перезагрузите страницу, чтобы посмотреть снова.</p>
   </div>
 
 
@@ -263,7 +424,7 @@
       <div class="acc__body">
         <div class="acc__inner">
           <p>Высота этого текста заранее не известна. Раскрытие всё равно
-             должно быть плавным.</p>
+            должно быть плавным.</p>
         </div>
       </div>
     </div>
@@ -271,15 +432,16 @@
   <!--
     YOUR ANSWER HERE (почему transition: height не сработал бы здесь —
     что не так со значением height: auto с точки зрения анимации):
-    ...
+    
+    transition умеет плавно интерполировать только между двумя конкретными числовыми значениями, а height: auto — это не число, а «вычисли по контенту», поэтому браузер не может построить промежуточные кадры и просто скачком переключает высоту в конце (или начале) перехода.
   -->
 
 
   <h2>Задание 10: prefers-reduced-motion</h2>
   <p>Режим «уменьшить движение» сейчас <strong class="rm-flag"></strong></p>
   <p>Включите его в DevTools → Rendering и проверьте, что спиннер и блик
-     остановились, абзацы из задания 8 остались видимыми, а наведения
-     срабатывают мгновенно.</p>
+    остановились, абзацы из задания 8 остались видимыми, а наведения
+    срабатывают мгновенно.</p>
 
 
   <hr />
@@ -301,8 +463,16 @@
        "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+    
+  1) transition — для перехода между двумя известными состояниями (hover, класс); @keyframes — когда нужен цикл (infinite) или больше двух опорных точек (отскок).
+
+  2) transform и opacity не трогают layout/paint — браузер просто перекладывает готовый слой на GPU; width/height/left запускают пересчёт раскладки и перерисовку на каждом кадре.
+
+  3) Это про доступность (вестибулярные расстройства), а не эстетику — поэтому анимации не выключают целиком, а убирают навязчивое движение, оставляя интерфейс отзывчивым (мгновенные переходы вместо анимаций).
+  
+  4) transform на контейнере создаёт новый containing block для потомков с position: fixed — модалка внутри такого контейнера начинает позиционироваться относительно него, а не viewport, и едет вместе со скроллом.
   -->
 
 </body>
+
 </html>

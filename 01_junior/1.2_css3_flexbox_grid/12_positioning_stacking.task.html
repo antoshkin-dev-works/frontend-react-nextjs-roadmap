@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,21 +22,73 @@
       попробуете сами.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
-    .frame { border: 2px dashed #94a3b8; padding: 12px; margin-bottom: 12px; }
-    .row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .box { width: 90px; height: 60px; display: grid; place-items: center; color: #fff; font-size: 13px; }
-    .b1 { background: #2563eb; } .b2 { background: #16a34a; } .b3 { background: #dc2626; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    code {
+      background: #f0f0f0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      width: 90px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .b1 {
+      background: #2563eb;
+    }
+
+    .b2 {
+      background: #16a34a;
+    }
+
+    .b3 {
+      background: #dc2626;
+    }
 
 
     /* ЗАДАНИЕ 1: Сдвиньте зелёный блок на 12px вниз и 30px вправо так, чтобы
        красный сосед НЕ подвинулся — место в потоке должно остаться занятым.
        Одно значение position и два офсета. */
     .shifted {
-      /* YOUR CODE HERE */
+      position: relative;
+      top: 12px;
+      left: 30px;
     }
 
 
@@ -45,14 +98,23 @@
        Подсказка: без первой части бейдж улетит в угол страницы — проверьте
        это специально, прежде чем чинить. */
     .card {
-      width: 220px; padding: 16px;
-      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
-      /* YOUR CODE HERE */
+      position: relative;
+      width: 220px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
     }
+
     .card__badge {
-      background: #dc2626; color: #fff;
-      padding: 4px 8px; border-radius: 999px; font-size: 12px;
-      /* YOUR CODE HERE */
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: #fff;
+      background: #dc2626;
+      border-radius: 999px;
     }
 
 
@@ -61,21 +123,40 @@
        нужен именно для absolute-элементов, у которых нет родителя-флекса).
        Подсказка: одних top/left: 50% мало — подумайте, какая точка элемента
        окажется в центре. */
-    .center-host { position: relative; height: 120px; background: #f1f5f9; }
+    .center-host {
+      position: relative;
+      height: 120px;
+      background: #f1f5f9;
+    }
+
     .center-me {
-      background: #0f172a; color: #fff; padding: 8px 12px; border-radius: 6px;
-      /* YOUR CODE HERE */
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
 
 
     /* ЗАДАНИЕ 4: Полупрозрачный слой должен закрывать .overlay-host целиком,
        от края до края, а текст внутри — стоять по центру.
        Растяжку задайте ОДНИМ свойством, а не четырьмя. */
-    .overlay-host { position: relative; height: 120px; background: #94a3b8; }
+    .overlay-host {
+      position: relative;
+      height: 120px;
+      background: #94a3b8;
+    }
+
     .overlay {
-      background: rgba(15,23,42,.55); color: #fff;
-      display: grid; place-items: center;
-      /* YOUR CODE HERE */
+      background: rgba(15, 23, 42, .55);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      position: absolute;
+      inset: 0;
     }
 
 
@@ -83,39 +164,92 @@
        (20px от края), не двигается при прокрутке страницы, лежит поверх
        остального контента. */
     .fab {
-      background: #0f172a; color: #fff; border: 0;
-      padding: 10px 14px; border-radius: 999px; cursor: pointer;
-      /* YOUR CODE HERE */
+      background: #0f172a;
+      color: #fff;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1000;
     }
 
 
     /* ЗАДАНИЕ 6: Липкая шапка внутри прокручиваемого блока .scroller:
        залипает у верхнего края и не даёт контенту проехать поверх себя.
        Три свойства. */
-    .scroller { height: 200px; overflow-y: auto; border: 1px solid #cbd5e1; }
-    .sticky-head {
-      background: #0f172a; color: #fff; padding: 8px 12px; margin: 0;
-      /* YOUR CODE HERE */
+    .scroller {
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
     }
-    .tall { height: 400px; background: linear-gradient(#fff, #cbd5e1); padding: 8px; }
+
+    .sticky-head {
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 12px;
+      margin: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .tall {
+      height: 400px;
+      background: linear-gradient(#fff, #cbd5e1);
+      padding: 8px;
+    }
 
     /* ЗАДАНИЕ 7 (диагностика): у второй шапки те же стили, но она НЕ
        залипает. Причина — одно свойство у обёртки .kills-sticky ниже.
        Найдите его, объясните механизм в комментарии в разметке и
        ЗАКОММЕНТИРУЙТЕ строку, чтобы шапка заработала. */
-    .kills-sticky { overflow: hidden; }
+
+    /* .kills-sticky {
+      overflow: hidden;
+    } */
 
 
     /* ЗАДАНИЕ 8: Сейчас сверху лежит красный блок (он последний в разметке).
        Сделайте так, чтобы поверх всех оказался СИНИЙ, не меняя порядок
        элементов в HTML. Одно свойство. */
-    .stack-host { position: relative; height: 130px; }
-    .stack-host > div { position: absolute; }
-    .s-a { top: 0;  left: 0;  width: 160px; height: 90px; background: #2563eb; }
-    .s-b { top: 25px; left: 60px; width: 160px; height: 90px; background: #16a34a; }
-    .s-c { top: 50px; left: 120px; width: 160px; height: 90px; background: #dc2626; }
+    .stack-host {
+      position: relative;
+      height: 130px;
+    }
+
+    .stack-host>div {
+      position: absolute;
+    }
+
     .s-a {
-      /* YOUR CODE HERE */
+      top: 0;
+      left: 0;
+      width: 160px;
+      height: 90px;
+      background: #2563eb;
+    }
+
+    .s-b {
+      top: 25px;
+      left: 60px;
+      width: 160px;
+      height: 90px;
+      background: #16a34a;
+    }
+
+    .s-c {
+      top: 50px;
+      left: 120px;
+      width: 160px;
+      height: 90px;
+      background: #dc2626;
+    }
+
+    .s-a {
+      z-index: 1;
     }
 
 
@@ -125,22 +259,45 @@
        б) Почините — так, чтобы зелёный оказался сверху.
        в) Ответьте в комментарии в разметке, что именно произошло.
        Запрещено: увеличивать 9999 и трогать .trap-b. */
-    .trap-host { position: relative; height: 130px; }
+    .trap-host {
+      position: relative;
+      height: 130px;
+    }
+
     .trap-a {
-      position: absolute; top: 0; left: 0; width: 220px; height: 110px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 110px;
       background: #bbf7d0;
-      opacity: 0.99;
+      opacity: 1;
       filter: none;
       will-change: auto;
     }
+
     .trap-a__child {
-      position: absolute; top: 20px; left: 20px; width: 180px; height: 70px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 180px;
+      height: 70px;
       z-index: 9999;
-      background: #16a34a; color: #fff; display: grid; place-items: center;
+      background: #16a34a;
+      color: #fff;
+      display: grid;
+      place-items: center;
     }
+
     .trap-b {
-      position: absolute; top: 45px; left: 60px; width: 220px; height: 70px;
-      background: #f59e0b; display: grid; place-items: center;
+      position: absolute;
+      top: 45px;
+      left: 60px;
+      width: 220px;
+      height: 70px;
+      background: #f59e0b;
+      display: grid;
+      place-items: center;
     }
 
 
@@ -149,15 +306,21 @@
        текст цитаты её не обтекает и не наезжает на неё.
        Не забудьте свойство, без которого псевдоэлемент не появится вообще. */
     .quote {
+      position: relative;
       padding: 12px 12px 12px 28px;
-      background: #f8fafc; border-radius: 6px;
-      /* YOUR CODE HERE (что нужно родителю, чтобы кавычку можно было
-         позиционировать?) */
-    }
-    .quote::before {
-      /* YOUR CODE HERE */
+      background: #f8fafc;
+      border-radius: 6px;
     }
 
+    .quote::before {
+      content: "«";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      color: #94a3b8;
+      font-size: 22px;
+      line-height: 1;
+    }
 
     /* ЗАДАНИЕ 11: Затемняющий градиент снизу «фотографии» — тоже из CSS,
        без лишнего <div>. Требования:
@@ -167,15 +330,26 @@
        Второе требование — это отдельная строчка для .photo > span,
        подумайте, почему без неё текст пропадёт. */
     .photo {
-      position: relative; height: 110px; border-radius: 8px; overflow: hidden;
+      position: relative;
+      height: 110px;
+      border-radius: 8px;
+      overflow: hidden;
       background: repeating-linear-gradient(45deg, #64748b 0 10px, #475569 10px 20px);
-      display: grid; place-items: center; color: #fff;
+      display: grid;
+      place-items: center;
+      color: #fff;
     }
+
     .photo::after {
-      /* YOUR CODE HERE */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .7));
     }
-    .photo > span {
-      /* YOUR CODE HERE */
+
+    .photo>span {
+      position: relative;
+      z-index: 1;
     }
 
 
@@ -187,17 +361,40 @@
            любой высоте кнопки (не хардкодьте высоту в пикселях —
            есть способ через calc);
          — лежит поверх текста под ним. */
-    .dropdown { display: inline-block; }
-    .dropdown__menu {
-      min-width: 180px; padding: 6px; margin: 0; list-style: none;
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.12);
-      display: none;
-      /* YOUR CODE HERE */
+    .dropdown {
+      position: relative;
+      display: inline-block;
     }
-    /* YOUR CODE HERE (селекторы, показывающие меню) */
-    .dropdown__menu li { padding: 6px 10px; border-radius: 4px; }
-    .dropdown__menu li:hover { background: #f1f5f9; }
+
+    .dropdown__menu {
+      min-width: 180px;
+      padding: 6px;
+      margin: 0;
+      list-style: none;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 10;
+    }
+
+    .dropdown:hover .dropdown__menu,
+    .dropdown:focus-within .dropdown__menu {
+      display: block;
+    }
+
+    .dropdown__menu li {
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .dropdown__menu li:hover {
+      background: #f1f5f9;
+    }
 
 
     /* ЗАДАНИЕ 13: Тултип целиком на псевдоэлементе:
@@ -206,15 +403,68 @@
          — появляется по наведению и при фокусе с клавиатуры;
          — пока скрыт — не должен перехватывать мышь (иначе невидимый
            прямоугольник будет ловить клики; есть свойство ровно про это). */
-    .tip { border-bottom: 1px dashed #64748b; cursor: help; }
-    .tip::after {
-      background: #0f172a; color: #fff; padding: 4px 8px; border-radius: 4px;
-      font-size: 13px; white-space: nowrap;
-      /* YOUR CODE HERE */
+    .tip {
+      border-bottom: 1px dashed #64748b;
+      cursor: help;
+      position: relative;
     }
-    /* YOUR CODE HERE (селекторы, показывающие тултип) */
+
+    .tip::after {
+      background: #0f172a;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      white-space: nowrap;
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s ease;
+    }
+
+    .tip:hover::after,
+    .tip:focus::after {
+      opacity: 1;
+    }
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, .55);
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+
+    .modal-window {
+      width: 260px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .modal-window h3 {
+      margin: 0 0 8px;
+    }
+
+    .modal-window button {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
   </style>
 </head>
+
 <body>
 
   <h2>Задание 1: relative</h2>
@@ -273,7 +523,14 @@
   <!--
     YOUR ANSWER HERE (какое свойство у .kills-sticky виновато и почему
     sticky перестаёт работать):
-    ...
+    ОТВЕТ: виновато overflow: hidden на .kills-sticky. Sticky-элемент
+    «прилипает» к границе своего ближайшего скроллящегося контейнера
+    (scrollport). overflow:hidden превращает .kills-sticky в такой
+    контейнер — но сам он не скроллится (высота = высоте контента),
+    поэтому у sticky-заголовка просто нет пространства для «путешествия»:
+    его scrollport ограничен рамками .kills-sticky, а не .scroller.
+    В итоге он ведёт себя как обычный statically/relatively positioned
+    элемент. Строка закомментирована — залипание восстановлено.
   -->
 
 
@@ -295,14 +552,27 @@
   <!--
     YOUR ANSWER HERE (какая строка в .trap-a виновата; что она создаёт;
     почему число 9999 при этом не имеет значения снаружи):
-    ...
+    
+    ОТВЕТ: виновата строка opacity: 0.99 в .trap-a. Любое значение opacity
+    меньше 1 создаёт новый stacking context на самом .trap-a. Из-за этого
+    .trap-a__child со своим z-index:9999 сравнивается ТОЛЬКО с другими
+    слоями внутри этого контекста — наружу, с .trap-b, число 9999 уже
+    не «видно»: там сравниваются сами контексты (.trap-a целиком vs
+    .trap-b целиком), а .trap-a стоит раньше в разметке и не имеет
+    z-index, поэтому проигрывает более позднему .trap-b.
+    Исправлено: opacity выставлена в 1 — лишний контекст исчез, и
+    9999 теперь сравнивается напрямую с .trap-b.
   -->
   <!--
     YOUR ANSWER HERE (дополнительно): назовите ещё три любых свойства,
     которые дают тот же эффект, что и найденное вами. Проверьте догадку
     в DevTools: подставьте свойство вместо исходного и посмотрите,
     сохранится ли поломка.
-    ...
+    
+    ОТВЕТ (доп.): тот же эффект дают, например: transform (не none),
+    filter (не none), will-change: transform/opacity, isolation: isolate,
+    mix-blend-mode (не normal), perspective, contain: layout/paint,
+    position: fixed/sticky — все они порождают новый stacking context.
   -->
 
 
@@ -330,7 +600,8 @@
   <h2>Задание 13: тултип</h2>
   <div class="frame">
     <p>Наведи мышь или дойди табом до
-       <span class="tip" tabindex="0" data-tip="Подсказка из атрибута">этого слова</span>.</p>
+      <span class="tip" tabindex="0" data-tip="Подсказка из атрибута">этого слова</span>.
+    </p>
   </div>
 
 
@@ -345,7 +616,14 @@
        Открытие/закрытие здесь не нужно — это JavaScript (Блок 1.6). -->
   <div class="frame modal-demo" style="position:relative; height:200px; overflow:hidden">
     <p style="padding:12px">Контент страницы под затемнением.</p>
-    <!-- YOUR MARKUP HERE -->
+
+    <div class="modal-overlay">
+      <div class="modal-window">
+        <h3>Заголовок модалки</h3>
+        <p>Текст модального окна.</p>
+        <button type="button">Понятно</button>
+      </div>
+    </div>
   </div>
 
 
@@ -365,8 +643,30 @@
        "explain-to-a-friend" теста из Части 1 ROADMAP.md. -->
   <!--
     YOUR ANSWER HERE:
-    ...
+    1) relative двигает элемент визуально, но место в потоке за ним
+    остаётся зарезервированным — соседи его "не замечают". absolute
+    полностью убирает элемент из потока, и его координаты отсчитываются
+    от ближайшего позиционированного предка. relative ставят на РОДИТЕЛЯ,
+    а не на двигаемый элемент, потому что задача родителя — просто стать
+    точкой отсчёта (при top/left: auto он визуально не сдвигается), а
+    ребёнок с absolute уже свободно двигается внутри этой системы координат.
+
+    2) Stacking context — это изолированная группа слоёв, которая целиком
+    сравнивается с соседними контекстами как единое целое; z-index внутри
+    контекста работает только "локально" и не может пробиться наружу,
+    чтобы напрямую сравниться с z-index элементов из другого контекста.
+
+    3) Искать нужно у предков модалки: свойство transform, filter,
+    perspective, backdrop-filter, will-change (если оно указывает на одно
+    из этих свойств) или contain: layout/paint/strict/content на любом
+    родителе создаёт для него новый containing block — и тогда
+    position: fixed отсчитывается не от viewport, а от этого предка,
+    из-за чего модалка "едет" вместе со страницей при скролле.
+    (opacity < 1 и isolation сюда не относятся — они создают только
+    stacking context, ловушку для z-index из Задания 9, но не меняют
+    containing block для fixed/absolute-потомков.)
   -->
 
 </body>
+
 </html>
