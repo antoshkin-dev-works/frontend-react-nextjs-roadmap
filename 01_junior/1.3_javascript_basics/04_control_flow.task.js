@@ -17,16 +17,16 @@
 // с сервера вообще. Сейчас она путает эти два случая. Почините.
 // ============================================================
 function describeCart(count) {
-  if (!count) return 'нет данных';
+  if (count === undefined || count === null) return 'нет данных';
+  if (count === 0) return 'корзина пуста';
   return `товаров: ${count}`;
-  // YOUR CODE HERE
 }
-console.log('Задание 1:',
-  describeCart(0),          // 'корзина пуста'
-  describeCart(3),          // 'товаров: 3'
-  describeCart(undefined)   // 'нет данных'
+console.log(
+  'Задание 1:',
+  describeCart(0), // 'корзина пуста'
+  describeCart(3), // 'товаров: 3'
+  describeCart(undefined), // 'нет данных'
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 2: Перепишите вложенную «лестницу» на guard clause — ранние
@@ -51,13 +51,13 @@ function canPublishNested(user, post) {
 function canPublish(user, post) {
   // YOUR CODE HERE
 }
-console.log('Задание 2:',
+console.log(
+  'Задание 2:',
   canPublish({ isActive: true }, { title: 'Привет' }), // 'публикуем'
-  canPublish({ isActive: true }, { title: '' }),       // 'нужен заголовок'
-  canPublish({ isActive: false }, null),               // 'аккаунт заблокирован'
-  canPublish(null, null)                               // 'нужен вход'
+  canPublish({ isActive: true }, { title: '' }), // 'нужен заголовок'
+  canPublish({ isActive: false }, null), // 'аккаунт заблокирован'
+  canPublish(null, null), // 'нужен вход'
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 3: Напишите statusText(status) через switch:
@@ -69,10 +69,12 @@ console.log('Задание 2:',
 function statusText(status) {
   // YOUR CODE HERE
 }
-console.log('Задание 3:',
-  statusText('loading'), statusText('failed'), statusText('???')
+console.log(
+  'Задание 3:',
+  statusText('loading'),
+  statusText('failed'),
+  statusText('???'),
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Перепишите тот же самый маппинг из задания 3 БЕЗ switch —
@@ -82,14 +84,16 @@ console.log('Задание 3:',
 function statusTextMap(status) {
   // YOUR CODE HERE
 }
-console.log('Задание 4:',
-  statusTextMap('success'), statusTextMap('error'), statusTextMap('???')
+console.log(
+  'Задание 4:',
+  statusTextMap('success'),
+  statusTextMap('error'),
+  statusTextMap('???'),
 );
 /*
   YOUR ANSWER HERE (когда switch лучше словаря):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 5: Найден баг. Функция должна вернуть 'Ошибка' для 'error',
@@ -111,7 +115,6 @@ function buggyStatus(status) {
 }
 console.log('Задание 5:', buggyStatus('error')); // должно быть 'Ошибка'
 
-
 // ============================================================
 // ЗАДАНИЕ 6: Для каждой ситуации выберите ПРАВИЛЬНЫЙ цикл и напишите его.
 // Не используйте методы массивов (map/filter/forEach) — они в Блоке 1.4.
@@ -128,7 +131,6 @@ const user = { name: 'Аня', age: 30, city: 'Казань' };
 // 6.3 — вывести каждый ВТОРОЙ фрукт (яблоко, слива)
 // YOUR CODE HERE
 
-
 // ============================================================
 // ЗАДАНИЕ 7: Предскажите вывод ДО запуска.
 // ============================================================
@@ -142,7 +144,6 @@ for (const n of [1, 2, 3, 4, 5, 6]) {
   YOUR ANSWER HERE (что выведется и почему шестёрка не печатается):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Функция должна вернуть первое имя длиннее 5 символов и
@@ -161,11 +162,12 @@ function findLongName(names) {
   return result;
   // YOUR CODE HERE
 }
-console.log('Задание 8:',
+console.log(
+  'Задание 8:',
   findLongName(['Ян', 'Алевтина', 'Пётр', 'Владислав']), // 'Алевтина'
-  'просмотрено:', visited                                 // должно быть 2
+  'просмотрено:',
+  visited, // должно быть 2
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Напишите функцию, которая ищет первую пару чисел из двух
@@ -183,7 +185,6 @@ console.log('Задание 9:', firstBigPair([1, 3, 5], [2, 4, 6])); // [3, 4]
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 10: Функция парсит JSON из localStorage. Требования:
 //   — валидный JSON → вернуть объект;
@@ -193,11 +194,11 @@ console.log('Задание 9:', firstBigPair([1, 3, 5], [2, 4, 6])); // [3, 4]
 function safeParse(json, fallback) {
   // YOUR CODE HERE
 }
-console.log('Задание 10:',
-  safeParse('{"theme":"dark"}', {}),  // { theme: 'dark' }
-  safeParse('{сломано}', { theme: 'light' })  // { theme: 'light' }
+console.log(
+  'Задание 10:',
+  safeParse('{"theme":"dark"}', {}), // { theme: 'dark' }
+  safeParse('{сломано}', { theme: 'light' }), // { theme: 'light' }
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите функцию groupByFirstLetter(words),
@@ -209,11 +210,11 @@ console.log('Задание 10:',
 function groupByFirstLetter(words) {
   // YOUR CODE HERE
 }
-console.log('Задание 11:',
-  groupByFirstLetter(['яблоко', 'Ягода', '', 'груша', 42, 'гриб'])
+console.log(
+  'Задание 11:',
+  groupByFirstLetter(['яблоко', 'Ягода', '', 'груша', 42, 'гриб']),
   // ожидается: { я: ['яблоко', 'Ягода'], г: ['груша', 'гриб'] }
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без документации),
