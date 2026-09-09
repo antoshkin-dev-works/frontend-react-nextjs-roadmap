@@ -306,17 +306,21 @@
        текст цитаты её не обтекает и не наезжает на неё.
        Не забудьте свойство, без которого псевдоэлемент не появится вообще. */
     .quote {
+      position: relative;
       padding: 12px 12px 12px 28px;
       background: #f8fafc;
       border-radius: 6px;
-      /* YOUR CODE HERE (что нужно родителю, чтобы кавычку можно было
-         позиционировать?) */
     }
 
     .quote::before {
-      /* YOUR CODE HERE */
+      content: "«";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      color: #94a3b8;
+      font-size: 22px;
+      line-height: 1;
     }
-
 
     /* ЗАДАНИЕ 11: Затемняющий градиент снизу «фотографии» — тоже из CSS,
        без лишнего <div>. Требования:
