@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,14 +23,55 @@
       попробуете сами.
     */
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; line-height: 1.5; padding: 24px; max-width: 900px; margin: 0 auto; }
-    hr { margin: 32px 0; border: 0; border-top: 2px solid #ddd; }
-    code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
-    .frame { border: 2px dashed #94a3b8; padding: 16px; margin-bottom: 12px; }
-    .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
-    .swatch { width: 90px; height: 60px; background: #2563eb; border-radius: 6px;
-              display: grid; place-items: center; color: #fff; font-size: 12px; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 2px solid #ddd;
+    }
+
+    code {
+      background: #f0f0f0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .frame {
+      border: 2px dashed #94a3b8;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .swatch {
+      width: 90px;
+      height: 60px;
+      background: #2563eb;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 12px;
+    }
 
 
     /* ЗАДАНИЕ 1: Плашка при наведении меняет фон на #dc2626 за 300ms с
@@ -37,8 +79,9 @@
        Подумайте, в какое из двух правил попадает transition — и проверьте,
        что будет, если ошибиться (специально попробуйте оба варианта). */
     .t-basic {
-      /* YOUR CODE HERE */
+      transition: background-color 300ms ease;
     }
+
     .t-basic:hover {
       background: #dc2626;
     }
@@ -50,6 +93,7 @@
     .t-multi {
       /* YOUR CODE HERE */
     }
+
     .t-multi:hover {
       transform: translateY(-6px);
       background: #16a34a;
@@ -62,10 +106,23 @@
          .e-b — быстрый старт, мягкое торможение (так делают ПОЯВЛЕНИЕ);
          .e-c — с «перелётом» и отскоком назад.
        Для третьей понадобится функция, у которой одно из значений больше 1. */
-    .e-a { /* YOUR CODE HERE */ }
-    .e-b { /* YOUR CODE HERE */ }
-    .e-c { /* YOUR CODE HERE */ }
-    .e-a:hover, .e-b:hover, .e-c:hover { transform: translateX(120px); }
+    .e-a {
+      /* YOUR CODE HERE */
+    }
+
+    .e-b {
+      /* YOUR CODE HERE */
+    }
+
+    .e-c {
+      /* YOUR CODE HERE */
+    }
+
+    .e-a:hover,
+    .e-b:hover,
+    .e-c:hover {
+      transform: translateX(120px);
+    }
 
 
     /* ЗАДАНИЕ 4: Карточка при наведении приподнимается на 8px, увеличивается
@@ -74,10 +131,14 @@
        Дополнительно ответьте в комментарии в разметке: почему для сдвига
        здесь взят transform, а не top или margin-top? */
     .card {
-      width: 200px; padding: 16px; background: #fff;
-      border: 1px solid #cbd5e1; border-radius: 10px;
+      width: 200px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
       /* YOUR CODE HERE */
     }
+
     .card:hover {
       /* YOUR CODE HERE */
     }
@@ -93,11 +154,19 @@
        для этого специальное имя, :focus здесь не подходит.
        Всё плавное — 150ms. */
     .btn {
-      background: #2563eb; color: #fff; border: 0;
-      padding: 10px 18px; border-radius: 8px; cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
       /* YOUR CODE HERE */
     }
-    .btn:hover { /* YOUR CODE HERE */ }
+
+    .btn:hover {
+      /* YOUR CODE HERE */
+    }
+
     /* YOUR CODE HERE (нажатие) */
     /* YOUR CODE HERE (клавиатурный фокус) */
 
@@ -109,8 +178,11 @@
        возьмёт сам. */
     /* YOUR CODE HERE (@keyframes) */
     .spinner {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 3px solid #cbd5e1; border-top-color: #2563eb;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid #cbd5e1;
+      border-top-color: #2563eb;
       /* YOUR CODE HERE (animation) */
     }
 
@@ -122,12 +194,17 @@
        "200% 0". */
     /* YOUR CODE HERE (@keyframes) */
     .skeleton {
-      height: 14px; border-radius: 4px; margin-bottom: 8px;
+      height: 14px;
+      border-radius: 4px;
+      margin-bottom: 8px;
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
       background-size: 200% 100%;
       /* YOUR CODE HERE (animation) */
     }
-    .skeleton--short { width: 60%; }
+
+    .skeleton--short {
+      width: 60%;
+    }
 
 
     /* ЗАДАНИЕ 8: Появление абзаца при загрузке страницы: из прозрачного и
@@ -139,8 +216,13 @@
        Второму абзацу добавьте задержку 250ms, не переписывая animation
        целиком. */
     /* YOUR CODE HERE (@keyframes) */
-    .fade-up { /* YOUR CODE HERE */ }
-    .fade-up--delayed { /* YOUR CODE HERE */ }
+    .fade-up {
+      /* YOUR CODE HERE */
+    }
+
+    .fade-up--delayed {
+      /* YOUR CODE HERE */
+    }
 
 
     /* ЗАДАНИЕ 9: Раскрывающийся блок. Содержимое должно плавно
@@ -151,16 +233,26 @@
        вообще не сработает — подумайте, почему.
        Подсказка: .acc__body уже display: grid; анимируйте долю его строки
        (0fr → 1fr). Внутреннему .acc__inner нужен overflow: hidden. */
-    .acc { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .acc {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
     .acc__body {
       display: grid;
       /* YOUR CODE HERE */
     }
+
     .acc:hover .acc__body,
     .acc:focus-within .acc__body {
       /* YOUR CODE HERE */
     }
-    .acc__inner { padding: 0 12px; /* YOUR CODE HERE */ }
+
+    .acc__inner {
+      padding: 0 12px;
+      /* YOUR CODE HERE */
+    }
 
 
     /* ЗАДАНИЕ 10: Поддержите системную настройку «уменьшить движение».
@@ -176,12 +268,20 @@
 
 
     /* Индикатор режима — уже готов, трогать не нужно. */
-    .rm-flag::after { content: "выключен (движение разрешено)"; color: #16a34a; }
+    .rm-flag::after {
+      content: "выключен (движение разрешено)";
+      color: #16a34a;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .rm-flag::after { content: "ВКЛЮЧЁН (движение урезано)"; color: #dc2626; }
+      .rm-flag::after {
+        content: "ВКЛЮЧЁН (движение урезано)";
+        color: #dc2626;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <h2>Задания 1–2: transition</h2>
@@ -192,7 +292,8 @@
   <!--
     YOUR ANSWER HERE (что происходит, если написать transition внутри
     правила :hover, а не на самом элементе):
-    ...
+
+    получаем несимметричное поведение — плавно туда, дёргано обратно. Поэтому transition всегда вешают на базовый селектор (.t-basic), а не на :hover — тогда оно действует в обе стороны.
   -->
 
 
@@ -252,7 +353,7 @@
   <div class="frame">
     <p class="fade-up">Первый абзац — появляется сразу.</p>
     <p class="fade-up fade-up--delayed">Второй — на 250ms позже.
-       Перезагрузите страницу, чтобы посмотреть снова.</p>
+      Перезагрузите страницу, чтобы посмотреть снова.</p>
   </div>
 
 
@@ -263,7 +364,7 @@
       <div class="acc__body">
         <div class="acc__inner">
           <p>Высота этого текста заранее не известна. Раскрытие всё равно
-             должно быть плавным.</p>
+            должно быть плавным.</p>
         </div>
       </div>
     </div>
@@ -278,8 +379,8 @@
   <h2>Задание 10: prefers-reduced-motion</h2>
   <p>Режим «уменьшить движение» сейчас <strong class="rm-flag"></strong></p>
   <p>Включите его в DevTools → Rendering и проверьте, что спиннер и блик
-     остановились, абзацы из задания 8 остались видимыми, а наведения
-     срабатывают мгновенно.</p>
+    остановились, абзацы из задания 8 остались видимыми, а наведения
+    срабатывают мгновенно.</p>
 
 
   <hr />
@@ -305,4 +406,5 @@
   -->
 
 </body>
+
 </html>
