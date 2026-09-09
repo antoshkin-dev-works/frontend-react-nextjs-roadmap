@@ -9,7 +9,7 @@
     1) это примитив или объект (ссылка)?
     2) какое приведение типов сейчас произойдёт и в какую сторону?
 
-  КАК ЗАПУСТИТЬ: node 01_types_and_operators.demo.js
+  КАК ЗАПУСТИТЬ: node 01_junior/1.3_javascript_basics/01_types_and_operators.demo.js
   (Node.js уже установлен, если нет — установка в Блоке 1.7. Билд не нужен:
   это обычный .js без импортов.)
   Альтернатива без Node: скопировать в консоль браузера (F12 → Console).
@@ -23,22 +23,22 @@
 
 console.log('--- 1. Типы ---');
 
-console.log(typeof 42);           // 'number'  — и целые, и дробные, один тип
-console.log(typeof 42n);          // 'bigint'  — для целых за пределами 2^53
-console.log(typeof 'текст');      // 'string'
-console.log(typeof true);         // 'boolean'
-console.log(typeof undefined);    // 'undefined' — «значение не присвоено»
+console.log(typeof 42); // 'number'  — и целые, и дробные, один тип
+console.log(typeof 42n); // 'bigint'  — для целых за пределами 2^53
+console.log(typeof 'текст'); // 'string'
+console.log(typeof true); // 'boolean'
+console.log(typeof undefined); // 'undefined' — «значение не присвоено»
 console.log(typeof Symbol('id')); // 'symbol'  — уникальный ключ свойства
-console.log(typeof null);         // 'object'  — ЛЕГЕНДАРНЫЙ БАГ языка,
+console.log(typeof null); // 'object'  — ЛЕГЕНДАРНЫЙ БАГ языка,
 //   исправить нельзя: сломает половину интернета. Проверка на null — только
 //   через === null, никогда через typeof.
 
-console.log(typeof {});           // 'object'
-console.log(typeof []);           // 'object'   — массив тоже объект
+console.log(typeof {}); // 'object'
+console.log(typeof []); // 'object'   — массив тоже объект
 console.log(typeof function () {}); // 'function' — единственное исключение
 
 // Надёжная проверка массива:
-console.log(Array.isArray([]));   // true
+console.log(Array.isArray([])); // true
 
 /*
   WHY undefined vs null:
@@ -55,12 +55,12 @@ console.log(Array.isArray([]));   // true
 console.log('\n--- 2. Значение против ссылки ---');
 
 let a = 10;
-let b = a;      // копируется ЗНАЧЕНИЕ
+let b = a; // копируется ЗНАЧЕНИЕ
 b = 20;
-console.log(a, b);  // 10 20 — независимы
+console.log(a, b); // 10 20 — независимы
 
 const obj1 = { count: 10 };
-const obj2 = obj1;  // копируется ССЫЛКА на тот же объект в памяти
+const obj2 = obj1; // копируется ССЫЛКА на тот же объект в памяти
 obj2.count = 20;
 console.log(obj1.count, obj2.count); // 20 20 — это ОДИН объект
 
@@ -92,12 +92,12 @@ console.log(nested.user.name, deep.user.name); // 'Борис' 'Вера'
 
 console.log('\n--- 3. Равенство ---');
 
-console.log(1 == '1');    // true  — == приводит типы перед сравнением
-console.log(1 === '1');   // false — === сравнивает и значение, и тип
+console.log(1 == '1'); // true  — == приводит типы перед сравнением
+console.log(1 === '1'); // false — === сравнивает и значение, и тип
 
-console.log(0 == false);   // true
-console.log('' == false);  // true
-console.log(null == undefined);  // true  — единственная полезная пара для ==
+console.log(0 == false); // true
+console.log('' == false); // true
+console.log(null == undefined); // true  — единственная полезная пара для ==
 console.log(null === undefined); // false
 
 console.log(NaN === NaN); // false — NaN не равен ничему, включая себя
@@ -121,17 +121,17 @@ console.log({ a: 1 } === { a: 1 }); // false — два разных объек�
 
 console.log('\n--- 4. Приведение типов ---');
 
-console.log('5' + 3);   // '53'  — + со строкой = КОНКАТЕНАЦИЯ
-console.log('5' - 3);   // 2     — все остальные арифметические операторы
+console.log('5' + 3); // '53'  — + со строкой = КОНКАТЕНАЦИЯ
+console.log('5' - 3); // 2     — все остальные арифметические операторы
 console.log('5' * '2'); // 10    //   приводят строки к числу
-console.log(+'42');     // 42    — унарный + = быстрое приведение к числу
-console.log(1 + 2 + '3');   // '33'  — слева направо: 3 + '3'
-console.log('1' + 2 + 3);   // '123' — слева направо: '12' + 3
+console.log(+'42'); // 42    — унарный + = быстрое приведение к числу
+console.log(1 + 2 + '3'); // '33'  — слева направо: 3 + '3'
+console.log('1' + 2 + 3); // '123' — слева направо: '12' + 3
 
 // Явное приведение — читается лучше неявного:
 console.log(Number('42'), String(42), Boolean(''));
 console.log(parseInt('42px', 10)); // 42 — парсит до первого нечисла
-console.log(Number('42px'));       // NaN — строгое приведение
+console.log(Number('42px')); // NaN — строгое приведение
 
 /*
   ЛОЖНЫЕ (falsy) ЗНАЧЕНИЯ — ровно восемь, выучить наизусть:
@@ -152,18 +152,18 @@ console.log([] ? 'истина' : 'ложь'); // 'истина' — в буле
 
 console.log('\n--- 5. Логические операторы ---');
 
-console.log('Аня' || 'Гость');   // 'Аня'   — || возвращает первый ИСТИННЫЙ
-console.log('' || 'Гость');      // 'Гость'
-console.log('Аня' && 'привет');  // 'привет'— && возвращает первый ЛОЖНЫЙ
-console.log(0 && 'привет');      // 0       //   или последний, если все истинны
+console.log('Аня' || 'Гость'); // 'Аня'   — || возвращает первый ИСТИННЫЙ
+console.log('' || 'Гость'); // 'Гость'
+console.log('Аня' && 'привет'); // 'привет'— && возвращает первый ЛОЖНЫЙ
+console.log(0 && 'привет'); // 0       //   или последний, если все истинны
 
 /*
   ЛОВУШКА ||: он считает ложными все восемь falsy-значений, включая 0 и ''.
   Для настроек, где 0 — легальное значение, это баг:
 */
 const settingsA = { volume: 0 };
-console.log(settingsA.volume || 50);  // 50 — НЕВЕРНО, пользователь выбрал 0
-console.log(settingsA.volume ?? 50);  // 0  — ВЕРНО
+console.log(settingsA.volume || 50); // 50 — НЕВЕРНО, пользователь выбрал 0
+console.log(settingsA.volume ?? 50); // 0  — ВЕРНО
 
 /*
   ?? (nullish coalescing) срабатывает ТОЛЬКО на null и undefined.
@@ -173,11 +173,14 @@ console.log(settingsA.volume ?? 50);  // 0  — ВЕРНО
 // ?. (optional chaining) — безопасный доступ вглубь
 const user = { profile: null };
 // console.log(user.profile.name);  // TypeError
-console.log(user.profile?.name);    // undefined
-console.log(user.getName?.());      // undefined — работает и с вызовом
+console.log(user.profile?.name); // undefined
+console.log(user.getName?.()); // undefined — работает и с вызовом
 
 // Короткое замыкание: правая часть не вычисляется, если результат уже ясен
-const log = (msg) => { console.log('вычислено:', msg); return true; };
+const log = (msg) => {
+  console.log('вычислено:', msg);
+  return true;
+};
 false && log('не выполнится');
 true || log('тоже не выполнится');
 
@@ -224,17 +227,17 @@ let tdzLet = 1;
 
 console.log('\n--- 7. Числа ---');
 
-console.log(0.1 + 0.2);              // 0.30000000000000004 — IEEE-754,
-console.log(0.1 + 0.2 === 0.3);      // false                  не баг JS
+console.log(0.1 + 0.2); // 0.30000000000000004 — IEEE-754,
+console.log(0.1 + 0.2 === 0.3); // false                  не баг JS
 console.log((0.1 + 0.2).toFixed(2)); // '0.30' — строка!
 console.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON); // true — как сравнивать
 
 // Деньги считают в копейках/центах целыми числами, а не во float.
 console.log(Math.round(19.99 * 100)); // 1999
 
-console.log(10 / 0);   // Infinity — без исключения
-console.log(0 / 0);    // NaN
-console.log(2 ** 10);  // 1024 — возведение в степень
+console.log(10 / 0); // Infinity — без исключения
+console.log(0 / 0); // NaN
+console.log(2 ** 10); // 1024 — возведение в степень
 console.log(7 % 3, -7 % 3); // 1 -1 — остаток берёт знак делимого
 
 /*
