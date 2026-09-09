@@ -18,9 +18,13 @@
 - `06_functions.task.js`
 - `07_modules.demo.js`
 - `08_modules.task.js`
-- `07_modules/` — модули-фикстуры, между которыми происходит `import`/`export`
-  (`math.js`, `config.js`, `index.js` — бочка, `user.js` + `orders.js` — цикл).
-  Не отдельные темы, поэтому без сквозной нумерации `NN_`.
+- `07_modules/` — модули-фикстуры к demo, между которыми происходит
+  `import`/`export` (`math.js`, `config.js`, `index.js` — бочка,
+  `user.js` + `orders.js` — цикл).
+- `08_modules/` — фикстуры к практике, часть из них дописывает сам менти
+  (`strings.js`, `numbers.js`, `counter.js`, `index.js` — бочка,
+  `session.js` + `logger.js` — сломанный цикл для задания 10).
+  Фикстуры — не отдельные темы, поэтому без сквозной нумерации `NN_`.
 - `index.html` — стенд для темы 07–08.
 
 > Темы 1–3 запускаются через `node NN_файл.js`. Тема 4 — нет: `import`/`export`
