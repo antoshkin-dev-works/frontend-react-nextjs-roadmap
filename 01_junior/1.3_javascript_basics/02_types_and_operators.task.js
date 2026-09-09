@@ -178,7 +178,7 @@ console.log(
 // демо.
 // ============================================================
 function getCity(response) {
-  // YOUR CODE HERE
+  return response?.user?.address?.city || 'не указан';
 }
 console.log(
   'Задание 9:',
