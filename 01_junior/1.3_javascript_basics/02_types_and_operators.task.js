@@ -4,8 +4,8 @@
   Как решать: пишите код на местах // YOUR CODE HERE. В заданиях «предскажи
   вывод» СНАЧАЛА запишите ответ в комментарий, и только потом запускайте —
   иначе упражнение бессмысленно.
-
-  КАК ЗАПУСТИТЬ: node 02_types_and_operators.task.js
+  
+  КАК ЗАПУСТИТЬ: node 01_junior/1.3_javascript_basics/02_types_and_operators.task.js
   Не подглядывайте в 01_types_and_operators.demo.js, пока не попробуете сами.
 */
 
@@ -18,17 +18,23 @@
 // typeof []).
 // ============================================================
 function getType(value) {
-  // YOUR CODE HERE
+  if (value === null) {
+    return 'null';
+  } else if (Array.isArray(value)) {
+    return 'array';
+  } else {
+    return typeof value;
+  }
 }
 
-console.log('Задание 1:',
-  getType(null),        // ожидается 'null'
-  getType([]),          // ожидается 'array'
-  getType(42),          // ожидается 'number'
-  getType(() => {}),    // ожидается 'function'
-  getType({})           // ожидается 'object'
+console.log(
+  'Задание 1:',
+  getType(null), // ожидается 'null'
+  getType([]), // ожидается 'array'
+  getType(42), // ожидается 'number'
+  getType(() => {}), // ожидается 'function'
+  getType({}), // ожидается 'object'
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 2: Предскажите вывод ДО запуска, запишите ответ, потом проверьте.
@@ -44,9 +50,11 @@ objB.n = 20;
 console.log('Задание 2:', x, y, objA.n, objB.n);
 /*
   YOUR ANSWER HERE (что выведется и почему):
-  ...
-*/
+  
+  x 10, y 20, objA.n 20, objB.n 20
 
+  x копия, изменил только y; objB та же ссылка на объект
+*/
 
 // ============================================================
 // ЗАДАНИЕ 3: Функция ниже должна вернуть НЕЗАВИСИМУЮ копию настроек: менять
@@ -56,30 +64,33 @@ console.log('Задание 2:', x, y, objA.n, objB.n);
 const defaults = { theme: 'dark', layout: { sidebar: true, width: 240 } };
 
 function cloneSettings(settings) {
-  return settings; // YOUR CODE HERE
+  const deepCloned = structuredClone(settings);
+
+  return deepCloned;
 }
 
 const mine = cloneSettings(defaults);
 mine.layout.sidebar = false;
 console.log('Задание 3:', defaults.layout.sidebar); // должно остаться true
 
-
 // ============================================================
 // ЗАДАНИЕ 4: Предскажите вывод каждой строки ДО запуска.
 // ============================================================
 console.log('Задание 4:');
-console.log(' ', 1 == '1');
-console.log(' ', 0 == false);
-console.log(' ', null == undefined);
-console.log(' ', null === undefined);
-console.log(' ', NaN === NaN);
-console.log(' ', [] == false);
-console.log(' ', { a: 1 } === { a: 1 });
+console.log('', 1 == '1');
+console.log('', 0 == false);
+console.log('', null == undefined);
+console.log('', null === undefined);
+console.log('', NaN === NaN);
+console.log('', [] == false);
+console.log('', { a: 1 } === { a: 1 });
 /*
   YOUR ANSWER HERE (семь значений по порядку + почему пятое такое):
-  ...
-*/
+  
+  true, true, true, false, false, true, false
 
+  console.log('', NaN === NaN) тут false потому что NaN не равен инкому, даже самому себе, так сложилось исторически
+*/
 
 // ============================================================
 // ЗАДАНИЕ 5: Напишите isReallyNaN(value) — вернуть true ТОЛЬКО если value
@@ -88,18 +99,19 @@ console.log(' ', { a: 1 } === { a: 1 });
 // нам нужно). Найдите два корректных способа, второй запишите в комментарии.
 // ============================================================
 function isReallyNaN(value) {
-  // YOUR CODE HERE
+  return Number.isNaN(value);
 }
-console.log('Задание 5:',
-  isReallyNaN(NaN),       // true
-  isReallyNaN('текст'),   // false
-  isReallyNaN(undefined)  // false
+console.log(
+  'Задание 5:',
+  isReallyNaN(NaN), // true
+  isReallyNaN('текст'), // false
+  isReallyNaN(undefined), // false
 );
 /*
   YOUR ANSWER HERE (второй способ):
-  ...
+  
+  value !== value
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 6: Предскажите результат каждого выражения, потом проверьте.
@@ -115,23 +127,28 @@ console.log(' ', parseInt('42px', 10));
 /*
   YOUR ANSWER HERE (семь значений + правило, объясняющее разницу
   между третьей и четвёртой строкой):
-  ...
-*/
+  
+  '53', 2, '33', '123', 42, NaN, 42
 
+  '33'  — слева направо: 3 + '3'
+  '123' — слева направо: '12' + 3
+*/
 
 // ============================================================
 // ЗАДАНИЕ 7: Выпишите ВСЕ falsy-значения языка (их ровно восемь) в массив
 // FALSY. Затем допишите список TRUTHY_SURPRISES — значения, которые
 // новички считают ложными, а они истинны (минимум три).
 // ============================================================
-const FALSY = [/* YOUR CODE HERE */];
-const TRUTHY_SURPRISES = [/* YOUR CODE HERE */];
 
-console.log('Задание 7:',
+const FALSY = [false, 0, -0, 0n, '', null, NaN, undefined];
+
+const TRUTHY_SURPRISES = [[], {}, '0', 'false'];
+
+console.log(
+  'Задание 7:',
   FALSY.length === 8 && FALSY.every((v) => !v),
-  TRUTHY_SURPRISES.length >= 3 && TRUTHY_SURPRISES.every((v) => Boolean(v))
+  TRUTHY_SURPRISES.length >= 3 && TRUTHY_SURPRISES.every((v) => Boolean(v)),
 ); // ожидается: true true
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Функция getVolume должна вернуть громкость из настроек, а если
@@ -140,18 +157,19 @@ console.log('Задание 7:',
 // в комментарии, в чём была разница.
 // ============================================================
 function getVolume(settings) {
-  return settings.volume || 50; // YOUR CODE HERE
+  return settings.volume ?? 50;
 }
-console.log('Задание 8:',
-  getVolume({ volume: 0 }),   // должно быть 0
-  getVolume({ volume: 80 }),  // 80
-  getVolume({})               // 50
+console.log(
+  'Задание 8:',
+  getVolume({ volume: 0 }), // должно быть 0
+  getVolume({ volume: 80 }), // 80
+  getVolume({}), // 50
 );
 /*
   YOUR ANSWER HERE (разница между || и ?? и когда какой уместен):
-  ...
+  
+  || — для «любое пустое», ?? — для «значение не задано».
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Достаньте город пользователя. Данные приходят с сервера и
@@ -160,15 +178,15 @@ console.log('Задание 8:',
 // демо.
 // ============================================================
 function getCity(response) {
-  // YOUR CODE HERE
+  return response?.user?.address?.city || 'не указан';
 }
-console.log('Задание 9:',
+console.log(
+  'Задание 9:',
   getCity({ user: { address: { city: 'Казань' } } }), // 'Казань'
-  getCity({ user: { address: null } }),               // 'не указан'
-  getCity({}),                                        // 'не указан'
-  getCity({ user: { address: { city: '' } } })        // 'не указан'
+  getCity({ user: { address: null } }), // 'не указан'
+  getCity({}), // 'не указан'
+  getCity({ user: { address: { city: '' } } }), // 'не указан'
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 10: Предскажите вывод трёх строк ниже ДО запуска. Объясните
@@ -186,9 +204,19 @@ try {
 let laterLet = 1;
 /*
   YOUR ANSWER HERE (hoisting у var против TDZ у let):
-  ...
-*/
 
+  undefined, ReferenceError
+  
+  Строка 1: typeof laterVar → "undefined"
+
+  var laterVar поднимается (hoisting) в начало функции/скрипта вместе с автоматической инициализацией значением undefined. То есть на момент выполнения console.log переменная уже существует в памяти, просто ещё не получила своё значение 1. typeof для объявленной, но неинициализированной var — это "undefined", а не ошибка.
+
+  Строка 2: laterLet → падает с ReferenceError
+
+  let laterLet тоже поднимается (объявление известно движку заранее), но не инициализируется до момента фактического выполнения строки let laterLet = 1;. Промежуток между началом блока и этой строкой — это temporal dead zone (TDZ). Любое обращение к переменной в TDZ бросает ReferenceError: Cannot access 'laterLet' before initialization, в отличие от typeof на необъявленной переменной (которое просто вернуло бы "undefined").
+
+  Мнемоника: var — поднимается и сразу получает "пустое место" (undefined); let/const — поднимается, но место "заминировано" до объявления (TDZ).
+*/
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите функцию equalMoney(a, b), которая корректно
@@ -198,19 +226,27 @@ let laterLet = 1;
 // В комментарии напишите, какой из двух подходов вы бы применили в реальном
 // проекте с деньгами и почему.
 // ============================================================
-function equalMoney(a, b) {
-  // YOUR CODE HERE
+function equalMoney(a, b, epsilon = 1e-6) {
+  return Math.abs(a - b) < epsilon;
 }
-console.log('Задание 11:',
-  equalMoney(0.1 + 0.2, 0.3),   // true
-  equalMoney(19.99, 19.98),     // false
-  equalMoney(1.005 * 100, 100.5) // true
+console.log(
+  'Задание 11:',
+  equalMoney(0.1 + 0.2, 0.3), // true
+  equalMoney(19.99, 19.98), // false
+  equalMoney(1.005 * 100, 100.5), // true
 );
 /*
   YOUR ANSWER HERE (какой подход для реальных денег и почему):
-  ...
+  
+  В реальном проекте с деньгами я бы использовал перевод в целые копейки
+  (integer cents) или библиотеку decimal (decimal.js / dinero.js), а не
+  epsilon-сравнение. Epsilon работает только для сравнения "равно ли",
+  но как только начинаются сложные вычисления (проценты, скидки, суммы
+  по многим строкам), погрешности float накапливаются непредсказуемо, и
+  подобрать универсальный epsilon становится сложно и рискованно. Хранение
+  денег как целых копеек полностью убирает проблему float на уровне
+  арифметики — плюс это стандартная практика в банковских/платёжных API.
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без документации),
@@ -221,5 +257,27 @@ console.log('Задание 11:',
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+  
+  const фиксирует не значение, а привязку имени к ячейке памяти.
+
+  Для примитивов (числа, строки, booleans) значение и есть содержимое переменной — поэтому кажется, что const "запрещает менять данные". На самом деле она просто запрещает переприсвоить переменную (const x = 5; x = 6 — ошибка).
+
+  Для объектов и массивов переменная хранит не сами данные, а ссылку (адрес) на объект в памяти. const obj = {...} фиксирует именно эту ссылку — то есть obj навсегда указывает на один и тот же объект. Но содержимое по этому адресу менять никто не запрещал: obj.name = 'new' не переприсваивает obj, а лезет внутрь объекта и меняет его поле. Поэтому это разрешено.
+
+  Мнемоника: const — это неизменяемый указатель, а не неизменяемая коробка.
+
+  Реальный баг: функция получает объект-конфиг или состояние по ссылке и мутирует его "для удобства", вместо того чтобы вернуть новый объект:
+
+  javascript
+  function addDiscount(cart) {
+    cart.total = cart.total * 0.9; // мутирует исходный объект!
+    return cart;
+  }
+
+  const originalCart = { total: 1000 };
+  const discountedCart = addDiscount(originalCart);
+
+  console.log(originalCart.total); // 900 — а не 1000!
+
+  Разработчик ожидал, что originalCart останется нетронутым (ведь const!), но так как объект передан по ссылке, обе переменные (originalCart и discountedCart) указывают на один и тот же объект в памяти. Это классический источник багов в React/Redux, где случайная мутация состояния (вместо создания нового объекта через spread {...cart, total: ...}) ломает сравнение по ссылке и вызывает баги с ре-рендером или неожиданные side-effects в других частях приложения.
 */
