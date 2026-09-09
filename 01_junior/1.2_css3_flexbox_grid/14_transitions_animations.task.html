@@ -236,11 +236,23 @@
        целиком. */
     /* YOUR CODE HERE (@keyframes) */
     .fade-up {
-      /* YOUR CODE HERE */
+      animation: fadeUp 400ms ease-out forwards;
     }
 
     .fade-up--delayed {
-      /* YOUR CODE HERE */
+      animation-delay: 250ms;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
 
