@@ -160,15 +160,22 @@
       padding: 10px 18px;
       border-radius: 8px;
       cursor: pointer;
-      /* YOUR CODE HERE */
+      transition: background-color 150ms, transform 150ms, outline-color 150ms;
     }
 
     .btn:hover {
-      /* YOUR CODE HERE */
+      background: #1d4ed8;
+      transform: translateY(-2px);
     }
 
-    /* YOUR CODE HERE (нажатие) */
-    /* YOUR CODE HERE (клавиатурный фокус) */
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+    }
 
 
     /* ЗАДАНИЕ 6: Спиннер — кольцо, у которого закрашен только верхний сегмент,
@@ -328,7 +335,8 @@
   <!--
     YOUR ANSWER HERE (чем :focus-visible отличается от :focus и почему
     убирать outline у кнопки нельзя):
-    ...
+    
+    :focus срабатывает на любом получении фокуса (клик, тап, Tab), а :focus-visible — только когда браузер считает, что индикатор реально нужен (обычно клавиатурная навигация), и outline с кнопки убирать нельзя, потому что это единственный ориентир для тех, кто работает с клавиатуры, а не мышью.
   -->
 
 
