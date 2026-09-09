@@ -49,7 +49,11 @@ function canPublishNested(user, post) {
 }
 
 function canPublish(user, post) {
-  // YOUR CODE HERE
+  if (!user) return 'нужен вход';
+  if (!user.isActive) return 'аккаунт заблокирован';
+  if (!post) return 'нет черновика';
+  if (post.title.length === 0) return 'нужен заголовок';
+  return 'публикуем';
 }
 console.log(
   'Задание 2:',
