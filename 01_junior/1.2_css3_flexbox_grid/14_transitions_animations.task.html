@@ -136,11 +136,11 @@
       background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      /* YOUR CODE HERE */
+      transition: transform 250ms ease;
     }
 
     .card:hover {
-      /* YOUR CODE HERE */
+      transform: translateY(-8px) scale(1.03) rotate(-1deg);
     }
 
 
@@ -315,7 +315,8 @@
   <!--
     YOUR ANSWER HERE (почему для подъёма карточки используют transform,
     а не top / margin-top — что именно делает браузер в каждом случае):
-    ...
+    
+    transform не трогает layout — браузер просто перерисовывает слой на GPU, а top/margin-top заставляют пересчитывать раскладку всей страницы на каждый кадр.
   -->
 
 
