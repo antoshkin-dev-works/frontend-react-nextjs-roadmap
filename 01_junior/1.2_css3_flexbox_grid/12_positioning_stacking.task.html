@@ -271,7 +271,7 @@
       width: 220px;
       height: 110px;
       background: #bbf7d0;
-      opacity: 0.99;
+      opacity: 1;
       filter: none;
       will-change: auto;
     }
@@ -493,14 +493,27 @@
   <!--
     YOUR ANSWER HERE (какая строка в .trap-a виновата; что она создаёт;
     почему число 9999 при этом не имеет значения снаружи):
-    ...
+    
+    ОТВЕТ: виновата строка opacity: 0.99 в .trap-a. Любое значение opacity
+    меньше 1 создаёт новый stacking context на самом .trap-a. Из-за этого
+    .trap-a__child со своим z-index:9999 сравнивается ТОЛЬКО с другими
+    слоями внутри этого контекста — наружу, с .trap-b, число 9999 уже
+    не «видно»: там сравниваются сами контексты (.trap-a целиком vs
+    .trap-b целиком), а .trap-a стоит раньше в разметке и не имеет
+    z-index, поэтому проигрывает более позднему .trap-b.
+    Исправлено: opacity выставлена в 1 — лишний контекст исчез, и
+    9999 теперь сравнивается напрямую с .trap-b.
   -->
   <!--
     YOUR ANSWER HERE (дополнительно): назовите ещё три любых свойства,
     которые дают тот же эффект, что и найденное вами. Проверьте догадку
     в DevTools: подставьте свойство вместо исходного и посмотрите,
     сохранится ли поломка.
-    ...
+    
+    ОТВЕТ (доп.): тот же эффект дают, например: transform (не none),
+    filter (не none), will-change: transform/opacity, isolation: isolate,
+    mix-blend-mode (не normal), perspective, contain: layout/paint,
+    position: fixed/sticky — все они порождают новый stacking context.
   -->
 
 
