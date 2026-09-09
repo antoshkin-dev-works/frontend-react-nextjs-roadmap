@@ -4,8 +4,8 @@
   Как решать: пишите код на местах // YOUR CODE HERE. В заданиях «предскажи
   вывод» СНАЧАЛА запишите ответ в комментарий, и только потом запускайте —
   иначе упражнение бессмысленно.
-
-  КАК ЗАПУСТИТЬ: node 02_types_and_operators.task.js
+  
+  КАК ЗАПУСТИТЬ: node 01_junior/1.3_javascript_basics/02_types_and_operators.task.js
   Не подглядывайте в 01_types_and_operators.demo.js, пока не попробуете сами.
 */
 
@@ -18,17 +18,23 @@
 // typeof []).
 // ============================================================
 function getType(value) {
-  // YOUR CODE HERE
+  if (value === null) {
+    return 'null';
+  } else if (Array.isArray(value)) {
+    return 'array';
+  } else {
+    return typeof value;
+  }
 }
 
-console.log('Задание 1:',
-  getType(null),        // ожидается 'null'
-  getType([]),          // ожидается 'array'
-  getType(42),          // ожидается 'number'
-  getType(() => {}),    // ожидается 'function'
-  getType({})           // ожидается 'object'
+console.log(
+  'Задание 1:',
+  getType(null), // ожидается 'null'
+  getType([]), // ожидается 'array'
+  getType(42), // ожидается 'number'
+  getType(() => {}), // ожидается 'function'
+  getType({}), // ожидается 'object'
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 2: Предскажите вывод ДО запуска, запишите ответ, потом проверьте.
@@ -47,7 +53,6 @@ console.log('Задание 2:', x, y, objA.n, objB.n);
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 3: Функция ниже должна вернуть НЕЗАВИСИМУЮ копию настроек: менять
 // копию нельзя так, чтобы менялся оригинал — на любом уровне вложенности.
@@ -62,7 +67,6 @@ function cloneSettings(settings) {
 const mine = cloneSettings(defaults);
 mine.layout.sidebar = false;
 console.log('Задание 3:', defaults.layout.sidebar); // должно остаться true
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Предскажите вывод каждой строки ДО запуска.
@@ -80,7 +84,6 @@ console.log(' ', { a: 1 } === { a: 1 });
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 5: Напишите isReallyNaN(value) — вернуть true ТОЛЬКО если value
 // действительно NaN. Нельзя использовать глобальный isNaN() (он сначала
@@ -90,16 +93,16 @@ console.log(' ', { a: 1 } === { a: 1 });
 function isReallyNaN(value) {
   // YOUR CODE HERE
 }
-console.log('Задание 5:',
-  isReallyNaN(NaN),       // true
-  isReallyNaN('текст'),   // false
-  isReallyNaN(undefined)  // false
+console.log(
+  'Задание 5:',
+  isReallyNaN(NaN), // true
+  isReallyNaN('текст'), // false
+  isReallyNaN(undefined), // false
 );
 /*
   YOUR ANSWER HERE (второй способ):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 6: Предскажите результат каждого выражения, потом проверьте.
@@ -118,20 +121,23 @@ console.log(' ', parseInt('42px', 10));
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 7: Выпишите ВСЕ falsy-значения языка (их ровно восемь) в массив
 // FALSY. Затем допишите список TRUTHY_SURPRISES — значения, которые
 // новички считают ложными, а они истинны (минимум три).
 // ============================================================
-const FALSY = [/* YOUR CODE HERE */];
-const TRUTHY_SURPRISES = [/* YOUR CODE HERE */];
+const FALSY = [
+  /* YOUR CODE HERE */
+];
+const TRUTHY_SURPRISES = [
+  /* YOUR CODE HERE */
+];
 
-console.log('Задание 7:',
+console.log(
+  'Задание 7:',
   FALSY.length === 8 && FALSY.every((v) => !v),
-  TRUTHY_SURPRISES.length >= 3 && TRUTHY_SURPRISES.every((v) => Boolean(v))
+  TRUTHY_SURPRISES.length >= 3 && TRUTHY_SURPRISES.every((v) => Boolean(v)),
 ); // ожидается: true true
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Функция getVolume должна вернуть громкость из настроек, а если
@@ -142,16 +148,16 @@ console.log('Задание 7:',
 function getVolume(settings) {
   return settings.volume || 50; // YOUR CODE HERE
 }
-console.log('Задание 8:',
-  getVolume({ volume: 0 }),   // должно быть 0
-  getVolume({ volume: 80 }),  // 80
-  getVolume({})               // 50
+console.log(
+  'Задание 8:',
+  getVolume({ volume: 0 }), // должно быть 0
+  getVolume({ volume: 80 }), // 80
+  getVolume({}), // 50
 );
 /*
   YOUR ANSWER HERE (разница между || и ?? и когда какой уместен):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Достаньте город пользователя. Данные приходят с сервера и
@@ -162,13 +168,13 @@ console.log('Задание 8:',
 function getCity(response) {
   // YOUR CODE HERE
 }
-console.log('Задание 9:',
+console.log(
+  'Задание 9:',
   getCity({ user: { address: { city: 'Казань' } } }), // 'Казань'
-  getCity({ user: { address: null } }),               // 'не указан'
-  getCity({}),                                        // 'не указан'
-  getCity({ user: { address: { city: '' } } })        // 'не указан'
+  getCity({ user: { address: null } }), // 'не указан'
+  getCity({}), // 'не указан'
+  getCity({ user: { address: { city: '' } } }), // 'не указан'
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 10: Предскажите вывод трёх строк ниже ДО запуска. Объясните
@@ -189,7 +195,6 @@ let laterLet = 1;
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите функцию equalMoney(a, b), которая корректно
 // сравнивает две денежные суммы в рублях с копейками, несмотря на
@@ -201,16 +206,16 @@ let laterLet = 1;
 function equalMoney(a, b) {
   // YOUR CODE HERE
 }
-console.log('Задание 11:',
-  equalMoney(0.1 + 0.2, 0.3),   // true
-  equalMoney(19.99, 19.98),     // false
-  equalMoney(1.005 * 100, 100.5) // true
+console.log(
+  'Задание 11:',
+  equalMoney(0.1 + 0.2, 0.3), // true
+  equalMoney(19.99, 19.98), // false
+  equalMoney(1.005 * 100, 100.5), // true
 );
 /*
   YOUR ANSWER HERE (какой подход для реальных денег и почему):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без документации),
