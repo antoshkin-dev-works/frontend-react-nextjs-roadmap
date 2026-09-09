@@ -431,6 +431,37 @@
     .tip:focus::after {
       opacity: 1;
     }
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, .55);
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+
+    .modal-window {
+      width: 260px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .modal-window h3 {
+      margin: 0 0 8px;
+    }
+
+    .modal-window button {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -585,7 +616,14 @@
        Открытие/закрытие здесь не нужно — это JavaScript (Блок 1.6). -->
   <div class="frame modal-demo" style="position:relative; height:200px; overflow:hidden">
     <p style="padding:12px">Контент страницы под затемнением.</p>
-    <!-- YOUR MARKUP HERE -->
+
+    <div class="modal-overlay">
+      <div class="modal-window">
+        <h3>Заголовок модалки</h3>
+        <p>Текст модального окна.</p>
+        <button type="button">Понятно</button>
+      </div>
+    </div>
   </div>
 
 
