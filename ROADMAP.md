@@ -193,9 +193,8 @@ frontend-react-nextjs-roadmap/
 - [x] Позиционирование и контекст наложения: `position` (relative/absolute/fixed/sticky),
       `z-index`, что создаёт stacking context, псевдоэлементы `::before`/`::after` —
       `11_positioning_stacking.demo.html`, `12_positioning_stacking.task.html`
-- [ ] Переходы и анимации: `transition`, `transform`, `@keyframes`, `prefers-reduced-motion` —
+- [x] Переходы и анимации: `transition`, `transform`, `@keyframes`, `prefers-reduced-motion` —
       `13_transitions_animations.demo.html`, `14_transitions_animations.task.html`
-      — доп. после ассессмента
 - [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 Нативный CSS3, без Tailwind/препроцессоров — осознанная база стека перед переходом
