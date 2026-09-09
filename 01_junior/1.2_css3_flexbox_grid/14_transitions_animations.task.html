@@ -212,11 +212,17 @@
       margin-bottom: 8px;
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
       background-size: 200% 100%;
-      /* YOUR CODE HERE (animation) */
+      animation: shimmer 1.4s linear infinite;
     }
 
     .skeleton--short {
       width: 60%;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% 0;
+      }
     }
 
 
