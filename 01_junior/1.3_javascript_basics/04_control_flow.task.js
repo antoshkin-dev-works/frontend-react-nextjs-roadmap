@@ -277,7 +277,14 @@ console.log('Задание 9:', firstBigPair([1, 3, 5], [2, 4, 6])); // [3, 4]
 //   — в любом случае вывести 'парсинг завершён' (подумайте, каким блоком).
 // ============================================================
 function safeParse(json, fallback) {
-  // YOUR CODE HERE
+  try {
+    return JSON.parse(json);
+  } catch (err) {
+    console.log('плохой JSON:', err.name);
+    return fallback;
+  } finally {
+    console.log('парсинг завершён');
+  }
 }
 console.log(
   'Задание 10:',
