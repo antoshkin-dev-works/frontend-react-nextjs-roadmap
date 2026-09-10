@@ -33,8 +33,9 @@ console.log('Задание 1:', areaDecl(2, 3), areaExpr(2, 3), areaArrow(2, 3)
 // ЗАДАНИЕ 2: Предскажите ДО запуска, какая из двух строк сработает, а какая
 // упадёт, и с какой ошибкой. Потом раскомментируйте и проверьте.
 // ============================================================
-// console.log('Задание 2:', hoisted(1));
-// console.log('Задание 2:', notHoisted(1));
+
+console.log('Задание 2:', hoisted(1));
+console.log('Задание 2:', notHoisted(1));
 
 function hoisted(n) {
   return n + 1;
@@ -42,7 +43,16 @@ function hoisted(n) {
 const notHoisted = (n) => n + 1;
 /*
   YOUR ANSWER HERE (какая падает, с какой ошибкой и почему):
-  ...
+  
+  hoisted(1) сработает и вернёт 2 — function declaration всплывает
+  целиком, включая тело, поэтому вызов до объявления в коде работает.
+
+  notHoisted(1) упадёт с ReferenceError: Cannot access 'notHoisted'
+  before initialization. Дело не в том, что "стрелка не всплывает" сама
+  по себе — так же упала бы и обычная function expression в const/let.
+  Причина — TDZ (temporal dead zone): всплывает только объявление
+  переменной notHoisted, а не значение, до строки `const notHoisted = ...`
+  переменная существует, но обращаться к ней нельзя.
 */
 
 // ============================================================
