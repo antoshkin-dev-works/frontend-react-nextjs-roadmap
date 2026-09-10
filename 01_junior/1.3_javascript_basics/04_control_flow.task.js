@@ -198,12 +198,17 @@ for (const n of [1, 2, 3, 4, 5, 6]) {
 let visited = 0;
 function findLongName(names) {
   let result = null;
-  names.forEach((name) => {
+
+  for (const name of names) {
     visited += 1;
-    if (result === null && name.length > 5) result = name;
-  });
+
+    if (name.length > 5) {
+      result = name;
+      break;
+    }
+  }
+
   return result;
-  // YOUR CODE HERE
 }
 console.log(
   'Задание 8:',
