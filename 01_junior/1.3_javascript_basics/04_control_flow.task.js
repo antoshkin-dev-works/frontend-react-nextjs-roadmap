@@ -122,7 +122,7 @@ console.log(
 
 // ============================================================
 // ЗАДАНИЕ 5: Найден баг. Функция должна вернуть 'Ошибка' для 'error',
-// но возвращает 'Неизвестный статус'. Найдите причину и почините,
+// но возвращает 'Загрузка…'. Найдите причину и почините,
 // НЕ переписывая switch на словарь.
 // ============================================================
 function buggyStatus(status) {
@@ -130,13 +130,15 @@ function buggyStatus(status) {
   switch (status) {
     case 'success':
       result = 'Готово';
+      break;
     case 'error':
       result = 'Ошибка';
+      break;
     case 'loading':
       result = 'Загрузка…';
+      break;
   }
   return result;
-  // YOUR CODE HERE
 }
 console.log('Задание 5:', buggyStatus('error')); // должно быть 'Ошибка'
 
