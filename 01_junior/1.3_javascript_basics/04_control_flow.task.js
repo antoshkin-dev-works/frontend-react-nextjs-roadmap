@@ -71,7 +71,17 @@ console.log(
 //   всё остальное → 'Неизвестный статус'
 // ============================================================
 function statusText(status) {
-  // YOUR CODE HERE
+  switch (status) {
+    case 'loading':
+      return 'Загрузка…';
+    case 'success':
+      return 'Готово';
+    case 'error':
+    case 'failed':
+      return 'Ошибка';
+    default:
+      return 'Неизвестный статус';
+  }
 }
 console.log(
   'Задание 3:',
