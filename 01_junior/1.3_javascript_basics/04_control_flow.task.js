@@ -300,7 +300,21 @@ console.log(
 // Пустые строки и не-строки в массиве нужно пропускать.
 // ============================================================
 function groupByFirstLetter(words) {
-  // YOUR CODE HERE
+  const result = {};
+
+  for (const word of words) {
+    if (typeof word !== 'string') continue;
+    if (word === '') continue;
+    let firstLetter = word[0].toLowerCase();
+
+    if (result[firstLetter] === undefined) {
+      result[firstLetter] = [];
+    }
+
+    result[firstLetter].push(word);
+  }
+
+  return result;
 }
 console.log(
   'Задание 11:',
