@@ -71,7 +71,17 @@ console.log(
 //   всё остальное → 'Неизвестный статус'
 // ============================================================
 function statusText(status) {
-  // YOUR CODE HERE
+  switch (status) {
+    case 'loading':
+      return 'Загрузка…';
+    case 'success':
+      return 'Готово';
+    case 'error':
+    case 'failed':
+      return 'Ошибка';
+    default:
+      return 'Неизвестный статус';
+  }
 }
 console.log(
   'Задание 3:',
@@ -85,8 +95,16 @@ console.log(
 // через объект-словарь. Одна строка тела функции. В комментарии ответьте,
 // в каком случае switch всё-таки лучше словаря.
 // ============================================================
+
+const STATUS_TEXT = {
+  loading: 'Загрузка…',
+  success: 'Готово',
+  error: 'Ошибка',
+  failed: 'Ошибка',
+};
+
 function statusTextMap(status) {
-  // YOUR CODE HERE
+  return STATUS_TEXT[status] ?? 'Неизвестный статус';
 }
 console.log(
   'Задание 4:',
@@ -96,12 +114,15 @@ console.log(
 );
 /*
   YOUR ANSWER HERE (когда switch лучше словаря):
-  ...
+  
+  Switch лучше, когда логика не сводится к простому «ключ → значение»:
+  нужны диапазоны/сложные условия, несколько case подряд без break
+  (fall-through), или в разных ветках нужны побочные эффекты/ранний return.
 */
 
 // ============================================================
 // ЗАДАНИЕ 5: Найден баг. Функция должна вернуть 'Ошибка' для 'error',
-// но возвращает 'Неизвестный статус'. Найдите причину и почините,
+// но возвращает 'Загрузка…'. Найдите причину и почините,
 // НЕ переписывая switch на словарь.
 // ============================================================
 function buggyStatus(status) {
@@ -109,13 +130,15 @@ function buggyStatus(status) {
   switch (status) {
     case 'success':
       result = 'Готово';
+      break;
     case 'error':
       result = 'Ошибка';
+      break;
     case 'loading':
       result = 'Загрузка…';
+      break;
   }
   return result;
-  // YOUR CODE HERE
 }
 console.log('Задание 5:', buggyStatus('error')); // должно быть 'Ошибка'
 
@@ -127,14 +150,19 @@ const fruits = ['яблоко', 'груша', 'слива', 'вишня'];
 const user = { name: 'Аня', age: 30, city: 'Казань' };
 
 // 6.1 — вывести каждый фрукт в формате «1. яблоко» (нумерация с единицы)
-// YOUR CODE HERE
+for (let i = 0; i < fruits.length; i++) {
+  console.log(`${i + 1}. ${fruits[i]}`);
+}
 
 // 6.2 — вывести пары «ключ = значение» для объекта user
-// YOUR CODE HERE
+for (const key in user) {
+  console.log(`${key} = ${user[key]}`);
+}
 
 // 6.3 — вывести каждый ВТОРОЙ фрукт (яблоко, слива)
-// YOUR CODE HERE
-
+for (let i = 0; i < fruits.length; i += 2) {
+  console.log(fruits[i]);
+}
 // ============================================================
 // ЗАДАНИЕ 7: Предскажите вывод ДО запуска.
 // ============================================================
@@ -146,7 +174,18 @@ for (const n of [1, 2, 3, 4, 5, 6]) {
 }
 /*
   YOUR ANSWER HERE (что выведется и почему шестёрка не печатается):
-  ...
+  
+  Задание 7:
+  1
+  3
+
+  Пошагово: n=1 — печать 1; n=2 — чётное, continue; n=3 — печать 3;
+  n=4 — чётное, continue; n=5 — 5 > 4, срабатывает break — цикл
+  останавливается прямо здесь.
+  6 не печатается не потому, что она сама по себе чётная (4 тоже чётная,
+  но до неё дело дошло) — а потому что break на n=5 завершил весь цикл
+  раньше, чем итератор вообще добрался до n=6 (в отличие от continue,
+  который пропускает только текущую итерацию и не останавливает цикл).
 */
 
 // ============================================================
@@ -159,12 +198,17 @@ for (const n of [1, 2, 3, 4, 5, 6]) {
 let visited = 0;
 function findLongName(names) {
   let result = null;
-  names.forEach((name) => {
+
+  for (const name of names) {
     visited += 1;
-    if (result === null && name.length > 5) result = name;
-  });
+
+    if (name.length > 5) {
+      result = name;
+      break;
+    }
+  }
+
   return result;
-  // YOUR CODE HERE
 }
 console.log(
   'Задание 8:',
@@ -180,13 +224,50 @@ console.log(
 // Решите ДВУМЯ способами: (а) через label + break, (б) через return из
 // функции. Второй способ запишите в комментарии.
 // ============================================================
+
 function firstBigPair(listA, listB) {
-  // YOUR CODE HERE (вариант а)
+  let result;
+
+  outer: for (const a of listA) {
+    for (const b of listB) {
+      if (a * b > 10) {
+        result = [a, b];
+        break outer;
+      }
+    }
+  }
+
+  return result;
 }
 console.log('Задание 9:', firstBigPair([1, 3, 5], [2, 4, 6])); // [3, 4]
 /*
   YOUR ANSWER HERE (вариант б — почему он обычно предпочтительнее):
-  ...
+
+  1. Не нужна метка — `return` сам по себе прерывает функцию целиком,
+     то есть оба цикла останавливаются "бесплатно", без дополнительного
+     синтаксиса (label — редкая конструкция, которую многие даже не знают).
+  2. Меньше шагов для чтения: не нужно держать в голове "result = ...,
+     потом break outer, потом ЕЩЁ return result" — значение и выход
+     из функции происходят одной строкой.
+  3. Меньше риска ошибки: не забудешь return в конце (как было в
+     прошлых примерах) — сам факт нахождения ответа И есть выход.
+  4. Метки практически не используются в реальном JS-коде и считаются
+     "запашком" (code smell), намекающим, что логику пора вынести
+     в отдельную функцию — здесь именно так и сделано.
+  
+  function firstBigPair(listA, listB) {
+    for (const a of listA) {
+      for (const b of listB) {
+        if (a * b > 10) {
+          return [a, b];
+        }
+      }
+    }
+
+    return null;
+  }
+
+  console.log('Задание 9:', firstBigPair([1, 3, 5], [2, 4, 6]));
 */
 
 // ============================================================
@@ -196,7 +277,14 @@ console.log('Задание 9:', firstBigPair([1, 3, 5], [2, 4, 6])); // [3, 4]
 //   — в любом случае вывести 'парсинг завершён' (подумайте, каким блоком).
 // ============================================================
 function safeParse(json, fallback) {
-  // YOUR CODE HERE
+  try {
+    return JSON.parse(json);
+  } catch (err) {
+    console.log('плохой JSON:', err.name);
+    return fallback;
+  } finally {
+    console.log('парсинг завершён');
+  }
 }
 console.log(
   'Задание 10:',
@@ -212,7 +300,21 @@ console.log(
 // Пустые строки и не-строки в массиве нужно пропускать.
 // ============================================================
 function groupByFirstLetter(words) {
-  // YOUR CODE HERE
+  const result = {};
+
+  for (const word of words) {
+    if (typeof word !== 'string') continue;
+    if (word === '') continue;
+    let firstLetter = word[0].toLowerCase();
+
+    if (result[firstLetter] === undefined) {
+      result[firstLetter] = [];
+    }
+
+    result[firstLetter].push(word);
+  }
+
+  return result;
 }
 console.log(
   'Задание 11:',
@@ -229,5 +331,15 @@ console.log(
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+
+  for...in для массивов плох тем, что перебирает ключи как строки — включая
+  унаследованные и добавленные вручную свойства, а не гарантированно только
+  числовые индексы по порядку. for...of, в отличие от него, даёт значения
+  массива напрямую.
+
+  Два практических отличия for...of от forEach:
+  1. for...of поддерживает break/continue/return внутри себя — перебор можно
+     прервать или досрочно выйти из функции; forEach это сделать не даёт.
+  2. for...of умеет работать с await в асинхронном коде (for await...of) —
+     forEach с await ведёт себя некорректно, так как не ждёт промисы.
 */

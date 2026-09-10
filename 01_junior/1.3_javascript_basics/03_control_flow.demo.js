@@ -30,7 +30,7 @@ function describeCount(count) {
   if (!count) return 'нет данных';
   return `данных: ${count}`;
 }
-console.log(describeCount(0));  // 'нет данных' — почти всегда не то, что нужно
+console.log(describeCount(0)); // 'нет данных' — почти всегда не то, что нужно
 
 function describeCountFixed(count) {
   if (count === undefined || count === null) return 'нет данных';
@@ -103,7 +103,11 @@ console.log(statusText('failed'), '|', statusText('other'));
   АЛЬТЕРНАТИВА: для простого сопоставления «ключ → значение» объект-словарь
   короче и не имеет проблемы с break:
 */
-const STATUS_TEXT = { loading: 'Загрузка…', success: 'Готово', error: 'Ошибка' };
+const STATUS_TEXT = {
+  loading: 'Загрузка…',
+  success: 'Готово',
+  error: 'Ошибка',
+};
 console.log(STATUS_TEXT.success ?? 'Неизвестный статус');
 
 // ============================================================
@@ -170,7 +174,7 @@ const numbers = [1, 2, 3, 4, 5, 6];
 
 for (const n of numbers) {
   if (n % 2 === 0) continue; // пропустить итерацию
-  if (n > 4) break;          // выйти из цикла целиком
+  if (n > 4) break; // выйти из цикла целиком
   console.log('нечётное до 4:', n);
 }
 
@@ -185,8 +189,10 @@ console.log('find:', found); // 4 — перебор остановился на
 
 // Метки (label) — выход из вложенных циклов. Редкая, но легальная вещь;
 // чаще это признак, что кусок пора вынести в функцию с return.
-outer:
-for (const a of [1, 2, 3]) {
+// `outer:` перед циклом — это НЕ переменная и не значение, а синтаксис
+// языка: именованная точка, на которую можно сослаться в break/continue
+// (например, `break outer` ниже прерывает сразу оба цикла).
+outer: for (const a of [1, 2, 3]) {
   for (const b of [1, 2, 3]) {
     if (a * b > 4) break outer;
     console.log(a, b);
