@@ -35,7 +35,7 @@ console.log('Задание 1:', areaDecl(2, 3), areaExpr(2, 3), areaArrow(2, 3)
 // ============================================================
 
 console.log('Задание 2:', hoisted(1));
-console.log('Задание 2:', notHoisted(1));
+// console.log('Задание 2:', notHoisted(1)); // закомментировано: ReferenceError прерывал остальной файл
 
 function hoisted(n) {
   return n + 1;
