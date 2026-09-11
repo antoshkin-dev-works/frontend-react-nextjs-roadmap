@@ -101,11 +101,20 @@ console.log('Задание 5:', total(10, 20, 30), total(...prices));
 // Перепишите сигнатуру на объект с именованными параметрами и значениями
 // по умолчанию (express = false, gift = false), чтобы вызов читался сам.
 // ============================================================
+
 function createOrder(item, count, express, gift) {
   return { item, count, express, gift };
 }
 // YOUR CODE HERE — новая версия createOrderNamed
-// console.log('Задание 6:', createOrderNamed({ item: 'книга', count: 2, express: true }));
+
+function createOrderNamed({ item, count, express = false, gift = false }) {
+  return { item, count, express, gift };
+}
+
+console.log(
+  'Задание 6:',
+  createOrderNamed({ item: 'книга', count: 2, express: true }),
+);
 
 // ============================================================
 // ЗАДАНИЕ 7: Предскажите вывод ДО запуска.
