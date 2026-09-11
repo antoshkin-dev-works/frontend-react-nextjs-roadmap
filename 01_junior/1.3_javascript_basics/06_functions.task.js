@@ -140,9 +140,7 @@ console.log('Задание 7:', num, box.count);
 // не трогать. Вложенный массив items тоже должен быть новым.
 // ============================================================
 function addItem(cart, item) {
-  cart.items.push(item);
-  return cart;
-  // YOUR CODE HERE
+  return { ...cart, items: [...cart.items, item] };
 }
 const cart = { owner: 'Аня', items: ['книга'] };
 const nextCart = addItem(cart, 'ручка');
