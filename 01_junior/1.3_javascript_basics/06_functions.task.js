@@ -153,16 +153,16 @@ console.log('Задание 8:', cart.items.length, nextCart.items.length); // 1
 // ============================================================
 const counter = {
   count: 0,
-  increment: () => {
+  increment() {
     this.count += 1;
     return this.count;
   },
-  // YOUR CODE HERE
 };
 console.log('Задание 9:', counter.increment(), counter.increment()); // 1 2
 /*
   YOUR ANSWER HERE (почему стрелка не годится для метода объекта):
-  ...
+  
+  методы объекта стрелками не пишут так как у них нет своего this
 */
 
 // ============================================================
