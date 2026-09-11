@@ -73,7 +73,7 @@ console.log('Задание 3:', makeUser(1, 'Аня')); // { id: 1, name: 'Ан
 // поэтому для null понадобится ещё один оператор из темы 1.
 // ============================================================
 function greet(name, greeting = 'Привет') {
-  // YOUR CODE HERE
+  return `${greeting}, ${name ?? 'Гость'}!`;
 }
 console.log('Задание 4:', greet(), '|', greet('Аня'), '|', greet(null));
 
