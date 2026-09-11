@@ -73,7 +73,7 @@ console.log('Задание 3:', makeUser(1, 'Аня')); // { id: 1, name: 'Ан
 // поэтому для null понадобится ещё один оператор из темы 1.
 // ============================================================
 function greet(name, greeting = 'Привет') {
-  // YOUR CODE HERE
+  return `${greeting}, ${name ?? 'Гость'}!`;
 }
 console.log('Задание 4:', greet(), '|', greet('Аня'), '|', greet(null));
 
@@ -82,11 +82,17 @@ console.log('Задание 4:', greet(), '|', greet('Аня'), '|', greet(null)
 // цен и возвращает сумму. Затем вызовите её, передав массив prices —
 // не переписывая саму функцию.
 // ============================================================
-function total(/* YOUR CODE HERE */) {
-  // YOUR CODE HERE
+function total(...prices) {
+  let sum = 0;
+
+  for (const price of prices) {
+    sum += price;
+  }
+
+  return sum;
 }
 const prices = [5, 15, 25];
-console.log('Задание 5:', total(10, 20, 30), total(/* YOUR CODE HERE */));
+console.log('Задание 5:', total(10, 20, 30), total(...prices));
 // ожидается: 60 45
 
 // ============================================================
@@ -95,11 +101,20 @@ console.log('Задание 5:', total(10, 20, 30), total(/* YOUR CODE HERE */))
 // Перепишите сигнатуру на объект с именованными параметрами и значениями
 // по умолчанию (express = false, gift = false), чтобы вызов читался сам.
 // ============================================================
+
 function createOrder(item, count, express, gift) {
   return { item, count, express, gift };
 }
 // YOUR CODE HERE — новая версия createOrderNamed
-// console.log('Задание 6:', createOrderNamed({ item: 'книга', count: 2, express: true }));
+
+function createOrderNamed({ item, count, express = false, gift = false }) {
+  return { item, count, express, gift };
+}
+
+console.log(
+  'Задание 6:',
+  createOrderNamed({ item: 'книга', count: 2, express: true }),
+);
 
 // ============================================================
 // ЗАДАНИЕ 7: Предскажите вывод ДО запуска.
@@ -115,7 +130,8 @@ change(num, box);
 console.log('Задание 7:', num, box.count);
 /*
   YOUR ANSWER HERE (два числа + почему третья строка функции ничего не меняет):
-  ...
+  
+  1 999 — потому что obj = { count: 0 } просто переключает локальную переменную obj на новый объект, а не трогает старый, на который всё ещё указывает box.
 */
 
 // ============================================================
@@ -124,9 +140,7 @@ console.log('Задание 7:', num, box.count);
 // не трогать. Вложенный массив items тоже должен быть новым.
 // ============================================================
 function addItem(cart, item) {
-  cart.items.push(item);
-  return cart;
-  // YOUR CODE HERE
+  return { ...cart, items: [...cart.items, item] };
 }
 const cart = { owner: 'Аня', items: ['книга'] };
 const nextCart = addItem(cart, 'ручка');
@@ -139,16 +153,16 @@ console.log('Задание 8:', cart.items.length, nextCart.items.length); // 1
 // ============================================================
 const counter = {
   count: 0,
-  increment: () => {
+  increment() {
     this.count += 1;
     return this.count;
   },
-  // YOUR CODE HERE
 };
 console.log('Задание 9:', counter.increment(), counter.increment()); // 1 2
 /*
   YOUR ANSWER HERE (почему стрелка не годится для метода объекта):
-  ...
+  
+  методы объекта стрелками не пишут так как у них нет своего this
 */
 
 // ============================================================
