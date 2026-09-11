@@ -82,11 +82,17 @@ console.log('Задание 4:', greet(), '|', greet('Аня'), '|', greet(null)
 // цен и возвращает сумму. Затем вызовите её, передав массив prices —
 // не переписывая саму функцию.
 // ============================================================
-function total(/* YOUR CODE HERE */) {
-  // YOUR CODE HERE
+function total(...prices) {
+  let sum = 0;
+
+  for (const price of prices) {
+    sum += price;
+  }
+
+  return sum;
 }
 const prices = [5, 15, 25];
-console.log('Задание 5:', total(10, 20, 30), total(/* YOUR CODE HERE */));
+console.log('Задание 5:', total(10, 20, 30), total(...prices));
 // ожидается: 60 45
 
 // ============================================================
