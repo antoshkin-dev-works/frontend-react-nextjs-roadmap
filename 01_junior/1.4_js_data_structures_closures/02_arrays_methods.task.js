@@ -59,7 +59,9 @@ console.log('Задание 3:', inStockTitles); // 3 элемента, без u
 // ЗАДАНИЕ 4: Отберите товары дешевле 10000 ₽ И в наличии, верните их
 // названия. Одна цепочка методов.
 // ============================================================
-const cheapAvailable = null; // YOUR CODE HERE
+const cheapAvailable = products
+  .filter((p) => p.price < 10000 && p.inStock)
+  .map((p) => p.title); // YOUR CODE HERE
 console.log('Задание 4:', cheapAvailable); // ['Клавиатура', 'Мышь']
 
 // ============================================================
