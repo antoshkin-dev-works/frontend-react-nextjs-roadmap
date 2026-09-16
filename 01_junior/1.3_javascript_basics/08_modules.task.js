@@ -25,7 +25,7 @@
 import { capitalize, truncate, slugify, format } from './08_modules/strings.js';
 import { format as form } from './08_modules/numbers.js';
 import * as numbers from './08_modules/numbers.js';
-import orderCounter from './08_modules/counter.js';
+import orderCounter, { label } from './08_modules/counter.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -98,6 +98,7 @@ console.log(orderCounter.current());
 // ============================================================
 
 // YOUR CODE HERE
+console.log(label);
 
 // ============================================================
 // ЗАДАНИЕ 7: Файл 08_modules/index.js — пустая «бочка». Сделайте его
