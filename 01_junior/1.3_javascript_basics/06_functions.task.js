@@ -175,8 +175,8 @@ console.log('Задание 9:', counter.increment(), counter.increment()); // 1
 const timer = {
   seconds: 0,
   tick() {
-    this.seconds += 1;
-    return this.seconds;
+    timer.seconds += 1;
+    return timer.seconds;
   },
 };
 
@@ -185,9 +185,15 @@ function runCallback(fn) {
 }
 
 // а) YOUR CODE HERE
+const bound = timer.tick.bind(timer);
 // б) YOUR CODE HERE
 // в) YOUR CODE HERE
-// console.log('Задание 10:', ...);
+console.log(
+  'Задание 10:',
+  bound(),
+  runCallback(() => timer.tick()),
+  timer.tick(),
+);
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите функцию createLogger(prefix), которая
