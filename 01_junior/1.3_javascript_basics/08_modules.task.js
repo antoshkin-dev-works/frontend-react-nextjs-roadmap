@@ -22,7 +22,7 @@
 */
 
 // YOUR CODE HERE (все import — сюда, по мере выполнения заданий)
-import { capitalize, truncate } from './08_modules/strings.js';
+import { capitalize, truncate, slugify } from './08_modules/strings.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -47,6 +47,7 @@ console.log(truncate('очень длинный текст', 10));
 // ============================================================
 
 // YOUR CODE HERE
+console.log(slugify('Мой первый модуль'));
 
 // ============================================================
 // ЗАДАНИЕ 3: Теперь импортируйте format ИЗ ОБОИХ файлов сразу —

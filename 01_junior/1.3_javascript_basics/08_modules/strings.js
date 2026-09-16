@@ -23,3 +23,4 @@ function format(text) {
 }
 
 // YOUR CODE HERE (ЗАДАНИЕ 2: экспорт списком — slugify и format)
+export { slugify, format };
