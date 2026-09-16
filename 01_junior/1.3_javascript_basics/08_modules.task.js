@@ -150,9 +150,30 @@ console.log(orderCounter.current());
   YOUR ANSWER HERE:
   а) что пишет браузер на несуществующее имя и на каком этапе:
   ...
+
+    Несуществующее имя → ошибка на этапе линковки модулей, ДО выполнения:
+    Chrome:  Uncaught SyntaxError: The requested module './08_modules/strings.js'
+            does not provide an export named 'capitalise'
+    Firefox: SyntaxError: import not found: capitalise
+    Браузер сначала скачивает все модули, сверяет списки import/export и только
+    потом запускает код. Связь не сошлась — файл не стартует вообще, поэтому
+    пропадают и те console.log, которые стоят до импорта-ошибки.
+    Мнемоника: импорты — это таможня, а не первая строчка программы.
+
   б) что пишет на путь без .js и почему в браузере без сборщика
      расширение обязательно:
-  ...
+  
+    Путь без .js → ошибка на этапе загрузки (сети), тоже до выполнения:
+    GET http://localhost:5500/08_modules/strings 404 (Not Found)
+    Uncaught TypeError: Failed to resolve module specifier / 
+    Failed to load module script: Expected a JavaScript module script but the
+    server responded with a MIME type of "text/html".
+    В браузере без сборщика спецификатор — это обычный URL, который уходит на
+    сервер как есть. Никакого перебора strings.js / strings/index.js, как в Node
+    или Webpack, браузер не делает: нет файла по точному адресу — 404, а если
+    сервер отдаёт вместо него index.html, добавляется жалоба на MIME-тип
+    (модули грузятся только с text/javascript).
+    Мнемоника: import в браузере — это ссылка, а не поисковый запрос.
 */
 
 // ============================================================
