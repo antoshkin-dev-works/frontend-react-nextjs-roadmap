@@ -24,6 +24,7 @@
 // YOUR CODE HERE (все import — сюда, по мере выполнения заданий)
 import { capitalize, truncate, slugify, format } from './08_modules/strings.js';
 import { format as form } from './08_modules/numbers.js';
+import * as numbers from './08_modules/numbers.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -70,7 +71,9 @@ console.log(form(1234567));
 // ============================================================
 
 // YOUR CODE HERE
-
+console.log(numbers.round(3.14159, 2));
+console.log(numbers.clamp(99, 0, 10));
+console.log(numbers.percent(7, 40));
 // ============================================================
 // ЗАДАНИЕ 5: В 08_modules/counter.js есть increment и current, но нет
 // экспорта. Сделайте их DEFAULT-экспортом — одним объектом, так чтобы
