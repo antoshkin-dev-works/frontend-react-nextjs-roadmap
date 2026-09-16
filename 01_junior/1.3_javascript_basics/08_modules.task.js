@@ -26,6 +26,7 @@ import { capitalize, truncate, slugify, format } from './08_modules/strings.js';
 import { format as form } from './08_modules/numbers.js';
 import * as numbers from './08_modules/numbers.js';
 import orderCounter, { label } from './08_modules/counter.js';
+import { orderCounter as orderCounterFromBarrel } from './08_modules/index.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -125,10 +126,13 @@ console.log(label);
 
 // YOUR CODE HERE
 
+orderCounterFromBarrel.increment();
+console.log(orderCounter.current());
 /*
   YOUR ANSWER HERE (почему состояние общее, хотя импортов два и пути
   разные):
-  ...
+  
+  модуль исполняется один раз, независимо от того, сколькими путями и под сколькими именами его импортируют, а дальше все импортирующие получают ссылку на один и тот же объект.
 */
 
 // ============================================================
