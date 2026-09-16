@@ -27,6 +27,7 @@ import { format as form } from './08_modules/numbers.js';
 import * as numbers from './08_modules/numbers.js';
 import orderCounter, { label } from './08_modules/counter.js';
 import { orderCounter as orderCounterFromBarrel } from './08_modules/index.js';
+import { createSessionId } from './08_modules/session.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -191,6 +192,7 @@ console.log(orderCounter.current());
 // ============================================================
 
 // YOUR CODE HERE
+console.log(createSessionId(7));
 
 // ============================================================
 // ЗАДАНИЕ 11: Проверьте на этом файле три свойства модуля — по одному

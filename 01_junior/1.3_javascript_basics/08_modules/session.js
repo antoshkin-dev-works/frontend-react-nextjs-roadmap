@@ -6,11 +6,13 @@
   значению, см. logger.js.
 */
 
+import { SESSION_PREFIX } from './session-constants.js';
 import { logEvent } from './logger.js';
 
-export const SESSION_PREFIX = 'sess';
+export { SESSION_PREFIX };
 
 export function createSessionId(n) {
+  logEvent(`создаю сессию ${n}`);
   return `${SESSION_PREFIX}-${n}`;
 }
 
