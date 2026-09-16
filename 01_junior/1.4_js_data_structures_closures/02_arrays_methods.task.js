@@ -42,7 +42,9 @@ console.log('Задание 1:', titles);
 // ЗАДАНИЕ 2: Получите массив строк вида '1. Клавиатура — 8990 ₽'
 // (нумерация с единицы).
 // ============================================================
-const lines = null; // YOUR CODE HERE
+const lines = products.map(
+  (product, inx) => `${inx + 1}. ${product.title} — ${product.price} ₽`,
+); // YOUR CODE HERE
 console.log('Задание 2:', lines);
 
 // ============================================================
