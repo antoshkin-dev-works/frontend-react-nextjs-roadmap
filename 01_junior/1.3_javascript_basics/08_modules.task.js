@@ -22,6 +22,7 @@
 */
 
 // YOUR CODE HERE (все import — сюда, по мере выполнения заданий)
+import { capitalize, truncate } from './08_modules/strings.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -34,6 +35,8 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+console.log(capitalize('привет'));
+console.log(truncate('очень длинный текст', 10));
 
 // ============================================================
 // ЗАДАНИЕ 2: Там же в strings.js остались slugify и format. Их нужно

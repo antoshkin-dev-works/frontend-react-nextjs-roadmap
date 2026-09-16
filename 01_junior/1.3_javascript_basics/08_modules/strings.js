@@ -5,11 +5,11 @@
   помечены как публичные, поэтому снаружи их не видно.
 */
 
-function capitalize(text) {
+export function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function truncate(text, max) {
+export function truncate(text, max) {
   return text.length <= max ? text : `${text.slice(0, max)}…`;
 }
 
