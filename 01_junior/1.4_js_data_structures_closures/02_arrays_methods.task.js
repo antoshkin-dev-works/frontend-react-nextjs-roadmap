@@ -69,7 +69,7 @@ console.log('Задание 4:', cheapAvailable); // ['Клавиатура', '�
 // filter, без своего колбэка со сравнениями.
 // ============================================================
 const messy = [0, 'книга', '', null, 'ручка', undefined, NaN, 'лампа', false];
-const clean = null; // YOUR CODE HERE
+const clean = messy.filter(Boolean); // YOUR CODE HERE
 console.log('Задание 5:', clean); // ['книга', 'ручка', 'лампа']
 
 // ============================================================
