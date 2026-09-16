@@ -207,6 +207,22 @@ console.log(createSessionId(7));
 
 // YOUR CODE HERE
 
+// а) модуль всегда в strict mode
+
+try {
+  undeclaredVar = 42; // в обычном <script> создало бы глобал
+  console.log('а) не упало — значит это не модуль');
+} catch (err) {
+  console.log(`а) strict mode: ${err.name}`); // ReferenceError
+}
+
+// б) своя область видимости: const не попадает на window
+const MODULE_SCOPED_VALUE = 'виден только внутри модуля';
+console.log(`б) на window: ${'MODULE_SCOPED_VALUE' in window}`);
+
+// в) this верхнего уровня — не window
+console.log(`в) this === window: ${this === window}, this = ${this}`);
+
 // ============================================================
 // ЗАДАНИЕ 12 (ревью-вопрос, без кода): Ответьте своими словами, без
 // документации:
