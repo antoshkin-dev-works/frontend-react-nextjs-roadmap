@@ -22,7 +22,8 @@
 */
 
 // YOUR CODE HERE (все import — сюда, по мере выполнения заданий)
-import { capitalize, truncate, slugify } from './08_modules/strings.js';
+import { capitalize, truncate, slugify, format } from './08_modules/strings.js';
+import { format as form } from './08_modules/numbers.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -59,7 +60,8 @@ console.log(slugify('Мой первый модуль'));
 // ============================================================
 
 // YOUR CODE HERE
-
+console.log(format('  много   пробелов  '));
+console.log(form(1234567));
 // ============================================================
 // ЗАДАНИЕ 4: Импортируйте ВСЁ содержимое numbers.js одним объектом
 // (пространство имён), не перечисляя имена по одному. Через него
