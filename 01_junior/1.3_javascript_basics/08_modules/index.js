@@ -6,3 +6,7 @@
 */
 
 // YOUR CODE HERE (ЗАДАНИЕ 7)
+
+export { capitalize, slugify } from './strings.js';
+export { round } from './numbers.js';
+export { default as orderCounter } from './counter.js';

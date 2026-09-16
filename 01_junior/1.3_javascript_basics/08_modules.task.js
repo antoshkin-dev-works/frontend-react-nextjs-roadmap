@@ -22,6 +22,12 @@
 */
 
 // YOUR CODE HERE (все import — сюда, по мере выполнения заданий)
+import { capitalize, truncate, slugify, format } from './08_modules/strings.js';
+import { format as form } from './08_modules/numbers.js';
+import * as numbers from './08_modules/numbers.js';
+import orderCounter, { label } from './08_modules/counter.js';
+import { orderCounter as orderCounterFromBarrel } from './08_modules/index.js';
+import { createSessionId } from './08_modules/session.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -34,6 +40,8 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+console.log(capitalize('привет'));
+console.log(truncate('очень длинный текст', 10));
 
 // ============================================================
 // ЗАДАНИЕ 2: Там же в strings.js остались slugify и format. Их нужно
@@ -44,6 +52,7 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+console.log(slugify('Мой первый модуль'));
 
 // ============================================================
 // ЗАДАНИЕ 3: Теперь импортируйте format ИЗ ОБОИХ файлов сразу —
@@ -55,7 +64,8 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
-
+console.log(format('  много   пробелов  '));
+console.log(form(1234567));
 // ============================================================
 // ЗАДАНИЕ 4: Импортируйте ВСЁ содержимое numbers.js одним объектом
 // (пространство имён), не перечисляя имена по одному. Через него
@@ -64,7 +74,9 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
-
+console.log(numbers.round(3.14159, 2));
+console.log(numbers.clamp(99, 0, 10));
+console.log(numbers.percent(7, 40));
 // ============================================================
 // ЗАДАНИЕ 5: В 08_modules/counter.js есть increment и current, но нет
 // экспорта. Сделайте их DEFAULT-экспортом — одним объектом, так чтобы
@@ -75,6 +87,9 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+orderCounter.increment();
+orderCounter.increment();
+console.log(orderCounter.current());
 
 // ============================================================
 // ЗАДАНИЕ 6: В том же counter.js уже есть именованный экспорт label.
@@ -85,6 +100,7 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+console.log(label);
 
 // ============================================================
 // ЗАДАНИЕ 7: Файл 08_modules/index.js — пустая «бочка». Сделайте его
@@ -111,10 +127,13 @@ console.log('=== 08_modules.task.js запущен ===');
 
 // YOUR CODE HERE
 
+orderCounterFromBarrel.increment();
+console.log(orderCounter.current());
 /*
   YOUR ANSWER HERE (почему состояние общее, хотя импортов два и пути
   разные):
-  ...
+  
+  модуль исполняется один раз, независимо от того, сколькими путями и под сколькими именами его импортируют, а дальше все импортирующие получают ссылку на один и тот же объект.
 */
 
 // ============================================================
@@ -132,9 +151,30 @@ console.log('=== 08_modules.task.js запущен ===');
   YOUR ANSWER HERE:
   а) что пишет браузер на несуществующее имя и на каком этапе:
   ...
+
+    Несуществующее имя → ошибка на этапе линковки модулей, ДО выполнения:
+    Chrome:  Uncaught SyntaxError: The requested module './08_modules/strings.js'
+            does not provide an export named 'capitalise'
+    Firefox: SyntaxError: import not found: capitalise
+    Браузер сначала скачивает все модули, сверяет списки import/export и только
+    потом запускает код. Связь не сошлась — файл не стартует вообще, поэтому
+    пропадают и те console.log, которые стоят до импорта-ошибки.
+    Мнемоника: импорты — это таможня, а не первая строчка программы.
+
   б) что пишет на путь без .js и почему в браузере без сборщика
      расширение обязательно:
-  ...
+  
+    Путь без .js → ошибка на этапе загрузки (сети), тоже до выполнения:
+    GET http://localhost:5500/08_modules/strings 404 (Not Found)
+    Uncaught TypeError: Failed to resolve module specifier / 
+    Failed to load module script: Expected a JavaScript module script but the
+    server responded with a MIME type of "text/html".
+    В браузере без сборщика спецификатор — это обычный URL, который уходит на
+    сервер как есть. Никакого перебора strings.js / strings/index.js, как в Node
+    или Webpack, браузер не делает: нет файла по точному адресу — 404, а если
+    сервер отдаёт вместо него index.html, добавляется жалоба на MIME-тип
+    (модули грузятся только с text/javascript).
+    Мнемоника: import в браузере — это ссылка, а не поисковый запрос.
 */
 
 // ============================================================
@@ -152,6 +192,7 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+console.log(createSessionId(7));
 
 // ============================================================
 // ЗАДАНИЕ 11: Проверьте на этом файле три свойства модуля — по одному
@@ -165,6 +206,22 @@ console.log('=== 08_modules.task.js запущен ===');
 // ============================================================
 
 // YOUR CODE HERE
+
+// а) модуль всегда в strict mode
+
+try {
+  undeclaredVar = 42; // в обычном <script> создало бы глобал
+  console.log('а) не упало — значит это не модуль');
+} catch (err) {
+  console.log(`а) strict mode: ${err.name}`); // ReferenceError
+}
+
+// б) своя область видимости: const не попадает на window
+const MODULE_SCOPED_VALUE = 'виден только внутри модуля';
+console.log(`б) на window: ${'MODULE_SCOPED_VALUE' in window}`);
+
+// в) this верхнего уровня — не window
+console.log(`в) this === window: ${this === window}, this = ${this}`);
 
 // ============================================================
 // ЗАДАНИЕ 12 (ревью-вопрос, без кода): Ответьте своими словами, без
@@ -185,5 +242,21 @@ console.log('=== 08_modules.task.js запущен ===');
 
 /*
   YOUR ANSWER HERE:
-  ...
+  
+
+  1) Импорты статичны, поэтому браузер сверяет их до выполнения кода и падает
+     на этапе линковки; ключ объекта вычисляется в рантайме и просто даёт
+     undefined. Практика: ошибки импорта ловятся сразу и все разом.
+
+  2) Именованный — когда модуль отдаёт набор равноправных функций (utils/strings.js):
+     имена фиксированы и работает tree-shaking. Default — когда модуль и есть одна
+     сущность (Button.jsx), имя выбирает потребитель.
+
+  3) Счётчик один: модуль выполняется один раз и кешируется, все пять файлов
+     получают одну живую ссылку. Удобно для конфига и стора, больно в тестах и
+     SSR — лечится экспортом фабрики createCounter().
+
+  4) Обычный <script> тормозит парсер, модуль по умолчанию ведёт себя как defer:
+     грузится параллельно, выполняется после готовности DOM. Поэтому ни defer,
+     ни конец body ему не нужны.
 */

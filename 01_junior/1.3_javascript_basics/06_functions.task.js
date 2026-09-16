@@ -175,8 +175,8 @@ console.log('Задание 9:', counter.increment(), counter.increment()); // 1
 const timer = {
   seconds: 0,
   tick() {
-    this.seconds += 1;
-    return this.seconds;
+    timer.seconds += 1;
+    return timer.seconds;
   },
 };
 
@@ -185,9 +185,15 @@ function runCallback(fn) {
 }
 
 // а) YOUR CODE HERE
+const bound = timer.tick.bind(timer);
 // б) YOUR CODE HERE
 // в) YOUR CODE HERE
-// console.log('Задание 10:', ...);
+console.log(
+  'Задание 10:',
+  bound(),
+  runCallback(() => timer.tick()),
+  timer.tick(),
+);
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите функцию createLogger(prefix), которая
@@ -198,14 +204,16 @@ function runCallback(fn) {
 // комментарии, где «живёт» prefix после того, как createLogger завершилась.
 // ============================================================
 function createLogger(prefix) {
-  // YOUR CODE HERE
+  return (message) => `[${prefix}] ${message}`;
 }
-// const logApi = createLogger('API');
-// const logUi = createLogger('UI');
-// console.log('Задание 11:', logApi('запрос ушёл'), '|', logUi('кнопка нажата'));
+
+const logApi = createLogger('API');
+const logUi = createLogger('UI');
+console.log('Задание 11:', logApi('запрос ушёл'), '|', logUi('кнопка нажата'));
 /*
   YOUR ANSWER HERE (где живёт prefix после завершения createLogger):
   ...
+  "prefix живёт в замыкании возвращённой функции — она держит на него ссылку, поэтому он не удаляется сборщиком мусора даже после завершения createLogger".
 */
 
 // ============================================================
@@ -218,5 +226,21 @@ function createLogger(prefix) {
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+  
+
+  1) setTimeout(sayHi, 100) — передаём саму функцию (ссылку), таймер вызовет её через 100 мс.
+     setTimeout(sayHi(), 100) — вызываем прямо сейчас, а в таймер уходит результат вызова
+     (обычно undefined), поэтому через 100 мс не произойдёт ничего.
+     Мнемоника: скобки = «выполнить сейчас», без скобок = «отдать рецепт, приготовят позже».
+
+  2) Правило одной фразой: обычная функция получает this в момент вызова (кто вызвал —
+     тот и this), стрелочная не имеет своего this и берёт его из места объявления.
+
+  3) Отсюда оба следствия:
+     — колбэк: стрелка объявлена внутри метода, поэтому лексически подхватывает this объекта
+       и он не теряется, когда таймер/forEach вызывает её «ниоткуда»;
+     — метод объекта: стрелка объявлена рядом с литералом объекта, то есть на уровне модуля,
+       и берёт внешний this (undefined / window), а не сам объект — this.name ломается.
+     Мнемоника: стрелка — «прописка по месту рождения», обычная функция — «пассажир такси:
+     this зависит от того, кто её подобрал».
 */

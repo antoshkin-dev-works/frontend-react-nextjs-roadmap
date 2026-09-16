@@ -1,0 +1,352 @@
+/*
+  Блок 1.4 · Тема 4: this, классы и прототипы — практика
+
+  Как решать: пишите код на местах // YOUR CODE HERE. Задания «предскажи
+  вывод» — сначала ответ в комментарий, потом запуск.
+
+  Задания с заведомо сломанным кодом обёрнуты в try/catch — чтобы одно
+  нерешённое задание не обрывало весь файл. Цель — не убрать try/catch,
+  а сделать так, чтобы catch перестал срабатывать.
+
+  КАК ЗАПУСТИТЬ: node 08_this_classes_prototypes.task.js
+  Не подглядывайте в 07_this_classes_prototypes.demo.js, пока не
+  попробуете сами.
+*/
+
+'use strict';
+
+// ============================================================
+// ЗАДАНИЕ 1: Предскажите ДО запуска все четыре значения и для каждого
+// назовите правило this, которое сработало.
+// ============================================================
+function getLabel() {
+  return this === undefined ? 'нет this' : this.label;
+}
+const box = { label: 'box', getLabel };
+const other = { label: 'other' };
+const detached = box.getLabel;
+
+console.log('Задание 1:',
+  box.getLabel(), detached(), getLabel.call(other), box.getLabel.call(other)
+);
+/*
+  YOUR ANSWER HERE (четыре значения + правило для каждого):
+  ...
+*/
+
+
+// ============================================================
+// ЗАДАНИЕ 2: Вызовите formatPrice двумя способами, не меняя саму функцию:
+//   а) для book — через call, аргументы '₽' и 2;
+//   б) для pen — через apply, те же аргументы.
+// ============================================================
+function formatPrice(currency, digits) {
+  return `${this.title}: ${this.price.toFixed(digits)} ${currency}`;
+}
+const book = { title: 'Книга', price: 499.5 };
+const pen = { title: 'Ручка', price: 35 };
+
+const viaCall = null;  // YOUR CODE HERE (а)
+const viaApply = null; // YOUR CODE HERE (б)
+console.log('Задание 2:', viaCall, '|', viaApply);
+// Книга: 499.50 ₽ | Ручка: 35.00 ₽
+
+
+// ============================================================
+// ЗАДАНИЕ 3: Создайте helloAnya — функцию greet, у которой this навсегда
+// привязан к anya, а первый аргумент зафиксирован как 'Привет'.
+// Затем ПРЕДСКАЖИТЕ три значения в console.log ДО запуска.
+// ============================================================
+function greet(greeting) {
+  return `${greeting}, ${this.name}`;
+}
+const anya = { name: 'Аня' };
+const boris = { name: 'Борис' };
+
+const helloAnya = null; // YOUR CODE HERE
+console.log('Задание 3:',
+  helloAnya?.(), '|', helloAnya?.call(boris), '|', helloAnya?.bind(boris)()
+);
+/*
+  YOUR ANSWER HERE (три значения + почему boris ни разу не появился):
+  ...
+*/
+
+
+// ============================================================
+// ЗАДАНИЕ 4: Оба метода падают: внутри map обычная function, и this в ней
+// потерян. Почините ДВУМЯ способами, по одному на метод:
+//   а) describeArrow — через стрелочную функцию;
+//   б) describeLegacy — как в коде до ES6, без стрелок: сохранить this
+//      в переменную перед map.
+// ============================================================
+const playlist = {
+  name: 'Утро',
+  tracks: ['Трек 1', 'Трек 2'],
+
+  describeArrow() {
+    // YOUR CODE HERE
+    return this.tracks.map(function (track) {
+      return `${this.name} — ${track}`;
+    });
+  },
+
+  describeLegacy() {
+    // YOUR CODE HERE
+    return this.tracks.map(function (track) {
+      return `${this.name} — ${track}`;
+    });
+  },
+};
+
+try {
+  console.log('Задание 4а:', playlist.describeArrow());
+} catch (err) {
+  console.log('Задание 4а: пока сломано ->', err.constructor.name);
+}
+try {
+  console.log('Задание 4б:', playlist.describeLegacy());
+} catch (err) {
+  console.log('Задание 4б: пока сломано ->', err.constructor.name);
+}
+// ожидается у обоих: [ 'Утро — Трек 1', 'Утро — Трек 2' ]
+
+
+// ============================================================
+// ЗАДАНИЕ 5: Функция-конструктор в стиле легаси-кода (без class).
+//   — Product(title, price) сохраняет оба значения в создаваемый объект;
+//   — метод label() кладётся в Product.prototype и возвращает
+//     'Книга — 499 ₽'.
+// Готово, когда метод один на все экземпляры (последнее значение — true).
+// ============================================================
+function Product(title, price) {
+  // YOUR CODE HERE
+}
+// YOUR CODE HERE (метод label в прототипе)
+
+const p1 = new Product('Книга', 499);
+const p2 = new Product('Ручка', 35);
+console.log('Задание 5:',
+  p1.label?.(), '|', p2.label?.(), '|',
+  p1.label !== undefined && p1.label === p2.label
+);
+// Книга — 499 ₽ | Ручка — 35 ₽ | true
+
+
+// ============================================================
+// ЗАДАНИЕ 6: Предскажите ДО запуска обе строки вывода.
+// ============================================================
+const base = {
+  role: 'guest',
+  describe() {
+    return `${this.name} (${this.role})`;
+  },
+};
+const admin = Object.create(base);
+admin.name = 'Оля';
+admin.role = 'admin';
+
+const visitor = Object.create(base);
+visitor.name = 'Петя';
+
+console.log('Задание 6:',
+  admin.describe(), '|', visitor.describe(), '|',
+  Object.hasOwn(visitor, 'role'), '|', 'role' in visitor
+);
+delete admin.role;
+console.log('Задание 6 (после delete):', admin.describe());
+/*
+  YOUR ANSWER HERE (обе строки + откуда describe берёт role у visitor
+  и у admin после delete):
+  ...
+*/
+
+
+// ============================================================
+// ЗАДАНИЕ 7: Перепишите Product из задания 5 на class — поведение то же.
+// Последние два значения в выводе объясните в комментарии.
+// ============================================================
+class ProductClass {
+  // YOUR CODE HERE
+}
+
+const p3 = new ProductClass('Кружка', 250);
+console.log('Задание 7:',
+  p3.label?.(), '|', typeof ProductClass, '|',
+  Object.hasOwn(ProductClass.prototype, 'label')
+);
+// Кружка — 250 ₽ | function | true
+/*
+  YOUR ANSWER HERE (почему typeof класса — 'function' и почему label
+  лежит в ProductClass.prototype, а не в самом p3):
+  ...
+*/
+
+
+// ============================================================
+// ЗАДАНИЕ 8: Кошелёк с настоящей приватностью. Нужно:
+//   — приватное поле #amount (стартовое значение из конструктора,
+//     по умолчанию 0);
+//   — метод add(sum): прибавляет только положительные суммы;
+//   — геттер amount: отдаёт текущее значение (читается без скобок);
+//   — статический метод withBonus(bonus): возвращает новый Wallet
+//     со стартовым значением bonus.
+// Готово, когда Object.keys(w) — пустой массив: снаружи полей не видно.
+// ============================================================
+class Wallet {
+  // YOUR CODE HERE
+}
+
+const w = new Wallet(100);
+w.add?.(50);
+w.add?.(-10);
+const bonusWallet = Wallet.withBonus?.(500);
+console.log('Задание 8:', w.amount, '|', Object.keys(w), '|', bonusWallet?.amount);
+// 150 | [] | 500
+
+
+// ============================================================
+// ЗАДАНИЕ 9: Допишите UrgentNotification, наследника Notification:
+//   — конструктор (text, deadline): вызывает родительский конструктор
+//     и сохраняет deadline;
+//   — render(): берёт результат родительского render() через super и
+//     дописывает ` (до ${deadline})`.
+// ============================================================
+class Notification {
+  constructor(text) {
+    this.text = text;
+  }
+
+  render() {
+    return `Уведомление: ${this.text}`;
+  }
+}
+
+class UrgentNotification extends Notification {
+  // YOUR CODE HERE
+}
+
+const urgent = new UrgentNotification('Сдать отчёт', '18:00');
+console.log('Задание 9:',
+  urgent.render(), '|', urgent instanceof Notification, '|', urgent.deadline
+);
+// Уведомление: Сдать отчёт (до 18:00) | true | 18:00
+
+
+// ============================================================
+// ЗАДАНИЕ 10: Свой класс ошибки.
+//   — NotFoundError(resource): message `${resource} не найден`,
+//     name 'NotFoundError', свойство resource;
+//   — findUser бросает NotFoundError('user'), если пользователь не найден.
+// Готово, когда catch ниже распознаёт ошибку через instanceof.
+// ============================================================
+class NotFoundError extends Error {
+  // YOUR CODE HERE
+}
+
+function findUser(users, id) {
+  const user = users.find((u) => u.id === id);
+  // YOUR CODE HERE
+  return user;
+}
+
+try {
+  const result = findUser([{ id: 1 }], 42);
+  console.log('Задание 10: ошибка не брошена, вернулось', result);
+} catch (err) {
+  console.log('Задание 10:',
+    err instanceof NotFoundError, '|', err.name, '|', err.message, '|', err.resource
+  );
+}
+// true | NotFoundError | user не найден | user
+
+
+// ============================================================
+// ЗАДАНИЕ 11: Метод класса передаётся колбэком и теряет this. Почините
+// ЛЕГАСИ-способом, как в старых классовых React-компонентах: привязкой
+// в конструкторе. Сам метод toggle не трогать и в стрелку не превращать.
+// Затем ответьте на вопрос в комментарии.
+// ============================================================
+function runLater(callback) {
+  return callback();
+}
+
+class Toggle {
+  on = false;
+
+  constructor() {
+    // YOUR CODE HERE
+  }
+
+  toggle() {
+    this.on = !this.on;
+    return this.on;
+  }
+}
+
+const t = new Toggle();
+try {
+  console.log('Задание 11:',
+    runLater(t.toggle), runLater(t.toggle), '|', Object.hasOwn(t, 'toggle')
+  );
+  // true false | true
+} catch (err) {
+  console.log('Задание 11: пока сломано ->', err.constructor.name);
+}
+/*
+  YOUR ANSWER HERE (после починки у t есть ДВА toggle — где лежит каждый
+  и какой из них находит t.toggle):
+  ...
+*/
+
+
+// ============================================================
+// ЗАДАНИЕ 12 (сложнее): Напишите myNew(Constructor, ...args) — свою
+// версию оператора new, без самого new. Повторите его четыре шага:
+//   1) создать объект, чей прототип — Constructor.prototype;
+//   2) вызвать Constructor с this = этот объект и аргументами args;
+//   3) если Constructor сам вернул объект — вернуть его;
+//   4) иначе вернуть созданный объект.
+// Подсказка: понадобятся Object.create и один из call/apply.
+// ============================================================
+function myNew(Constructor, ...args) {
+  // YOUR CODE HERE
+}
+
+function Point(x, y) {
+  this.x = x;
+  this.y = y;
+}
+Point.prototype.sum = function () {
+  return this.x + this.y;
+};
+
+function Replacer() {
+  this.ignored = true;
+  return { replaced: true };
+}
+
+const pt = myNew(Point, 2, 3);
+console.log('Задание 12:',
+  pt?.sum?.(), '|', pt instanceof Point, '|', myNew(Replacer)?.replaced
+);
+// 5 | true | true
+
+
+// ============================================================
+// ЗАДАНИЕ 13 (ревью-вопрос, без кода): Ответьте своими словами, без
+// документации:
+//   1) В каком порядке JS выбирает this для обычной функции? Где в этой
+//      схеме стрелочная функция?
+//   2) Что значит «class — это синтаксический сахар»? Сахар над чем
+//      именно? Чем class всё же отличается от функции-конструктора?
+//   3) Метод в прототипе против стрелки в поле класса: что выигрываем и
+//      что теряем в каждом варианте?
+//   4) React сегодня пишется функциями. Назовите две ситуации, где
+//      фронтендеру всё равно нужны классы, и объясните почему.
+// Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
+// ============================================================
+/*
+  YOUR ANSWER HERE:
+  ...
+*/

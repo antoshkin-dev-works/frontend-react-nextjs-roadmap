@@ -9,7 +9,7 @@
   try/catch, а сделать так, чтобы catch перестал срабатывать.
 */
 
-import { SESSION_PREFIX } from './session.js';
+import { SESSION_PREFIX } from './session-constants.js';
 
 export function logEvent(message) {
   console.log('[logger.js]', message);
@@ -18,5 +18,8 @@ export function logEvent(message) {
 try {
   console.log('[logger.js] префикс сессии:', SESSION_PREFIX);
 } catch (err) {
-  console.log('[logger.js] СЛОМАНО ->', `${err.constructor.name}: ${err.message}`);
+  console.log(
+    '[logger.js] СЛОМАНО ->',
+    `${err.constructor.name}: ${err.message}`,
+  );
 }

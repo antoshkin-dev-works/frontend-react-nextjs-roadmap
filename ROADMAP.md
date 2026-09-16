@@ -209,7 +209,7 @@ frontend-react-nextjs-roadmap/
 - [x] Типы данных, операторы — `01_types_and_operators.demo.js`, `02_types_and_operators.task.js`
 - [x] Условия, циклы — `03_control_flow.demo.js`, `04_control_flow.task.js`
 - [x] Функции (объявления/выражения/стрелочные) — `05_functions.demo.js`, `06_functions.task.js`
-- [ ] ES-модули: `import`/`export`, именованный vs default, циклические зависимости,
+- [x] ES-модули: `import`/`export`, именованный vs default, циклические зависимости,
       `<script type="module">` — `07_modules.demo.js`, `08_modules.task.js`
       — доп. после ассессмента
 - [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)

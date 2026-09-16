@@ -5,11 +5,11 @@
   помечены как публичные, поэтому снаружи их не видно.
 */
 
-function capitalize(text) {
+export function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function truncate(text, max) {
+export function truncate(text, max) {
   return text.length <= max ? text : `${text.slice(0, max)}…`;
 }
 
@@ -23,3 +23,4 @@ function format(text) {
 }
 
 // YOUR CODE HERE (ЗАДАНИЕ 2: экспорт списком — slugify и format)
+export { slugify, format };
