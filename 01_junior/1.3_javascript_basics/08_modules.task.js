@@ -25,6 +25,7 @@
 import { capitalize, truncate, slugify, format } from './08_modules/strings.js';
 import { format as form } from './08_modules/numbers.js';
 import * as numbers from './08_modules/numbers.js';
+import orderCounter from './08_modules/counter.js';
 
 console.log('=== 08_modules.task.js запущен ===');
 
@@ -84,6 +85,9 @@ console.log(numbers.percent(7, 40));
 // ============================================================
 
 // YOUR CODE HERE
+orderCounter.increment();
+orderCounter.increment();
+console.log(orderCounter.current());
 
 // ============================================================
 // ЗАДАНИЕ 6: В том же counter.js уже есть именованный экспорт label.

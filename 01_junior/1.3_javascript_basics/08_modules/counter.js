@@ -22,3 +22,5 @@ export const label = 'счётчик заказов';
 
 // YOUR CODE HERE (ЗАДАНИЕ 5: сделать default-экспортом объект с
 // increment и current — так, чтобы состояние value осталось приватным)
+
+export default { increment, current };
