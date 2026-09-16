@@ -204,14 +204,16 @@ console.log(
 // комментарии, где «живёт» prefix после того, как createLogger завершилась.
 // ============================================================
 function createLogger(prefix) {
-  // YOUR CODE HERE
+  return (message) => `[${prefix}] ${message}`;
 }
-// const logApi = createLogger('API');
-// const logUi = createLogger('UI');
-// console.log('Задание 11:', logApi('запрос ушёл'), '|', logUi('кнопка нажата'));
+
+const logApi = createLogger('API');
+const logUi = createLogger('UI');
+console.log('Задание 11:', logApi('запрос ушёл'), '|', logUi('кнопка нажата'));
 /*
   YOUR ANSWER HERE (где живёт prefix после завершения createLogger):
   ...
+  "prefix живёт в замыкании возвращённой функции — она держит на него ссылку, поэтому он не удаляется сборщиком мусора даже после завершения createLogger".
 */
 
 // ============================================================
