@@ -77,11 +77,18 @@ console.log('Задание 5:', clean); // ['книга', 'ручка', 'лам
 // reduce. Начальное значение задайте явно и объясните в комментарии,
 // что произойдёт без него на ПУСТОМ массиве.
 // ============================================================
-const totalInStock = null; // YOUR CODE HERE
+const totalInStock = products
+  .filter((p) => p.inStock)
+  .reduce((acc, p) => {
+    acc += p.price;
+    return acc;
+  }, 0); // YOUR CODE HERE
 console.log('Задание 6:', totalInStock); // 25470
 /*
   YOUR ANSWER HERE (что будет без initialValue на пустом массиве):
-  ...
+  
+  без initialValue аккумулятором станет первый
+  элемент, а на пустом массиве метод бросит TypeError
 */
 
 // ============================================================
