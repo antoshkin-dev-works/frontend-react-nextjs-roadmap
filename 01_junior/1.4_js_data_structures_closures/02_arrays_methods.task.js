@@ -52,9 +52,7 @@ console.log('Задание 2:', lines);
 // возвращает массив с undefined. Найдите причину и почините — при этом
 // длина результата должна стать равной числу товаров в наличии.
 // ============================================================
-const inStockTitles = products.map((p) => {
-  if (p.inStock) return p.title;
-}); // YOUR CODE HERE
+const inStockTitles = products.filter((p) => p.inStock).map((p) => p.title); // YOUR CODE HERE
 console.log('Задание 3:', inStockTitles); // 3 элемента, без undefined
 
 // ============================================================
