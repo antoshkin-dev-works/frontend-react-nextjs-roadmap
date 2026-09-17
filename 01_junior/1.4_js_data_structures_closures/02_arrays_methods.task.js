@@ -97,7 +97,11 @@ console.log('Задание 6:', totalInStock); // 25470
 //              экраны: ['Монитор'], аудио: ['Наушники'] }
 // Внимание на самую частую ошибку в reduce — забытый return.
 // ============================================================
-const byCategory = null; // YOUR CODE HERE
+const byCategory = products.reduce((acc, product) => {
+  acc[product.category] = acc[product.category] ?? [];
+  acc[product.category].push(product.title);
+  return acc;
+}, {}); // YOUR CODE HERE
 console.log('Задание 7:', byCategory);
 
 // ============================================================
