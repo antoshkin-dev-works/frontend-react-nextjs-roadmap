@@ -121,7 +121,7 @@ console.log('Задание 6:', a, b);
 // ============================================================
 const defaults = { theme: 'light', lang: 'ru', fontSize: 14 };
 const userPrefs = { theme: 'dark', fontSize: 16 };
-const settings = null; // YOUR CODE HERE
+const settings = { ...defaults, ...userPrefs }; // YOUR CODE HERE
 console.log('Задание 7:', settings, defaults.theme === 'light'); // theme:'dark', true
 
 // ============================================================
