@@ -143,7 +143,13 @@ console.log('Задание 8:', state.user.name, next.user === state.user);
 // показать, что оригинал цел.
 // ============================================================
 const original = { user: { name: 'Аня', role: 'admin' }, count: 1 };
-const updated = null; // YOUR CODE HERE
+const updated = {
+  ...original,
+  user: {
+    ...original.user,
+    name: 'Вера',
+  },
+}; // YOUR CODE HERE
 console.log(
   'Задание 9:',
   original.user.name, // 'Аня'
