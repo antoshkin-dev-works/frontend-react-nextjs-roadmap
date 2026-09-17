@@ -80,8 +80,13 @@ console.log('Задание 4:', Object.keys(withoutStatus ?? {})); // ['data']
 //   — likes по умолчанию 0;
 //   — вызов renderPost() БЕЗ аргумента не должен падать.
 // ============================================================
-function renderPost(/* YOUR CODE HERE */) {
+function renderPost({
+  title = 'без названия',
+  author: { name } = { name: 'Вася' },
+  likes = 0,
+} = {}) {
   // YOUR CODE HERE
+  return `${title} — ${name} (${likes} лайков)`;
 }
 console.log(
   'Задание 5:',
