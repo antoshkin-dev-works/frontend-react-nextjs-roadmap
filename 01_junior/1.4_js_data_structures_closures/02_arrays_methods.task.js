@@ -109,8 +109,16 @@ console.log('Задание 7:', byCategory);
 // Сделайте это ДВУМЯ способами: (а) через reduce, (б) через
 // Object.fromEntries + map. Второй — одной строкой.
 // ============================================================
-const byIdReduce = null; // YOUR CODE HERE
-const byIdEntries = null; // YOUR CODE HERE
+const byIdReduce = products.reduce(
+  (acc, product) => ({
+    ...acc,
+    [product.id]: product,
+  }),
+  {},
+); // YOUR CODE HERE
+const byIdEntries = Object.fromEntries(
+  products.map((product) => [product.id, product]),
+); // YOUR CODE HERE
 console.log('Задание 8:', byIdReduce?.[3]?.title, byIdEntries?.[3]?.title); // Мышь Мышь
 
 // ============================================================
