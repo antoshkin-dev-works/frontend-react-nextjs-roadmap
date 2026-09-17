@@ -182,7 +182,9 @@ console.log(
 // шли правильно (обычное сравнение строк по кодам здесь даст неверный
 // порядок для 'ё' и регистра). Найдите подходящий метод сравнения строк.
 // ============================================================
-const alphabetical = null; // YOUR CODE HERE
+const alphabetical = [...products]
+  .sort((a, b) => a.title.localeCompare(b.title))
+  .map((p) => p.title); // YOUR CODE HERE
 console.log('Задание 12:', alphabetical);
 
 // ============================================================
