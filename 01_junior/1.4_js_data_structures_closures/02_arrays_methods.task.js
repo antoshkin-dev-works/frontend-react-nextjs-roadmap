@@ -125,10 +125,10 @@ console.log('Задание 8:', byIdReduce?.[3]?.title, byIdEntries?.[3]?.title
 // ЗАДАНИЕ 9: Для каждого вопроса выберите метод, который ОСТАНАВЛИВАЕТ
 // перебор, а не проходит массив целиком.
 // ============================================================
-const firstOutOfStock = null; // YOUR CODE HERE — первый товар не в наличии (объект)
-const indexOfExpensive = null; // YOUR CODE HERE — индекс первого дороже 20000
-const hasAudio = null; // YOUR CODE HERE — есть ли товары категории 'аудио' (boolean)
-const allCheaperThan30k = null; // YOUR CODE HERE — все ли дешевле 30000 (boolean)
+const firstOutOfStock = products.find((p) => !p.inStock); // YOUR CODE HERE — первый товар не в наличии (объект)
+const indexOfExpensive = products.findIndex((p) => p.price > 20000); // YOUR CODE HERE — индекс первого дороже 20000
+const hasAudio = products.some((p) => p.category === 'аудио'); // YOUR CODE HERE — есть ли товары категории 'аудио' (boolean)
+const allCheaperThan30k = products.every((p) => p.price < 30000); // YOUR CODE HERE — все ли дешевле 30000 (boolean)
 console.log(
   'Задание 9:',
   firstOutOfStock?.title,
