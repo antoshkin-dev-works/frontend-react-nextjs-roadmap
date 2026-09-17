@@ -101,14 +101,18 @@ console.log(
 const coords = [10, 20, 30, 40];
 // 6.1 — достаньте первые два в x и y
 // YOUR CODE HERE
+const [x, y] = coords;
 // 6.2 — достаньте третий элемент в z, пропустив первые два
 // YOUR CODE HERE
+const [, , z] = coords;
 // 6.3 — достаньте первый в head, остальные в tail
 // YOUR CODE HERE
+const [head, ...tail] = coords;
 // 6.4 — поменяйте местами значения a и b без временной переменной
 let a = 'первый';
 let b = 'второй';
 // YOUR CODE HERE
+[a, b] = [b, a];
 console.log('Задание 6:', a, b);
 
 // ============================================================
