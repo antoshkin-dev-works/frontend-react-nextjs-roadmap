@@ -196,7 +196,7 @@ const orders = [
   { id: 2, items: ['лампа'] },
   { id: 3, items: ['блокнот', 'маркер'] },
 ];
-const allItems = null; // YOUR CODE HERE
+const allItems = orders.flatMap((o) => o.items); // YOUR CODE HERE
 console.log('Задание 13:', allItems); // 5 элементов
 
 // ============================================================
