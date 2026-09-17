@@ -25,8 +25,11 @@ const response = {
 // ЗАДАНИЕ 1: Одной строкой достаньте status и data.title в переменные
 // `status` и `title` (именно с такими именами).
 // ============================================================
-// YOUR CODE HERE
-// console.log('Задание 1:', status, title);
+const {
+  status,
+  data: { title },
+} = response;
+console.log('Задание 1:', status, title);
 
 
 // ============================================================
