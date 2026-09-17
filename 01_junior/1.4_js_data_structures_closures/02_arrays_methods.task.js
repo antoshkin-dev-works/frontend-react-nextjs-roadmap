@@ -12,70 +12,84 @@
 'use strict';
 
 const products = [
-  { id: 1, title: 'Клавиатура', price: 8990, category: 'периферия', inStock: true },
+  {
+    id: 1,
+    title: 'Клавиатура',
+    price: 8990,
+    category: 'периферия',
+    inStock: true,
+  },
   { id: 2, title: 'Монитор', price: 24990, category: 'экраны', inStock: false },
   { id: 3, title: 'Мышь', price: 3490, category: 'периферия', inStock: true },
   { id: 4, title: 'Наушники', price: 12990, category: 'аудио', inStock: true },
-  { id: 5, title: 'Веб-камера', price: 5990, category: 'периферия', inStock: false },
+  {
+    id: 5,
+    title: 'Веб-камера',
+    price: 5990,
+    category: 'периферия',
+    inStock: false,
+  },
 ];
-
 
 // ============================================================
 // ЗАДАНИЕ 1: Получите массив названий всех товаров.
 // ============================================================
-const titles = null; // YOUR CODE HERE
+const titles = products.map((product) => product.title); // YOUR CODE HERE
 console.log('Задание 1:', titles);
 // ожидается: ['Клавиатура', 'Монитор', 'Мышь', 'Наушники', 'Веб-камера']
-
 
 // ============================================================
 // ЗАДАНИЕ 2: Получите массив строк вида '1. Клавиатура — 8990 ₽'
 // (нумерация с единицы).
 // ============================================================
-const lines = null; // YOUR CODE HERE
+const lines = products.map(
+  (product, inx) => `${inx + 1}. ${product.title} — ${product.price} ₽`,
+); // YOUR CODE HERE
 console.log('Задание 2:', lines);
-
 
 // ============================================================
 // ЗАДАНИЕ 3: Код ниже должен вернуть названия товаров в наличии, но
 // возвращает массив с undefined. Найдите причину и почините — при этом
 // длина результата должна стать равной числу товаров в наличии.
 // ============================================================
-const inStockTitles = products.map((p) => {
-  if (p.inStock) return p.title;
-}); // YOUR CODE HERE
+const inStockTitles = products.filter((p) => p.inStock).map((p) => p.title); // YOUR CODE HERE
 console.log('Задание 3:', inStockTitles); // 3 элемента, без undefined
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Отберите товары дешевле 10000 ₽ И в наличии, верните их
 // названия. Одна цепочка методов.
 // ============================================================
-const cheapAvailable = null; // YOUR CODE HERE
+const cheapAvailable = products
+  .filter((p) => p.price < 10000 && p.inStock)
+  .map((p) => p.title); // YOUR CODE HERE
 console.log('Задание 4:', cheapAvailable); // ['Клавиатура', 'Мышь']
-
 
 // ============================================================
 // ЗАДАНИЕ 5: Уберите из массива все «пустые» значения одним вызовом
 // filter, без своего колбэка со сравнениями.
 // ============================================================
 const messy = [0, 'книга', '', null, 'ручка', undefined, NaN, 'лампа', false];
-const clean = null; // YOUR CODE HERE
+const clean = messy.filter(Boolean); // YOUR CODE HERE
 console.log('Задание 5:', clean); // ['книга', 'ручка', 'лампа']
-
 
 // ============================================================
 // ЗАДАНИЕ 6: Посчитайте суммарную стоимость товаров в наличии через
 // reduce. Начальное значение задайте явно и объясните в комментарии,
 // что произойдёт без него на ПУСТОМ массиве.
 // ============================================================
-const totalInStock = null; // YOUR CODE HERE
+const totalInStock = products
+  .filter((p) => p.inStock)
+  .reduce((acc, p) => {
+    acc += p.price;
+    return acc;
+  }, 0); // YOUR CODE HERE
 console.log('Задание 6:', totalInStock); // 25470
 /*
   YOUR ANSWER HERE (что будет без initialValue на пустом массиве):
-  ...
+  
+  без initialValue аккумулятором станет первый
+  элемент, а на пустом массиве метод бросит TypeError
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 7: Сгруппируйте товары по категории через reduce.
@@ -83,31 +97,46 @@ console.log('Задание 6:', totalInStock); // 25470
 //              экраны: ['Монитор'], аудио: ['Наушники'] }
 // Внимание на самую частую ошибку в reduce — забытый return.
 // ============================================================
-const byCategory = null; // YOUR CODE HERE
+const byCategory = products.reduce((acc, product) => {
+  acc[product.category] = acc[product.category] ?? [];
+  acc[product.category].push(product.title);
+  return acc;
+}, {}); // YOUR CODE HERE
 console.log('Задание 7:', byCategory);
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Превратите массив в словарь по id: { 1: {...}, 2: {...} }.
 // Сделайте это ДВУМЯ способами: (а) через reduce, (б) через
 // Object.fromEntries + map. Второй — одной строкой.
 // ============================================================
-const byIdReduce = null; // YOUR CODE HERE
-const byIdEntries = null; // YOUR CODE HERE
+const byIdReduce = products.reduce(
+  (acc, product) => ({
+    ...acc,
+    [product.id]: product,
+  }),
+  {},
+); // YOUR CODE HERE
+const byIdEntries = Object.fromEntries(
+  products.map((product) => [product.id, product]),
+); // YOUR CODE HERE
 console.log('Задание 8:', byIdReduce?.[3]?.title, byIdEntries?.[3]?.title); // Мышь Мышь
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Для каждого вопроса выберите метод, который ОСТАНАВЛИВАЕТ
 // перебор, а не проходит массив целиком.
 // ============================================================
-const firstOutOfStock = null;    // YOUR CODE HERE — первый товар не в наличии (объект)
-const indexOfExpensive = null;   // YOUR CODE HERE — индекс первого дороже 20000
-const hasAudio = null;           // YOUR CODE HERE — есть ли товары категории 'аудио' (boolean)
-const allCheaperThan30k = null;  // YOUR CODE HERE — все ли дешевле 30000 (boolean)
-console.log('Задание 9:', firstOutOfStock?.title, indexOfExpensive, hasAudio, allCheaperThan30k);
+const firstOutOfStock = products.find((p) => !p.inStock); // YOUR CODE HERE — первый товар не в наличии (объект)
+const indexOfExpensive = products.findIndex((p) => p.price > 20000); // YOUR CODE HERE — индекс первого дороже 20000
+const hasAudio = products.some((p) => p.category === 'аудио'); // YOUR CODE HERE — есть ли товары категории 'аудио' (boolean)
+const allCheaperThan30k = products.every((p) => p.price < 30000); // YOUR CODE HERE — все ли дешевле 30000 (boolean)
+console.log(
+  'Задание 9:',
+  firstOutOfStock?.title,
+  indexOfExpensive,
+  hasAudio,
+  allCheaperThan30k,
+);
 // ожидается: Монитор 1 true true
-
 
 // ============================================================
 // ЗАДАНИЕ 10: Предскажите вывод ДО запуска, потом проверьте.
@@ -118,9 +147,21 @@ console.log('Задание 10:', nums, sortedNums === nums);
 console.log('Задание 10:', [10, 9, 100].sort());
 /*
   YOUR ANSWER HERE (что печатается и почему [10,9,100] сортируется так):
-  ...
-*/
+  
+   [1, 2, 3] true
 
+  1) sort() сортирует ПО МЕСТУ и возвращает ссылку на тот же массив,
+     поэтому nums тоже стал [1,2,3], а sortedNums === nums → true.
+     Отдельной копии не создаётся — sortedNums и nums это один объект.
+
+  2) [10, 9, 100].sort() → [10, 100, 9].
+     Без компаратора sort приводит элементы к строкам и сравнивает
+     лексикографически, посимвольно: "10" < "100" < "9",
+     потому что '1' < '9' уже на первом символе.
+
+  Правильно для чисел: nums.sort((a, b) => a - b);
+  Не мутируя исходный: nums.toSorted((a, b) => a - b);  // ES2023
+*/
 
 // ============================================================
 // ЗАДАНИЕ 11: Отсортируйте products по цене ПО ВОЗРАСТАНИЮ, НЕ изменив
@@ -128,22 +169,23 @@ console.log('Задание 10:', [10, 9, 100].sort());
 // современный метод-аналог. Проверка ниже должна показать, что порядок
 // products не поменялся.
 // ============================================================
-const byPriceCopy = null;   // YOUR CODE HERE — через копию
-const byPriceModern = null; // YOUR CODE HERE — современный немутирующий метод
-console.log('Задание 11:',
+const byPriceCopy = [...products].sort((a, b) => a.price - b.price); // YOUR CODE HERE — через копию
+const byPriceModern = products.toSorted((a, b) => a.price - b.price); // YOUR CODE HERE — современный немутирующий метод
+console.log(
+  'Задание 11:',
   byPriceCopy?.map((p) => p.price),
-  products[0].title === 'Клавиатура' // должно остаться true
+  products[0].title === 'Клавиатура', // должно остаться true
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 12: Отсортируйте названия по алфавиту так, чтобы русские буквы
 // шли правильно (обычное сравнение строк по кодам здесь даст неверный
 // порядок для 'ё' и регистра). Найдите подходящий метод сравнения строк.
 // ============================================================
-const alphabetical = null; // YOUR CODE HERE
+const alphabetical = [...products]
+  .sort((a, b) => a.title.localeCompare(b.title))
+  .map((p) => p.title); // YOUR CODE HERE
 console.log('Задание 12:', alphabetical);
-
 
 // ============================================================
 // ЗАДАНИЕ 13: Из вложенной структуры заказов соберите ПЛОСКИЙ массив всех
@@ -154,9 +196,8 @@ const orders = [
   { id: 2, items: ['лампа'] },
   { id: 3, items: ['блокнот', 'маркер'] },
 ];
-const allItems = null; // YOUR CODE HERE
+const allItems = orders.flatMap((o) => o.items); // YOUR CODE HERE
 console.log('Задание 13:', allItems); // 5 элементов
-
 
 // ============================================================
 // ЗАДАНИЕ 14: Уберите дубликаты из массива, сохранив порядок первого
@@ -164,13 +205,23 @@ console.log('Задание 13:', allItems); // 5 элементов
 // и объясните в комментарии, почему второй вариант хуже на больших данных.
 // ============================================================
 const withDupes = ['a', 'b', 'a', 'c', 'b', 'd'];
-const unique = null; // YOUR CODE HERE
+const unique = [...new Set(withDupes)]; // YOUR CODE HERE
 console.log('Задание 14:', unique); // ['a','b','c','d']
 /*
   YOUR ANSWER HERE (почему filter+indexOf хуже):
-  ...
-*/
+  
+  filter + indexOf даёт O(n²): filter делает n проходов, и на КАЖДОМ
+  indexOf сканирует массив с начала, пока не найдёт элемент.
+  Итого до n*n сравнений — на 100 000 элементов это ~5 млрд операций
+  и подвисший на секунды поток.
 
+  Set основан на хеш-таблице: проверка "уже есть?" и вставка идут за O(1),
+  один проход по массиву → O(n). На 100 000 элементов — 100 000 операций.
+
+  Бонус: indexOf сравнивает через ===, поэтому NaN он не находит
+  (NaN === NaN → false) и все NaN останутся в результате.
+  Set использует SameValueZero и схлопывает NaN в один.
+*/
 
 // ============================================================
 // ЗАДАНИЕ 15 (сложнее): Соберите отчёт по категориям одним проходом
@@ -182,13 +233,35 @@ console.log('Задание 14:', unique); // ['a','b','c','d']
 // avg округляйте до целого. В комментарии ответьте, почему здесь один
 // reduce уместнее цепочки filter → map → reduce.
 // ============================================================
-const report = null; // YOUR CODE HERE
+const report = products.reduce((acc, product) => {
+  const prev = acc[product.category] ?? { count: 0, total: 0 };
+
+  const count = prev.count + 1;
+  const total = prev.total + product.price;
+
+  acc[product.category] = {
+    count,
+    total,
+    avg: Math.round(total / count),
+  };
+
+  return acc;
+}, {}); // YOUR CODE HERE
 console.log('Задание 15:', report);
 /*
   YOUR ANSWER HERE (почему один проход):
-  ...
-*/
+  
+  Цепочка filter → map → reduce считает по одной категории за раз,
+  поэтому её нужно запускать для каждой категории отдельно:
+  6 категорий = 6 проходов по всему массиву, 18 вызовов методов.
+  Плюс каждый filter и map создаёт промежуточный массив, который
+  живёт до конца цепочки и потом идёт в сборщик мусора.
 
+  reduce проходит массив ОДИН раз независимо от числа категорий:
+  O(n) вместо O(n × категорий), ноль промежуточных массивов,
+  и категории не нужно знать заранее — они обнаруживаются из данных.
+  Цепочка требует сначала откуда-то взять список категорий.
+*/
 
 // ============================================================
 // ЗАДАНИЕ 16 (ревью-вопрос, без кода): Объясните словами (без
@@ -199,5 +272,24 @@ console.log('Задание 15:', report);
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+  
+  React сравнивает старое и новое состояние по ссылке (Object.is),
+  а не по содержимому. push/sort/splice мутируют массив по месту —
+  ссылка та же, React делает вывод "ничего не изменилось" и не
+  перерисовывает компонент, хотя данные уже другие.
+
+  Да, это прямое следствие "по значению / по ссылке": массив —
+  ссылочный тип, переменная хранит адрес. Для примитивов проблемы
+  нет, потому что их нельзя мутировать вообще.
+
+  Вместо мутирующих — методы, возвращающие НОВЫЙ массив:
+    push    → [...arr, item]
+    unshift → [item, ...arr]
+    splice  → arr.filter() / toSpliced()
+    sort    → arr.toSorted(cmp)   (или [...arr].sort(cmp))
+    reverse → arr.toReversed()
+    arr[i]=x → arr.with(i, x) / arr.map()
+
+  Копия нужна поверхностная — новый массив, но объекты внутри
+  можно переиспользовать, если их не меняешь.
 */

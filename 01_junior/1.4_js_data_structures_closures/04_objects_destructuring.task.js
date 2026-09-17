@@ -20,22 +20,30 @@ const response = {
   },
 };
 
-
 // ============================================================
 // ЗАДАНИЕ 1: Одной строкой достаньте status и data.title в переменные
 // `status` и `title` (именно с такими именами).
 // ============================================================
 // YOUR CODE HERE
-// console.log('Задание 1:', status, title);
 
+const {
+  status,
+  data: { title },
+} = response;
+console.log('Задание 1:', status, title);
 
 // ============================================================
 // ЗАДАНИЕ 2: Достаньте имя автора в переменную `authorName`, не создавая
 // промежуточных переменных data и author.
 // ============================================================
 // YOUR CODE HERE
-// console.log('Задание 2:', authorName);
 
+const {
+  data: {
+    author: { name: authorName },
+  },
+} = response;
+console.log('Задание 2:', authorName);
 
 // ============================================================
 // ЗАДАНИЕ 3: Достаньте поле `error`, которого в ответе нет, со значением
@@ -43,20 +51,27 @@ const response = {
 // если в ответе будет error: null? Ответ — в комментарий.
 // ============================================================
 // YOUR CODE HERE
-// console.log('Задание 3:', error);
+
+const { error = 'ошибок нет' } = response;
+console.log('Задание 3:', error);
 /*
   YOUR ANSWER HERE (сработает ли дефолт при null и почему):
-  ...
-*/
+  
+  Нет, не сработает. При error: null в переменную попадёт null.
 
+  Дефолты в деструктуризации срабатывают ТОЛЬКО на undefined —
+  то есть когда ключа нет вообще или он явно равен undefined.
+  null для деструктуризации — это полноценное значение,
+  его подменять не на что.
+*/
 
 // ============================================================
 // ЗАДАНИЕ 4: Соберите новый объект без поля `status` — не используя
 // delete и не мутируя response. Одна строка деструктуризации.
 // ============================================================
-const withoutStatus = null; // YOUR CODE HERE
-console.log('Задание 4:', Object.keys(withoutStatus ?? {})); // ['data']
 
+const { status: _omit, ...withoutStatus } = response; // YOUR CODE HERE
+console.log('Задание 4:', Object.keys(withoutStatus ?? {})); // ['data']
 
 // ============================================================
 // ЗАДАНИЕ 5: Функция должна принимать объект и возвращать строку
@@ -65,14 +80,20 @@ console.log('Задание 4:', Object.keys(withoutStatus ?? {})); // ['data']
 //   — likes по умолчанию 0;
 //   — вызов renderPost() БЕЗ аргумента не должен падать.
 // ============================================================
-function renderPost(/* YOUR CODE HERE */) {
+function renderPost({
+  title = 'без названия',
+  author: { name } = { name: 'Вася' },
+  likes = 0,
+} = {}) {
   // YOUR CODE HERE
+  return `${title} — ${name} (${likes} лайков)`;
 }
-console.log('Задание 5:',
+console.log(
+  'Задание 5:',
   renderPost({ title: 'Как верстать сетки', author: { name: 'Аня' } }),
-  '|', renderPost()
+  '|',
+  renderPost(),
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 6: Работа с массивом через деструктуризацию.
@@ -80,16 +101,19 @@ console.log('Задание 5:',
 const coords = [10, 20, 30, 40];
 // 6.1 — достаньте первые два в x и y
 // YOUR CODE HERE
+const [x, y] = coords;
 // 6.2 — достаньте третий элемент в z, пропустив первые два
 // YOUR CODE HERE
+const [, , z] = coords;
 // 6.3 — достаньте первый в head, остальные в tail
 // YOUR CODE HERE
+const [head, ...tail] = coords;
 // 6.4 — поменяйте местами значения a и b без временной переменной
 let a = 'первый';
 let b = 'второй';
 // YOUR CODE HERE
+[a, b] = [b, a];
 console.log('Задание 6:', a, b);
-
 
 // ============================================================
 // ЗАДАНИЕ 7: Слейте настройки: базовые + пользовательские, при этом
@@ -97,9 +121,8 @@ console.log('Задание 6:', a, b);
 // ============================================================
 const defaults = { theme: 'light', lang: 'ru', fontSize: 14 };
 const userPrefs = { theme: 'dark', fontSize: 16 };
-const settings = null; // YOUR CODE HERE
+const settings = { ...defaults, ...userPrefs }; // YOUR CODE HERE
 console.log('Задание 7:', settings, defaults.theme === 'light'); // theme:'dark', true
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Предскажите вывод ДО запуска.
@@ -110,9 +133,9 @@ next.user.name = 'Борис';
 console.log('Задание 8:', state.user.name, next.user === state.user);
 /*
   YOUR ANSWER HERE (что печатается и почему spread не защитил user):
-  ...
+  
+  Борис true, потому что спред делает поверхностное копирование (shallow copy) и вложенные объекты поэтому мутировались
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Обновите ВЛОЖЕННОЕ поле user.name на 'Вера', не мутируя
@@ -120,13 +143,19 @@ console.log('Задание 8:', state.user.name, next.user === state.user);
 // показать, что оригинал цел.
 // ============================================================
 const original = { user: { name: 'Аня', role: 'admin' }, count: 1 };
-const updated = null; // YOUR CODE HERE
-console.log('Задание 9:',
-  original.user.name,        // 'Аня'
-  updated?.user?.name,       // 'Вера'
-  updated?.user?.role        // 'admin' — остальные поля не потеряны
+const updated = {
+  ...original,
+  user: {
+    ...original.user,
+    name: 'Вера',
+  },
+}; // YOUR CODE HERE
+console.log(
+  'Задание 9:',
+  original.user.name, // 'Аня'
+  updated?.user?.name, // 'Вера'
+  updated?.user?.role, // 'admin' — остальные поля не потеряны
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 10: Напишите shallowEqual(objA, objB) — поверхностное сравнение
@@ -137,16 +166,16 @@ console.log('Задание 9:',
 function shallowEqual(objA, objB) {
   // YOUR CODE HERE
 }
-console.log('Задание 10:',
-  shallowEqual({ a: 1, b: 2 }, { a: 1, b: 2 }),  // true
-  shallowEqual({ a: 1 }, { a: 1, b: 2 }),        // false
-  shallowEqual({ o: {} }, { o: {} })             // false
+console.log(
+  'Задание 10:',
+  shallowEqual({ a: 1, b: 2 }, { a: 1, b: 2 }), // true
+  shallowEqual({ a: 1 }, { a: 1, b: 2 }), // false
+  shallowEqual({ o: {} }, { o: {} }), // false
 );
 /*
   YOUR ANSWER HERE (почему JSON.stringify — плохой способ сравнения):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 11: Отличите «свойства нет» от «свойство есть, но undefined».
@@ -159,12 +188,12 @@ function hasProperty(obj, key) {
 function hasValue(obj, key) {
   // YOUR CODE HERE — true, только если значение не undefined
 }
-console.log('Задание 11:',
-  hasProperty(tricky, 'x'),  // true
-  hasValue(tricky, 'x'),     // false
-  hasProperty(tricky, 'y')   // false
+console.log(
+  'Задание 11:',
+  hasProperty(tricky, 'x'), // true
+  hasValue(tricky, 'x'), // false
+  hasProperty(tricky, 'y'), // false
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 12: Переверните объект «ключ → значение» в «значение → ключ».
@@ -173,7 +202,6 @@ console.log('Задание 11:',
 const codes = { ru: 'Россия', kz: 'Казахстан', by: 'Беларусь' };
 const inverted = null; // YOUR CODE HERE
 console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
-
 
 // ============================================================
 // ЗАДАНИЕ 13: Для каждой ситуации выберите Map или Set и реализуйте.
@@ -191,7 +219,6 @@ console.log('Задание 13:', uniqueTags); // ['js','css','html']
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 14 (сложнее): Напишите pick(obj, keys) и omit(obj, keys) —
 // две классические утилиты: первая оставляет только перечисленные ключи,
@@ -204,11 +231,11 @@ function omit(obj, keys) {
   // YOUR CODE HERE
 }
 const record = { id: 1, name: 'Аня', email: 'a@b.ru', password: 'секрет' };
-console.log('Задание 14:',
-  pick(record, ['id', 'name']),     // { id: 1, name: 'Аня' }
-  omit(record, ['password'])        // всё, кроме password
+console.log(
+  'Задание 14:',
+  pick(record, ['id', 'name']), // { id: 1, name: 'Аня' }
+  omit(record, ['password']), // всё, кроме password
 );
-
 
 // ============================================================
 // ЗАДАНИЕ 15 (ревью-вопрос, без кода): Объясните словами (без
