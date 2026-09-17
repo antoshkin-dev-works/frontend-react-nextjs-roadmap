@@ -69,7 +69,8 @@ console.log('Задание 3:', error);
 // ЗАДАНИЕ 4: Соберите новый объект без поля `status` — не используя
 // delete и не мутируя response. Одна строка деструктуризации.
 // ============================================================
-const withoutStatus = null; // YOUR CODE HERE
+
+const { status: _omit, ...withoutStatus } = response; // YOUR CODE HERE
 console.log('Задание 4:', Object.keys(withoutStatus ?? {})); // ['data']
 
 // ============================================================
