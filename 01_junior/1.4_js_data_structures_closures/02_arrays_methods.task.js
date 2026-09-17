@@ -169,8 +169,8 @@ console.log('Задание 10:', [10, 9, 100].sort());
 // современный метод-аналог. Проверка ниже должна показать, что порядок
 // products не поменялся.
 // ============================================================
-const byPriceCopy = null; // YOUR CODE HERE — через копию
-const byPriceModern = null; // YOUR CODE HERE — современный немутирующий метод
+const byPriceCopy = [...products].sort((a, b) => a.price - b.price); // YOUR CODE HERE — через копию
+const byPriceModern = products.toSorted((a, b) => a.price - b.price); // YOUR CODE HERE — современный немутирующий метод
 console.log(
   'Задание 11:',
   byPriceCopy?.map((p) => p.price),
