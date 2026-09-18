@@ -208,8 +208,11 @@ console.log(
 // ЗАДАНИЕ 12: Переверните объект «ключ → значение» в «значение → ключ».
 // Используйте Object.entries + Object.fromEntries, одна строка.
 // ============================================================
+
 const codes = { ru: 'Россия', kz: 'Казахстан', by: 'Беларусь' };
-const inverted = null; // YOUR CODE HERE
+const inverted = Object.fromEntries(
+  Object.entries(codes).map(([k, v]) => [v, k]),
+); // YOUR CODE HERE
 console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
 
 // ============================================================
