@@ -222,13 +222,28 @@ console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
 // 13.1 — кэш «объект-пользователь → его последний ответ сервера»
 //        (ключ — сам объект, не его id)
 // YOUR CODE HERE
+const responseCache = new Map();
+
+const userA = { id: 1, name: 'Anton' };
+const userB = { id: 2, name: 'Olga' };
+
+responseCache.set(userA, { status: 200, data: 'profile A' });
+responseCache.set(userB, { status: 404, data: null });
+
+console.log('13.1:', responseCache.get(userA)); // { status: 200, data: 'profile A' }
+console.log('13.1:', responseCache.has(userB)); // true
+console.log('13.1:', responseCache.get({ id: 1 }));
+
 // 13.2 — список уникальных тегов из массива с повторами
 const rawTags = ['js', 'css', 'js', 'html', 'css'];
-const uniqueTags = null; // YOUR CODE HERE
+const uniqueTags = [...new Set(rawTags)]; // YOUR CODE HERE
 console.log('Задание 13:', uniqueTags); // ['js','css','html']
 /*
   YOUR ANSWER HERE (почему для 13.1 Map, а для 13.2 Set):
-  ...
+  
+  13.1 — Map: хранит пары «ключ → значение» и принимает объект как ключ,
+  тогда как обычный {} превратил бы ключ в строку '[object Object]'.
+  13.2 — Set: хранит только значения и сам выбрасывает повторы, а пары здесь не нужны.
 */
 
 // ============================================================
