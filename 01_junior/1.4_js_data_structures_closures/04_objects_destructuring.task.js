@@ -164,7 +164,12 @@ console.log(
 // JSON.stringify(a) === JSON.stringify(b) — назовите минимум две причины.
 // ============================================================
 function shallowEqual(objA, objB) {
-  // YOUR CODE HERE
+  const keysA = Object.keys(objA);
+  const keysB = Object.keys(objB);
+
+  if (keysA.length !== keysB.length) return false;
+
+  return keysA.every((k) => objA[k] === objB[k]);
 }
 console.log(
   'Задание 10:',
@@ -174,7 +179,9 @@ console.log(
 );
 /*
   YOUR ANSWER HERE (почему JSON.stringify — плохой способ сравнения):
-  ...
+  
+  потому что он ломается на разном порядке ключей, теряет undefined,
+  функции и Symbol, падает на циклических ссылках и на BigInt
 */
 
 // ============================================================
