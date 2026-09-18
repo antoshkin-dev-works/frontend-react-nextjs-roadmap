@@ -253,9 +253,15 @@ console.log('Задание 13:', uniqueTags); // ['js','css','html']
 // ============================================================
 function pick(obj, keys) {
   // YOUR CODE HERE
+  return Object.fromEntries(
+    Object.entries(obj).filter(([k]) => keys.includes(k)),
+  );
 }
 function omit(obj, keys) {
   // YOUR CODE HERE
+  return Object.fromEntries(
+    Object.entries(obj).filter(([k]) => !keys.includes(k)),
+  );
 }
 const record = { id: 1, name: 'Аня', email: 'a@b.ru', password: 'секрет' };
 console.log(
