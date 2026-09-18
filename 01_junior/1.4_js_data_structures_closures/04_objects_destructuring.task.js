@@ -164,7 +164,12 @@ console.log(
 // JSON.stringify(a) === JSON.stringify(b) — назовите минимум две причины.
 // ============================================================
 function shallowEqual(objA, objB) {
-  // YOUR CODE HERE
+  const keysA = Object.keys(objA);
+  const keysB = Object.keys(objB);
+
+  if (keysA.length !== keysB.length) return false;
+
+  return keysA.every((k) => objA[k] === objB[k]);
 }
 console.log(
   'Задание 10:',
@@ -174,7 +179,9 @@ console.log(
 );
 /*
   YOUR ANSWER HERE (почему JSON.stringify — плохой способ сравнения):
-  ...
+  
+  потому что он ломается на разном порядке ключей, теряет undefined,
+  функции и Symbol, падает на циклических ссылках и на BigInt
 */
 
 // ============================================================
@@ -184,9 +191,11 @@ console.log(
 const tricky = { x: undefined };
 function hasProperty(obj, key) {
   // YOUR CODE HERE — true, если свойство существует, пусть и с undefined
+  return key in obj;
 }
 function hasValue(obj, key) {
   // YOUR CODE HERE — true, только если значение не undefined
+  return obj[key] !== undefined;
 }
 console.log(
   'Задание 11:',
@@ -199,8 +208,11 @@ console.log(
 // ЗАДАНИЕ 12: Переверните объект «ключ → значение» в «значение → ключ».
 // Используйте Object.entries + Object.fromEntries, одна строка.
 // ============================================================
+
 const codes = { ru: 'Россия', kz: 'Казахстан', by: 'Беларусь' };
-const inverted = null; // YOUR CODE HERE
+const inverted = Object.fromEntries(
+  Object.entries(codes).map(([k, v]) => [v, k]),
+); // YOUR CODE HERE
 console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
 
 // ============================================================
@@ -210,13 +222,28 @@ console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
 // 13.1 — кэш «объект-пользователь → его последний ответ сервера»
 //        (ключ — сам объект, не его id)
 // YOUR CODE HERE
+const responseCache = new Map();
+
+const userA = { id: 1, name: 'Anton' };
+const userB = { id: 2, name: 'Olga' };
+
+responseCache.set(userA, { status: 200, data: 'profile A' });
+responseCache.set(userB, { status: 404, data: null });
+
+console.log('13.1:', responseCache.get(userA)); // { status: 200, data: 'profile A' }
+console.log('13.1:', responseCache.has(userB)); // true
+console.log('13.1:', responseCache.get({ id: 1 }));
+
 // 13.2 — список уникальных тегов из массива с повторами
 const rawTags = ['js', 'css', 'js', 'html', 'css'];
-const uniqueTags = null; // YOUR CODE HERE
+const uniqueTags = [...new Set(rawTags)]; // YOUR CODE HERE
 console.log('Задание 13:', uniqueTags); // ['js','css','html']
 /*
   YOUR ANSWER HERE (почему для 13.1 Map, а для 13.2 Set):
-  ...
+  
+  13.1 — Map: хранит пары «ключ → значение» и принимает объект как ключ,
+  тогда как обычный {} превратил бы ключ в строку '[object Object]'.
+  13.2 — Set: хранит только значения и сам выбрасывает повторы, а пары здесь не нужны.
 */
 
 // ============================================================
@@ -226,9 +253,15 @@ console.log('Задание 13:', uniqueTags); // ['js','css','html']
 // ============================================================
 function pick(obj, keys) {
   // YOUR CODE HERE
+  return Object.fromEntries(
+    Object.entries(obj).filter(([k]) => keys.includes(k)),
+  );
 }
 function omit(obj, keys) {
   // YOUR CODE HERE
+  return Object.fromEntries(
+    Object.entries(obj).filter(([k]) => !keys.includes(k)),
+  );
 }
 const record = { id: 1, name: 'Аня', email: 'a@b.ru', password: 'секрет' };
 console.log(
@@ -247,5 +280,11 @@ console.log(
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+  
+  Spread создаёт новую «коробку» только для верхнего уровня, а вложенные объекты
+  в ней остаются теми же ссылками, поэтому при изменении вложенного поля нужно
+  разворачивать каждый уровень до него, чтобы на всём пути появились новые ссылки.
+  React сравнивает старое и новое состояние по ссылке (Object.is): если объект
+  мутировали на месте, ссылка не изменилась, React решает «ничего не поменялось»
+  и пропускает ре-рендер.
 */
