@@ -191,9 +191,11 @@ console.log(
 const tricky = { x: undefined };
 function hasProperty(obj, key) {
   // YOUR CODE HERE — true, если свойство существует, пусть и с undefined
+  return key in obj;
 }
 function hasValue(obj, key) {
   // YOUR CODE HERE — true, только если значение не undefined
+  return obj[key] !== undefined;
 }
 console.log(
   'Задание 11:',
