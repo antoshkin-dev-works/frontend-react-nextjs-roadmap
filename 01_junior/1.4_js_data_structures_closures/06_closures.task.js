@@ -124,6 +124,15 @@ console.log('Задание 5:', double(10), triple(10)); // 20 30
 let calls = 0;
 function once(fn) {
   // YOUR CODE HERE
+  let called = false;
+  let result = null;
+
+  return (...args) => {
+    if (called) return result;
+    called = true;
+    result = fn(...args);
+    return result;
+  };
 }
 const init = once(() => {
   calls += 1;
