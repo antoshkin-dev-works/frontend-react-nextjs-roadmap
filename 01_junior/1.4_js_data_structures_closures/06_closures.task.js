@@ -146,9 +146,21 @@ console.log('Задание 6:', init?.(), init?.(), init?.(), 'вызовов:'
 // числового аргумента. Кэш должен жить в замыкании, а не в глобальной
 // переменной. Счётчик computed показывает, сколько раз реально считали.
 // ============================================================
+
 let computed = 0;
 function memoize(fn) {
   // YOUR CODE HERE
+  const cache = new Map();
+  return (...args) => {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) {
+      console.log('из кеша:', key);
+      return cache.get(key);
+    }
+    const result = fn(...args);
+    cache.set(key, result);
+    return result;
+  };
 }
 const square = memoize((n) => {
   computed += 1;
