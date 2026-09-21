@@ -111,10 +111,10 @@ console.log(
 // ЗАДАНИЕ 5: Напишите фабрику makeMultiplier(factor), возвращающую
 // функцию умножения. Затем создайте double и triple.
 // ============================================================
-const makeMultiplier = null; // YOUR CODE HERE
-// const double = makeMultiplier(2);
-// const triple = makeMultiplier(3);
-// console.log('Задание 5:', double(10), triple(10)); // 20 30
+const makeMultiplier = (factor) => (n) => n * factor; // YOUR CODE HERE
+const double = makeMultiplier(2);
+const triple = makeMultiplier(3);
+console.log('Задание 5:', double(10), triple(10)); // 20 30
 
 // ============================================================
 // ЗАДАНИЕ 6: Напишите once(fn) — обёртку, которая вызывает fn только при
