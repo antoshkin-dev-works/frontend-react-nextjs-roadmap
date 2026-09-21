@@ -197,6 +197,13 @@ console.log('Задание 8:', userId?.(), userId?.(), postId?.()); // user-1 
 // ============================================================
 function createRateLimiter(maxCalls) {
   // YOUR CODE HERE
+  let count = 0;
+
+  return () => {
+    count += 1;
+    if (count > maxCalls) return false;
+    return true;
+  };
 }
 const allow = createRateLimiter(2);
 console.log('Задание 9:', allow?.(), allow?.(), allow?.()); // true true false
