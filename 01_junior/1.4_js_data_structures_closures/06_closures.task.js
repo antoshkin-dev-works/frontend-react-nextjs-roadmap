@@ -18,11 +18,16 @@
 // ============================================================
 function makeCounter() {
   // YOUR CODE HERE
+  let count = 0;
+
+  return function increment() {
+    count += 1;
+    return count;
+  };
 }
 const c1 = makeCounter();
 const c2 = makeCounter();
 console.log('Задание 1:', c1?.(), c1?.(), c2?.()); // 1 2 1
-
 
 // ============================================================
 // ЗАДАНИЕ 2: Расширьте счётчик до объекта с тремя методами: inc(), dec()
@@ -33,11 +38,14 @@ function createCounter(start = 0) {
   // YOUR CODE HERE
 }
 const counter = createCounter(10);
-console.log('Задание 2:',
-  counter?.inc(), counter?.inc(), counter?.dec(), counter?.value(),
-  counter?.count // undefined — приватность
+console.log(
+  'Задание 2:',
+  counter?.inc(),
+  counter?.inc(),
+  counter?.dec(),
+  counter?.value(),
+  counter?.count, // undefined — приватность
 ); // 11 12 11 11 undefined
-
 
 // ============================================================
 // ЗАДАНИЕ 3: Предскажите вывод ДО запуска. Это главный вопрос темы.
@@ -52,12 +60,15 @@ for (let j = 0; j < 3; j += 1) {
   funcsLet.push(() => j);
 }
 
-console.log('Задание 3:', funcsVar.map((f) => f()), funcsLet.map((f) => f()));
+console.log(
+  'Задание 3:',
+  funcsVar.map((f) => f()),
+  funcsLet.map((f) => f()),
+);
 /*
   YOUR ANSWER HERE (два массива + почему var даёт именно такой результат):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Почините цикл ниже так, чтобы он выводил 0, 1, 2 — НЕ меняя
@@ -68,8 +79,10 @@ const fixed = [];
 for (var k = 0; k < 3; k += 1) {
   fixed.push(() => k); // YOUR CODE HERE
 }
-console.log('Задание 4:', fixed.map((f) => f())); // [0, 1, 2]
-
+console.log(
+  'Задание 4:',
+  fixed.map((f) => f()),
+); // [0, 1, 2]
 
 // ============================================================
 // ЗАДАНИЕ 5: Напишите фабрику makeMultiplier(factor), возвращающую
@@ -80,7 +93,6 @@ const makeMultiplier = null; // YOUR CODE HERE
 // const triple = makeMultiplier(3);
 // console.log('Задание 5:', double(10), triple(10)); // 20 30
 
-
 // ============================================================
 // ЗАДАНИЕ 6: Напишите once(fn) — обёртку, которая вызывает fn только при
 // первом обращении, а дальше возвращает сохранённый результат, не вызывая
@@ -90,10 +102,12 @@ let calls = 0;
 function once(fn) {
   // YOUR CODE HERE
 }
-const init = once(() => { calls += 1; return 'готово'; });
+const init = once(() => {
+  calls += 1;
+  return 'готово';
+});
 console.log('Задание 6:', init?.(), init?.(), init?.(), 'вызовов:', calls);
 // ожидается: готово готово готово вызовов: 1
-
 
 // ============================================================
 // ЗАДАНИЕ 7: Напишите memoize(fn) — кэширующую обёртку для функции одного
@@ -104,11 +118,18 @@ let computed = 0;
 function memoize(fn) {
   // YOUR CODE HERE
 }
-const square = memoize((n) => { computed += 1; return n * n; });
-console.log('Задание 7:',
-  square?.(4), square?.(4), square?.(5), 'вычислений:', computed
+const square = memoize((n) => {
+  computed += 1;
+  return n * n;
+});
+console.log(
+  'Задание 7:',
+  square?.(4),
+  square?.(4),
+  square?.(5),
+  'вычислений:',
+  computed,
 ); // 16 16 25 вычислений: 2
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Напишите генератор id: makeIdGenerator(prefix) возвращает
@@ -122,7 +143,6 @@ const userId = makeIdGenerator('user');
 const postId = makeIdGenerator('post');
 console.log('Задание 8:', userId?.(), userId?.(), postId?.()); // user-1 user-2 post-1
 
-
 // ============================================================
 // ЗАДАНИЕ 9: Напишите createRateLimiter(maxCalls) — функцию, которая
 // возвращает функцию: первые maxCalls вызовов возвращают true, все
@@ -134,7 +154,6 @@ function createRateLimiter(maxCalls) {
 const allow = createRateLimiter(2);
 console.log('Задание 9:', allow?.(), allow?.(), allow?.()); // true true false
 
-
 // ============================================================
 // ЗАДАНИЕ 10: Предскажите ДО запуска, что выведет код, и объясните
 // поведение переменной `secret`.
@@ -143,7 +162,9 @@ function makeBox() {
   let secret = 'исходное';
   return {
     read: () => secret,
-    write: (value) => { secret = value; },
+    write: (value) => {
+      secret = value;
+    },
   };
 }
 const box1 = makeBox();
@@ -154,7 +175,6 @@ console.log('Задание 10:', box1.read(), box2.read());
   YOUR ANSWER HERE (два значения + почему box2 не увидел изменения):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите debounce(fn, delay) — обёртку, которая
@@ -171,7 +191,6 @@ search?.('к');
 search?.('кл');
 search?.('клав');
 
-
 // ============================================================
 // ЗАДАНИЕ 12 (сложнее): Замыкание может стать утечкой памяти. Функция
 // ниже удерживает в памяти массив на миллион элементов, хотя реально
@@ -184,7 +203,6 @@ function makeSizeReader() {
   // YOUR CODE HERE
 }
 console.log('Задание 12:', makeSizeReader()()); // 1000000
-
 
 // ============================================================
 // ЗАДАНИЕ 13 (ревью-вопрос, без кода): Объясните словами (без
