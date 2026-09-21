@@ -182,6 +182,9 @@ console.log(
 // ============================================================
 function makeIdGenerator(prefix = 'id') {
   // YOUR CODE HERE
+  let n = 0;
+
+  return () => `${prefix}-${(n += 1)}`;
 }
 const userId = makeIdGenerator('user');
 const postId = makeIdGenerator('post');
