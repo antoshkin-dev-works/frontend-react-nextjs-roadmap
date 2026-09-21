@@ -95,7 +95,12 @@ console.log(
 // ============================================================
 const fixed = [];
 for (var k = 0; k < 3; k += 1) {
-  fixed.push(() => k); // YOUR CODE HERE
+  fixed.push(
+    (
+      (captured) => () =>
+        captured
+    )(k),
+  ); // YOUR CODE HERE
 }
 console.log(
   'Задание 4:',
