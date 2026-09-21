@@ -36,6 +36,23 @@ console.log('Задание 1:', c1?.(), c1?.(), c2?.()); // 1 2 1
 // ============================================================
 function createCounter(start = 0) {
   // YOUR CODE HERE
+  let counter = start;
+
+  return {
+    inc() {
+      counter += 1;
+      return counter;
+    },
+
+    dec() {
+      counter -= 1;
+      return counter;
+    },
+
+    value() {
+      return counter;
+    },
+  };
 }
 const counter = createCounter(10);
 console.log(
