@@ -68,8 +68,8 @@ function formatPrice(currency, digits) {
 const book = { title: 'Книга', price: 499.5 };
 const pen = { title: 'Ручка', price: 35 };
 
-const viaCall = null; // YOUR CODE HERE (а)
-const viaApply = null; // YOUR CODE HERE (б)
+const viaCall = formatPrice.call(book, '₽', 2); // YOUR CODE HERE (а)
+const viaApply = formatPrice.apply(pen, ['₽', 2]); // YOUR CODE HERE (б)
 console.log('Задание 2:', viaCall, '|', viaApply);
 // Книга: 499.50 ₽ | Ручка: 35.00 ₽
 
