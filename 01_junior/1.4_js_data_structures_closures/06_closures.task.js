@@ -239,8 +239,15 @@ console.log('Задание 10:', box1.read(), box2.read());
 // Проверка ниже должна напечатать ТОЛЬКО 'ищем: клав'.
 // Подсказка: в замыкании нужно хранить id таймера (setTimeout/clearTimeout).
 // ============================================================
+
 function debounce(fn, delay) {
   // YOUR CODE HERE
+  let timeoutId;
+
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn(...args), delay);
+  };
 }
 const search = debounce((query) => console.log('Задание 11: ищем:', query), 50);
 search?.('к');
