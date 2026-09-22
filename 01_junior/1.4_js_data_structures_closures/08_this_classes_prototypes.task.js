@@ -293,6 +293,24 @@ console.log(
 // ============================================================
 class Wallet {
   // YOUR CODE HERE
+  #amount = 0;
+
+  constructor(amount = 0) {
+    this.#amount = amount;
+  }
+
+  add(sum) {
+    if (sum < 0) return;
+    return (this.#amount += sum);
+  }
+
+  get amount() {
+    return this.#amount;
+  }
+
+  static withBonus(bonus) {
+    return new Wallet(bonus);
+  }
 }
 
 const w = new Wallet(100);
