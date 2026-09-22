@@ -84,7 +84,7 @@ function greet(greeting) {
 const anya = { name: 'Аня' };
 const boris = { name: 'Борис' };
 
-const helloAnya = null; // YOUR CODE HERE
+const helloAnya = greet.bind(anya, 'Привет'); // YOUR CODE HERE
 console.log(
   'Задание 3:',
   helloAnya?.(),
@@ -96,6 +96,21 @@ console.log(
 /*
   YOUR ANSWER HERE (три значения + почему boris ни разу не появился):
   ...
+
+  1. helloAnya()             → 'Привет, Аня'
+  2. helloAnya.call(boris)   → 'Привет, Аня'
+  3. helloAnya.bind(boris)() → 'Привет, Аня'
+
+  Почему boris не появился: bind создаёт новую функцию с «вшитым» this,
+  и это жёсткая привязка (hard binding). Её нельзя перебить ни через call/apply,
+  ни повторным bind: они меняют this обёртки, а внутри она всё равно
+  вызывает greet с anya.
+  Повторный bind может только ДОБАВИТЬ аргументы (частичное применение),
+  но не сменить this.
+
+  Мнемоника: bind — это суперклей. Первый слой держит навсегда,
+  второй клей просто ложится сверху и ничего не отклеивает.
+  (Перебить bind может только new, но это уже вызов как конструктора.)
 */
 
 // ============================================================
