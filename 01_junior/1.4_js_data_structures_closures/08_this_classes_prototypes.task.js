@@ -241,6 +241,14 @@ console.log('Задание 6 (после delete):', admin.describe());
 // ============================================================
 class ProductClass {
   // YOUR CODE HERE
+  constructor(title, price) {
+    this.title = title;
+    this.price = price;
+  }
+
+  label() {
+    return `${this.title} — ${this.price} ₽`;
+  }
 }
 
 const p3 = new ProductClass('Кружка', 250);
@@ -256,7 +264,21 @@ console.log(
 /*
   YOUR ANSWER HERE (почему typeof класса — 'function' и почему label
   лежит в ProductClass.prototype, а не в самом p3):
-  ...
+  
+   typeof → 'function': class — это синтаксический сахар над функцией-
+  конструктором. Под капотом ProductClass — та же function Product из
+  задания 5, только со строгими правилами (без new вызвать нельзя, тело
+  всегда в strict mode, методы неперечисляемые).
+
+  label в prototype: методы, объявленные в теле класса, автоматически
+  записываются в ProductClass.prototype, как раньше вручную делали
+  Product.prototype.label = function () {...}. В сам объект p3 попадает
+  только то, что присвоено через this в constructor (title, price).
+  p3 находит label по цепочке: p3 → ProductClass.prototype.
+  Плюс: один метод на все экземпляры, а не копия в каждом.
+
+  Мнемоника: constructor пишет в «личный рюкзак» экземпляра, а методы
+  класса вешаются на «общую доску» прототипа, которую видят все.
 */
 
 // ============================================================
