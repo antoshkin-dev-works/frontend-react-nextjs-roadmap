@@ -160,7 +160,13 @@ try {
 // ============================================================
 function Product(title, price) {
   // YOUR CODE HERE
+  this.title = title;
+  this.price = price;
 }
+
+Product.prototype.label = function () {
+  return `${this.title} — ${this.price} ₽`;
+};
 // YOUR CODE HERE (метод label в прототипе)
 
 const p1 = new Product('Книга', 499);
