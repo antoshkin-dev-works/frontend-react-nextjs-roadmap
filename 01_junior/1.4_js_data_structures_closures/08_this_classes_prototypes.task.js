@@ -26,14 +26,36 @@ const box = { label: 'box', getLabel };
 const other = { label: 'other' };
 const detached = box.getLabel;
 
-console.log('Задание 1:',
-  box.getLabel(), detached(), getLabel.call(other), box.getLabel.call(other)
+console.log(
+  'Задание 1:',
+  box.getLabel(),
+  detached(),
+  getLabel.call(other),
+  box.getLabel.call(other),
 );
 /*
   YOUR ANSWER HERE (четыре значения + правило для каждого):
-  ...
-*/
+  
+  1. box.getLabel()          → 'box'
+     Неявная привязка (implicit binding): this — объект слева от точки.
 
+  2. detached()              → 'нет this' (в strict mode / ES-модуле)
+                               undefined  (в нестрогом режиме)
+     Привязка по умолчанию (default binding): вызов без объекта слева.
+     В strict mode this = undefined, срабатывает первая ветка тернарника.
+     В sloppy mode this = globalThis, а у него нет label → undefined.
+
+  3. getLabel.call(other)    → 'other'
+     Явная привязка (explicit binding): call задаёт this напрямую.
+
+  4. box.getLabel.call(other) → 'other'
+     Явная привязка сильнее неявной: box.getLabel лишь достаёт функцию,
+     а this определяет call.
+
+  Мнемоника: this решается в момент ВЫЗОВА, а не создания.
+  Смотри, «кто держит функцию в руке, когда её вызывают»:
+  call/apply/bind > объект с точкой > никто (undefined / globalThis).
+*/
 
 // ============================================================
 // ЗАДАНИЕ 2: Вызовите formatPrice двумя способами, не меняя саму функцию:
@@ -46,11 +68,10 @@ function formatPrice(currency, digits) {
 const book = { title: 'Книга', price: 499.5 };
 const pen = { title: 'Ручка', price: 35 };
 
-const viaCall = null;  // YOUR CODE HERE (а)
+const viaCall = null; // YOUR CODE HERE (а)
 const viaApply = null; // YOUR CODE HERE (б)
 console.log('Задание 2:', viaCall, '|', viaApply);
 // Книга: 499.50 ₽ | Ручка: 35.00 ₽
-
 
 // ============================================================
 // ЗАДАНИЕ 3: Создайте helloAnya — функцию greet, у которой this навсегда
@@ -64,14 +85,18 @@ const anya = { name: 'Аня' };
 const boris = { name: 'Борис' };
 
 const helloAnya = null; // YOUR CODE HERE
-console.log('Задание 3:',
-  helloAnya?.(), '|', helloAnya?.call(boris), '|', helloAnya?.bind(boris)()
+console.log(
+  'Задание 3:',
+  helloAnya?.(),
+  '|',
+  helloAnya?.call(boris),
+  '|',
+  helloAnya?.bind(boris)(),
 );
 /*
   YOUR ANSWER HERE (три значения + почему boris ни разу не появился):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Оба метода падают: внутри map обычная function, и this в ней
@@ -111,7 +136,6 @@ try {
 }
 // ожидается у обоих: [ 'Утро — Трек 1', 'Утро — Трек 2' ]
 
-
 // ============================================================
 // ЗАДАНИЕ 5: Функция-конструктор в стиле легаси-кода (без class).
 //   — Product(title, price) сохраняет оба значения в создаваемый объект;
@@ -126,12 +150,15 @@ function Product(title, price) {
 
 const p1 = new Product('Книга', 499);
 const p2 = new Product('Ручка', 35);
-console.log('Задание 5:',
-  p1.label?.(), '|', p2.label?.(), '|',
-  p1.label !== undefined && p1.label === p2.label
+console.log(
+  'Задание 5:',
+  p1.label?.(),
+  '|',
+  p2.label?.(),
+  '|',
+  p1.label !== undefined && p1.label === p2.label,
 );
 // Книга — 499 ₽ | Ручка — 35 ₽ | true
-
 
 // ============================================================
 // ЗАДАНИЕ 6: Предскажите ДО запуска обе строки вывода.
@@ -149,9 +176,15 @@ admin.role = 'admin';
 const visitor = Object.create(base);
 visitor.name = 'Петя';
 
-console.log('Задание 6:',
-  admin.describe(), '|', visitor.describe(), '|',
-  Object.hasOwn(visitor, 'role'), '|', 'role' in visitor
+console.log(
+  'Задание 6:',
+  admin.describe(),
+  '|',
+  visitor.describe(),
+  '|',
+  Object.hasOwn(visitor, 'role'),
+  '|',
+  'role' in visitor,
 );
 delete admin.role;
 console.log('Задание 6 (после delete):', admin.describe());
@@ -160,7 +193,6 @@ console.log('Задание 6 (после delete):', admin.describe());
   и у admin после delete):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 7: Перепишите Product из задания 5 на class — поведение то же.
@@ -171,9 +203,13 @@ class ProductClass {
 }
 
 const p3 = new ProductClass('Кружка', 250);
-console.log('Задание 7:',
-  p3.label?.(), '|', typeof ProductClass, '|',
-  Object.hasOwn(ProductClass.prototype, 'label')
+console.log(
+  'Задание 7:',
+  p3.label?.(),
+  '|',
+  typeof ProductClass,
+  '|',
+  Object.hasOwn(ProductClass.prototype, 'label'),
 );
 // Кружка — 250 ₽ | function | true
 /*
@@ -181,7 +217,6 @@ console.log('Задание 7:',
   лежит в ProductClass.prototype, а не в самом p3):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Кошелёк с настоящей приватностью. Нужно:
@@ -201,9 +236,15 @@ const w = new Wallet(100);
 w.add?.(50);
 w.add?.(-10);
 const bonusWallet = Wallet.withBonus?.(500);
-console.log('Задание 8:', w.amount, '|', Object.keys(w), '|', bonusWallet?.amount);
+console.log(
+  'Задание 8:',
+  w.amount,
+  '|',
+  Object.keys(w),
+  '|',
+  bonusWallet?.amount,
+);
 // 150 | [] | 500
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Допишите UrgentNotification, наследника Notification:
@@ -227,11 +268,15 @@ class UrgentNotification extends Notification {
 }
 
 const urgent = new UrgentNotification('Сдать отчёт', '18:00');
-console.log('Задание 9:',
-  urgent.render(), '|', urgent instanceof Notification, '|', urgent.deadline
+console.log(
+  'Задание 9:',
+  urgent.render(),
+  '|',
+  urgent instanceof Notification,
+  '|',
+  urgent.deadline,
 );
 // Уведомление: Сдать отчёт (до 18:00) | true | 18:00
-
 
 // ============================================================
 // ЗАДАНИЕ 10: Свой класс ошибки.
@@ -254,12 +299,18 @@ try {
   const result = findUser([{ id: 1 }], 42);
   console.log('Задание 10: ошибка не брошена, вернулось', result);
 } catch (err) {
-  console.log('Задание 10:',
-    err instanceof NotFoundError, '|', err.name, '|', err.message, '|', err.resource
+  console.log(
+    'Задание 10:',
+    err instanceof NotFoundError,
+    '|',
+    err.name,
+    '|',
+    err.message,
+    '|',
+    err.resource,
   );
 }
 // true | NotFoundError | user не найден | user
-
 
 // ============================================================
 // ЗАДАНИЕ 11: Метод класса передаётся колбэком и теряет this. Почините
@@ -286,8 +337,12 @@ class Toggle {
 
 const t = new Toggle();
 try {
-  console.log('Задание 11:',
-    runLater(t.toggle), runLater(t.toggle), '|', Object.hasOwn(t, 'toggle')
+  console.log(
+    'Задание 11:',
+    runLater(t.toggle),
+    runLater(t.toggle),
+    '|',
+    Object.hasOwn(t, 'toggle'),
   );
   // true false | true
 } catch (err) {
@@ -298,7 +353,6 @@ try {
   и какой из них находит t.toggle):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (сложнее): Напишите myNew(Constructor, ...args) — свою
@@ -327,11 +381,15 @@ function Replacer() {
 }
 
 const pt = myNew(Point, 2, 3);
-console.log('Задание 12:',
-  pt?.sum?.(), '|', pt instanceof Point, '|', myNew(Replacer)?.replaced
+console.log(
+  'Задание 12:',
+  pt?.sum?.(),
+  '|',
+  pt instanceof Point,
+  '|',
+  myNew(Replacer)?.replaced,
 );
 // 5 | true | true
-
 
 // ============================================================
 // ЗАДАНИЕ 13 (ревью-вопрос, без кода): Ответьте своими словами, без
