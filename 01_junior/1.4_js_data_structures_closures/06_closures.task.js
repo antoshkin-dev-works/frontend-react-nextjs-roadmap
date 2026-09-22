@@ -262,7 +262,8 @@ search?.('клав');
 // ============================================================
 function makeSizeReader() {
   const huge = new Array(1e6).fill('данные');
-  return () => huge.length;
+  const hugeLength = huge.length;
+  return () => hugeLength;
   // YOUR CODE HERE
 }
 console.log('Задание 12:', makeSizeReader()()); // 1000000
