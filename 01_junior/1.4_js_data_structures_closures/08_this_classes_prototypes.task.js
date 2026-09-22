@@ -126,15 +126,15 @@ const playlist = {
 
   describeArrow() {
     // YOUR CODE HERE
-    return this.tracks.map(function (track) {
-      return `${this.name} — ${track}`;
-    });
+    return this.tracks.map((track) => `${this.name} — ${track}`);
   },
 
   describeLegacy() {
     // YOUR CODE HERE
+    const self = this;
+
     return this.tracks.map(function (track) {
-      return `${this.name} — ${track}`;
+      return `${self.name} — ${track}`;
     });
   },
 };
