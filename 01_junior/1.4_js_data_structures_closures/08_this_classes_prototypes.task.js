@@ -515,5 +515,51 @@ console.log(
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+  
+  1) ПРИОРИТЕТ this — от сильного к слабому:
+     1. new Func() → this = новый объект (перебивает всё, даже bind)
+     2. func.bind(ctx), func.call(ctx), func.apply(ctx) → this = ctx (явная привязка)
+     3. obj.method() → this = obj (вызов через объект)
+     4. func() → this = window (браузер) или undefined (strict mode) (глобальный контекст)
+     
+     Стрелочная функция не участвует в этой иерархии — берёт this из лексического окружения.
+
+  2) КЛАСС — синтаксический сахар над функцией-конструктором и методами на .prototype:
+     class Point { 
+       constructor(x) { this.x = x } 
+       sum() { return this.x }
+     }
+     ≈ function Point(x) { this.x = x }
+       Point.prototype.sum = function() { return this.x }
+     
+     Отличия класса:
+     - Методы автоматически идут в .prototype (не нужно Point.prototype.method = ...)
+     - Наследование через extends читаемнее, чем Object.setPrototypeOf
+     - Класс требует new — защита от забытого new:
+       class A {}
+       function B() {}
+       B();  // Работает, this = window — БАГ!
+       A();  // TypeError: Class constructor A cannot be invoked without 'new'
+     - super работает из коробки
+
+  3) МЕТОД В ПРОТОТИПЕ vs СТРЕЛКА В ПОЛЕ:
+     Прототип:
+       + Экономия памяти (один метод на все экземпляры)
+       - Нужно помнить о this и .bind() если передаёшь колбэком
+     
+     Стрелка в поле:
+       + this автоматический, её можно передать колбэком без bind
+       - Каждый экземпляр хранит свою копию метода (расход памяти)
+
+  4) ДВЕ СИТУАЦИИ ДЛЯ КЛАССОВ В REACT:
+     а) Error Boundary — компонент класса перехватывает ошибки потомков через componentDidCatch.
+        Функция не может это делать.
+     
+     б) Наследование встроенных типов (как в задании 10):
+        class NotFoundError extends Error { ... }
+        Без класса и extends нельзя правильно расширить Error, Array или HTMLElement.
+        Дело в том, что встроенные типы создают объект со служебными внутренностями
+        (например, stack у Error). Отдать им управление созданием объекта можно только
+        через super() в классе. По той же причине Web Components пишутся классом 
+        (class extends HTMLElement).
 */
