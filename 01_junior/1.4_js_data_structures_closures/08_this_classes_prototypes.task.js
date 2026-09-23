@@ -467,8 +467,13 @@ try {
 //   4) иначе вернуть созданный объект.
 // Подсказка: понадобятся Object.create и один из call/apply.
 // ============================================================
+
 function myNew(Constructor, ...args) {
   // YOUR CODE HERE
+  const obj = Object.create(Constructor.prototype);
+  const result = Constructor.apply(obj, args);
+
+  return typeof result === 'object' && result !== null ? result : obj;
 }
 
 function Point(x, y) {
