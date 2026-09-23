@@ -76,6 +76,7 @@ frontend-react-nextjs-roadmap/
 ├── assessments/          — ASSESSMENT_Block_X_Y.md / REASSESSMENT_Block_X_Y.md
 ├── CLAUDE.md             — конвенции для AI-ассистента
 ├── PROGRESS.md           — дневник сессий (источник статуса)
+├── SKILLS.md             — матрица компетенций: уровень 0–4 + доказательство
 ├── STYLE_GUIDE.md        — ESLint/Prettier + TypeScript naming conventions
 ├── TOOLING_GUIDE.md      — порядок проверки: eslint → prettier → tsc → тесты → dev-сервер
 ├── ROADMAP.md            — полная программа курса

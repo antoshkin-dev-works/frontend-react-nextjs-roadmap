@@ -18,11 +18,16 @@
 // ============================================================
 function makeCounter() {
   // YOUR CODE HERE
+  let count = 0;
+
+  return function increment() {
+    count += 1;
+    return count;
+  };
 }
 const c1 = makeCounter();
 const c2 = makeCounter();
 console.log('Задание 1:', c1?.(), c1?.(), c2?.()); // 1 2 1
-
 
 // ============================================================
 // ЗАДАНИЕ 2: Расширьте счётчик до объекта с тремя методами: inc(), dec()
@@ -31,13 +36,33 @@ console.log('Задание 1:', c1?.(), c1?.(), c2?.()); // 1 2 1
 // ============================================================
 function createCounter(start = 0) {
   // YOUR CODE HERE
+  let counter = start;
+
+  return {
+    inc() {
+      counter += 1;
+      return counter;
+    },
+
+    dec() {
+      counter -= 1;
+      return counter;
+    },
+
+    value() {
+      return counter;
+    },
+  };
 }
 const counter = createCounter(10);
-console.log('Задание 2:',
-  counter?.inc(), counter?.inc(), counter?.dec(), counter?.value(),
-  counter?.count // undefined — приватность
+console.log(
+  'Задание 2:',
+  counter?.inc(),
+  counter?.inc(),
+  counter?.dec(),
+  counter?.value(),
+  counter?.count, // undefined — приватность
 ); // 11 12 11 11 undefined
-
 
 // ============================================================
 // ЗАДАНИЕ 3: Предскажите вывод ДО запуска. Это главный вопрос темы.
@@ -52,12 +77,16 @@ for (let j = 0; j < 3; j += 1) {
   funcsLet.push(() => j);
 }
 
-console.log('Задание 3:', funcsVar.map((f) => f()), funcsLet.map((f) => f()));
+console.log(
+  'Задание 3:',
+  funcsVar.map((f) => f()),
+  funcsLet.map((f) => f()),
+);
 /*
   YOUR ANSWER HERE (два массива + почему var даёт именно такой результат):
   ...
+  [3, 3, 3], [0, 1, 2] - потому что var не блочная, а функциональная переменная: она одна на весь цикл независимо от того, где цикл лежит. Суть: var создаёт одну переменную на все итерации, let — новую привязку на каждой.
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Почините цикл ниже так, чтобы он выводил 0, 1, 2 — НЕ меняя
@@ -66,20 +95,26 @@ console.log('Задание 3:', funcsVar.map((f) => f()), funcsLet.map((f) => f
 // ============================================================
 const fixed = [];
 for (var k = 0; k < 3; k += 1) {
-  fixed.push(() => k); // YOUR CODE HERE
+  fixed.push(
+    (
+      (captured) => () =>
+        captured
+    )(k),
+  ); // YOUR CODE HERE
 }
-console.log('Задание 4:', fixed.map((f) => f())); // [0, 1, 2]
-
+console.log(
+  'Задание 4:',
+  fixed.map((f) => f()),
+); // [0, 1, 2]
 
 // ============================================================
 // ЗАДАНИЕ 5: Напишите фабрику makeMultiplier(factor), возвращающую
 // функцию умножения. Затем создайте double и triple.
 // ============================================================
-const makeMultiplier = null; // YOUR CODE HERE
-// const double = makeMultiplier(2);
-// const triple = makeMultiplier(3);
-// console.log('Задание 5:', double(10), triple(10)); // 20 30
-
+const makeMultiplier = (factor) => (n) => n * factor; // YOUR CODE HERE
+const double = makeMultiplier(2);
+const triple = makeMultiplier(3);
+console.log('Задание 5:', double(10), triple(10)); // 20 30
 
 // ============================================================
 // ЗАДАНИЕ 6: Напишите once(fn) — обёртку, которая вызывает fn только при
@@ -89,26 +124,56 @@ const makeMultiplier = null; // YOUR CODE HERE
 let calls = 0;
 function once(fn) {
   // YOUR CODE HERE
+  let called = false;
+  let result = null;
+
+  return (...args) => {
+    if (called) return result;
+    called = true;
+    result = fn(...args);
+    return result;
+  };
 }
-const init = once(() => { calls += 1; return 'готово'; });
+const init = once(() => {
+  calls += 1;
+  return 'готово';
+});
 console.log('Задание 6:', init?.(), init?.(), init?.(), 'вызовов:', calls);
 // ожидается: готово готово готово вызовов: 1
-
 
 // ============================================================
 // ЗАДАНИЕ 7: Напишите memoize(fn) — кэширующую обёртку для функции одного
 // числового аргумента. Кэш должен жить в замыкании, а не в глобальной
 // переменной. Счётчик computed показывает, сколько раз реально считали.
 // ============================================================
+
 let computed = 0;
 function memoize(fn) {
   // YOUR CODE HERE
+  const cache = new Map();
+  return (...args) => {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) {
+      console.log('из кеша:', key);
+      return cache.get(key);
+    }
+    const result = fn(...args);
+    cache.set(key, result);
+    return result;
+  };
 }
-const square = memoize((n) => { computed += 1; return n * n; });
-console.log('Задание 7:',
-  square?.(4), square?.(4), square?.(5), 'вычислений:', computed
+const square = memoize((n) => {
+  computed += 1;
+  return n * n;
+});
+console.log(
+  'Задание 7:',
+  square?.(4),
+  square?.(4),
+  square?.(5),
+  'вычислений:',
+  computed,
 ); // 16 16 25 вычислений: 2
-
 
 // ============================================================
 // ЗАДАНИЕ 8: Напишите генератор id: makeIdGenerator(prefix) возвращает
@@ -117,11 +182,13 @@ console.log('Задание 7:',
 // ============================================================
 function makeIdGenerator(prefix = 'id') {
   // YOUR CODE HERE
+  let n = 0;
+
+  return () => `${prefix}-${(n += 1)}`;
 }
 const userId = makeIdGenerator('user');
 const postId = makeIdGenerator('post');
 console.log('Задание 8:', userId?.(), userId?.(), postId?.()); // user-1 user-2 post-1
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Напишите createRateLimiter(maxCalls) — функцию, которая
@@ -130,10 +197,16 @@ console.log('Задание 8:', userId?.(), userId?.(), postId?.()); // user-1 
 // ============================================================
 function createRateLimiter(maxCalls) {
   // YOUR CODE HERE
+  let count = 0;
+
+  return () => {
+    count += 1;
+    if (count > maxCalls) return false;
+    return true;
+  };
 }
 const allow = createRateLimiter(2);
 console.log('Задание 9:', allow?.(), allow?.(), allow?.()); // true true false
-
 
 // ============================================================
 // ЗАДАНИЕ 10: Предскажите ДО запуска, что выведет код, и объясните
@@ -143,7 +216,9 @@ function makeBox() {
   let secret = 'исходное';
   return {
     read: () => secret,
-    write: (value) => { secret = value; },
+    write: (value) => {
+      secret = value;
+    },
   };
 }
 const box1 = makeBox();
@@ -153,8 +228,9 @@ console.log('Задание 10:', box1.read(), box2.read());
 /*
   YOUR ANSWER HERE (два значения + почему box2 не увидел изменения):
   ...
-*/
 
+  box1.read() - изменено, а box2.read() - исходное, box2 не увидел изменения, потому что он замкнут в независимом замыкании
+*/
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите debounce(fn, delay) — обёртку, которая
@@ -163,14 +239,20 @@ console.log('Задание 10:', box1.read(), box2.read());
 // Проверка ниже должна напечатать ТОЛЬКО 'ищем: клав'.
 // Подсказка: в замыкании нужно хранить id таймера (setTimeout/clearTimeout).
 // ============================================================
+
 function debounce(fn, delay) {
   // YOUR CODE HERE
+  let timeoutId;
+
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn(...args), delay);
+  };
 }
 const search = debounce((query) => console.log('Задание 11: ищем:', query), 50);
 search?.('к');
 search?.('кл');
 search?.('клав');
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (сложнее): Замыкание может стать утечкой памяти. Функция
@@ -180,11 +262,11 @@ search?.('клав');
 // ============================================================
 function makeSizeReader() {
   const huge = new Array(1e6).fill('данные');
-  return () => huge.length;
+  const hugeLength = huge.length;
+  return () => hugeLength;
   // YOUR CODE HERE
 }
 console.log('Задание 12:', makeSizeReader()()); // 1000000
-
 
 // ============================================================
 // ЗАДАНИЕ 13 (ревью-вопрос, без кода): Объясните словами (без
@@ -196,5 +278,42 @@ console.log('Задание 12:', makeSizeReader()()); // 1000000
 // ============================================================
 /*
   YOUR ANSWER HERE:
-  ...
+  
+  1. var vs let в цикле.
+  var имеет область видимости функции, поэтому на весь цикл создаётся ОДНА
+  переменная i, и все колбэки замыкаются на неё. К моменту их запуска цикл
+  уже закончился, и все видят финальное значение (например, 3).
+  let имеет блочную область видимости, поэтому на КАЖДУЮ итерацию создаётся
+  НОВАЯ переменная i, и каждый колбэк замыкается на свою копию.
+
+    for (var i = 0; i < 3; i++) setTimeout(() => console.log(i)); // 3 3 3
+    for (let i = 0; i < 3; i++) setTimeout(() => console.log(i)); // 0 1 2
+
+  Аналогия: var — один общий блокнот на всех, каждый читает его в конце и
+  видит последнюю запись; let — каждому свой листок с его числом.
+
+  2. Stale closure в React.
+  Каждый рендер компонента — это новый вызов функции со своими
+  переменными (count, props), как отдельная итерация с let. Функция внутри
+  useEffect замыкается на переменные ТОГО рендера, в котором создана.
+  Если эффект не перезапускается (пустой массив зависимостей), он навсегда
+  держит значения первого рендера, а новые рендеры создают новые
+  переменные, которые он не видит.
+
+    useEffect(() => {
+      const id = setInterval(() => console.log(count), 1000); // всегда 0
+      return () => clearInterval(id);
+    }, []); // эффект создан один раз → замкнут на count из 1-го рендера
+
+  Причина та же, что и в цикле: замыкание всегда хранит ссылку на
+  КОНКРЕТНУЮ переменную из конкретной области видимости — это верно и для
+  var, и для let, и для React в любом случае. Разница не в этом, а в том,
+  СКОЛЬКО таких переменных существует: var (и эффект без зависимостей) —
+  это одна общая переменная на все итерации/рендеры, поэтому все колбэки
+  видят одно и то же финальное значение; let (и эффект с зависимостями,
+  из-за которого он пересоздаётся на каждом новом рендере) — это много
+  независимых копий, и каждый колбэк видит свою.
+
+  Как лечить: указать зависимости ([count]), использовать функциональное
+  обновление setCount(c => c + 1) или хранить актуальное значение в useRef.
 */
