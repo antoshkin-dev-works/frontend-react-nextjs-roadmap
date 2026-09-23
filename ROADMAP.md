@@ -221,9 +221,9 @@ frontend-react-nextjs-roadmap/
 - [x] Массивы и методы (`map`/`filter`/`reduce`) — `01_arrays_methods.demo.js`, `02_arrays_methods.task.js`
 - [x] Объекты, деструктуризация, spread/rest — `03_objects_destructuring.demo.js`, `04_objects_destructuring.task.js`
 - [x] Замыкания — `05_closures.demo.js`, `06_closures.task.js`
-- [ ] `this`, классы и прототипы: контекст вызова, `bind`/`call`/`apply`, `class`,
+- [x] `this`, классы и прототипы: контекст вызова, `bind`/`call`/`apply`, `class`,
       прототипная цепочка — `07_this_classes_prototypes.demo.js`,
-      `08_this_classes_prototypes.task.js` — доп. после ассессмента
+      `08_this_classes_prototypes.task.js`
 - [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
 > `this`/классы/прототипы добавлены после фаст-трек-ассессмента (аудит 2026-09-08):
