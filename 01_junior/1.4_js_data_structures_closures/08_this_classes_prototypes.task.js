@@ -376,11 +376,19 @@ console.log(
 // ============================================================
 class NotFoundError extends Error {
   // YOUR CODE HERE
+  constructor(resource) {
+    super(`${resource} не найден`);
+    this.name = 'NotFoundError';
+    this.resource = resource;
+  }
 }
 
 function findUser(users, id) {
   const user = users.find((u) => u.id === id);
   // YOUR CODE HERE
+  if (!user) {
+    throw new NotFoundError('user');
+  }
   return user;
 }
 
