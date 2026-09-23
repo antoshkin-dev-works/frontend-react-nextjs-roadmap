@@ -346,6 +346,14 @@ class Notification {
 
 class UrgentNotification extends Notification {
   // YOUR CODE HERE
+  constructor(text, deadline) {
+    super(text);
+    this.deadline = deadline;
+  }
+
+  render() {
+    return `${super.render()} (до ${this.deadline})`;
+  }
 }
 
 const urgent = new UrgentNotification('Сдать отчёт', '18:00');
