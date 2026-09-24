@@ -27,6 +27,11 @@ process.on('unhandledRejection', (reason) => {
 // ============================================================
 function delay(ms, value) {
   // YOUR CODE HERE
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(value);
+    }, ms);
+  });
 }
 delay(10, 'готово')?.then((v) => console.log('Задание 1:', v));
 
