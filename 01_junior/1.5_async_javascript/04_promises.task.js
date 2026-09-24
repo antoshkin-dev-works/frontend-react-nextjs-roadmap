@@ -43,6 +43,15 @@ delay(10, 'готово')?.then((v) => console.log('Задание 1:', v));
 // ============================================================
 function loadUser(id) {
   // YOUR CODE HERE
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (id <= 0) {
+        reject(new Error('неверный id'));
+        return;
+      }
+      resolve({ id, name: 'Аня' });
+    }, 20);
+  });
 }
 loadUser(1)?.then((u) => console.log('Задание 2:', u.name));
 loadUser(-1)?.catch((e) =>
