@@ -109,6 +109,13 @@ delay(10, 'готово', (result) => console.log('Задание 4:', result));
 // ============================================================
 function loadUser(id, callback) {
   // YOUR CODE HERE
+  setTimeout(() => {
+    if (id <= 0) {
+      callback(new Error('неверный id'));
+      return;
+    }
+    callback(null, { id, name: 'Аня' });
+  }, 10);
 }
 loadUser(1, (err, user) =>
   console.log('Задание 5:', err?.message ?? user?.name),
