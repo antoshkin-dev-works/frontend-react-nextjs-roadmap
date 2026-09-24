@@ -131,6 +131,10 @@ setTimeout(() => {
 setTimeout(() => {
   loadUser(-1)?.then((u) => console.log('Задание 6:', u.name));
   // YOUR CODE HERE
+  loadUser(-1)
+    .then((u) => console.log('Задание 6:', u.name))
+    .catch((err) => console.log(`Задание 6: ошибка: ${err.message}`))
+    .finally(() => console.log('Задание 6: готово'));
 }, 200);
 
 // ============================================================
