@@ -95,6 +95,9 @@ setTimeout(() => {
 // ============================================================
 function delay(ms, value, callback) {
   // YOUR CODE HERE
+  setTimeout(() => {
+    callback(value);
+  }, ms);
 }
 delay(10, 'готово', (result) => console.log('Задание 4:', result));
 
