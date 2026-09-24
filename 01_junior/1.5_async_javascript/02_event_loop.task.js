@@ -167,6 +167,7 @@ setTimeout(() => {
     ticks += 1;
     console.log('  тик', ticks);
     // YOUR CODE HERE
+    if (ticks === 3) clearInterval(id);
     if (ticks >= 10) clearInterval(id); // предохранитель, не трогать
   }, 5);
 }, 220);
