@@ -65,7 +65,7 @@ loadUser(-1)?.catch((e) =>
 setTimeout(() => {
   delay(5, 'первый')
     ?.then((v) => {
-      delay(5, `${v} → второй`);
+      return delay(5, `${v} → второй`);
     }) // YOUR CODE HERE
     .then((v) => console.log('Задание 3:', v)); // должно быть 'первый → второй'
 }, 60);
