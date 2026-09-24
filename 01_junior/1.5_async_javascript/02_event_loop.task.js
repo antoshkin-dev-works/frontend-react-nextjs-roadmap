@@ -243,6 +243,33 @@ setTimeout(() => {
     });
   });
   // YOUR CODE HERE — версия с одним обработчиком ошибок
+
+  // единственный обработчик ошибок
+  function safe(next) {
+    return (err, data) => {
+      if (err) {
+        console.log('  ошибка:', err.message);
+        return;
+      }
+      next(data);
+    };
+  }
+
+  stepOne(
+    safe((a) => {
+      stepTwo(
+        a,
+        safe((b) => {
+          stepThree(
+            b,
+            safe((c) => {
+              console.log('  результат:', c);
+            }),
+          );
+        }),
+      );
+    }),
+  );
 }, 320);
 
 // ============================================================
