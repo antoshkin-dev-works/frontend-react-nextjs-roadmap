@@ -170,9 +170,15 @@ setTimeout(() => {
 // целиком, а получить статус каждого: сколько выполнено, сколько
 // отклонено. Выберите подходящий комбинатор.
 // ============================================================
+
 setTimeout(() => {
   const tasks = [loadUser(1), loadUser(-1), loadUser(2)];
   // YOUR CODE HERE — напечатать, например: 'Задание 9: успешно 2, ошибок 1'
+  Promise.allSettled(tasks).then((results) => {
+    const ok = results.filter((r) => r.status === 'fulfilled').length;
+    const fail = results.length - ok;
+    console.log(`Задание 9: успешно ${ok}, ошибок ${fail}`);
+  });
 }, 350);
 
 // ============================================================
