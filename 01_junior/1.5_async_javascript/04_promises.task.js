@@ -189,6 +189,12 @@ setTimeout(() => {
 // ============================================================
 function withTimeout(promise, ms) {
   // YOUR CODE HERE
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('таймаут')), ms),
+    ),
+  ]);
 }
 setTimeout(() => {
   withTimeout(delay(100, 'долгий'), 30)
