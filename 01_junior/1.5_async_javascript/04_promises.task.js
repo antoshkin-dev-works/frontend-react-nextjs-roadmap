@@ -156,6 +156,13 @@ setTimeout(() => {
 // ============================================================
 setTimeout(() => {
   // YOUR CODE HERE
+  console.time('parallel');
+  Promise.all([1, 2, 3].map((id) => loadUser(id)))
+    .then((users) => {
+      console.timeEnd('parallel');
+      console.log(users.map((u) => u.name));
+    })
+    .catch((err) => console.error(err));
 }, 300);
 
 // ============================================================
