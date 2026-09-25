@@ -209,6 +209,7 @@ setTimeout(() => {
 // ЗАДАНИЕ 11: Оберните старый колбэчный API в промис. Функция legacyRead
 // работает по конвенции (error, result) — менять её нельзя.
 // ============================================================
+
 function legacyRead(name, callback) {
   setTimeout(() => {
     if (!name) callback(new Error('нет имени'), null);
@@ -217,6 +218,9 @@ function legacyRead(name, callback) {
 }
 function readAsync(name) {
   // YOUR CODE HERE
+  return new Promise((resolve, reject) => {
+    legacyRead(name, (err, result) => (err ? reject(err) : resolve(result)));
+  });
 }
 setTimeout(() => {
   readAsync('config.json')?.then((d) => console.log('Задание 11:', d));
