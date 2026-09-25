@@ -145,6 +145,7 @@ setTimeout(() => {
 setTimeout(() => {
   loadUser(-1)
     // YOUR CODE HERE
+    .catch(() => ({ id: 0, name: 'Гость' }))
     ?.then((user) => console.log('Задание 7:', user?.name)); // 'Гость'
 }, 250);
 
