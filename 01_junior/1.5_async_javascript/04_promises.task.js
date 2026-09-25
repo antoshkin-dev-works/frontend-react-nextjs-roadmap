@@ -235,6 +235,9 @@ setTimeout(() => {
 // ============================================================
 function retry(makePromise, attempts) {
   // YOUR CODE HERE
+  return makePromise().catch((err) =>
+    attempts > 1 ? retry(makePromise, attempts - 1) : Promise.reject(err),
+  );
 }
 setTimeout(() => {
   let tries = 0;
