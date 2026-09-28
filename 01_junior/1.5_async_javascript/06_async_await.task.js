@@ -15,7 +15,8 @@ process.on('unhandledRejection', (reason) => {
   console.log('  [не пойман] unhandled rejection:', reason?.message ?? reason);
 });
 
-const delay = (ms, value) => new Promise((resolve) => setTimeout(() => resolve(value), ms));
+const delay = (ms, value) =>
+  new Promise((resolve) => setTimeout(() => resolve(value), ms));
 
 function loadUser(id) {
   return new Promise((resolve, reject) => {
@@ -25,7 +26,6 @@ function loadUser(id) {
     }, 30);
   });
 }
-
 
 // ============================================================
 // ЗАДАНИЕ 1: Предскажите ДО запуска, что напечатает console.log(plain()) —
@@ -37,9 +37,12 @@ async function plain() {
 console.log('Задание 1:', plain());
 /*
   YOUR ANSWER HERE (что печатается и почему):
-  ...
-*/
 
+  Задание 1: Promise { 42 }
+
+  async возвращает промис в любом случае, даже если мы этого явно не делаем как в примере, чтобы вернуть число 42 нужно воспользоваться методом then() у промиса и с помощью него вернуть нудное значение.
+  Получается что async оборачивает наше возвращенное значение 42 в промис.
+*/
 
 // ============================================================
 // ЗАДАНИЕ 2: Перепишите цепочку .then на async/await. Результат должен
@@ -52,11 +55,13 @@ function withThen(id) {
 }
 async function withAwait(id) {
   // YOUR CODE HERE
+  const user = await loadUser(id);
+  const text = await delay(10, user.name);
+  return text.toUpperCase();
 }
 setTimeout(async () => {
   console.log('Задание 2:', await withThen(1), '|', await withAwait(1));
 }, 50);
-
 
 // ============================================================
 // ЗАДАНИЕ 3: Обработайте ошибку так, чтобы функция возвращала гостя
@@ -65,11 +70,19 @@ setTimeout(async () => {
 // ============================================================
 async function loadUserSafe(id) {
   // YOUR CODE HERE
+
+  try {
+    const user = await loadUser(id);
+    return user;
+  } catch {
+    return { id: 0, name: 'Гость' };
+  } finally {
+    console.log('загрузка завершена');
+  }
 }
 setTimeout(async () => {
   console.log('Задание 3:', await loadUserSafe(-1), await loadUserSafe(1));
 }, 150);
-
 
 // ============================================================
 // ЗАДАНИЕ 4: Найдите ошибку. try/catch стоит на месте, но ошибка всё
@@ -78,7 +91,7 @@ setTimeout(async () => {
 setTimeout(async () => {
   console.log('Задание 4:');
   try {
-    loadUser(-1); // YOUR CODE HERE
+    await loadUser(-1); // YOUR CODE HERE
   } catch (err) {
     console.log('  поймали:', err.message);
   }
@@ -86,9 +99,17 @@ setTimeout(async () => {
 }, 250);
 /*
   YOUR ANSWER HERE (почему catch не сработал):
-  ...
-*/
 
+  catch не сработал, потому что в момент вызова loadUser(-1) возвращает
+  промис, а не ошибку: синхронно ничего не падает, try завершается, catch
+  пропускается. Промис отклоняется позже — через 30 мс колбэк setTimeout
+  внутри loadUser вызывает reject, а выполнение к этому моменту уже не
+  внутри try, ловить ошибку некому.
+
+  await ставит функцию на паузу внутри try до того, как промис
+  разрешится, и если промис отклонён — выбрасывает ошибку в этой же
+  строке, как обычный throw, поэтому её ловит catch.
+*/
 
 // ============================================================
 // ЗАДАНИЕ 5: Код ниже загружает трёх независимых пользователей и тратит
@@ -101,11 +122,17 @@ setTimeout(async () => {
   const b = await loadUser(2);
   const c = await loadUser(3);
   console.timeEnd('Задание 5 (медленно)');
-  console.log('Задание 5:', [a, b, c].map((u) => u.id));
+  console.log(
+    'Задание 5:',
+    [a, b, c].map((u) => u.id),
+  );
 
   // YOUR CODE HERE — быстрая версия со своим замером
+  console.time('быстро');
+  const users = await Promise.all([loadUser(1), loadUser(2), loadUser(3)]);
+  console.timeEnd('быстро');
+  console.log(users.map((u) => u.id));
 }, 350);
-
 
 // ============================================================
 // ЗАДАНИЕ 6: А здесь последовательность ОБЯЗАТЕЛЬНА — второй запрос
@@ -118,15 +145,22 @@ const loadPosts = (userId) => delay(30, [`пост A${userId}`, `пост B${use
 
 async function loadUserWithPosts(id) {
   // YOUR CODE HERE
+  const user = await loadUser(id);
+  const posts = await loadPosts(user.id);
+
+  return `${user.name}: ${posts.length} поста`;
 }
 setTimeout(async () => {
   console.log('Задание 6:', await loadUserWithPosts(1));
 }, 500);
 /*
   YOUR ANSWER HERE (как отличить зависимые запросы от независимых):
-  ...
+  
+  Как отличить: если аргумент следующего запроса берётся из результата
+  предыдущего — запросы зависимы, нужен последовательный await.
+  Если все аргументы известны заранее (как id 1, 2, 3 в задании 5) — они
+  независимы, их запускаем вместе через Promise.all.
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 7: Предскажите ДО запуска, что напечатает 'после forEach', и
@@ -143,13 +177,34 @@ setTimeout(async () => {
   console.log('Задание 7 (после forEach):', order);
 
   // YOUR CODE HERE — последовательный вариант
+  const seq = [];
+  for (const id of ids) {
+    await loadUser(id);
+    seq.push(id);
+  }
+  console.log('Задание 7 (последовательно):', seq); // [1, 2, 3]
+
   // YOUR CODE HERE — параллельный вариант
+  const par = await Promise.all(
+    ids.map(async (id) => {
+      await loadUser(id);
+      return id;
+    }),
+  );
+  console.log('Задание 7 (параллельно):', par); // [1, 2, 3]
 }, 600);
 /*
   YOUR ANSWER HERE (почему forEach не дожидается await):
-  ...
-*/
 
+  напечатается []
+  
+  Почему forEach не дожидается await:
+  forEach вызывает колбэк и игнорирует его возвращаемое значение, а у
+  async-колбэка это промис. await работает только внутри колбэка и
+  ставит на паузу его, но не внешний код. for...of ждёт, потому что await
+  стоит прямо во внешней функции. Promise.all ждёт, потому что map
+  собирает промисы в массив, а не выбрасывает их.
+*/
 
 // ============================================================
 // ЗАДАНИЕ 8: Загрузите четырёх пользователей, один из которых заведомо
@@ -160,8 +215,16 @@ setTimeout(async () => {
   const ids = [1, -1, 2, 3];
   // YOUR CODE HERE
   // ожидается что-то вроде: 'Задание 8: успешно 3, ошибок 1'
-}, 750);
+  const results = await Promise.allSettled(ids.map((id) => loadUser(id)));
 
+  const ok = results
+    .filter((r) => r.status === 'fulfilled')
+    .map((r) => r.value.name);
+
+  const failed = results.filter((r) => r.status === 'rejected');
+
+  console.log(`Задание 8: успешно ${ok.length}, ошибок ${failed.length}`);
+}, 750);
 
 // ============================================================
 // ЗАДАНИЕ 9: Напишите fetchWithTimeout(promise, ms) на async/await:
@@ -170,6 +233,12 @@ setTimeout(async () => {
 // ============================================================
 async function fetchWithTimeout(promise, ms) {
   // YOUR CODE HERE
+  return await Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('таймаут')), ms),
+    ),
+  ]);
 }
 setTimeout(async () => {
   try {
@@ -180,7 +249,6 @@ setTimeout(async () => {
   }
 }, 850);
 
-
 // ============================================================
 // ЗАДАНИЕ 10 (сложнее): Напишите retry(fn, attempts, pauseMs) на
 // async/await: вызывает fn(), при ошибке ждёт pauseMs и пробует снова,
@@ -189,6 +257,18 @@ setTimeout(async () => {
 // ============================================================
 async function retry(fn, attempts, pauseMs) {
   // YOUR CODE HERE
+  let lastError;
+
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return await fn();
+    } catch (error) {
+      lastError = error;
+      if (i < attempts) await delay(pauseMs);
+    }
+  }
+
+  throw lastError;
 }
 setTimeout(async () => {
   let tries = 0;
@@ -199,7 +279,6 @@ setTimeout(async () => {
   };
   console.log('Задание 10:', await retry(flaky, 5, 10), '| попыток:', tries); // успех | 3
 }, 950);
-
 
 // ============================================================
 // ЗАДАНИЕ 11 (сложнее): Напишите loadInBatches(ids, batchSize) — грузит
@@ -215,9 +294,11 @@ setTimeout(async () => {
   console.time('Задание 11');
   const users = await loadInBatches([1, 2, 3, 4, 5, 6], 2);
   console.timeEnd('Задание 11');
-  console.log('Задание 11:', users?.map?.((u) => u.id));
+  console.log(
+    'Задание 11:',
+    users?.map?.((u) => u.id),
+  );
 }, 1050);
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (ревью-вопрос, без кода): Объясните словами (без
