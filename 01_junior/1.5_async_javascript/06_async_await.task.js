@@ -73,7 +73,7 @@ async function loadUserSafe(id) {
 
   try {
     const user = await loadUser(id);
-    return { ...user };
+    return user;
   } catch {
     return { id: 0, name: 'Гость' };
   } finally {
