@@ -177,11 +177,33 @@ setTimeout(async () => {
   console.log('Задание 7 (после forEach):', order);
 
   // YOUR CODE HERE — последовательный вариант
+  const seq = [];
+  for (const id of ids) {
+    await loadUser(id);
+    seq.push(id);
+  }
+  console.log('Задание 7 (последовательно):', seq); // [1, 2, 3]
+
   // YOUR CODE HERE — параллельный вариант
+  const par = await Promise.all(
+    ids.map(async (id) => {
+      await loadUser(id);
+      return id;
+    }),
+  );
+  console.log('Задание 7 (параллельно):', par); // [1, 2, 3]
 }, 600);
 /*
   YOUR ANSWER HERE (почему forEach не дожидается await):
-  ...
+
+  напечатается []
+  
+  Почему forEach не дожидается await:
+  forEach вызывает колбэк и игнорирует его возвращаемое значение, а у
+  async-колбэка это промис. await работает только внутри колбэка и
+  ставит на паузу его, но не внешний код. for...of ждёт, потому что await
+  стоит прямо во внешней функции. Promise.all ждёт, потому что map
+  собирает промисы в массив, а не выбрасывает их.
 */
 
 // ============================================================
