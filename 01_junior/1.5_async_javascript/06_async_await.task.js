@@ -128,6 +128,10 @@ setTimeout(async () => {
   );
 
   // YOUR CODE HERE — быстрая версия со своим замером
+  console.time('быстро');
+  const users = await Promise.all([loadUser(1), loadUser(2), loadUser(3)]);
+  console.timeEnd('быстро');
+  console.log(users.map((u) => u.id));
 }, 350);
 
 // ============================================================
