@@ -215,6 +215,15 @@ setTimeout(async () => {
   const ids = [1, -1, 2, 3];
   // YOUR CODE HERE
   // ожидается что-то вроде: 'Задание 8: успешно 3, ошибок 1'
+  const results = await Promise.allSettled(ids.map((id) => loadUser(id)));
+
+  const ok = results
+    .filter((r) => r.status === 'fulfilled')
+    .map((r) => r.value.name);
+
+  const failed = results.filter((r) => r.status === 'rejected');
+
+  console.log(`Задание 8: успешно ${ok.length}, ошибок ${failed.length}`);
 }, 750);
 
 // ============================================================
