@@ -70,6 +70,16 @@ setTimeout(async () => {
 // ============================================================
 async function loadUserSafe(id) {
   // YOUR CODE HERE
+  let user;
+
+  try {
+    user = await loadUser(id);
+    return { ...user, loadedAt: 'сейчас' };
+  } catch {
+    return { id: 0, name: 'Гость' };
+  } finally {
+    console.log('загрузка завершена');
+  }
 }
 setTimeout(async () => {
   console.log('Задание 3:', await loadUserSafe(-1), await loadUserSafe(1));
