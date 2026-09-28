@@ -145,13 +145,21 @@ const loadPosts = (userId) => delay(30, [`пост A${userId}`, `пост B${use
 
 async function loadUserWithPosts(id) {
   // YOUR CODE HERE
+  const user = await loadUser(id);
+  const posts = await loadPosts(user.id);
+
+  return `${user.name}: ${posts.length} поста`;
 }
 setTimeout(async () => {
   console.log('Задание 6:', await loadUserWithPosts(1));
 }, 500);
 /*
   YOUR ANSWER HERE (как отличить зависимые запросы от независимых):
-  ...
+  
+  Как отличить: если аргумент следующего запроса берётся из результата
+  предыдущего — запросы зависимы, нужен последовательный await.
+  Если все аргументы известны заранее (как id 1, 2, 3 в задании 5) — они
+  независимы, их запускаем вместе через Promise.all.
 */
 
 // ============================================================
