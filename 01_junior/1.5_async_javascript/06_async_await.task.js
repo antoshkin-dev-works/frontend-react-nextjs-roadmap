@@ -70,11 +70,10 @@ setTimeout(async () => {
 // ============================================================
 async function loadUserSafe(id) {
   // YOUR CODE HERE
-  let user;
 
   try {
-    user = await loadUser(id);
-    return { ...user, loadedAt: 'сейчас' };
+    const user = await loadUser(id);
+    return { ...user };
   } catch {
     return { id: 0, name: 'Гость' };
   } finally {
