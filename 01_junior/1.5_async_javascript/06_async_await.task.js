@@ -55,6 +55,9 @@ function withThen(id) {
 }
 async function withAwait(id) {
   // YOUR CODE HERE
+  const user = await loadUser(id);
+  const text = await delay(10, user.name);
+  return text.toUpperCase();
 }
 setTimeout(async () => {
   console.log('Задание 2:', await withThen(1), '|', await withAwait(1));
