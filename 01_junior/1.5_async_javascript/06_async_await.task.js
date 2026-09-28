@@ -233,6 +233,12 @@ setTimeout(async () => {
 // ============================================================
 async function fetchWithTimeout(promise, ms) {
   // YOUR CODE HERE
+  return await Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('таймаут')), ms),
+    ),
+  ]);
 }
 setTimeout(async () => {
   try {
