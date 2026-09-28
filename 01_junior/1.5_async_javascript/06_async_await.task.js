@@ -257,6 +257,18 @@ setTimeout(async () => {
 // ============================================================
 async function retry(fn, attempts, pauseMs) {
   // YOUR CODE HERE
+  let lastError;
+
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return await fn();
+    } catch (error) {
+      lastError = error;
+      if (i < attempts) await delay(pauseMs);
+    }
+  }
+
+  throw lastError;
 }
 setTimeout(async () => {
   let tries = 0;
