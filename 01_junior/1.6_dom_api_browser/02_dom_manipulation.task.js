@@ -72,9 +72,13 @@ console.log('Задание 3:', list.childNodes.length, list.children.length);
 // нового элемента, вставьте задачу с классом task — и покажите, что
 // длины стали разными.
 // ============================================================
-const liveTasks = null; // YOUR CODE HERE — живая коллекция по классу
-const staticTasks = null; // YOUR CODE HERE — статический NodeList
-// YOUR CODE HERE — создайте <li class="task"> и добавьте в список
+const liveTasks = document.getElementsByClassName('task'); // HTMLCollection — живая
+const staticTasks = document.querySelectorAll('#tasks .task'); // NodeList — статическая
+
+const newTask = document.createElement('li');
+newTask.className = 'task';
+newTask.textContent = 'Новая задача';
+list.append(newTask);
 console.log('Задание 4:', liveTasks?.length, staticTasks?.length); // 4 3
 
 // ============================================================
