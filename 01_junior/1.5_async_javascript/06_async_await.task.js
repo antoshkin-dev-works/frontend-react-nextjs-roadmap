@@ -289,6 +289,15 @@ setTimeout(async () => {
 // ============================================================
 async function loadInBatches(ids, batchSize) {
   // YOUR CODE HERE
+  const result = [];
+
+  for (let i = 0; i < ids.length; i += batchSize) {
+    const batch = ids.slice(i, i + batchSize);
+    const users = await Promise.all(batch.map((id) => loadUser(id)));
+    result.push(...users);
+  }
+
+  return result;
 }
 setTimeout(async () => {
   console.time('Задание 11');
