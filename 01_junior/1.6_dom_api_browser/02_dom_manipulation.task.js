@@ -37,10 +37,10 @@ app.innerHTML = `
 //   done   — только задача, у которой data-done="true"
 //   list   — сам <ul>
 // ============================================================
-const title = null; // YOUR CODE HERE
-const tasks = null; // YOUR CODE HERE
-const done = null; // YOUR CODE HERE
-const list = null; // YOUR CODE HERE
+const title = document.querySelector('#board-title');
+const tasks = document.querySelectorAll('#tasks .task');
+const done = document.querySelector('#tasks .task[data-done="true"]');
+const list = document.querySelector('#tasks');
 console.log('Задание 1:', title?.textContent, tasks?.length, done?.textContent);
 // ожидается: 'Доска задач' 3 'Настроить сетку'
 
