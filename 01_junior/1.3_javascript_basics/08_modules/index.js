@@ -5,7 +5,7 @@
   Задача — сделать его единым входом в папку 08_modules/.
 */
 
-// YOUR CODE HERE (ЗАДАНИЕ 7)
+// ЗАДАНИЕ 7
 
 export { capitalize, slugify } from './strings.js';
 export { round } from './numbers.js';

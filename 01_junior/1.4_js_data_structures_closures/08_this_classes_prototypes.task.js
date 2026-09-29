@@ -34,7 +34,7 @@ console.log(
   box.getLabel.call(other),
 );
 /*
-  YOUR ANSWER HERE (четыре значения + правило для каждого):
+  Ответ (четыре значения + правило для каждого):
   
   1. box.getLabel()          → 'box'
      Неявная привязка (implicit binding): this — объект слева от точки.
@@ -68,8 +68,8 @@ function formatPrice(currency, digits) {
 const book = { title: 'Книга', price: 499.5 };
 const pen = { title: 'Ручка', price: 35 };
 
-const viaCall = formatPrice.call(book, '₽', 2); // YOUR CODE HERE (а)
-const viaApply = formatPrice.apply(pen, ['₽', 2]); // YOUR CODE HERE (б)
+const viaCall = formatPrice.call(book, '₽', 2);
+const viaApply = formatPrice.apply(pen, ['₽', 2]);
 console.log('Задание 2:', viaCall, '|', viaApply);
 // Книга: 499.50 ₽ | Ручка: 35.00 ₽
 
@@ -84,7 +84,7 @@ function greet(greeting) {
 const anya = { name: 'Аня' };
 const boris = { name: 'Борис' };
 
-const helloAnya = greet.bind(anya, 'Привет'); // YOUR CODE HERE
+const helloAnya = greet.bind(anya, 'Привет');
 console.log(
   'Задание 3:',
   helloAnya?.(),
@@ -94,7 +94,7 @@ console.log(
   helloAnya?.bind(boris)(),
 );
 /*
-  YOUR ANSWER HERE (три значения + почему boris ни разу не появился):
+  Ответ (три значения + почему boris ни разу не появился):
   ...
 
   1. helloAnya()             → 'Привет, Аня'
@@ -125,12 +125,10 @@ const playlist = {
   tracks: ['Трек 1', 'Трек 2'],
 
   describeArrow() {
-    // YOUR CODE HERE
     return this.tracks.map((track) => `${this.name} — ${track}`);
   },
 
   describeLegacy() {
-    // YOUR CODE HERE
     const self = this;
 
     return this.tracks.map(function (track) {
@@ -159,7 +157,6 @@ try {
 // Готово, когда метод один на все экземпляры (последнее значение — true).
 // ============================================================
 function Product(title, price) {
-  // YOUR CODE HERE
   this.title = title;
   this.price = price;
 }
@@ -167,7 +164,7 @@ function Product(title, price) {
 Product.prototype.label = function () {
   return `${this.title} — ${this.price} ₽`;
 };
-// YOUR CODE HERE (метод label в прототипе)
+// метод label в прототипе
 
 const p1 = new Product('Книга', 499);
 const p2 = new Product('Ручка', 35);
@@ -210,7 +207,7 @@ console.log(
 delete admin.role;
 console.log('Задание 6 (после delete):', admin.describe());
 /*
-  YOUR ANSWER HERE (обе строки + откуда describe берёт role у visitor
+  Ответ (обе строки + откуда describe берёт role у visitor
   и у admin после delete):
   
 
@@ -240,7 +237,6 @@ console.log('Задание 6 (после delete):', admin.describe());
 // Последние два значения в выводе объясните в комментарии.
 // ============================================================
 class ProductClass {
-  // YOUR CODE HERE
   constructor(title, price) {
     this.title = title;
     this.price = price;
@@ -262,7 +258,7 @@ console.log(
 );
 // Кружка — 250 ₽ | function | true
 /*
-  YOUR ANSWER HERE (почему typeof класса — 'function' и почему label
+  Ответ (почему typeof класса — 'function' и почему label
   лежит в ProductClass.prototype, а не в самом p3):
   
    typeof → 'function': class — это синтаксический сахар над функцией-
@@ -292,7 +288,6 @@ console.log(
 // Готово, когда Object.keys(w) — пустой массив: снаружи полей не видно.
 // ============================================================
 class Wallet {
-  // YOUR CODE HERE
   #amount = 0;
 
   constructor(amount = 0) {
@@ -345,7 +340,6 @@ class Notification {
 }
 
 class UrgentNotification extends Notification {
-  // YOUR CODE HERE
   constructor(text, deadline) {
     super(text);
     this.deadline = deadline;
@@ -375,7 +369,6 @@ console.log(
 // Готово, когда catch ниже распознаёт ошибку через instanceof.
 // ============================================================
 class NotFoundError extends Error {
-  // YOUR CODE HERE
   constructor(resource) {
     super(`${resource} не найден`);
     this.name = 'NotFoundError';
@@ -385,7 +378,6 @@ class NotFoundError extends Error {
 
 function findUser(users, id) {
   const user = users.find((u) => u.id === id);
-  // YOUR CODE HERE
   if (!user) {
     throw new NotFoundError('user');
   }
@@ -423,7 +415,6 @@ class Toggle {
   on = false;
 
   constructor() {
-    // YOUR CODE HERE
     this.toggle = this.toggle.bind(this);
   }
 
@@ -447,7 +438,7 @@ try {
   console.log('Задание 11: пока сломано ->', err.constructor.name);
 }
 /*
-  YOUR ANSWER HERE (после починки у t есть ДВА toggle — где лежит каждый
+  Ответ (после починки у t есть ДВА toggle — где лежит каждый
   и какой из них находит t.toggle):
   1. toggle на Toggle.prototype — оригинальный метод класса
   2. toggle на экземпляре t — привязанная обёртка (this.toggle = this.toggle.bind(this)),
@@ -469,7 +460,6 @@ try {
 // ============================================================
 
 function myNew(Constructor, ...args) {
-  // YOUR CODE HERE
   const obj = Object.create(Constructor.prototype);
   const result = Constructor.apply(obj, args);
 
@@ -514,7 +504,7 @@ console.log(
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   1) ПРИОРИТЕТ this — от сильного к слабому:
      1. new Func() → this = новый объект (перебивает всё, даже bind)

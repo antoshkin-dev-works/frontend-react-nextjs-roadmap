@@ -26,7 +26,6 @@ process.on('unhandledRejection', (reason) => {
 // значением value через ms миллисекунд.
 // ============================================================
 function delay(ms, value) {
-  // YOUR CODE HERE
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(value);
@@ -42,7 +41,6 @@ delay(10, 'готово')?.then((v) => console.log('Задание 1:', v));
 // Отклонять нужно правильным типом значения — подумайте, каким и почему.
 // ============================================================
 function loadUser(id) {
-  // YOUR CODE HERE
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (id <= 0) {
@@ -66,7 +64,7 @@ setTimeout(() => {
   delay(5, 'первый')
     ?.then((v) => {
       return delay(5, `${v} → второй`);
-    }) // YOUR CODE HERE
+    })
     .then((v) => console.log('Задание 3:', v)); // должно быть 'первый → второй'
 }, 60);
 
@@ -82,7 +80,7 @@ setTimeout(() => {
     });
   });
 
-  // YOUR CODE HERE — плоская версия, тоже печатает 3
+  // плоская версия, тоже печатает 3
   delay(5, 1)
     .then((a) => {
       return delay(5, a + 1);
@@ -103,7 +101,7 @@ setTimeout(() => {
   console.log('  C');
 }, 150);
 /*
-  YOUR ANSWER HERE (порядок + почему даже готовый промис асинхронен):
+  Ответ (порядок + почему даже готовый промис асинхронен):
   ОТВЕТ:
   Порядок: Задание 5 → A → C → B.
 
@@ -129,7 +127,6 @@ setTimeout(() => {
 //   — в любом случае (успех или отказ) печаталось 'Задание 6: готово'.
 // ============================================================
 setTimeout(() => {
-  // YOUR CODE HERE
   loadUser(-1)
     .then((u) => console.log('Задание 6:', u.name))
     .catch((err) => console.log(`Задание 6: ошибка: ${err.message}`))
@@ -144,7 +141,6 @@ setTimeout(() => {
 // ============================================================
 setTimeout(() => {
   loadUser(-1)
-    // YOUR CODE HERE
     .catch(() => ({ id: 0, name: 'Гость' }))
     ?.then((user) => console.log('Задание 7:', user?.name)); // 'Гость'
 }, 250);
@@ -155,7 +151,6 @@ setTimeout(() => {
 // что оно ≈20 мс, а не ≈60 мс.
 // ============================================================
 setTimeout(() => {
-  // YOUR CODE HERE
   console.time('parallel');
   Promise.all([1, 2, 3].map((id) => loadUser(id)))
     .then((users) => {
@@ -173,7 +168,7 @@ setTimeout(() => {
 
 setTimeout(() => {
   const tasks = [loadUser(1), loadUser(-1), loadUser(2)];
-  // YOUR CODE HERE — напечатать, например: 'Задание 9: успешно 2, ошибок 1'
+  // напечатать, например: 'Задание 9: успешно 2, ошибок 1'
   Promise.allSettled(tasks).then((results) => {
     const ok = results.filter((r) => r.status === 'fulfilled').length;
     const fail = results.length - ok;
@@ -188,7 +183,6 @@ setTimeout(() => {
 // берущий первый ЛЮБОЙ результат.
 // ============================================================
 function withTimeout(promise, ms) {
-  // YOUR CODE HERE
   return Promise.race([
     promise,
     new Promise((_, reject) =>
@@ -217,7 +211,6 @@ function legacyRead(name, callback) {
   }, 10);
 }
 function readAsync(name) {
-  // YOUR CODE HERE
   return new Promise((resolve, reject) => {
     legacyRead(name, (err, result) => (err ? reject(err) : resolve(result)));
   });
@@ -234,7 +227,6 @@ setTimeout(() => {
 // последней ошибкой. Без async/await.
 // ============================================================
 function retry(makePromise, attempts) {
-  // YOUR CODE HERE
   return makePromise().catch((err) =>
     attempts > 1 ? retry(makePromise, attempts - 1) : Promise.reject(err),
   );
@@ -261,7 +253,6 @@ setTimeout(() => {
 // а когда это просто потеря времени.
 // ============================================================
 function sequential(ids) {
-  // YOUR CODE HERE
   return ids.reduce(
     (chain, id) =>
       chain.then((names) => loadUser(id).then((user) => [...names, user.name])),
@@ -276,7 +267,7 @@ setTimeout(() => {
   });
 }, 600);
 /*
-  YOUR ANSWER HERE (когда нужна последовательность, а когда параллель):
+  Ответ (когда нужна последовательность, а когда параллель):
   
   Последовательность нужна, когда следующий запрос зависит от результата
   предыдущего (токен → профиль → заказы), важен порядок побочных эффектов
@@ -292,7 +283,7 @@ setTimeout(() => {
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   Промис vs колбэк:
   1. Плоская цепочка .then вместо «пирамиды» вложенных колбэков.
