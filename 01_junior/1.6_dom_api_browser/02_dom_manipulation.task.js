@@ -30,7 +30,6 @@ app.innerHTML = `
   </section>
 `;
 
-
 // ============================================================
 // ЗАДАНИЕ 1: Достаньте узлы в переменные, используя querySelector:
 //   title  — заголовок доски
@@ -38,13 +37,12 @@ app.innerHTML = `
 //   done   — только задача, у которой data-done="true"
 //   list   — сам <ul>
 // ============================================================
-const title = null;  // YOUR CODE HERE
-const tasks = null;  // YOUR CODE HERE
-const done = null;   // YOUR CODE HERE
-const list = null;   // YOUR CODE HERE
+const title = null; // YOUR CODE HERE
+const tasks = null; // YOUR CODE HERE
+const done = null; // YOUR CODE HERE
+const list = null; // YOUR CODE HERE
 console.log('Задание 1:', title?.textContent, tasks?.length, done?.textContent);
 // ожидается: 'Доска задач' 3 'Настроить сетку'
-
 
 // ============================================================
 // ЗАДАНИЕ 2: tasks — это NodeList, а не массив. Получите массив ТЕКСТОВ
@@ -58,7 +56,6 @@ console.log('Задание 2:', texts);
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 3: Предскажите ДО запуска, какие числа выведет строка ниже и
 // почему они различаются. Потом раскомментируйте и проверьте.
@@ -69,17 +66,15 @@ console.log('Задание 2:', texts);
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 4: Живая и статическая коллекции. Получите обе ДО вставки
 // нового элемента, вставьте задачу с классом task — и покажите, что
 // длины стали разными.
 // ============================================================
-const liveTasks = null;   // YOUR CODE HERE — живая коллекция по классу
+const liveTasks = null; // YOUR CODE HERE — живая коллекция по классу
 const staticTasks = null; // YOUR CODE HERE — статический NodeList
 // YOUR CODE HERE — создайте <li class="task"> и добавьте в список
 console.log('Задание 4:', liveTasks?.length, staticTasks?.length); // 4 3
-
 
 // ============================================================
 // ЗАДАНИЕ 5: Замените текст заголовка на 'Мои задачи'. Используйте
@@ -92,7 +87,6 @@ console.log('Задание 4:', liveTasks?.length, staticTasks?.length); // 4 3
   ...
 */
 
-
 // ============================================================
 // ЗАДАНИЕ 6: Данные пришли от пользователя и содержат HTML-инъекцию.
 // Вставьте их в #output так, чтобы теги ОТОБРАЗИЛИСЬ КАК ТЕКСТ, а
@@ -104,7 +98,6 @@ const output = document.querySelector('#output');
 // Проверка: в консоли не должно появиться 'XSS!', а на странице должен
 // быть виден сам текст с тегом.
 
-
 // ============================================================
 // ЗАДАНИЕ 7: Работа с data-атрибутами и классами. Для КАЖДОЙ задачи:
 //   — если data-done === 'true', добавьте классы 'box' и 'box--done';
@@ -115,7 +108,6 @@ const output = document.querySelector('#output');
 // YOUR CODE HERE
 console.log('Задание 7:', document.querySelector('.task')?.dataset?.index); // '1'
 
-
 // ============================================================
 // ЗАДАНИЕ 8: Кнопка #add сейчас без ARIA-состояния. Установите ей
 // атрибут aria-expanded="false" и свойство disabled = true.
@@ -124,12 +116,15 @@ console.log('Задание 7:', document.querySelector('.task')?.dataset?.index
 // ============================================================
 const addBtn = document.querySelector('#add');
 // YOUR CODE HERE
-console.log('Задание 8:', addBtn?.getAttribute('aria-expanded'), addBtn?.disabled);
+console.log(
+  'Задание 8:',
+  addBtn?.getAttribute('aria-expanded'),
+  addBtn?.disabled,
+);
 /*
   YOUR ANSWER HERE (атрибут против свойства):
   ...
 */
-
 
 // ============================================================
 // ЗАДАНИЕ 9: Создайте карточку БЕЗ innerHTML: <div class="box"> с текстом
@@ -138,7 +133,6 @@ console.log('Задание 8:', addBtn?.getAttribute('aria-expanded'), addBtn?.
 // ============================================================
 // YOUR CODE HERE
 
-
 // ============================================================
 // ЗАДАНИЕ 10: Добавьте в список 20 новых задач так, чтобы вставка в DOM
 // произошла ОДИН раз, а не двадцать. Тексты: 'Задача 4' … 'Задача 23'.
@@ -146,7 +140,6 @@ console.log('Задание 8:', addBtn?.getAttribute('aria-expanded'), addBtn?.
 // ============================================================
 // YOUR CODE HERE
 console.log('Задание 10:', document.querySelectorAll('#tasks .task').length);
-
 
 // ============================================================
 // ЗАДАНИЕ 11: Код ниже — layout thrashing: он чередует чтение геометрии и
@@ -158,7 +151,6 @@ items.forEach((el) => {
   el.style.minWidth = `${el.offsetWidth + 10}px`; // YOUR CODE HERE
 });
 console.log('Задание 11: готово');
-
 
 // ============================================================
 // ЗАДАНИЕ 12 (сложнее): Напишите функцию renderTask(task), которая по
@@ -177,7 +169,6 @@ const sample = [
   { id: 12, text: 'Третья', done: false },
 ];
 // YOUR CODE HERE — отрисовать sample в #output одной вставкой
-
 
 // ============================================================
 // ЗАДАНИЕ 13 (ревью-вопрос, без кода): Объясните словами (без
