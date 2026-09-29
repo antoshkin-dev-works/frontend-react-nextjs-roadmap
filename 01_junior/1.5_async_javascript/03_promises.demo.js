@@ -42,7 +42,7 @@ function loadUser(id) {
     setTimeout(() => {
       if (id <= 0) {
         reject(new Error('неверный id')); // отклоняем ВСЕГДА объектом Error:
-        return;                            // у строки нет stack trace
+        return; // у строки нет stack trace
       }
       resolve({ id, name: 'Аня' });
     }, 20);
@@ -71,7 +71,7 @@ loadUser(1)
   })
   .then((processed) => {
     console.log('дальше по цепочке:', processed);
-    return 'обычное значение';   // не промис — обернётся автоматически
+    return 'обычное значение'; // не промис — обернётся автоматически
   })
   .then((value) => console.log('и ещё дальше:', value));
 
@@ -102,7 +102,9 @@ setTimeout(() => {
 
   // .catch ловит ошибку ЛЮБОГО предыдущего звена — один на всю цепочку
   loadUser(1)
-    .then(() => { throw new Error('упало в середине'); })
+    .then(() => {
+      throw new Error('упало в середине');
+    })
     .then(() => console.log('пропущено'))
     .catch((err) => console.log('перехвачено ниже:', err.message));
 
@@ -136,29 +138,34 @@ setTimeout(() => {
   // Порядок результатов соответствует порядку ВХОДНОГО массива,
   // а не порядку завершения.
   console.time('all');
-  Promise.all([slow(), fast()])
-    .then((results) => {
-      console.timeEnd('all'); // ≈60 мс, а не 80 — запросы шли параллельно
-      console.log('all:', results);
-    });
+  Promise.all([slow(), fast()]).then((results) => {
+    console.timeEnd('all'); // ≈60 мс, а не 80 — запросы шли параллельно
+    console.log('all:', results);
+  });
 
   // allSettled — «расскажи про каждого»: никогда не падает,
   // возвращает [{status, value}|{status, reason}]
-  Promise.allSettled([fast(), broken()])
-    .then((results) => console.log('allSettled:', results.map((r) => r.status)));
+  Promise.allSettled([fast(), broken()]).then((results) =>
+    console.log(
+      'allSettled:',
+      results.map((r) => r.status),
+    ),
+  );
 
   // race — первый ЛЮБОЙ результат, включая ошибку. Классика — таймаут:
-  const withTimeout = (promise, ms) => Promise.race([
-    promise,
-    new Promise((_, reject) => setTimeout(() => reject(new Error('таймаут')), ms)),
-  ]);
+  const withTimeout = (promise, ms) =>
+    Promise.race([
+      promise,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('таймаут')), ms),
+      ),
+    ]);
   withTimeout(delay(200, 'долгий ответ'), 50)
     .then((v) => console.log('race:', v))
     .catch((e) => console.log('race:', e.message));
 
   // any — первый УСПЕШНЫЙ, ошибки игнорируются (падает только если все)
-  Promise.any([broken(), fast()])
-    .then((v) => console.log('any:', v));
+  Promise.any([broken(), fast()]).then((v) => console.log('any:', v));
 
   /*
     ВАЖНО: промис начинает работу в момент СОЗДАНИЯ, а не в момент await
@@ -191,10 +198,12 @@ setTimeout(() => {
   }
 
   // Универсальная обёртка
-  const promisify = (fn) => (...args) =>
-    new Promise((resolve, reject) => {
-      fn(...args, (err, result) => (err ? reject(err) : resolve(result)));
-    });
+  const promisify =
+    (fn) =>
+    (...args) =>
+      new Promise((resolve, reject) => {
+        fn(...args, (err, result) => (err ? reject(err) : resolve(result)));
+      });
 
   const readAsync = promisify(legacyRead);
   readAsync('config.json').then((data) => console.log(data));
@@ -220,15 +229,19 @@ setTimeout(() => {
   // 6.3 Промис выполняется ОДИН раз, результат кэшируется. Две подписки
   // получат один и тот же результат, а не два вызова:
   let calls = 0;
-  const once = new Promise((resolve) => { calls += 1; resolve('раз'); });
+  const once = new Promise((resolve) => {
+    calls += 1;
+    resolve('раз');
+  });
   once.then(() => {});
   once.then(() => console.log('тело промиса выполнено раз:', calls)); // 1
 
   // 6.4 Необработанный reject — не молчаливая ошибка. В Node это
   // unhandled rejection (по умолчанию процесс падает), в браузере —
   // сообщение в консоли. Всегда ставь .catch на конец цепочки.
-  Promise.reject(new Error('никто не поймает'))
-    .catch((e) => console.log('и вот поэтому:', e.message));
+  Promise.reject(new Error('никто не поймает')).catch((e) =>
+    console.log('и вот поэтому:', e.message),
+  );
 }, 420);
 
 /*
@@ -237,7 +250,7 @@ setTimeout(() => {
   СОСТОЯНИЯ: pending → fulfilled | rejected (переход один раз, необратим)
 
   СОЗДАНИЕ:
-    new Promise((resolve, reject) => {...})  — только для обёртки старого API
+    new Promise((resolve, reject) => {...})  — только для обёртки старого API («не создавайте промисы вручную там, где язык уже делает это за вас; оставьте new Promise для адаптации чужого асинхронного кода, который не умеет возвращать промисы»)
     Promise.resolve(v) / Promise.reject(new Error(...))
     отклонять ВСЕГДА объектом Error
 
