@@ -49,7 +49,7 @@ objB.n = 20;
 
 console.log('Задание 2:', x, y, objA.n, objB.n);
 /*
-  YOUR ANSWER HERE (что выведется и почему):
+  Ответ (что выведется и почему):
   
   x 10, y 20, objA.n 20, objB.n 20
 
@@ -85,7 +85,7 @@ console.log('', NaN === NaN);
 console.log('', [] == false);
 console.log('', { a: 1 } === { a: 1 });
 /*
-  YOUR ANSWER HERE (семь значений по порядку + почему пятое такое):
+  Ответ (семь значений по порядку + почему пятое такое):
   
   true, true, true, false, false, true, false
 
@@ -108,7 +108,7 @@ console.log(
   isReallyNaN(undefined), // false
 );
 /*
-  YOUR ANSWER HERE (второй способ):
+  Ответ (второй способ):
   
   value !== value
 */
@@ -125,7 +125,7 @@ console.log(' ', +'42');
 console.log(' ', Number('42px'));
 console.log(' ', parseInt('42px', 10));
 /*
-  YOUR ANSWER HERE (семь значений + правило, объясняющее разницу
+  Ответ (семь значений + правило, объясняющее разницу
   между третьей и четвёртой строкой):
   
   '53', 2, '33', '123', 42, NaN, 42
@@ -166,7 +166,7 @@ console.log(
   getVolume({}), // 50
 );
 /*
-  YOUR ANSWER HERE (разница между || и ?? и когда какой уместен):
+  Ответ (разница между || и ?? и когда какой уместен):
   
   || — для «любое пустое», ?? — для «значение не задано».
 */
@@ -203,7 +203,7 @@ try {
 }
 let laterLet = 1;
 /*
-  YOUR ANSWER HERE (hoisting у var против TDZ у let):
+  Ответ (hoisting у var против TDZ у let):
 
   undefined, ReferenceError
   
@@ -236,7 +236,7 @@ console.log(
   equalMoney(1.005 * 100, 100.5), // true
 );
 /*
-  YOUR ANSWER HERE (какой подход для реальных денег и почему):
+  Ответ (какой подход для реальных денег и почему):
   
   В реальном проекте с деньгами я бы использовал перевод в целые копейки
   (integer cents) или библиотеку decimal (decimal.js / dinero.js), а не
@@ -256,7 +256,7 @@ console.log(
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   const фиксирует не значение, а привязку имени к ячейке памяти.
 

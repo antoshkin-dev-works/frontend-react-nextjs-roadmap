@@ -22,5 +22,5 @@ function format(text) {
   return text.trim().split(/\s+/).join(' ');
 }
 
-// YOUR CODE HERE (ЗАДАНИЕ 2: экспорт списком — slugify и format)
+// ЗАДАНИЕ 2: экспорт списком — slugify и format
 export { slugify, format };

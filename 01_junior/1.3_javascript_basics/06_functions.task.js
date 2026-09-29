@@ -16,15 +16,15 @@
 // способами: declaration, function expression и стрелочной с неявным
 // return.
 // ============================================================
-// YOUR CODE HERE — function areaDecl(w, h)
+// function areaDecl(w, h)
 function areaDecl(w, h) {
   return w * h;
 }
-// YOUR CODE HERE — const areaExpr = ...
+// const areaExpr = ...
 const areaExpr = function (w, h) {
   return w * h;
 };
-// YOUR CODE HERE — const areaArrow = ...
+// const areaArrow = ...
 const areaArrow = (w, h) => w * h;
 
 console.log('Задание 1:', areaDecl(2, 3), areaExpr(2, 3), areaArrow(2, 3));
@@ -42,7 +42,7 @@ function hoisted(n) {
 }
 const notHoisted = (n) => n + 1;
 /*
-  YOUR ANSWER HERE (какая падает, с какой ошибкой и почему):
+  Ответ (какая падает, с какой ошибкой и почему):
   
   hoisted(1) сработает и вернёт 2 — function declaration всплывает
   целиком, включая тело, поэтому вызов до объявления в коде работает.
@@ -105,7 +105,7 @@ console.log('Задание 5:', total(10, 20, 30), total(...prices));
 function createOrder(item, count, express, gift) {
   return { item, count, express, gift };
 }
-// YOUR CODE HERE — новая версия createOrderNamed
+// новая версия createOrderNamed
 
 function createOrderNamed({ item, count, express = false, gift = false }) {
   return { item, count, express, gift };
@@ -129,7 +129,7 @@ const box = { count: 1 };
 change(num, box);
 console.log('Задание 7:', num, box.count);
 /*
-  YOUR ANSWER HERE (два числа + почему третья строка функции ничего не меняет):
+  Ответ (два числа + почему третья строка функции ничего не меняет):
   
   1 999 — потому что obj = { count: 0 } просто переключает локальную переменную obj на новый объект, а не трогает старый, на который всё ещё указывает box.
 */
@@ -160,7 +160,7 @@ const counter = {
 };
 console.log('Задание 9:', counter.increment(), counter.increment()); // 1 2
 /*
-  YOUR ANSWER HERE (почему стрелка не годится для метода объекта):
+  Ответ (почему стрелка не годится для метода объекта):
   
   методы объекта стрелками не пишут так как у них нет своего this
 */
@@ -184,10 +184,7 @@ function runCallback(fn) {
   return fn();
 }
 
-// а) YOUR CODE HERE
 const bound = timer.tick.bind(timer);
-// б) YOUR CODE HERE
-// в) YOUR CODE HERE
 console.log(
   'Задание 10:',
   bound(),
@@ -211,7 +208,7 @@ const logApi = createLogger('API');
 const logUi = createLogger('UI');
 console.log('Задание 11:', logApi('запрос ушёл'), '|', logUi('кнопка нажата'));
 /*
-  YOUR ANSWER HERE (где живёт prefix после завершения createLogger):
+  Ответ (где живёт prefix после завершения createLogger):
   ...
   "prefix живёт в замыкании возвращённой функции — она держит на него ссылку, поэтому он не удаляется сборщиком мусора даже после завершения createLogger".
 */
@@ -225,7 +222,7 @@ console.log('Задание 11:', logApi('запрос ушёл'), '|', logUi('�
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
 
   1) setTimeout(sayHi, 100) — передаём саму функцию (ссылку), таймер вызовет её через 100 мс.
