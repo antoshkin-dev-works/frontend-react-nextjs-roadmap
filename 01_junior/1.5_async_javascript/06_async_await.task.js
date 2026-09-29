@@ -36,7 +36,7 @@ async function plain() {
 }
 console.log('Задание 1:', plain());
 /*
-  YOUR ANSWER HERE (что печатается и почему):
+  Ответ (что печатается и почему):
 
   Задание 1: Promise { 42 }
 
@@ -54,7 +54,6 @@ function withThen(id) {
     .then((name) => name.toUpperCase());
 }
 async function withAwait(id) {
-  // YOUR CODE HERE
   const user = await loadUser(id);
   const text = await delay(10, user.name);
   return text.toUpperCase();
@@ -69,7 +68,6 @@ setTimeout(async () => {
 // печаталось 'загрузка завершена' — независимо от исхода.
 // ============================================================
 async function loadUserSafe(id) {
-  // YOUR CODE HERE
 
   try {
     const user = await loadUser(id);
@@ -91,14 +89,14 @@ setTimeout(async () => {
 setTimeout(async () => {
   console.log('Задание 4:');
   try {
-    await loadUser(-1); // YOUR CODE HERE
+    await loadUser(-1);
   } catch (err) {
     console.log('  поймали:', err.message);
   }
   await delay(60);
 }, 250);
 /*
-  YOUR ANSWER HERE (почему catch не сработал):
+  Ответ (почему catch не сработал):
 
   catch не сработал, потому что в момент вызова loadUser(-1) возвращает
   промис, а не ошибку: синхронно ничего не падает, try завершается, catch
@@ -127,7 +125,7 @@ setTimeout(async () => {
     [a, b, c].map((u) => u.id),
   );
 
-  // YOUR CODE HERE — быстрая версия со своим замером
+  // быстрая версия со своим замером
   console.time('быстро');
   const users = await Promise.all([loadUser(1), loadUser(2), loadUser(3)]);
   console.timeEnd('быстро');
@@ -144,7 +142,6 @@ setTimeout(async () => {
 const loadPosts = (userId) => delay(30, [`пост A${userId}`, `пост B${userId}`]);
 
 async function loadUserWithPosts(id) {
-  // YOUR CODE HERE
   const user = await loadUser(id);
   const posts = await loadPosts(user.id);
 
@@ -154,7 +151,7 @@ setTimeout(async () => {
   console.log('Задание 6:', await loadUserWithPosts(1));
 }, 500);
 /*
-  YOUR ANSWER HERE (как отличить зависимые запросы от независимых):
+  Ответ (как отличить зависимые запросы от независимых):
   
   Как отличить: если аргумент следующего запроса берётся из результата
   предыдущего — запросы зависимы, нужен последовательный await.
@@ -176,7 +173,7 @@ setTimeout(async () => {
   });
   console.log('Задание 7 (после forEach):', order);
 
-  // YOUR CODE HERE — последовательный вариант
+  // последовательный вариант
   const seq = [];
   for (const id of ids) {
     await loadUser(id);
@@ -184,7 +181,7 @@ setTimeout(async () => {
   }
   console.log('Задание 7 (последовательно):', seq); // [1, 2, 3]
 
-  // YOUR CODE HERE — параллельный вариант
+  // параллельный вариант
   const par = await Promise.all(
     ids.map(async (id) => {
       await loadUser(id);
@@ -194,7 +191,7 @@ setTimeout(async () => {
   console.log('Задание 7 (параллельно):', par); // [1, 2, 3]
 }, 600);
 /*
-  YOUR ANSWER HERE (почему forEach не дожидается await):
+  Ответ (почему forEach не дожидается await):
 
   напечатается []
   
@@ -213,7 +210,6 @@ setTimeout(async () => {
 // ============================================================
 setTimeout(async () => {
   const ids = [1, -1, 2, 3];
-  // YOUR CODE HERE
   // ожидается что-то вроде: 'Задание 8: успешно 3, ошибок 1'
   const results = await Promise.allSettled(ids.map((id) => loadUser(id)));
 
@@ -232,7 +228,6 @@ setTimeout(async () => {
 // Подсказка: сам таймаут проще всего построить на комбинаторе из темы 2.
 // ============================================================
 async function fetchWithTimeout(promise, ms) {
-  // YOUR CODE HERE
   return await Promise.race([
     promise,
     new Promise((_, reject) =>
@@ -256,7 +251,6 @@ setTimeout(async () => {
 // последнюю ошибку наверх.
 // ============================================================
 async function retry(fn, attempts, pauseMs) {
-  // YOUR CODE HERE
   let lastError;
 
   for (let i = 1; i <= attempts; i++) {
@@ -288,7 +282,6 @@ setTimeout(async () => {
 // Проверка: 6 id при batchSize 2 → примерно 3 × 30 = 90 мс, а не 30 и не 180.
 // ============================================================
 async function loadInBatches(ids, batchSize) {
-  // YOUR CODE HERE
   const result = [];
 
   for (let i = 0; i < ids.length; i += batchSize) {
@@ -318,7 +311,7 @@ setTimeout(async () => {
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   Что ставит на паузу await:
   await останавливает только текущую async-функцию, а не весь JavaScript.
