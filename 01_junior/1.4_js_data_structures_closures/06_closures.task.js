@@ -17,7 +17,6 @@
 // счётчик независим и при вызове возвращает следующее число, начиная с 1.
 // ============================================================
 function makeCounter() {
-  // YOUR CODE HERE
   let count = 0;
 
   return function increment() {
@@ -35,7 +34,6 @@ console.log('Задание 1:', c1?.(), c1?.(), c2?.()); // 1 2 1
 // counter.count должно давать undefined.
 // ============================================================
 function createCounter(start = 0) {
-  // YOUR CODE HERE
   let counter = start;
 
   return {
@@ -83,7 +81,7 @@ console.log(
   funcsLet.map((f) => f()),
 );
 /*
-  YOUR ANSWER HERE (два массива + почему var даёт именно такой результат):
+  Ответ (два массива + почему var даёт именно такой результат):
   ...
   [3, 3, 3], [0, 1, 2] - потому что var не блочная, а функциональная переменная: она одна на весь цикл независимо от того, где цикл лежит. Суть: var создаёт одну переменную на все итерации, let — новую привязку на каждой.
 */
@@ -100,7 +98,7 @@ for (var k = 0; k < 3; k += 1) {
       (captured) => () =>
         captured
     )(k),
-  ); // YOUR CODE HERE
+  );
 }
 console.log(
   'Задание 4:',
@@ -111,7 +109,7 @@ console.log(
 // ЗАДАНИЕ 5: Напишите фабрику makeMultiplier(factor), возвращающую
 // функцию умножения. Затем создайте double и triple.
 // ============================================================
-const makeMultiplier = (factor) => (n) => n * factor; // YOUR CODE HERE
+const makeMultiplier = (factor) => (n) => n * factor;
 const double = makeMultiplier(2);
 const triple = makeMultiplier(3);
 console.log('Задание 5:', double(10), triple(10)); // 20 30
@@ -123,7 +121,6 @@ console.log('Задание 5:', double(10), triple(10)); // 20 30
 // ============================================================
 let calls = 0;
 function once(fn) {
-  // YOUR CODE HERE
   let called = false;
   let result = null;
 
@@ -149,7 +146,6 @@ console.log('Задание 6:', init?.(), init?.(), init?.(), 'вызовов:'
 
 let computed = 0;
 function memoize(fn) {
-  // YOUR CODE HERE
   const cache = new Map();
   return (...args) => {
     const key = JSON.stringify(args);
@@ -181,7 +177,6 @@ console.log(
 // Два генератора с разными префиксами не должны мешать друг другу.
 // ============================================================
 function makeIdGenerator(prefix = 'id') {
-  // YOUR CODE HERE
   let n = 0;
 
   return () => `${prefix}-${(n += 1)}`;
@@ -196,7 +191,6 @@ console.log('Задание 8:', userId?.(), userId?.(), postId?.()); // user-1 
 // последующие — false. Состояние — только в замыкании.
 // ============================================================
 function createRateLimiter(maxCalls) {
-  // YOUR CODE HERE
   let count = 0;
 
   return () => {
@@ -226,7 +220,7 @@ const box2 = makeBox();
 box1.write('изменено');
 console.log('Задание 10:', box1.read(), box2.read());
 /*
-  YOUR ANSWER HERE (два значения + почему box2 не увидел изменения):
+  Ответ (два значения + почему box2 не увидел изменения):
   ...
 
   box1.read() - изменено, а box2.read() - исходное, box2 не увидел изменения, потому что он замкнут в независимом замыкании
@@ -241,7 +235,6 @@ console.log('Задание 10:', box1.read(), box2.read());
 // ============================================================
 
 function debounce(fn, delay) {
-  // YOUR CODE HERE
   let timeoutId;
 
   return (...args) => {
@@ -264,7 +257,6 @@ function makeSizeReader() {
   const huge = new Array(1e6).fill('данные');
   const hugeLength = huge.length;
   return () => hugeLength;
-  // YOUR CODE HERE
 }
 console.log('Задание 12:', makeSizeReader()()); // 1000000
 
@@ -277,7 +269,7 @@ console.log('Задание 12:', makeSizeReader()()); // 1000000
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   1. var vs let в цикле.
   var имеет область видимости функции, поэтому на весь цикл создаётся ОДНА

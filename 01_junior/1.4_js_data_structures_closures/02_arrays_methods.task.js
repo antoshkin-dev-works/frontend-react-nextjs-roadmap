@@ -34,7 +34,7 @@ const products = [
 // ============================================================
 // ЗАДАНИЕ 1: Получите массив названий всех товаров.
 // ============================================================
-const titles = products.map((product) => product.title); // YOUR CODE HERE
+const titles = products.map((product) => product.title);
 console.log('Задание 1:', titles);
 // ожидается: ['Клавиатура', 'Монитор', 'Мышь', 'Наушники', 'Веб-камера']
 
@@ -44,7 +44,7 @@ console.log('Задание 1:', titles);
 // ============================================================
 const lines = products.map(
   (product, inx) => `${inx + 1}. ${product.title} — ${product.price} ₽`,
-); // YOUR CODE HERE
+);
 console.log('Задание 2:', lines);
 
 // ============================================================
@@ -52,7 +52,7 @@ console.log('Задание 2:', lines);
 // возвращает массив с undefined. Найдите причину и почините — при этом
 // длина результата должна стать равной числу товаров в наличии.
 // ============================================================
-const inStockTitles = products.filter((p) => p.inStock).map((p) => p.title); // YOUR CODE HERE
+const inStockTitles = products.filter((p) => p.inStock).map((p) => p.title);
 console.log('Задание 3:', inStockTitles); // 3 элемента, без undefined
 
 // ============================================================
@@ -61,7 +61,7 @@ console.log('Задание 3:', inStockTitles); // 3 элемента, без u
 // ============================================================
 const cheapAvailable = products
   .filter((p) => p.price < 10000 && p.inStock)
-  .map((p) => p.title); // YOUR CODE HERE
+  .map((p) => p.title);
 console.log('Задание 4:', cheapAvailable); // ['Клавиатура', 'Мышь']
 
 // ============================================================
@@ -69,7 +69,7 @@ console.log('Задание 4:', cheapAvailable); // ['Клавиатура', '�
 // filter, без своего колбэка со сравнениями.
 // ============================================================
 const messy = [0, 'книга', '', null, 'ручка', undefined, NaN, 'лампа', false];
-const clean = messy.filter(Boolean); // YOUR CODE HERE
+const clean = messy.filter(Boolean);
 console.log('Задание 5:', clean); // ['книга', 'ручка', 'лампа']
 
 // ============================================================
@@ -82,10 +82,10 @@ const totalInStock = products
   .reduce((acc, p) => {
     acc += p.price;
     return acc;
-  }, 0); // YOUR CODE HERE
+  }, 0);
 console.log('Задание 6:', totalInStock); // 25470
 /*
-  YOUR ANSWER HERE (что будет без initialValue на пустом массиве):
+  Ответ (что будет без initialValue на пустом массиве):
   
   без initialValue аккумулятором станет первый
   элемент, а на пустом массиве метод бросит TypeError
@@ -101,7 +101,7 @@ const byCategory = products.reduce((acc, product) => {
   acc[product.category] = acc[product.category] ?? [];
   acc[product.category].push(product.title);
   return acc;
-}, {}); // YOUR CODE HERE
+}, {});
 console.log('Задание 7:', byCategory);
 
 // ============================================================
@@ -115,20 +115,20 @@ const byIdReduce = products.reduce(
     [product.id]: product,
   }),
   {},
-); // YOUR CODE HERE
+);
 const byIdEntries = Object.fromEntries(
   products.map((product) => [product.id, product]),
-); // YOUR CODE HERE
+);
 console.log('Задание 8:', byIdReduce?.[3]?.title, byIdEntries?.[3]?.title); // Мышь Мышь
 
 // ============================================================
 // ЗАДАНИЕ 9: Для каждого вопроса выберите метод, который ОСТАНАВЛИВАЕТ
 // перебор, а не проходит массив целиком.
 // ============================================================
-const firstOutOfStock = products.find((p) => !p.inStock); // YOUR CODE HERE — первый товар не в наличии (объект)
-const indexOfExpensive = products.findIndex((p) => p.price > 20000); // YOUR CODE HERE — индекс первого дороже 20000
-const hasAudio = products.some((p) => p.category === 'аудио'); // YOUR CODE HERE — есть ли товары категории 'аудио' (boolean)
-const allCheaperThan30k = products.every((p) => p.price < 30000); // YOUR CODE HERE — все ли дешевле 30000 (boolean)
+const firstOutOfStock = products.find((p) => !p.inStock); // первый товар не в наличии (объект)
+const indexOfExpensive = products.findIndex((p) => p.price > 20000); // индекс первого дороже 20000
+const hasAudio = products.some((p) => p.category === 'аудио'); // есть ли товары категории 'аудио' (boolean)
+const allCheaperThan30k = products.every((p) => p.price < 30000); // все ли дешевле 30000 (boolean)
 console.log(
   'Задание 9:',
   firstOutOfStock?.title,
@@ -146,7 +146,7 @@ const sortedNums = nums.sort();
 console.log('Задание 10:', nums, sortedNums === nums);
 console.log('Задание 10:', [10, 9, 100].sort());
 /*
-  YOUR ANSWER HERE (что печатается и почему [10,9,100] сортируется так):
+  Ответ (что печатается и почему [10,9,100] сортируется так):
   
    [1, 2, 3] true
 
@@ -169,8 +169,8 @@ console.log('Задание 10:', [10, 9, 100].sort());
 // современный метод-аналог. Проверка ниже должна показать, что порядок
 // products не поменялся.
 // ============================================================
-const byPriceCopy = [...products].sort((a, b) => a.price - b.price); // YOUR CODE HERE — через копию
-const byPriceModern = products.toSorted((a, b) => a.price - b.price); // YOUR CODE HERE — современный немутирующий метод
+const byPriceCopy = [...products].sort((a, b) => a.price - b.price); // через копию
+const byPriceModern = products.toSorted((a, b) => a.price - b.price); // современный немутирующий метод
 console.log(
   'Задание 11:',
   byPriceCopy?.map((p) => p.price),
@@ -184,7 +184,7 @@ console.log(
 // ============================================================
 const alphabetical = [...products]
   .sort((a, b) => a.title.localeCompare(b.title))
-  .map((p) => p.title); // YOUR CODE HERE
+  .map((p) => p.title);
 console.log('Задание 12:', alphabetical);
 
 // ============================================================
@@ -196,7 +196,7 @@ const orders = [
   { id: 2, items: ['лампа'] },
   { id: 3, items: ['блокнот', 'маркер'] },
 ];
-const allItems = orders.flatMap((o) => o.items); // YOUR CODE HERE
+const allItems = orders.flatMap((o) => o.items);
 console.log('Задание 13:', allItems); // 5 элементов
 
 // ============================================================
@@ -205,10 +205,10 @@ console.log('Задание 13:', allItems); // 5 элементов
 // и объясните в комментарии, почему второй вариант хуже на больших данных.
 // ============================================================
 const withDupes = ['a', 'b', 'a', 'c', 'b', 'd'];
-const unique = [...new Set(withDupes)]; // YOUR CODE HERE
+const unique = [...new Set(withDupes)];
 console.log('Задание 14:', unique); // ['a','b','c','d']
 /*
-  YOUR ANSWER HERE (почему filter+indexOf хуже):
+  Ответ (почему filter+indexOf хуже):
   
   filter + indexOf даёт O(n²): filter делает n проходов, и на КАЖДОМ
   indexOf сканирует массив с начала, пока не найдёт элемент.
@@ -246,10 +246,10 @@ const report = products.reduce((acc, product) => {
   };
 
   return acc;
-}, {}); // YOUR CODE HERE
+}, {});
 console.log('Задание 15:', report);
 /*
-  YOUR ANSWER HERE (почему один проход):
+  Ответ (почему один проход):
   
   Цепочка filter → map → reduce считает по одной категории за раз,
   поэтому её нужно запускать для каждой категории отдельно:
@@ -271,7 +271,7 @@ console.log('Задание 15:', report);
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   React сравнивает старое и новое состояние по ссылке (Object.is),
   а не по содержимому. push/sort/splice мутируют массив по месту —

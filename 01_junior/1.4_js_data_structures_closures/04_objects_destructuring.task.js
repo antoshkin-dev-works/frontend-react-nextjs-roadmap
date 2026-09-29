@@ -24,7 +24,6 @@ const response = {
 // ЗАДАНИЕ 1: Одной строкой достаньте status и data.title в переменные
 // `status` и `title` (именно с такими именами).
 // ============================================================
-// YOUR CODE HERE
 
 const {
   status,
@@ -36,7 +35,6 @@ console.log('Задание 1:', status, title);
 // ЗАДАНИЕ 2: Достаньте имя автора в переменную `authorName`, не создавая
 // промежуточных переменных data и author.
 // ============================================================
-// YOUR CODE HERE
 
 const {
   data: {
@@ -50,12 +48,11 @@ console.log('Задание 2:', authorName);
 // по умолчанию 'ошибок нет'. Затем проверьте: сработает ли этот дефолт,
 // если в ответе будет error: null? Ответ — в комментарий.
 // ============================================================
-// YOUR CODE HERE
 
 const { error = 'ошибок нет' } = response;
 console.log('Задание 3:', error);
 /*
-  YOUR ANSWER HERE (сработает ли дефолт при null и почему):
+  Ответ (сработает ли дефолт при null и почему):
   
   Нет, не сработает. При error: null в переменную попадёт null.
 
@@ -70,7 +67,7 @@ console.log('Задание 3:', error);
 // delete и не мутируя response. Одна строка деструктуризации.
 // ============================================================
 
-const { status: _omit, ...withoutStatus } = response; // YOUR CODE HERE
+const { status: _omit, ...withoutStatus } = response;
 console.log('Задание 4:', Object.keys(withoutStatus ?? {})); // ['data']
 
 // ============================================================
@@ -85,7 +82,6 @@ function renderPost({
   author: { name } = { name: 'Вася' },
   likes = 0,
 } = {}) {
-  // YOUR CODE HERE
   return `${title} — ${name} (${likes} лайков)`;
 }
 console.log(
@@ -100,18 +96,14 @@ console.log(
 // ============================================================
 const coords = [10, 20, 30, 40];
 // 6.1 — достаньте первые два в x и y
-// YOUR CODE HERE
 const [x, y] = coords;
 // 6.2 — достаньте третий элемент в z, пропустив первые два
-// YOUR CODE HERE
 const [, , z] = coords;
 // 6.3 — достаньте первый в head, остальные в tail
-// YOUR CODE HERE
 const [head, ...tail] = coords;
 // 6.4 — поменяйте местами значения a и b без временной переменной
 let a = 'первый';
 let b = 'второй';
-// YOUR CODE HERE
 [a, b] = [b, a];
 console.log('Задание 6:', a, b);
 
@@ -121,7 +113,7 @@ console.log('Задание 6:', a, b);
 // ============================================================
 const defaults = { theme: 'light', lang: 'ru', fontSize: 14 };
 const userPrefs = { theme: 'dark', fontSize: 16 };
-const settings = { ...defaults, ...userPrefs }; // YOUR CODE HERE
+const settings = { ...defaults, ...userPrefs };
 console.log('Задание 7:', settings, defaults.theme === 'light'); // theme:'dark', true
 
 // ============================================================
@@ -132,7 +124,7 @@ const next = { ...state, count: 2 };
 next.user.name = 'Борис';
 console.log('Задание 8:', state.user.name, next.user === state.user);
 /*
-  YOUR ANSWER HERE (что печатается и почему spread не защитил user):
+  Ответ (что печатается и почему spread не защитил user):
   
   Борис true, потому что спред делает поверхностное копирование (shallow copy) и вложенные объекты поэтому мутировались
 */
@@ -149,7 +141,7 @@ const updated = {
     ...original.user,
     name: 'Вера',
   },
-}; // YOUR CODE HERE
+};
 console.log(
   'Задание 9:',
   original.user.name, // 'Аня'
@@ -178,7 +170,7 @@ console.log(
   shallowEqual({ o: {} }, { o: {} }), // false
 );
 /*
-  YOUR ANSWER HERE (почему JSON.stringify — плохой способ сравнения):
+  Ответ (почему JSON.stringify — плохой способ сравнения):
   
   потому что он ломается на разном порядке ключей, теряет undefined,
   функции и Symbol, падает на циклических ссылках и на BigInt
@@ -190,11 +182,11 @@ console.log(
 // ============================================================
 const tricky = { x: undefined };
 function hasProperty(obj, key) {
-  // YOUR CODE HERE — true, если свойство существует, пусть и с undefined
+  // true, если свойство существует, пусть и с undefined
   return key in obj;
 }
 function hasValue(obj, key) {
-  // YOUR CODE HERE — true, только если значение не undefined
+  // true, только если значение не undefined
   return obj[key] !== undefined;
 }
 console.log(
@@ -212,7 +204,7 @@ console.log(
 const codes = { ru: 'Россия', kz: 'Казахстан', by: 'Беларусь' };
 const inverted = Object.fromEntries(
   Object.entries(codes).map(([k, v]) => [v, k]),
-); // YOUR CODE HERE
+);
 console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
 
 // ============================================================
@@ -221,7 +213,6 @@ console.log('Задание 12:', inverted); // { Россия: 'ru', ... }
 // ============================================================
 // 13.1 — кэш «объект-пользователь → его последний ответ сервера»
 //        (ключ — сам объект, не его id)
-// YOUR CODE HERE
 const responseCache = new Map();
 
 const userA = { id: 1, name: 'Anton' };
@@ -236,10 +227,10 @@ console.log('13.1:', responseCache.get({ id: 1 }));
 
 // 13.2 — список уникальных тегов из массива с повторами
 const rawTags = ['js', 'css', 'js', 'html', 'css'];
-const uniqueTags = [...new Set(rawTags)]; // YOUR CODE HERE
+const uniqueTags = [...new Set(rawTags)];
 console.log('Задание 13:', uniqueTags); // ['js','css','html']
 /*
-  YOUR ANSWER HERE (почему для 13.1 Map, а для 13.2 Set):
+  Ответ (почему для 13.1 Map, а для 13.2 Set):
   
   13.1 — Map: хранит пары «ключ → значение» и принимает объект как ключ,
   тогда как обычный {} превратил бы ключ в строку '[object Object]'.
@@ -252,13 +243,11 @@ console.log('Задание 13:', uniqueTags); // ['js','css','html']
 // вторая убирает их. Обе возвращают НОВЫЙ объект, оригинал не трогают.
 // ============================================================
 function pick(obj, keys) {
-  // YOUR CODE HERE
   return Object.fromEntries(
     Object.entries(obj).filter(([k]) => keys.includes(k)),
   );
 }
 function omit(obj, keys) {
-  // YOUR CODE HERE
   return Object.fromEntries(
     Object.entries(obj).filter(([k]) => !keys.includes(k)),
   );
@@ -279,7 +268,7 @@ console.log(
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
+  Ответ:
   
   Spread создаёт новую «коробку» только для верхнего уровня, а вложенные объекты
   в ней остаются теми же ссылками, поэтому при изменении вложенного поля нужно
