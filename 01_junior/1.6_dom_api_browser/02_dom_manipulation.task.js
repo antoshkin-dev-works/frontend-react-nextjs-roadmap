@@ -49,11 +49,15 @@ console.log('Задание 1:', title?.textContent, tasks?.length, done?.textCo
 // всех задач. Найдите два способа превратить NodeList в массив, второй
 // запишите в комментарии.
 // ============================================================
-const texts = null; // YOUR CODE HERE
+const texts = Array.from(tasks).map((el) => el.textContent);
 console.log('Задание 2:', texts);
 /*
-  YOUR ANSWER HERE (второй способ преобразования NodeList → Array):
-  ...
+  Ответ (второй способ преобразования NodeList → Array):
+
+  Консоль: Задание 2: ['Сверстать шапку', 'Настроить сетку', 'Проверить адаптив']
+
+  Второй способ — spread, NodeList итерируемый:
+  [...tasks].map((el) => el.textContent)
 */
 
 // ============================================================
