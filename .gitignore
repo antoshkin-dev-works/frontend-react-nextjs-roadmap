@@ -32,3 +32,4 @@ coverage/
 
 # Tooling cache
 .impeccable/
+.playwright-mcp/
