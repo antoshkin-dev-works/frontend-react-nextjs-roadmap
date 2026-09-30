@@ -14,12 +14,14 @@ export default [
       // переменная для демонстрации ReferenceError). Править учебный код под
       // линтер нельзя, а отключать ради него правила — ослепить линтер для
       // нового кода. Линт действует с Блока 1.7.
-      '01_junior/1.1*/',
-      '01_junior/1.2*/',
-      '01_junior/1.3*/',
-      '01_junior/1.4*/',
-      '01_junior/1.5*/',
-      '01_junior/1.6*/',
+      // Точные имена: глоб 1.1* зацепил бы и будущие блоки 1.10–1.13.
+      '01_junior/1.1_html5_semantics_a11y/',
+      '01_junior/1.1-1.6_fasttrack/',
+      '01_junior/1.2_css3_flexbox_grid/',
+      '01_junior/1.3_javascript_basics/',
+      '01_junior/1.4_js_data_structures_closures/',
+      '01_junior/1.5_async_javascript/',
+      '01_junior/1.6_dom_api_browser/',
       // Vite-проект со своим конфигом и своим npm run lint
       '01_junior/1.7_tools_git_workflow/playground/',
     ],
