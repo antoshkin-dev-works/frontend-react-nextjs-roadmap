@@ -123,7 +123,13 @@ show('Задание 5:', new Admin('Анна').describe()); // ожидаетс
 // испорчена — fallback. Функция не должна бросать исключение.
 // ============================================================
 function safeParse(text, fallback) {
-  // YOUR CODE HERE
+  if (text === null || text === '') return fallback;
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return fallback;
+  }
 }
 show('Задание 6:', safeParse('{"theme":"dark"}', {})); // ожидается: {"theme":"dark"}
 show('Задание 6:', safeParse('{сломано', { theme: 'light' })); // ожидается: {"theme":"light"}
