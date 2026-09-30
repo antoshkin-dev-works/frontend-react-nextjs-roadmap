@@ -296,7 +296,16 @@ console.log('Задание 11: вкладка открыта', sessionStorage.g
 // Проверка: открыть index.html в двух вкладках, поменять в одной,
 // посмотреть на другую.
 // ============================================================
-// YOUR CODE HERE
+// Событие storage приходит только в ДРУГИЕ вкладки того же origin —
+// в той, что записала, оно не срабатывает. Цикла с автосохранением
+// (задание 10) тоже нет: программная запись .value/.checked не
+// генерирует событие input.
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== localStorage) return;
+  // key === null — в другой вкладке вызвали clear()
+  if (event.key !== KEY && event.key !== null) return;
+  fillForm({ ...DEFAULTS, ...storage.get(KEY, {}) });
+});
 
 
 // ============================================================
