@@ -50,10 +50,16 @@ app.innerHTML = `
 // Используйте современный способ подписки, а не el.onclick — и объясните
 // в комментарии, чем он лучше.
 // ============================================================
-// YOUR CODE HERE
+document.querySelector('#child').addEventListener('click', () => {
+  console.log('клик!');
+});
 /*
-  YOUR ANSWER HERE (почему addEventListener, а не onclick):
-  ...
+  Ответ (почему addEventListener, а не onclick):
+
+  onclick — одно свойство: второе присваивание молча затирает первый
+  обработчик (свой или чужой — библиотеки, другого модуля).
+  addEventListener копит слушателей независимо, и у него есть опции:
+  capture (фаза погружения), once, passive, signal (снять пачкой).
 */
 
 
@@ -62,10 +68,17 @@ app.innerHTML = `
 // печатающие, кто сработал. Затем ПРЕДСКАЖИТЕ порядок вывода при клике
 // по кнопке — до того, как кликнете.
 // ============================================================
-// YOUR CODE HERE
+['#grandparent', '#parent', '#child'].forEach((selector) => {
+  document.querySelector(selector).addEventListener('click', () => {
+    console.log('сработал', selector);
+  });
+});
 /*
-  YOUR ANSWER HERE (порядок и почему):
-  ...
+  Ответ (порядок и почему):
+
+  #child → #parent → #grandparent. По умолчанию обработчики вешаются на
+  фазу всплытия: событие сначала доходит до цели (кнопки), а потом
+  поднимается по предкам вверх до document и window.
 */
 
 
@@ -73,7 +86,11 @@ app.innerHTML = `
 // ЗАДАНИЕ 3: Добавьте на #grandparent ещё один обработчик — на фазе
 // ПОГРУЖЕНИЯ. Проверьте, что теперь он срабатывает раньше всех.
 // ============================================================
-// YOUR CODE HERE
+document.querySelector('#grandparent').addEventListener(
+  'click',
+  () => console.log('grandparent (погружение) — первым'),
+  { capture: true }, // фаза погружения: window → ... → цель, до всплытия
+);
 
 
 // ============================================================
@@ -82,11 +99,17 @@ app.innerHTML = `
 // они разные и в какой момент это становится источником багов.
 // ============================================================
 document.querySelector('#child').addEventListener('click', (event) => {
-  // YOUR CODE HERE
+  console.log('target:', event.target, 'currentTarget:', event.currentTarget);
 });
 /*
-  YOUR ANSWER HERE (target против currentTarget):
-  ...
+  Ответ (target против currentTarget):
+
+  target — самый глубокий элемент, по которому реально кликнули (<span>
+  со звёздочкой). currentTarget — элемент, на котором висит ЭТОТ
+  обработчик (кнопка). Баг появляется, когда пишут event.target.dataset.id
+  или event.target.disabled, ожидая кнопку: клик по иконке внутри даёт
+  <span>, и данные «пропадают». Нужна кнопка — берите currentTarget
+  (или target.closest(...) при делегировании).
 */
 
 
@@ -100,7 +123,19 @@ document.querySelector('#child').addEventListener('click', (event) => {
 // Подсказка: event.target может оказаться не кнопкой, а её потомком.
 // ============================================================
 const list = document.querySelector('#list');
-// YOUR CODE HERE
+list.addEventListener('click', (event) => {
+  const removeButton = event.target.closest('.remove');
+  if (!removeButton || !list.contains(removeButton)) return; // клик мимо «×»
+  removeButton.closest('.item').remove();
+
+  // Задание 12: сообщаем наружу, что список изменился.
+  list.dispatchEvent(
+    new CustomEvent('list:changed', {
+      bubbles: true, // без этого до document событие не дойдёт
+      detail: { count: list.querySelectorAll('.item').length },
+    }),
+  );
+});
 
 
 // ============================================================
@@ -110,7 +145,20 @@ const list = document.querySelector('#list');
 // ============================================================
 let nextId = 3;
 document.querySelector('#add').addEventListener('click', () => {
-  // YOUR CODE HERE
+  const item = document.createElement('li');
+  item.className = 'item box';
+  item.dataset.id = String(nextId);
+  item.textContent = `Пункт ${nextId} `;
+
+  const removeButton = document.createElement('button');
+  removeButton.className = 'remove';
+  removeButton.type = 'button';
+  removeButton.setAttribute('aria-label', 'Удалить');
+  removeButton.textContent = '×';
+
+  item.append(removeButton);
+  list.append(item); // удаление работает само: слушатель висит на #list
+  nextId += 1;
 });
 
 
@@ -120,7 +168,12 @@ document.querySelector('#add').addEventListener('click', () => {
 // а страница не перезагружалась. Значение поля возьмите из FormData.
 // ============================================================
 const form = document.querySelector('#form');
-// YOUR CODE HERE
+const status = document.querySelector('#status');
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // отменяем действие браузера — перезагрузку
+  const query = new FormData(form).get('search'); // по атрибуту name
+  status.textContent = `статус: ищем "${query}"`;
+});
 
 
 // ============================================================
@@ -128,10 +181,18 @@ const form = document.querySelector('#form');
 // в #status длину введённого текста. Выберите между событиями input и
 // change осознанно и объясните выбор в комментарии.
 // ============================================================
-// YOUR CODE HERE
+const search = document.querySelector('#search');
+search.addEventListener('input', () => {
+  status.textContent = `статус: введено ${search.value.length} симв.`;
+});
 /*
-  YOUR ANSWER HERE (input против change):
-  ...
+  Ответ (input против change):
+
+  input срабатывает на КАЖДОЕ изменение значения — набор, удаление,
+  вставку мышью, автозаполнение. change у текстового поля срабатывает
+  только когда поле теряет фокус с изменённым значением (или по Enter),
+  то есть «живого» поиска с ним не получится. change уместен для
+  checkbox/select/итогового значения, input — для реакции по ходу ввода.
 */
 
 
@@ -142,7 +203,19 @@ const form = document.querySelector('#form');
 // Используйте свойство события, дающее логический символ клавиши,
 // а не физическую кнопку.
 // ============================================================
-// YOUR CODE HERE
+search.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    search.value = '';
+    return;
+  }
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault(); // иначе Enter в поле ещё и отправит форму
+    console.log('быстрая отправка');
+  }
+});
+// event.key — логический символ ('Escape', 'Enter', 'я' в русской
+// раскладке), event.code — физическая клавиша ('KeyZ'). Для горячих
+// клавиш «по смыслу» нужен key.
 
 
 // ============================================================
@@ -151,14 +224,20 @@ const form = document.querySelector('#form');
 // detach() действительно отписывал обработчик.
 // ============================================================
 const child = document.querySelector('#child');
-child.addEventListener('mouseenter', () => console.log('навёл'));
+const onMouseEnter = () => console.log('навёл');
+child.addEventListener('mouseenter', onMouseEnter);
 function detach() {
-  child.removeEventListener('mouseenter', () => console.log('навёл'));
+  child.removeEventListener('mouseenter', onMouseEnter);
 }
-// YOUR CODE HERE
+// Проверка: навести на кнопку → 'навёл'; в консоли вызвать detach() →
+// навести снова → тишина.
 /*
-  YOUR ANSWER HERE (почему исходный вариант не работает):
-  ...
+  Ответ (почему исходный вариант не работает):
+
+  removeEventListener ищет слушателя по ССЫЛКЕ на функцию (плюс тип и
+  capture). Две одинаковые стрелки — два разных объекта, поэтому снимать
+  было нечего. Функцию нужно сохранить в переменную и передать одну и ту
+  же ссылку в add и remove.
 */
 
 
@@ -168,8 +247,17 @@ function detach() {
 // чтобы их все можно было отключить одной строкой.
 // Подсказка: тот же механизм используется в cleanup у useEffect.
 // ============================================================
-// YOUR CODE HERE
-// console.log('Задание 11: все слушатели сняты');
+const childListeners = new AbortController();
+const { signal } = childListeners;
+child.addEventListener('click', () => console.log('11: click'), { signal });
+child.addEventListener('mouseenter', () => console.log('11: enter'), { signal });
+child.addEventListener('mouseleave', () => console.log('11: leave'), { signal });
+
+// Снимаем через 10 секунд, чтобы успеть увидеть, что слушатели работали.
+setTimeout(() => {
+  childListeners.abort(); // одна строка — все три слушателя сняты
+  console.log('Задание 11: все слушатели сняты');
+}, 10_000);
 
 
 // ============================================================
@@ -178,7 +266,10 @@ function detach() {
 // 'list:changed' с detail = { count: <сколько осталось> }, а обработчик
 // НА УРОВНЕ document ловил его и писал количество в #status.
 // ============================================================
-// YOUR CODE HERE
+// Генерация события — в обработчике задания 5, сразу после remove().
+document.addEventListener('list:changed', (event) => {
+  status.textContent = `статус: в списке ${event.detail.count} пункт(ов)`;
+});
 
 
 // ============================================================
@@ -187,10 +278,21 @@ function detach() {
 // что при фокусе на #search он не срабатывает. Затем почините, выбрав
 // правильное событие.
 // ============================================================
-// YOUR CODE HERE
+form.addEventListener('focus', () => {
+  console.log('13: focus на форме'); // не выведется: focus не всплывает
+});
+form.addEventListener('focusin', (event) => {
+  console.log('13: focusin на форме, фокус у', event.target.id);
+});
 /*
-  YOUR ANSWER HERE (какие события не всплывают и чем их заменить):
-  ...
+  Ответ (какие события не всплывают и чем их заменить):
+
+  focus/blur, mouseenter/mouseleave, load/error у ресурсов, scroll у
+  элемента — не всплывают, поэтому обработчик на предке их не видит.
+  Для делегирования берут всплывающие парные события: focusin/focusout
+  вместо focus/blur, mouseover/mouseout вместо mouseenter/mouseleave.
+  (Запасной вариант — поймать не всплывающее событие на фазе погружения:
+  { capture: true }.)
 */
 
 
@@ -202,6 +304,18 @@ function detach() {
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  ...
+  Ответ:
+
+  Выгода 1 — динамика: один слушатель на контейнере обслуживает и
+  элементы, которых ещё нет (добавленные позже), — не надо вешать и
+  снимать обработчики при каждом рендере.
+  Выгода 2 — ресурсы и простота: один обработчик вместо сотни на
+  длинном списке — меньше памяти, меньше кода подписки/отписки и
+  утечек при удалении элементов.
+
+  closest('.remove') поднимается от target вверх и находит кнопку, даже
+  если кликнули по её потомку (иконке, <span>, <svg> внутри «×»).
+  classList.contains проверяет только сам target — клик по вложенному
+  элементу молча не сработает. Плюс проверка list.contains(...) отсекает
+  совпадение с .remove где-то выше контейнера.
 */

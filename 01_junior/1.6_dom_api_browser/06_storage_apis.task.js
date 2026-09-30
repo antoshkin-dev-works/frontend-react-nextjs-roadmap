@@ -39,12 +39,16 @@ app.innerHTML = `
 // ============================================================
 localStorage.setItem('task:count', 10);
 localStorage.setItem('task:flag', false);
-// console.log('Задание 1:', typeof localStorage.getItem('task:count'));
-// console.log('Задание 1:', localStorage.getItem('task:flag') === false);
-// console.log('Задание 1:', Boolean(localStorage.getItem('task:flag')));
+console.log('Задание 1:', typeof localStorage.getItem('task:count')); // 'string'
+console.log('Задание 1:', localStorage.getItem('task:flag') === false); // false
+console.log('Задание 1:', Boolean(localStorage.getItem('task:flag'))); // true
 /*
-  YOUR ANSWER HERE (три значения + почему false ведёт себя так):
-  ...
+  Ответ (три значения + почему false ведёт себя так):
+
+  'string', false, true. Storage хранит ТОЛЬКО строки: setItem приводит
+  значение через String(), поэтому 10 → '10', false → 'false'. Строка
+  'false' не равна булеву false, а Boolean от любой непустой строки —
+  true. Итог: «сохранил false — прочитал true», классический баг флагов.
 */
 
 
@@ -53,8 +57,8 @@ localStorage.setItem('task:flag', false);
 // ЧИСЛО 10, а не строку '10'. Затем — прочитайте флаг так, чтобы
 // получить булево false.
 // ============================================================
-const count = null; // YOUR CODE HERE
-const flag = null;  // YOUR CODE HERE
+const count = Number(localStorage.getItem('task:count'));
+const flag = localStorage.getItem('task:flag') === 'true'; // или JSON.parse(...)
 console.log('Задание 2:', count === 10, flag === false); // true true
 
 
@@ -63,8 +67,8 @@ console.log('Задание 2:', count === 10, flag === false); // true true
 // чтобы вложенный массив и число остались настоящими (не строками).
 // ============================================================
 const config = { theme: 'dark', fontSize: 16, tags: ['js', 'css'] };
-// YOUR CODE HERE — записать
-const restored = null; // YOUR CODE HERE — прочитать
+localStorage.setItem('task:config', JSON.stringify(config)); // записать
+const restored = JSON.parse(localStorage.getItem('task:config')); // прочитать
 console.log('Задание 3:', restored?.tags?.[0], typeof restored?.fontSize); // 'js' 'number'
 
 
@@ -75,8 +79,17 @@ console.log('Задание 3:', restored?.tags?.[0], typeof restored?.fontSize)
 const tricky = { when: new Date(), fn: () => {}, undef: undefined, set: new Set([1, 2]) };
 console.log('Задание 4:', JSON.parse(JSON.stringify(tricky)));
 /*
-  YOUR ANSWER HERE (что пропало, что изменило тип и почему):
-  ...
+  Ответ (что пропало, что изменило тип и почему):
+
+  Результат: { when: '2026-...T...Z', set: {} }.
+  — when: Date превратилась в СТРОКУ ISO — у Date есть toJSON(), и
+    обратно JSON.parse её в Date не соберёт (нужен new Date(str)).
+  — fn и undef: ключи пропали целиком — в JSON нет ни функций, ни
+    undefined, stringify такие свойства молча выкидывает (в массиве
+    они стали бы null).
+  — set: стал пустым объектом {} — у Set нет перечислимых свойств,
+    элементы теряются. Сохранять как массив: [...set], читать new Set(arr).
+  (Map ведёт себя так же, как Set.)
 */
 
 
@@ -91,13 +104,27 @@ console.log('Задание 4:', JSON.parse(JSON.stringify(tricky)));
 // ============================================================
 const storage = {
   get(key, fallback = null) {
-    // YOUR CODE HERE
+    try {
+      const raw = localStorage.getItem(key); // сам доступ тоже может бросить
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback; // битый JSON или хранилище недоступно
+    }
   },
   set(key, value) {
-    // YOUR CODE HERE
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false; // QuotaExceededError, запрет хранилища и т. п.
+    }
   },
   remove(key) {
-    // YOUR CODE HERE
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // хранилище недоступно — удалять нечего, падать незачем
+    }
   },
 };
 
@@ -116,8 +143,18 @@ console.log('Задание 5:',
 //   'user', 'theme', 'token'
 // ============================================================
 /*
-  YOUR ANSWER HERE (как назвать и почему это важно):
-  ...
+  Ответ (как назвать и почему это важно):
+
+  Префикс приложения + двоеточие: 'task:user', 'task:theme' (в реальном
+  проекте — 'myapp:user', иногда с версией схемы: 'myapp:v2:user').
+  Токен в localStorage не кладём вообще — см. задание 13.
+
+  Это не паранойя: localStorage один на ВЕСЬ origin. В нём пишут
+  аналитика, виджеты чата, A/B-тесты, соседнее приложение на том же
+  домене — и 'user'/'theme' у них встречаются постоянно. Столкновение
+  не даёт ошибки: чужой скрипт молча перезапишет ваше значение (или вы —
+  его). Префикс ещё и позволяет найти и удалить только свои ключи
+  (задание 9).
 */
 
 
@@ -133,7 +170,18 @@ const KEY = 'task:settings';
 function render(settings) {
   view.textContent = `настройки: ник="${settings.nick}", шрифт=${settings.fontSize}, компактный=${settings.compact}`;
 }
-// YOUR CODE HERE — прочитать и заполнить форму, затем render(...)
+const DEFAULTS = { nick: '', fontSize: 14, compact: false };
+
+function fillForm(settings) {
+  form.elements.nick.value = settings.nick;
+  form.elements.fontSize.value = String(settings.fontSize);
+  form.elements.compact.checked = settings.compact; // чекбокс — checked, не value
+  render(settings);
+}
+
+// Спред поверх дефолтов: если в сохранённом объекте нет какого-то поля
+// (старая версия настроек), оно возьмётся из DEFAULTS, а не станет undefined.
+fillForm({ ...DEFAULTS, ...storage.get(KEY, {}) });
 
 
 // ============================================================
@@ -141,9 +189,23 @@ function render(settings) {
 // и запишите через свою обёртку. Обратите внимание на два поля: число
 // должно сохраниться числом, чекбокс — булевым значением, а не строкой.
 // ============================================================
-document.querySelector('#save').addEventListener('click', () => {
-  // YOUR CODE HERE
-});
+function readForm() {
+  const { nick, fontSize, compact } = form.elements;
+  return {
+    nick: nick.value,
+    // valueAsNumber — сразу число; пустое поле даёт NaN → берём дефолт
+    fontSize: Number.isNaN(fontSize.valueAsNumber) ? DEFAULTS.fontSize : fontSize.valueAsNumber,
+    compact: compact.checked, // булево; value у чекбокса всегда 'on'
+  };
+}
+
+function saveSettings() {
+  const settings = readForm();
+  storage.set(KEY, settings);
+  render(settings);
+}
+
+document.querySelector('#save').addEventListener('click', saveSettings);
 
 
 // ============================================================
@@ -151,12 +213,23 @@ document.querySelector('#save').addEventListener('click', () => {
 // (с вашим префиксом), не трогая остальное хранилище. Метод clear()
 // использовать НЕЛЬЗЯ — объясните в комментарии, почему.
 // ============================================================
+const PREFIX = 'task:';
 document.querySelector('#clear').addEventListener('click', () => {
-  // YOUR CODE HERE
+  // Сначала собираем ключи, потом удаляем: удаление во время обхода
+  // по индексу key(i) сдвигает индексы, и часть ключей проскочит.
+  Object.keys(localStorage)
+    .filter((key) => key.startsWith(PREFIX))
+    .forEach((key) => storage.remove(key));
+  fillForm(DEFAULTS);
 });
 /*
-  YOUR ANSWER HERE (чем плох localStorage.clear() в реальном приложении):
-  ...
+  Ответ (чем плох localStorage.clear() в реальном приложении):
+
+  clear() стирает ВСЁ хранилище origin'а, а оно общее: вместе с нашими
+  настройками улетят данные аналитики, согласие на cookies, черновики
+  соседнего приложения на том же домене. Пользователь нажал «сбросить
+  настройки», а у него разлогинился чат поддержки и снова всплыл
+  cookie-баннер. Удаляем только своё — по префиксу.
 */
 
 
@@ -166,10 +239,27 @@ document.querySelector('#clear').addEventListener('click', () => {
 // (Блок 1.4, тема 3) — напишите его здесь заново, это две строки.
 // В комментарии объясните, зачем ограничивать частоту записи.
 // ============================================================
-// YOUR CODE HERE
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+// input всплывает от любого поля до формы — один слушатель на всё
+// (делегирование из темы 2). У чекбокса тоже есть input.
+form.addEventListener('input', debounce(saveSettings, 300));
 /*
-  YOUR ANSWER HERE (почему нельзя писать на каждое нажатие клавиши):
-  ...
+  Ответ (почему нельзя писать на каждое нажатие клавиши):
+
+  localStorage СИНХРОННЫЙ: setItem блокирует главный поток до записи на
+  диск, плюс каждый раз JSON.stringify всего объекта. На каждую клавишу
+  это лишняя работа, от которой на слабых устройствах лагает ввод. Ещё
+  каждая запись рассылает событие storage во все другие вкладки
+  (задание 12) — без debounce они будут перерисовываться на каждый символ.
+  Промежуточные значения («Ж», «Жи», «Жил») никому не нужны — нужно
+  последнее, и debounce сохраняет ровно его.
 */
 
 
@@ -178,10 +268,24 @@ document.querySelector('#clear').addEventListener('click', () => {
 // Затем объясните в комментарии, чем результат будет отличаться от
 // localStorage, если открыть страницу в двух вкладках и в новом окне.
 // ============================================================
-// YOUR CODE HERE
+const OPENED_KEY = 'task:openedAt';
+// Пишем только если отметки ещё нет: при перезагрузке вкладки
+// sessionStorage сохраняется, и «время открытия» не должно сбрасываться.
+if (sessionStorage.getItem(OPENED_KEY) === null) {
+  sessionStorage.setItem(OPENED_KEY, new Date().toISOString());
+}
+console.log('Задание 11: вкладка открыта', sessionStorage.getItem(OPENED_KEY));
 /*
-  YOUR ANSWER HERE (local против session в двух вкладках):
-  ...
+  Ответ (local против session в двух вкладках):
+
+  localStorage — один на origin: обе вкладки и новое окно видят одни и
+  те же данные, и они живут, пока их не удалят (переживают закрытие
+  браузера).
+  sessionStorage — свой у КАЖДОЙ вкладки: во второй вкладке и в новом
+  окне будет своя отметка времени, со своим значением. Живёт, пока жива
+  вкладка: переживает перезагрузку, умирает при закрытии.
+  Нюанс: «Дублировать вкладку» копирует sessionStorage — у копии
+  окажется та же отметка, но дальше они живут раздельно.
 */
 
 
@@ -192,7 +296,16 @@ document.querySelector('#clear').addEventListener('click', () => {
 // Проверка: открыть index.html в двух вкладках, поменять в одной,
 // посмотреть на другую.
 // ============================================================
-// YOUR CODE HERE
+// Событие storage приходит только в ДРУГИЕ вкладки того же origin —
+// в той, что записала, оно не срабатывает. Цикла с автосохранением
+// (задание 10) тоже нет: программная запись .value/.checked не
+// генерирует событие input.
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== localStorage) return;
+  // key === null — в другой вкладке вызвали clear()
+  if (event.key !== KEY && event.key !== null) return;
+  fillForm({ ...DEFAULTS, ...storage.get(KEY, {}) });
+});
 
 
 // ============================================================
@@ -204,6 +317,27 @@ document.querySelector('#clear').addEventListener('click', () => {
 // Это часть "explain-to-a-friend" теста из Части 1 ROADMAP.md.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  ...
+  Ответ:
+
+  Токен. localStorage читается ЛЮБЫМ JavaScript на странице. Одна
+  XSS-дыра или скомпрометированный сторонний скрипт (аналитика, npm-
+  пакет) — и токен уходит злоумышленнику, который пользуется им со
+  своей машины, пока токен не истечёт. Вместо этого сервер ставит
+  cookie с флагами HttpOnly (JS её не видит вообще), Secure (только по
+  HTTPS) и SameSite=Lax/Strict (защита от CSRF); браузер сам
+  прикладывает её к запросам. XSS при этом всё ещё опасна — но украсть
+  и унести токен уже нельзя.
+
+  Когда обращение к localStorage бросает исключение:
+  1. Хранилище заблокировано — пользователь запретил данные сайтов,
+     или iframe со сторонним origin при блокировке third-party:
+     SecurityError уже при чтении свойства window.localStorage.
+  2. Переполнена квота (~5 МБ на origin) — QuotaExceededError на setItem.
+  3. Приватный режим в части браузеров (старый Safari: квота 0, любой
+     setItem бросает).
+  (Плюс не исключение, но та же проблема: JSON.parse на битых данных.)
+
+  Вывод: любой доступ к storage — только через обёртку с try/catch и
+  fallback (задание 5). Хранилище — необязательное удобство: без него
+  приложение должно работать, просто без запоминания.
 */
