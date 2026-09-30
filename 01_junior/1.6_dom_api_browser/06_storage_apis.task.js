@@ -213,12 +213,23 @@ document.querySelector('#save').addEventListener('click', saveSettings);
 // (с вашим префиксом), не трогая остальное хранилище. Метод clear()
 // использовать НЕЛЬЗЯ — объясните в комментарии, почему.
 // ============================================================
+const PREFIX = 'task:';
 document.querySelector('#clear').addEventListener('click', () => {
-  // YOUR CODE HERE
+  // Сначала собираем ключи, потом удаляем: удаление во время обхода
+  // по индексу key(i) сдвигает индексы, и часть ключей проскочит.
+  Object.keys(localStorage)
+    .filter((key) => key.startsWith(PREFIX))
+    .forEach((key) => storage.remove(key));
+  fillForm(DEFAULTS);
 });
 /*
-  YOUR ANSWER HERE (чем плох localStorage.clear() в реальном приложении):
-  ...
+  Ответ (чем плох localStorage.clear() в реальном приложении):
+
+  clear() стирает ВСЁ хранилище origin'а, а оно общее: вместе с нашими
+  настройками улетят данные аналитики, согласие на cookies, черновики
+  соседнего приложения на том же домене. Пользователь нажал «сбросить
+  настройки», а у него разлогинился чат поддержки и снова всплыл
+  cookie-баннер. Удаляем только своё — по префиксу.
 */
 
 
