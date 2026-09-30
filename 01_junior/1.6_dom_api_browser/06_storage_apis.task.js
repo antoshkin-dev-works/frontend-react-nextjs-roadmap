@@ -189,9 +189,23 @@ fillForm({ ...DEFAULTS, ...storage.get(KEY, {}) });
 // и запишите через свою обёртку. Обратите внимание на два поля: число
 // должно сохраниться числом, чекбокс — булевым значением, а не строкой.
 // ============================================================
-document.querySelector('#save').addEventListener('click', () => {
-  // YOUR CODE HERE
-});
+function readForm() {
+  const { nick, fontSize, compact } = form.elements;
+  return {
+    nick: nick.value,
+    // valueAsNumber — сразу число; пустое поле даёт NaN → берём дефолт
+    fontSize: Number.isNaN(fontSize.valueAsNumber) ? DEFAULTS.fontSize : fontSize.valueAsNumber,
+    compact: compact.checked, // булево; value у чекбокса всегда 'on'
+  };
+}
+
+function saveSettings() {
+  const settings = readForm();
+  storage.set(KEY, settings);
+  render(settings);
+}
+
+document.querySelector('#save').addEventListener('click', saveSettings);
 
 
 // ============================================================
