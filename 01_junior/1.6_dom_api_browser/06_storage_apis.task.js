@@ -67,8 +67,8 @@ console.log('Задание 2:', count === 10, flag === false); // true true
 // чтобы вложенный массив и число остались настоящими (не строками).
 // ============================================================
 const config = { theme: 'dark', fontSize: 16, tags: ['js', 'css'] };
-// YOUR CODE HERE — записать
-const restored = null; // YOUR CODE HERE — прочитать
+localStorage.setItem('task:config', JSON.stringify(config)); // записать
+const restored = JSON.parse(localStorage.getItem('task:config')); // прочитать
 console.log('Задание 3:', restored?.tags?.[0], typeof restored?.fontSize); // 'js' 'number'
 
 
