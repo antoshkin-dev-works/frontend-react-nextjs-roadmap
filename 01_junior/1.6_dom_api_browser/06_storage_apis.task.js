@@ -170,7 +170,18 @@ const KEY = 'task:settings';
 function render(settings) {
   view.textContent = `настройки: ник="${settings.nick}", шрифт=${settings.fontSize}, компактный=${settings.compact}`;
 }
-// YOUR CODE HERE — прочитать и заполнить форму, затем render(...)
+const DEFAULTS = { nick: '', fontSize: 14, compact: false };
+
+function fillForm(settings) {
+  form.elements.nick.value = settings.nick;
+  form.elements.fontSize.value = String(settings.fontSize);
+  form.elements.compact.checked = settings.compact; // чекбокс — checked, не value
+  render(settings);
+}
+
+// Спред поверх дефолтов: если в сохранённом объекте нет какого-то поля
+// (старая версия настроек), оно возьмётся из DEFAULTS, а не станет undefined.
+fillForm({ ...DEFAULTS, ...storage.get(KEY, {}) });
 
 
 // ============================================================
