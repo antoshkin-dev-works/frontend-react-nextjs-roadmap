@@ -79,8 +79,17 @@ console.log('Задание 3:', restored?.tags?.[0], typeof restored?.fontSize)
 const tricky = { when: new Date(), fn: () => {}, undef: undefined, set: new Set([1, 2]) };
 console.log('Задание 4:', JSON.parse(JSON.stringify(tricky)));
 /*
-  YOUR ANSWER HERE (что пропало, что изменило тип и почему):
-  ...
+  Ответ (что пропало, что изменило тип и почему):
+
+  Результат: { when: '2026-...T...Z', set: {} }.
+  — when: Date превратилась в СТРОКУ ISO — у Date есть toJSON(), и
+    обратно JSON.parse её в Date не соберёт (нужен new Date(str)).
+  — fn и undef: ключи пропали целиком — в JSON нет ни функций, ни
+    undefined, stringify такие свойства молча выкидывает (в массиве
+    они стали бы null).
+  — set: стал пустым объектом {} — у Set нет перечислимых свойств,
+    элементы теряются. Сохранять как массив: [...set], читать new Set(arr).
+  (Map ведёт себя так же, как Set.)
 */
 
 
