@@ -87,6 +87,12 @@ frontend-react-nextjs-roadmap/
 - Блок 1.7 (инструменты) — исключение: его материал это Git, npm/Vite, ESLint/Prettier
   и DevTools, то есть шпаргалки и конфиги, а не исполняемый код. Файлы блока —
   `NN_topic.demo.md`, без парных task-файлов.
+- Где живёт тулчейн (решение 2026-09-30, старт Блока 1.7): корневой `package.json`
+  **без** `"type": "module"` — только devDependencies (Prettier, ESLint, TypeScript) и
+  общие скрипты `lint`/`format` на весь репозиторий. Vite-проект — в подпапке
+  `01_junior/1.7_tools_git_workflow/playground/` со своим `package.json`. Причина:
+  файлы Блоков 1.3–1.5 написаны как CommonJS и запускаются через `node <файл>`;
+  ESM-режим в корне изменил бы их задокументированный вывод.
 
 ### Формат assessment-файлов
 
