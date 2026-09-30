@@ -248,15 +248,15 @@ frontend-react-nextjs-roadmap/
 - [x] localStorage/sessionStorage — `05_storage_apis.demo.js`, `06_storage_apis.task.js`
 - [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
-### Блок 1.7. Инструменты, Git-workflow и отладка (1 неделя) `[ ]`
-- [ ] Git/GitHub: ветки, PR, commit conventions, разрешение конфликтов, `rebase` vs `merge` —
+### Блок 1.7. Инструменты, Git-workflow и отладка (1 неделя) `[~]`
+- [x] Git/GitHub: ветки, PR, commit conventions, разрешение конфликтов, `rebase` vs `merge` —
       `01_git_github_workflow.demo.md`
-- [ ] npm/pnpm, `package.json` и скрипты, Vite — `02_package_managers_vite.demo.md`
-- [ ] Базовый ESLint/Prettier — `03_eslint_prettier.demo.md`
-- [ ] Chrome DevTools и отладка: Elements и вычисленные стили, Network (запросы, заголовки,
+- [x] npm/pnpm, `package.json` и скрипты, Vite — `02_package_managers_vite.demo.md`
+- [x] Базовый ESLint/Prettier — `03_eslint_prettier.demo.md`
+- [x] Chrome DevTools и отладка: Elements и вычисленные стили, Network (запросы, заголовки,
       таймлайн), Sources и точки останова вместо `console.log`, source maps —
       `04_devtools_debugging.demo.md`
-- [ ] **Критерий приёмки вместо ассессмента:** в репозитории лежит рабочий проект
+- [~] **Критерий приёмки вместо ассессмента:** в репозитории лежит рабочий проект
       Vite + TypeScript + ESLint/Prettier, `npm run dev`/`lint` проходят, а изменения
       внесены через отдельную ветку и PR. Инструментальный блок — только demo-шпаргалки,
       без task-файлов и коммитов-упражнений
