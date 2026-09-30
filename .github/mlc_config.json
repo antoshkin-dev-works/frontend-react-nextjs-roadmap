@@ -1,7 +1,5 @@
 {
-  "ignorePatterns": [
-    { "pattern": "^mailto:" }
-  ],
+  "ignorePatterns": [{ "pattern": "^mailto:" }],
   "aliveStatusCodes": [200, 206, 429],
   "retryOn429": true,
   "retryCount": 3,

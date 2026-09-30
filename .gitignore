@@ -19,7 +19,10 @@ yarn-debug.log*
 yarn-error.log*
 
 # Editor / OS
-.vscode/
+# .vscode/* (а не .vscode/) — иначе git не даст вернуть отдельные файлы ниже
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 .DS_Store
 Thumbs.db
