@@ -45,8 +45,8 @@ show('Задание 1:', formatLine({ title: 'Кружка', qty: 1, price: 350
 // параметрах и задайте там же значение по умолчанию.
 // Поля объекта — bookTitle и writer.
 // ============================================================
-function bookLabel(/* YOUR CODE HERE */) {
-  // YOUR CODE HERE
+function bookLabel({ bookTitle, writer = 'автор неизвестен' }) {
+  return `${bookTitle} — ${writer}`;
 }
 show(
   'Задание 2:',
