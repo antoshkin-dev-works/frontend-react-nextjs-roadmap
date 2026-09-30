@@ -31,7 +31,7 @@ const show = (label, value) => console.log(label, JSON.stringify(value));
 // Поля объекта — title, qty, price (не name, не count).
 // ============================================================
 function formatLine(item) {
-  // YOUR CODE HERE
+  return `${item.title}: ${item.qty} × ${item.price} ₽ = ${item.qty * item.price} ₽`;
 }
 show('Задание 1:', formatLine({ title: 'Чайник', qty: 2, price: 1500 }));
 // ожидается: "Чайник: 2 × 1500 ₽ = 3000 ₽"
