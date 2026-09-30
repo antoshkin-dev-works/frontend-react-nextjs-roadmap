@@ -57,8 +57,8 @@ console.log('Задание 1:', Boolean(localStorage.getItem('task:flag'))); //
 // ЧИСЛО 10, а не строку '10'. Затем — прочитайте флаг так, чтобы
 // получить булево false.
 // ============================================================
-const count = null; // YOUR CODE HERE
-const flag = null;  // YOUR CODE HERE
+const count = Number(localStorage.getItem('task:count'));
+const flag = localStorage.getItem('task:flag') === 'true'; // или JSON.parse(...)
 console.log('Задание 2:', count === 10, flag === false); // true true
 
 
