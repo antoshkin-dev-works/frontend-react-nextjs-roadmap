@@ -39,12 +39,16 @@ app.innerHTML = `
 // ============================================================
 localStorage.setItem('task:count', 10);
 localStorage.setItem('task:flag', false);
-// console.log('Задание 1:', typeof localStorage.getItem('task:count'));
-// console.log('Задание 1:', localStorage.getItem('task:flag') === false);
-// console.log('Задание 1:', Boolean(localStorage.getItem('task:flag')));
+console.log('Задание 1:', typeof localStorage.getItem('task:count')); // 'string'
+console.log('Задание 1:', localStorage.getItem('task:flag') === false); // false
+console.log('Задание 1:', Boolean(localStorage.getItem('task:flag'))); // true
 /*
-  YOUR ANSWER HERE (три значения + почему false ведёт себя так):
-  ...
+  Ответ (три значения + почему false ведёт себя так):
+
+  'string', false, true. Storage хранит ТОЛЬКО строки: setItem приводит
+  значение через String(), поэтому 10 → '10', false → 'false'. Строка
+  'false' не равна булеву false, а Boolean от любой непустой строки —
+  true. Итог: «сохранил false — прочитал true», классический баг флагов.
 */
 
 
