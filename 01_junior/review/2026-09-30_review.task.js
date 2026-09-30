@@ -76,7 +76,7 @@ show('Задание 3 (пустая корзина):', sumPrices([])); // ож�
 // второй проверке.
 // ============================================================
 function numbered(products) {
-  return products.map((product) => `${product.id}. ${product.title}`);
+  return products.map((product, i) => `${i + 1}. ${product.title}`);
 }
 show(
   'Задание 4:',
