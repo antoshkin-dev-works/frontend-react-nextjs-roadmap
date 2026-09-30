@@ -143,13 +143,18 @@ show('Задание 6:', safeParse(null, [])); // ожидается: []
 // отклонялась с ПОСЛЕДНЕЙ ошибкой fn, а не завершалась молча.
 // ============================================================
 async function retry(fn, attempts) {
+  let lastError;
+
   for (let i = 1; i <= attempts; i += 1) {
     try {
       return await fn();
     } catch (error) {
+      lastError = error;
       console.log(`  попытка ${i} не удалась: ${error.message}`);
     }
   }
+
+  throw lastError;
 }
 
 function flaky(failTimes) {
@@ -163,9 +168,15 @@ function flaky(failTimes) {
 
 (async () => {
   show('Задание 7:', await retry(flaky(1), 3)); // ожидается: "готово"
-  // YOUR CODE HERE — случай «падает всегда»: flaky(Infinity), 3 попытки.
+  // Случай «падает всегда»: flaky(Infinity), 3 попытки.
   // Ожидается: три строки «попытка N не удалась», затем пойманная
   // ошибка с текстом 'сбой 3'.
+  try {
+    await retry(flaky(Infinity), 3);
+    show('Задание 7:', 'ОШИБКА: retry не отклонилась');
+  } catch (error) {
+    show('Задание 7:', error.message); // ожидается: "сбой 3"
+  }
 })();
 
 // ============================================================
