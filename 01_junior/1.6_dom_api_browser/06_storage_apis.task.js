@@ -104,13 +104,27 @@ console.log('Задание 4:', JSON.parse(JSON.stringify(tricky)));
 // ============================================================
 const storage = {
   get(key, fallback = null) {
-    // YOUR CODE HERE
+    try {
+      const raw = localStorage.getItem(key); // сам доступ тоже может бросить
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback; // битый JSON или хранилище недоступно
+    }
   },
   set(key, value) {
-    // YOUR CODE HERE
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false; // QuotaExceededError, запрет хранилища и т. п.
+    }
   },
   remove(key) {
-    // YOUR CODE HERE
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // хранилище недоступно — удалять нечего, падать незачем
+    }
   },
 };
 
