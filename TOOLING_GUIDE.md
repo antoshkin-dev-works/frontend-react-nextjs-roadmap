@@ -1,18 +1,52 @@
 # 🛠️ TOOLING GUIDE
 
-Шпаргалка по проверке кода перед коммитом. Порядок команд заполняется при
-настройке проекта в Блоке 1.7 (Инструменты и Git-workflow).
+Точные команды проверки кода. Тулчейн настроен в Блоке 1.7; где что лежит и
+почему — ROADMAP.md → Часть 0 → naming convention (решение 2026-09-30).
 
-## Проверка перед коммитом (план)
+## Где живёт тулчейн
 
+- **Корень репо** — `package.json` без `"type": "module"`: Prettier, ESLint,
+  TypeScript на весь репозиторий. Закрытые блоки 1.1–1.6 исключены из обоих
+  (см. `.prettierignore` и `eslint.config.mjs` — там же причина).
+- **`01_junior/1.7_tools_git_workflow/playground/`** — Vite + TypeScript со
+  своим `package.json`, `tsconfig.json` (strict) и `eslint.config.js`.
+
+Первый запуск после клонирования: `npm install` в корне и в `playground/`.
+
+## Проверка перед коммитом
+
+```bash
+# корень репо
+npm run format:check   # prettier --check . (починить: npm run format)
+npm run lint           # eslint .
+
+# playground/
+npm run lint           # eslint . (typescript-eslint, без any)
+npm run typecheck      # tsc — типы в strict mode
+npm run build          # tsc && vite build — прод-сборка собирается
+npm run dev            # визуальная проверка перед PR
 ```
-eslint → prettier → tsc --noEmit → тесты → dev-сервер
-```
 
-1. **eslint** — статический анализ, ошибки/предупреждения линтера
-2. **prettier** — форматирование
-3. **tsc** — проверка типов (strict mode)
-4. **тесты** — Vitest/Jest (unit), RTL (component), Playwright (E2E) — с Блока 2.9
-5. **dev-сервер** — визуальная проверка перед PR
+Эти же проверки гоняет CI на каждом PR в `main` —
+`.github/workflows/tooling.yml`. Тесты (Vitest, RTL, Playwright) добавятся
+с Блока 2.9.
 
-_(TODO: точные команды появятся вместе с настройкой package.json в Блоке 1.7.)_
+## Самопроверка перед коммитом
+
+Три пункта из «Повторяющихся ошибок» `SKILLS.md`:
+
+1. Сверить вывод с ожидаемым посимвольно, а не «похоже».
+2. Прогнать на данных, отличных от тестовых из условия.
+3. Править только то место, на которое указали.
+
+## Блок 1.8: запуск `.ts` без сборщика
+
+Node ≥ 22.18 / 24 исполняет `.ts` напрямую, стирая типы:
+`node 01_basic_types.demo.ts`. Ограничения:
+
+- `enum`, `namespace`, parameter properties в конструкторе — нужен флаг
+  `--experimental-transform-types` (или не использовать их).
+- Импорты между файлами — с расширением: `import { x } from './a.ts'`.
+- `node` **не проверяет типы** — ошибку типа он молча пропустит. Проверка —
+  `npx tsc --noEmit` со `strict: true`. `tsconfig.json` для папки 1.8 и
+  typescript-eslint в корневом конфиге добавляются на старте блока.
