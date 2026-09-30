@@ -108,7 +108,7 @@ class User {
 }
 class Admin extends User {
   constructor(name) {
-    super(); // ← менять можно только эту строку
+    super(name); // ← менять можно только эту строку
     this.role = 'admin';
   }
   describe() {
