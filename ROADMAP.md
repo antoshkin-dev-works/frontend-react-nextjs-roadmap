@@ -267,7 +267,7 @@ frontend-react-nextjs-roadmap/
 > шпаргалки и конфиги, а не исполняемый код (см. Часть 0 → naming convention).
 
 ### Блок 1.8. TypeScript: основы (2 недели) `[~]`
-- [ ] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
+- [x] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
 - [ ] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
 - [ ] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
 - [ ] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
