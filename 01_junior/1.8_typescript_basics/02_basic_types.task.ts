@@ -27,8 +27,8 @@ function typeChecks(checks: () => void): void {
 // ============================================================
 // ЗАДАНИЕ 1: Добавьте типы параметрам и возвращаемому значению.
 // ============================================================
-function lineTotal(price, qty) {
-  // YOUR CODE HERE — только аннотации, тело не трогать
+function lineTotal(price: number, qty: number): number {
+  // только аннотации, тело не трогать
   return price * qty;
 }
 show('Задание 1:', lineTotal(1500, 2));
