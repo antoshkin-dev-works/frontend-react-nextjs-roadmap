@@ -160,8 +160,8 @@ show('Задание 7:', a);
 // массив SIZES — добавят размер в массив, а тип забудут. Выведите
 // Size из SIZES, чтобы список жил в одном месте.
 // ============================================================
-const SIZES = ['S', 'M', 'L']; // YOUR CODE HERE — массиву тоже нужна правка
-type Size = string; // YOUR CODE HERE
+const SIZES = ['S', 'M', 'L'] as const; // массиву тоже нужна правка
+type Size = (typeof SIZES)[number];
 
 const mySize: Size = 'M';
 show('Задание 8:', [SIZES, mySize]);
