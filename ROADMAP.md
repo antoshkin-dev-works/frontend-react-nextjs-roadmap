@@ -248,7 +248,7 @@ frontend-react-nextjs-roadmap/
 - [x] localStorage/sessionStorage — `05_storage_apis.demo.js`, `06_storage_apis.task.js`
 - [x] Ассессмент — часть общего `assessments/ASSESSMENT_Blocks_1_1-1_6.md`, порог ≥80% (фаст-трек)
 
-### Блок 1.7. Инструменты, Git-workflow и отладка (1 неделя) `[~]`
+### Блок 1.7. Инструменты, Git-workflow и отладка (1 неделя) `[x]`
 - [x] Git/GitHub: ветки, PR, commit conventions, разрешение конфликтов, `rebase` vs `merge` —
       `01_git_github_workflow.demo.md`
 - [x] npm/pnpm, `package.json` и скрипты, Vite — `02_package_managers_vite.demo.md`
@@ -256,7 +256,7 @@ frontend-react-nextjs-roadmap/
 - [x] Chrome DevTools и отладка: Elements и вычисленные стили, Network (запросы, заголовки,
       таймлайн), Sources и точки останова вместо `console.log`, source maps —
       `04_devtools_debugging.demo.md`
-- [~] **Критерий приёмки вместо ассессмента:** в репозитории лежит рабочий проект
+- [x] **Критерий приёмки вместо ассессмента:** в репозитории лежит рабочий проект
       Vite + TypeScript + ESLint/Prettier, `npm run dev`/`lint` проходят, а изменения
       внесены через отдельную ветку и PR. Инструментальный блок — только demo-шпаргалки,
       без task-файлов и коммитов-упражнений

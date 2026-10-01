@@ -32,4 +32,13 @@ export default [
       globals: { ...globals.node, ...globals.browser },
     },
   },
+  // В нерешённом task-файле параметры функций-заглушек ещё не используются
+  // (// YOUR CODE HERE) — это не ошибка, а бэклог. warn видно, но
+  // npm run lint и CI не падают.
+  {
+    files: ['**/*.task.js', '**/*.task.ts'],
+    rules: {
+      'no-unused-vars': 'warn',
+    },
+  },
 ];
