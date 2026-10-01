@@ -48,5 +48,10 @@ Node ≥ 22.18 / 24 исполняет `.ts` напрямую, стирая ти
   `--experimental-transform-types` (или не использовать их).
 - Импорты между файлами — с расширением: `import { x } from './a.ts'`.
 - `node` **не проверяет типы** — ошибку типа он молча пропустит. Проверка —
-  `npx tsc --noEmit` со `strict: true`. `tsconfig.json` для папки 1.8 и
-  typescript-eslint в корневом конфиге добавляются на старте блока.
+  `npx tsc -p 01_junior/1.8_typescript_basics` (`tsconfig.json` блока:
+  `strict`, `noEmit`, `erasableSyntaxOnly` — тот же код, что понимает `node`).
+- `npm run lint` в корне линтит `.ts` через typescript-eslint (`no-explicit-any`).
+- Корневой TypeScript — `~6.0.2`, как в playground: typescript-eslint 8.x
+  пока не поддерживает TypeScript 7.
+- `tsc` блока 1.8 в CI нет: в нерешённых task-файлах ошибки типов — это и
+  есть задания. «Задание решено» = `tsc` по папке без ошибок.
