@@ -96,7 +96,9 @@ typeChecks(() => {
 // не использовать.
 // ============================================================
 function lengthOf(value: unknown): number {
-  // YOUR CODE HERE
+  if (typeof value === 'string') return value.length;
+  if (Array.isArray(value)) return value.length;
+  return 0;
 }
 show('Задание 5:', [
   lengthOf('чайник'),
