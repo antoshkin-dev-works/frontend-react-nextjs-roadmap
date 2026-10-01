@@ -42,7 +42,11 @@ typeChecks(() => {
 // ЗАДАНИЕ 2 (точные имена): Опишите тип Book. Поля — ровно такие:
 //   bookTitle — строка, pages — число, writer — строка, необязательное.
 // ============================================================
-type Book = unknown; // YOUR CODE HERE
+type Book = {
+  bookTitle: string;
+  pages: number;
+  writer?: string;
+};
 
 const master: Book = {
   bookTitle: 'Мастер и Маргарита',
