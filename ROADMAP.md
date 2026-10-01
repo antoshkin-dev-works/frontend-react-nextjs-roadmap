@@ -266,7 +266,7 @@ frontend-react-nextjs-roadmap/
 > непонятный баг в React (Блок 1.9). Расширение `.md`, а не `.js` — материал блока это
 > шпаргалки и конфиги, а не исполняемый код (см. Часть 0 → naming convention).
 
-### Блок 1.8. TypeScript: основы (2 недели) `[ ]`
+### Блок 1.8. TypeScript: основы (2 недели) `[~]`
 - [ ] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
 - [ ] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
 - [ ] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
