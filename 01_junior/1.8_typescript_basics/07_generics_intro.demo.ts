@@ -132,11 +132,21 @@ async function loadTitle(): Promise<string> {
 }
 loadTitle().then((title) => show('6. Promise<T>:', title)); // "Кружка"
 
+// Промис, который только отклоняется, никогда не даёт значения — его тип
+// Promise<never>. tsc сам этого не выведет: new Promise((_, reject) => …)
+// без указания типа — Promise<unknown>, и он «размоет» результат. А never
+// в объединении исчезает: string | never = string. Поэтому:
+const failAfter = (ms: number): Promise<never> =>
+  new Promise((_, reject) => setTimeout(() => reject(new Error('стоп')), ms));
+const raced = Promise.race([delay(10, 'успел'), failAfter(50)]); // Promise<string>
+raced.then((value) => show('6. race:', value)); // "успел"
+
 /*
   Для любопытных:
   - Параметр типа по умолчанию: type ApiResult<T = unknown>.
   - T можно указать явно, когда tsc не из чего вывести:
-    first<string>([]) — тогда результат string | undefined, а не never.
+    first<string>([]) — тогда результат string | undefined, а не просто
+    undefined (без подсказки T выводится как never).
   - Имена T, K, V — соглашение для коротких generic-функций; в больших
     типах пишут осмысленно: TItem, TKey.
 */
