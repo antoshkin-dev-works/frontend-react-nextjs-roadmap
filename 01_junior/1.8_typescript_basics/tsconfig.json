@@ -1,0 +1,23 @@
+{
+  // Только проверка типов: файлы запускает сам node (стирает типы),
+  // tsc ничего не собирает. Запуск: npx tsc -p 01_junior/1.8_typescript_basics
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "nodenext",
+    "types": ["node"],
+    "noEmit": true,
+
+    // Каждый файл — отдельный модуль: иначе type User из demo и task
+    // столкнулись бы в одной глобальной области («Cannot redeclare»).
+    "moduleDetection": "force",
+    // Только синтаксис, который node умеет просто стереть: без enum,
+    // namespace и parameter properties. Так tsc и node видят один код.
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["*.ts"]
+}

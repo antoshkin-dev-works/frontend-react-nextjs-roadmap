@@ -7,8 +7,8 @@ TypeScript уточняются в Блоке 1.8 (TypeScript: основы).
 
 - `strict: true` в `tsconfig.json` с первого дня — см. Часть 1 ROADMAP.md,
   принцип 5.
-- Без `any` в собственном коде — в playground это правило ESLint
-  `@typescript-eslint/no-explicit-any: error`.
+- Без `any` в собственном коде — правило ESLint
+  `@typescript-eslint/no-explicit-any: error` (в корне для `.ts` и в playground).
 
 ## Naming conventions
 
@@ -34,7 +34,8 @@ TypeScript уточняются в Блоке 1.8 (TypeScript: основы).
 
 ## ESLint
 
-- Корень: `eslint.config.mjs` — `@eslint/js` recommended.
+- Корень: `eslint.config.mjs` — `@eslint/js` recommended; для `.ts` (с
+  Блока 1.8) плюс `typescript-eslint` recommended.
 - Playground: `eslint.config.js` — плюс `typescript-eslint` recommended.
 - Форматирование — забота Prettier, в ESLint правил стиля нет.
 - Код под линтер не «подгоняется» отключением правил в строке

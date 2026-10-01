@@ -2,6 +2,7 @@
 // намеренно без "type": "module" (файлы 1.3–1.5 — CommonJS).
 import js from '@eslint/js';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default [
   {
@@ -32,13 +33,27 @@ export default [
       globals: { ...globals.node, ...globals.browser },
     },
   },
+  // С Блока 1.8: typescript-eslint только для .ts — глобально он заменил бы
+  // правила и для .js-файлов. recommended включает no-explicit-any: error
+  // (STYLE_GUIDE.md → «без any в собственном коде»).
+  ...tseslint.configs.recommended.map((config) => ({
+    ...config,
+    files: ['**/*.ts'],
+  })),
   // В нерешённом task-файле параметры функций-заглушек ещё не используются
   // (// YOUR CODE HERE) — это не ошибка, а бэклог. warn видно, но
-  // npm run lint и CI не падают.
+  // npm run lint и CI не падают. Для .ts то же правило в версии
+  // typescript-eslint — поэтому блок стоит после его конфига.
   {
-    files: ['**/*.task.js', '**/*.task.ts'],
+    files: ['**/*.task.js'],
     rules: {
       'no-unused-vars': 'warn',
+    },
+  },
+  {
+    files: ['**/*.task.ts'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
     },
   },
 ];

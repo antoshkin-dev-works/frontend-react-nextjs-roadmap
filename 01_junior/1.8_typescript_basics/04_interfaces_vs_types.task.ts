@@ -1,0 +1,182 @@
+/*
+  Блок 1.8 · Тема 2: interface vs type, union и intersection — практика
+
+  Как решать: пишите код на местах // YOUR CODE HERE. Задание решено,
+  когда node печатает ровно ожидаемое И tsc по папке не показывает
+  ошибок в этом задании (включая «Unused '@ts-expect-error'»).
+
+  КАК ЗАПУСТИТЬ:  node 01_junior/1.8_typescript_basics/04_interfaces_vs_types.task.ts
+  КАК ПРОВЕРИТЬ:  npx tsc -p 01_junior/1.8_typescript_basics
+  Всё решается материалом 03_interfaces_vs_types.demo.ts.
+  Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
+  9 — (ревью-вопрос).
+*/
+
+const show = (label: string, value: unknown): void =>
+  console.log(label, JSON.stringify(value));
+
+function typeChecks(checks: () => void): void {
+  void checks;
+}
+
+// ============================================================
+// ЗАДАНИЕ 1 (точные имена): Опишите interface Customer:
+//   id — число, fullName — строка, phone — строка, необязательное.
+// ============================================================
+// YOUR CODE HERE
+type Customer = unknown; // удалите эту строку, когда напишете interface
+
+const ivan: Customer = { id: 1, fullName: 'Иван Петров' };
+show('Задание 1:', ivan);
+// ожидается: {"id":1,"fullName":"Иван Петров"}
+typeChecks(() => {
+  // @ts-expect-error — name вместо fullName
+  const typo: Customer = { id: 2, name: 'Олег' };
+  void typo;
+});
+
+// ============================================================
+// ЗАДАНИЕ 2: Опишите interface VipCustomer — это Customer плюс
+// обязательное поле discount (число). Используйте extends, поля
+// Customer не повторяйте.
+// ============================================================
+// YOUR CODE HERE
+type VipCustomer = unknown; // удалите эту строку, когда напишете interface
+
+const vip: VipCustomer = { id: 3, fullName: 'Мария Котова', discount: 15 };
+show('Задание 2:', vip);
+// ожидается: {"id":3,"fullName":"Мария Котова","discount":15}
+typeChecks(() => {
+  // @ts-expect-error — у VIP скидка обязательна
+  const noDiscount: VipCustomer = { id: 4, fullName: 'Пётр' };
+  void noDiscount;
+});
+
+// ============================================================
+// ЗАДАНИЕ 3: Соберите тип Order через & из двух готовых типов —
+// OrderItems и Delivery. Новых полей не добавлять.
+// ============================================================
+type OrderItems = { items: string[] };
+type Delivery = { address: string };
+type Order = unknown; // YOUR CODE HERE
+
+const order: Order = { items: ['чайник'], address: 'ул. Ленина, 1' };
+show('Задание 3:', order);
+// ожидается: {"items":["чайник"],"address":"ул. Ленина, 1"}
+typeChecks(() => {
+  // @ts-expect-error — без адреса это не Order
+  const noAddress: Order = { items: ['кружка'] };
+  void noAddress;
+});
+
+// ============================================================
+// ЗАДАНИЕ 4 (union литералов): Опишите тип OrderStatus — один из
+// 'new', 'paid', 'shipped'. Допишите statusLabel: тексты — ровно
+// 'новый', 'оплачен', 'отправлен'.
+// ============================================================
+type OrderStatus = string; // YOUR CODE HERE
+
+function statusLabel(status: OrderStatus): string {
+  // YOUR CODE HERE
+}
+show('Задание 4:', [
+  statusLabel('new'),
+  statusLabel('paid'),
+  statusLabel('shipped'),
+]);
+// ожидается: ["новый","оплачен","отправлен"]
+typeChecks(() => {
+  // @ts-expect-error — такого статуса нет
+  statusLabel('delivered');
+});
+
+// ============================================================
+// ЗАДАНИЕ 5 (размеченное объединение): Опишите Payment — либо
+//   { method: 'card'; last4: string },
+//   либо { method: 'cash'; change: number } (сдача с суммы).
+// Допишите paymentText через switch по method:
+//   card → 'карта *1234', cash → 'наличные, сдача 50'.
+// ============================================================
+type Payment = unknown; // YOUR CODE HERE
+
+function paymentText(payment: Payment): string {
+  // YOUR CODE HERE
+}
+show('Задание 5:', [
+  paymentText({ method: 'card', last4: '1234' }),
+  paymentText({ method: 'cash', change: 50 }),
+]);
+// ожидается: ["карта *1234","наличные, сдача 50"]
+typeChecks(() => {
+  // @ts-expect-error — у наличных нет last4
+  paymentText({ method: 'cash', last4: '1234' });
+});
+
+// ============================================================
+// ЗАДАНИЕ 6 (на чём сломается): deliveryPrice проходит проверку ниже,
+// но тип Courier уже знает три варианта, а функция — два.
+//   1) Добавьте в default проверку полноты (never), как в demo, п. 4 —
+//      tsc должен указать на пропущенный вариант.
+//   2) Обработайте его: самовывоз (pickup) бесплатный — 0.
+//   3) Допишите проверку с pickup и // ожидается.
+// ============================================================
+type Courier =
+  | { type: 'courier'; distanceKm: number }
+  | { type: 'post'; weightKg: number }
+  | { type: 'pickup' };
+
+function deliveryPrice(courier: Courier): number {
+  switch (courier.type) {
+    case 'courier':
+      return 100 + courier.distanceKm * 20;
+    case 'post':
+      return 300 + courier.weightKg * 50;
+    default:
+      // YOUR CODE HERE
+      return -1;
+  }
+}
+show('Задание 6:', deliveryPrice({ type: 'courier', distanceKm: 5 }));
+// ожидается: 200
+// YOUR CODE HERE — проверка с pickup + // ожидается: ...
+
+// ============================================================
+// ЗАДАНИЕ 7 (объясните в комментарии): Для каждого из трёх типов
+// напишите, interface или type вы бы выбрали, и почему — по одной
+// фразе: (а) props карточки товара, (б) 'asc' | 'desc',
+// (в) [широта, долгота].
+// ============================================================
+/*
+  YOUR ANSWER HERE:
+  (а) ...
+  (б) ...
+  (в) ...
+*/
+
+// ============================================================
+// ЗАДАНИЕ 8 (сложнее, сужение через in): У Notification нет общего
+// поля-литерала. Допишите notify: у email — 'письмо на <to>',
+// у sms — 'смс на <phone>'.
+// ============================================================
+type EmailNote = { to: string; subject: string };
+type SmsNote = { phone: string };
+
+function notify(note: EmailNote | SmsNote): string {
+  // YOUR CODE HERE
+}
+show('Задание 8:', [
+  notify({ to: 'a@b.ru', subject: 'Заказ' }),
+  notify({ phone: '+7 900 000-00-00' }),
+]);
+// ожидается: ["письмо на a@b.ru","смс на +7 900 000-00-00"]
+
+// ============================================================
+// ЗАДАНИЕ 9 (ревью-вопрос, без кода): В ревью коллега пишет
+// type OrderStatus = string, «чтобы не мучиться с литералами».
+// Одной-двумя фразами: что перестанет ловить tsc? Пример — из задания 4
+// этого файла.
+// ============================================================
+/*
+  YOUR ANSWER HERE:
+  ...
+*/
