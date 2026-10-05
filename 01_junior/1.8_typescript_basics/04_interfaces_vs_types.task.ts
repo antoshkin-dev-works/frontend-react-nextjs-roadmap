@@ -108,10 +108,20 @@ typeChecks(() => {
 // Допишите paymentText через switch по method:
 //   card → 'карта *1234', cash → 'наличные, сдача 50'.
 // ============================================================
-type Payment = unknown; // YOUR CODE HERE
+type Payment =
+  { method: 'card'; last4: string } | { method: 'cash'; change: number };
 
 function paymentText(payment: Payment): string {
-  // YOUR CODE HERE
+  switch (payment.method) {
+    case 'card':
+      return `карта *${payment.last4}`;
+    case 'cash':
+      return `наличные, сдача ${payment.change}`;
+    default: {
+      const unreachable: never = payment;
+      return unreachable;
+    }
+  }
 }
 show('Задание 5:', [
   paymentText({ method: 'card', last4: '1234' }),
