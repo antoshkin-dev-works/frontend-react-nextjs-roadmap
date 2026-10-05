@@ -128,31 +128,36 @@ show(
 // ожидается: ["Чайник","Кружка","Тостер"]
 
 // ============================================================
-// ЗАДАНИЕ 6 (type guard): Ответ «сервера» пришёл как unknown[].
-// Допишите isUser так, чтобы filter вернул User[] и в нём остались
-// только объекты с числовым id и строковым name.
+// ЗАДАНИЕ 6 (type guard): В списке аккаунтов два вида записей.
+// Допишите isAdmin так, чтобы filter вернул Admin[] — тогда у
+// результата станет доступно поле permissions.
 // ============================================================
-interface User {
-  id: number;
+interface Admin {
+  role: 'admin';
+  name: string;
+  permissions: string[];
+}
+interface Guest {
+  role: 'guest';
   name: string;
 }
-const response: unknown[] = [
-  { id: 1, name: 'Аня' },
-  { id: '2', name: 'Борис' },
-  { id: 3 },
-  null,
-  { id: 4, name: 'Вика' },
+type Account = Admin | Guest;
+
+const accounts: Account[] = [
+  { role: 'admin', name: 'Аня', permissions: ['delete'] },
+  { role: 'guest', name: 'Борис' },
+  { role: 'admin', name: 'Вика', permissions: ['edit', 'ban'] },
 ];
 
-function isUser(value: unknown): boolean {
+function isAdmin(account: Account): boolean {
   // YOUR CODE HERE — и возвращаемый тип тоже
 }
-const users = response.filter(isUser);
+const admins = accounts.filter(isAdmin);
 show(
   'Задание 6:',
-  users.map((user) => user.name),
+  admins.map((admin) => `${admin.name}: ${admin.permissions.join(', ')}`),
 );
-// ожидается: ["Аня","Вика"]
+// ожидается: ["Аня: delete","Вика: edit, ban"]
 
 // ============================================================
 // ЗАДАНИЕ 7 (объясните в комментарии): tsc и так выводит возвращаемый

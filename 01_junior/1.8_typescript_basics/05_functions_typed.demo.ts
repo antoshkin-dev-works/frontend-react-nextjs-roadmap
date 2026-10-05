@@ -114,54 +114,59 @@ show('4. void-колбэк:', collected); // ["0:а","1:б"]
 // Вместо них — конкретная стрелка с конкретными типами, как в Formatter.
 
 // ------------------------------------------------------------
-// 5. Функция-предикат (type guard): value is T
+// 5. Функция-предикат (type guard): item is T
 // ------------------------------------------------------------
-// Проблема: данные «с сервера» пришли как unknown[] — tsc не знает, что
-// внутри. Отфильтруем обычной функцией, возвращающей boolean, — тип
-// результата так и останется unknown[], к .title не обратиться:
-interface Product {
+// Проблема: на полке два вида объектов — книги и фильмы (union из темы 2).
+// Отберём книги обычной функцией, которая возвращает boolean. Книги-то
+// она отберёт, но tsc об этом не узнает: тип результата так и останется
+// Media[], и обратиться к pages (оно есть только у книг) нельзя.
+interface Book {
+  kind: 'book';
   title: string;
-  price: number;
+  pages: number;
 }
+interface Film {
+  kind: 'film';
+  title: string;
+  minutes: number;
+}
+type Media = Book | Film;
 
-const mixed: unknown[] = [
-  { title: 'Чайник', price: 1500 },
-  'мусор',
-  { title: 'Без цены' },
-  null,
+const shelf: Media[] = [
+  { kind: 'book', title: 'Нос', pages: 40 },
+  { kind: 'film', title: 'Брат', minutes: 96 },
+  { kind: 'book', title: 'Шинель', pages: 60 },
 ];
 
+function isBookPlain(item: Media): boolean {
+  return item.kind === 'book';
+}
 typeChecks(() => {
-  const notNull = mixed.filter((value): boolean => value !== null);
-  // @ts-expect-error — notNull: unknown[], у unknown нет поля title
-  notNull.map((item) => item.title);
+  const plainBooks = shelf.filter(isBookPlain); // тип: Media[]
+  // @ts-expect-error — для tsc это всё ещё Media, а у Film нет pages
+  plainBooks.map((book) => book.pages);
 });
 
-// Решение: вместо boolean написать возвращаемый тип value is Product.
-// Это обещание tsc: «если функция вернула true — value это Product».
-// tsc верит на слово, поэтому проверка внутри должна быть честной.
-//
-// Разбор: проверка идёт от общего к частному. Справа — что tsc знает
-// о value ПОСЛЕ этой строки (каждое && сужает тип, как if):
-function isProduct(value: unknown): value is Product {
-  return (
-    // старт: unknown — нельзя ничего, даже value.title
-    typeof value === 'object' && // object | null — typeof null тоже 'object' (старая особенность JS)
-    value !== null && //            object — теперь точно объект
-    'title' in value && //          объект с полем title (тип поля пока unknown) — in как в теме 2
-    typeof value.title === 'string' && // title: string
-    'price' in value && //          есть ещё и поле price
-    typeof value.price === 'number' //   price: number — всё, что нужно Product
-  );
+// Решение: та же самая проверка — меняется только возвращаемый тип:
+// вместо boolean пишем item is Book.
+function isBook(item: Media): item is Book {
+  return item.kind === 'book';
 }
-
-const products = mixed.filter(isProduct); // тип: Product[], а не unknown[]
+const books = shelf.filter(isBook); // тип: Book[]
 show(
   '5. guard:',
-  products.map((p) => p.title),
-); // ["Чайник"]
-// Запомнить: value is T — чтобы filter/if сузили тип. Проверка внутри:
-// объект → не null → поле есть → поле нужного типа, для каждого поля.
+  books.map((book) => book.pages),
+); // [40,60]
+
+// Разбор:
+//   boolean      — функция отвечает только «да / нет»;
+//   item is Book — отвечает «да / нет» И сообщает tsc: «если да — это Book»;
+//   filter умеет читать такой ответ и возвращает Book[], а не Media[].
+// Тело функции — обычная проверка: ту же item.kind === 'book' вы писали
+// в switch в теме 2. tsc ей верит на слово, так что проверка должна
+// быть правильной.
+// Запомнить: нужен filter, после которого tsc знает точный тип, —
+// функция с возвращаемым типом item is Нужный_тип.
 
 // ------------------------------------------------------------
 // 6. never: функция, которая не возвращается
@@ -208,4 +213,7 @@ show('7. overloads:', [asNumber + 1, asString + '!']); // [8,"7!"]
     generic (тема 4) решают задачу проще.
   - Можно типизировать и this внутри функции: function f(this: Window).
     В React-коде почти не встречается.
+  - Guard для данных типа unknown (ответ сервера) проверяет каждое поле
+    отдельно и выходит длинным. На практике для этого берут библиотеку
+    валидации (Zod — Блок 2.10), руками такое пишут редко.
 */
