@@ -24,8 +24,8 @@ function typeChecks(checks: () => void): void {
 // необязательным параметром и верните ровно 'Иван' или 'Иван Петров' —
 // без лишних пробелов и без 'undefined'.
 // ============================================================
-function fullName(first: string, last: string): string {
-  // YOUR CODE HERE
+function fullName(first: string, last?: string): string {
+  return last === undefined ? `${first}` : `${first} ${last}`;
 }
 show('Задание 1:', [fullName('Иван'), fullName('Иван', 'Петров')]);
 // ожидается: ["Иван","Иван Петров"]
