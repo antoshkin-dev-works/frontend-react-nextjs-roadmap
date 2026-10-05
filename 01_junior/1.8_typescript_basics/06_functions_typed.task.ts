@@ -107,9 +107,8 @@ const items: Item[] = [
   { title: 'Тостер', price: 2500, rating: 3 },
 ];
 
-function sortBy(list: Item[], getKey): Item[] {
-  // YOUR CODE HERE
-  return list;
+function sortBy(list: Item[], getKey: (item: Item) => number): Item[] {
+  return [...list].sort((a, b) => getKey(a) - getKey(b));
 }
 show(
   'Задание 5:',
