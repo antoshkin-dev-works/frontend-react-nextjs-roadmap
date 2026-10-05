@@ -74,7 +74,7 @@ const notEmpty: Validator = (value) => value !== '';
 const hasAt: Validator = (value) => value.includes('@');
 
 function validateAll(value: string, validators: Validator[]): boolean {
-  return validators.every((val) => val(value));
+  return validators.every((validator) => validator(value));
 }
 show('Задание 4:', [
   validateAll('a@b.ru', [notEmpty, hasAt]),
