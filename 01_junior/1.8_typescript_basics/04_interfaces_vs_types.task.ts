@@ -78,10 +78,17 @@ typeChecks(() => {
 // 'new', 'paid', 'shipped'. Допишите statusLabel: тексты — ровно
 // 'новый', 'оплачен', 'отправлен'.
 // ============================================================
-type OrderStatus = string; // YOUR CODE HERE
+type OrderStatus = 'new' | 'paid' | 'shipped';
 
 function statusLabel(status: OrderStatus): string {
-  // YOUR CODE HERE
+  switch (status) {
+    case 'new':
+      return 'новый';
+    case 'paid':
+      return 'оплачен';
+    case 'shipped':
+      return 'отправлен';
+  }
 }
 show('Задание 4:', [
   statusLabel('new'),
