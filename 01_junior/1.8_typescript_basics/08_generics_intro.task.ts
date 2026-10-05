@@ -10,7 +10,7 @@
   КАК ПРОВЕРИТЬ:  npx tsc -p 01_junior/1.8_typescript_basics
   Всё решается материалом 07_generics_intro.demo.ts.
   Карта (задание ← пункт demo): з.1 ← п. 1; з.2 ← п. 2 (pair);
-  з.3 ← п. 3; з.4 ← п. 4; з.5 ← п. 5; з.6 ← п. 3 (Record) и п. 1;
+  з.3 ← п. 3 (labeled); з.4 ← п. 4; з.5 ← п. 5; з.6 ← п. 1;
   з.7 ← п. 1; з.8 ← п. 6; з.9 ← п. 2.
   Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
   9 — (ревью-вопрос).
@@ -76,6 +76,9 @@ typeChecks(() => {
 // { items: массив T; total: число всех элементов }. Допишите paginate:
 // страницы нумеруются с 1. За пределами списка — пустой items, а не
 // ошибка. Проверку для такого случая допишите сами.
+// Подсказка: первый элемент страницы page — индекс (page - 1) * size;
+// items.slice(start, end) — копия элементов с start до end (end не
+// входит), за пределами массива — пустой [].
 // ============================================================
 type Page = unknown; // YOUR CODE HERE
 
@@ -92,70 +95,74 @@ typeChecks(() => {
 });
 
 // ============================================================
-// ЗАДАНИЕ 4 (ограничение): cheapest возвращает самый дешёвый элемент
-// (или undefined для пустого массива). Подходит любой T с числовым
-// price, и возвращается именно T — чтобы у результата был title.
+// ЗАДАНИЕ 4 (generic + замыкание): createHistory запоминает все
+// значения, начиная с initial: push добавляет, all возвращает список.
+// Сделайте функцию generic, чтобы история цен не принимала строки.
 // ============================================================
-function cheapest(items: { price: number }[]): { price: number } | undefined {
+function createHistory(initial: unknown) {
   // YOUR CODE HERE — сигнатура и тело
-  return items[0];
+  return {
+    push: (value: unknown): void => {
+      void value;
+    },
+    all: (): unknown[] => [initial],
+  };
 }
-show('Задание 4:', cheapest(products)?.title);
-// ожидается: "Кружка"
-show('Задание 4:', cheapest([]) === undefined);
-// ожидается: true
+const prices = createHistory(100);
+prices.push(250);
+show('Задание 4:', prices.all());
+// ожидается: [100,250]
 typeChecks(() => {
-  // @ts-expect-error — у строк нет price
-  cheapest(['a']);
+  // @ts-expect-error — история чисел, строку добавить нельзя
+  prices.push('300');
 });
 
 // ============================================================
-// ЗАДАНИЕ 5 (keyof): pluck собирает значения одного поля из всех
-// объектов. Ключ должен быть настоящим ключом T, а тип результата —
-// массивом типа этого поля.
+// ЗАДАНИЕ 5 (явный T): Ниже готовая createStore из demo, п. 4 — её не
+// трогайте. Корзина стартует пустой и хранит товары (Product).
+// Исправьте только строку с созданием cart.
 // ============================================================
-function pluck(items: object[], key: string): unknown[] {
-  // YOUR CODE HERE — сигнатура и тело
-  return [];
+function createStore<T>(initial: T) {
+  let value = initial;
+  return {
+    get: (): T => value,
+    set: (next: T): void => {
+      value = next;
+    },
+  };
 }
-show('Задание 5:', [pluck(products, 'title'), pluck(products, 'price')]);
-// ожидается: [["Чайник","Лопата","Кружка"],[1500,900,350]]
-typeChecks(() => {
-  const titles: string[] = pluck(products, 'title');
-  // @ts-expect-error — опечатка в ключе
-  pluck(products, 'titel');
-  void titles;
-});
+const cart = createStore([]); // YOUR CODE HERE — исправьте эту строку
+cart.set([products[0]]);
+show(
+  'Задание 5:',
+  cart.get().map((product) => product.title),
+);
+// ожидается: ["Чайник"]
 
 // ============================================================
 // ЗАДАНИЕ 6 (уберите any): Функция работает, но из-за any результат
-// не типизирован: опечатка ниже tsc не ловит. Замените все четыре any
-// (три в сигнатуре, одно в теле) на параметр типа, остальное не трогать.
-// Record — см. demo, п. 3.
+// не типизирован: опечатка ниже tsc не ловит. Замените все три any
+// (два в сигнатуре, одно в теле) на параметр типа, остальное не трогать.
 // ============================================================
 /* eslint-disable @typescript-eslint/no-explicit-any -- уберите вместе с any */
-function groupBy(
-  items: any[],
-  getKey: (item: any) => string,
-): Record<string, any[]> {
+function repeat(value: any, times: number): any[] {
   // YOUR CODE HERE — только типы
-  const groups: Record<string, any[]> = {};
-  for (const item of items) {
-    const key = getKey(item);
-    (groups[key] ??= []).push(item);
+  const result: any[] = [];
+  for (let i = 0; i < times; i += 1) {
+    result.push(value);
   }
-  return groups;
+  return result;
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
-const byCategory = groupBy(products, (product) => product.category);
+const kettles = repeat(products[0], 2);
 show(
   'Задание 6:',
-  byCategory['кухня'].map((product) => product.title),
+  kettles.map((product) => product.title),
 );
-// ожидается: ["Чайник","Кружка"]
+// ожидается: ["Чайник","Чайник"]
 typeChecks(() => {
   // @ts-expect-error — опечатка: titel
-  void byCategory['сад'][0].titel;
+  void kettles[0].titel;
 });
 
 // ============================================================
@@ -169,29 +176,30 @@ typeChecks(() => {
 */
 
 // ============================================================
-// ЗАДАНИЕ 8 (сложнее, Promise<T>): withTimeout ждёт промис, но не
-// дольше ms: не успел — reject с new Error('таймаут'). Тип результата
-// должен совпадать с типом промиса. Подсказка — Promise.race из 1.5.
+// ЗАДАНИЕ 8 (сложнее, Promise<T>): retryOnce вызывает load; если промис
+// отклонился — вызывает load ещё раз и возвращает уже его результат.
+// Тип результата должен совпадать с типом, который даёт load.
+// Подсказка: async/await и try/catch — Блок 1.5.
 // ============================================================
-const delay = <T>(ms: number, value: T): Promise<T> =>
-  new Promise((resolve) => setTimeout(() => resolve(value), ms));
+let calls = 0;
+const flaky = async (): Promise<string> => {
+  calls += 1;
+  if (calls === 1) throw new Error('сбой');
+  return 'данные';
+};
 
-function withTimeout(promise: Promise<unknown>, ms: number): Promise<unknown> {
+function retryOnce(load: () => Promise<unknown>): Promise<unknown> {
   // YOUR CODE HERE — сигнатура и тело
-  return promise;
+  return load();
 }
-withTimeout(delay(10, 'быстро'), 100).then((value) =>
-  show('Задание 8:', value),
-);
-// ожидается: "быстро"
-withTimeout(delay(100, 'медленно'), 10).then(
-  (value) => show('Задание 8:', value),
+retryOnce(flaky).then(
+  (value) => show('Задание 8:', [value, calls]),
   (error: unknown) =>
     show('Задание 8:', error instanceof Error ? error.message : error),
 );
-// ожидается: "таймаут"
+// ожидается: ["данные",2]
 typeChecks(() => {
-  withTimeout(delay(10, 42), 100).then((value) => {
+  void retryOnce(async () => 42).then((value) => {
     const n: number = value;
     void n;
   });
