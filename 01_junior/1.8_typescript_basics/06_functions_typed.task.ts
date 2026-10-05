@@ -68,13 +68,13 @@ show('Задание 3:', average());
 // типа: notEmpty (строка не пустая) и hasAt (есть символ '@'),
 // и validateAll — true, только если ВСЕ валидаторы вернули true.
 // ============================================================
-type Validator = unknown; // YOUR CODE HERE
+type Validator = (value: string) => boolean;
 
-const notEmpty: Validator = () => false; // YOUR CODE HERE
-const hasAt: Validator = () => false; // YOUR CODE HERE
+const notEmpty: Validator = (value) => value !== '';
+const hasAt: Validator = (value) => value.includes('@');
 
 function validateAll(value: string, validators: Validator[]): boolean {
-  // YOUR CODE HERE
+  return validators.every((val) => val(value));
 }
 show('Задание 4:', [
   validateAll('a@b.ru', [notEmpty, hasAt]),
