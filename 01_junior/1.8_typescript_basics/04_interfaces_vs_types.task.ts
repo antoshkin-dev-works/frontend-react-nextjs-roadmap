@@ -43,8 +43,9 @@ typeChecks(() => {
 // обязательное поле discount (число). Используйте extends, поля
 // Customer не повторяйте.
 // ============================================================
-// YOUR CODE HERE
-type VipCustomer = unknown; // удалите эту строку, когда напишете interface
+interface VipCustomer extends Customer {
+  discount: number;
+}
 
 const vip: VipCustomer = { id: 3, fullName: 'Мария Котова', discount: 15 };
 show('Задание 2:', vip);
