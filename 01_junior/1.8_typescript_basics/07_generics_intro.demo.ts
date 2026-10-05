@@ -104,13 +104,30 @@ typeChecks(() => {
 // ------------------------------------------------------------
 // 5. keyof и K extends keyof T: ключ, который точно есть в объекте
 // ------------------------------------------------------------
-// keyof Product = 'id' | 'title'. T[K] — тип поля по ключу:
-// Product['title'] = string.
+// Проблема: getField(obj: object, key: string) — tsc не знает, есть ли
+// такой ключ у объекта (опечатка 'titel' пройдёт), и не знает тип
+// результата (вернётся unknown).
+//
+// Два новых слова:
+//   keyof Product  = 'id' | 'title' — union всех ключей типа;
+//   Product['title'] = string       — тип поля по ключу (как obj['title'],
+//                                     только для типов).
+//
+// Решение — два параметра типа, связанных друг с другом:
+//   T                 — тип объекта;
+//   K extends keyof T — K может быть только одним из ключей T;
+//   T[K]              — результат: тип поля под этим ключом.
 function getField<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key];
 }
 const kettle = catalog[0];
 show('5. getField:', [getField(kettle, 'title'), getField(kettle, 'id')]); // ["Чайник",1]
+// Разбор вызова getField(kettle, 'title') — tsc выводит по шагам:
+//   1) T = Product          (из первого аргумента kettle);
+//   2) K = 'title'          (из второго; входит в keyof Product = 'id' | 'title' — ок);
+//   3) T[K] = Product['title'] = string — тип результата.
+// Запомнить: K extends keyof T — «ключ, который точно есть в T»;
+// T[K] — «тип значения под этим ключом».
 
 typeChecks(() => {
   // @ts-expect-error — опечатка в ключе ловится до запуска
@@ -132,14 +149,30 @@ async function loadTitle(): Promise<string> {
 }
 loadTitle().then((title) => show('6. Promise<T>:', title)); // "Кружка"
 
-// Промис, который только отклоняется, никогда не даёт значения — его тип
-// Promise<never>. tsc сам этого не выведет: new Promise((_, reject) => …)
-// без указания типа — Promise<unknown>, и он «размоет» результат. А never
-// в объединении исчезает: string | never = string. Поэтому:
+// Promise.race([a, b]) — чей промис завершится первым, тот и результат
+// (Блок 1.5). Тип результата — объединение типов: string | number и т. п.
+//
+// Проблема: промис-«таймер», который только отклоняется (reject), tsc без
+// подсказки типизирует как Promise<unknown>. А string | unknown = unknown —
+// и в race тип результата пропадает:
+typeChecks(() => {
+  const failUntyped = (ms: number) =>
+    new Promise((_, reject) => setTimeout(() => reject(new Error('стоп')), ms));
+  const lost = Promise.race([delay(10, 'успел'), failUntyped(50)]); // Promise<unknown>
+  void lost.then((value) => {
+    // @ts-expect-error — value: unknown, у unknown нет toUpperCase
+    value.toUpperCase();
+  });
+});
+
+// Решение: явно написать Promise<never>. never — «значения не будет
+// никогда», и в объединении он исчезает: string | never = string.
 const failAfter = (ms: number): Promise<never> =>
   new Promise((_, reject) => setTimeout(() => reject(new Error('стоп')), ms));
 const raced = Promise.race([delay(10, 'успел'), failAfter(50)]); // Promise<string>
 raced.then((value) => show('6. race:', value)); // "успел"
+// Запомнить: промис, который только отклоняется, — Promise<never>,
+// тогда race с ним сохраняет тип второго промиса.
 
 /*
   Для любопытных:
