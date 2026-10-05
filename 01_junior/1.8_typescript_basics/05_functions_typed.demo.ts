@@ -137,106 +137,63 @@ show('4. void-колбэк:', collected); // ["0:а","1:б"]
 // Вместо них — конкретная стрелка с конкретными типами, как в Formatter.
 
 // ------------------------------------------------------------
-// 5. Функция-предикат (type guard): item is T
+// 5. Union в параметре: принимаем «то или другое»
 // ------------------------------------------------------------
-// Проблема: на полке два вида объектов — книги и фильмы (union из темы 2).
-// Отберём книги обычной функцией, которая возвращает boolean. Книги-то
-// она отберёт, но tsc об этом не узнает: тип результата так и останется
-// Media[], и обратиться к pages (оно есть только у книг) нельзя.
-interface Book {
-  kind: 'book';
-  title: string;
-  pages: number;
-}
-interface Film {
-  kind: 'film';
-  title: string;
-  minutes: number;
-}
-type Media = Book | Film;
-
-const shelf: Media[] = [
-  { kind: 'book', title: 'Нос', pages: 40 },
-  { kind: 'film', title: 'Брат', minutes: 96 },
-  { kind: 'book', title: 'Шинель', pages: 60 },
-];
-
-function isBookPlain(item: Media): boolean {
-  return item.kind === 'book';
-}
+// Проблема: номер заказа приходит то числом (42), то строкой ('ab-7').
+// Напишем id: number — строку не передать. Напишем string | number —
+// передать можно, но сразу вызвать строковый метод нельзя: вдруг число.
 typeChecks(() => {
-  const plainBooks = shelf.filter(isBookPlain); // тип: Media[]
-  // @ts-expect-error — для tsc это всё ещё Media, а у Film нет pages
-  plainBooks.map((book) => book.pages);
+  const shout = (id: string | number): string =>
+    // @ts-expect-error — у number нет toUpperCase, а id может быть числом
+    id.toUpperCase();
+  void shout;
 });
 
-// Решение: та же самая проверка — меняется только возвращаемый тип:
-// вместо boolean пишем item is Book.
-function isBook(item: Media): item is Book {
-  return item.kind === 'book';
+// Решение: сначала обычной JS-проверкой typeof узнаём, что пришло.
+// tsc читает эту проверку и внутри каждой ветки знает точный тип.
+function formatId(id: string | number): string {
+  if (typeof id === 'number') {
+    return `#${id}`; //      здесь id: number
+  }
+  return id.toUpperCase(); // здесь id: string — число уже ушло в return выше
 }
-const books = shelf.filter(isBook); // тип: Book[]
-show(
-  '5. guard:',
-  books.map((book) => book.pages),
-); // [40,60]
-
-// Разбор:
-//   boolean      — функция отвечает только «да / нет»;
-//   item is Book — отвечает «да / нет» И сообщает tsc: «если да — это Book»;
-//   filter умеет читать такой ответ и возвращает Book[], а не Media[].
-// Тело функции — обычная проверка: ту же item.kind === 'book' вы писали
-// в switch в теме 2. tsc ей верит на слово, так что проверка должна
-// быть правильной.
-// Запомнить: нужен filter, после которого tsc знает точный тип, —
-// функция с возвращаемым типом item is Нужный_тип.
+show('5. union:', [formatId(42), formatId('ab-7')]); // ["#42","AB-7"]
+// Запомнить: параметр string | number — внутри сначала typeof,
+// потом в каждой ветке работаем со своим типом.
 
 // ------------------------------------------------------------
-// 6. never: функция, которая не возвращается
+// 6. Intersection в параметре и в результате: «и то, и другое»
 // ------------------------------------------------------------
-// Всегда бросает → возвращаемый тип never. После её вызова tsc
-// считает код недостижимым и сужает тип дальше.
-function fail(message: string): never {
-  throw new Error(message);
-}
-function parsePositive(text: string): number {
-  const n = Number(text);
-  if (Number.isNaN(n) || n <= 0) fail(`не положительное число: ${text}`);
-  return n;
-}
-show('6. never:', parsePositive('42')); // 42
-try {
-  parsePositive('-1');
-} catch (error) {
-  // error в catch — unknown: бросить можно что угодно, не только Error.
-  show('6. never:', error instanceof Error ? error.message : String(error));
-} // "не положительное число: -1"
+// Проблема: функции нужен объект, у которого есть и id, и price.
+// Типы WithId и WithPrice уже есть — заводить третий с теми же полями
+// не хочется.
+type WithId = { id: number };
+type WithPrice = { price: number };
 
-// ------------------------------------------------------------
-// 7. Перегрузки (overloads) — когда тип результата зависит от аргумента
-// ------------------------------------------------------------
-// Проблема: function toggle(value: string | number): string | number —
-// тогда и toggle('7') имеет тип string | number, и toggle('7') + 1
-// не скомпилируется, хотя мы знаем, что там число.
-// Решение: несколько сигнатур без тела + одна реализация. Снаружи видны
-// только сигнатуры («строка → число», «число → строка»), реализация
-// обязана подходить под все.
-function toggle(value: string): number;
-function toggle(value: number): string;
-function toggle(value: string | number): string | number {
-  return typeof value === 'string' ? Number(value) : String(value);
+// Решение: в параметре пишем WithId & WithPrice — как Order в теме 2.
+function priceTag(item: WithId & WithPrice): string {
+  return `#${item.id}: ${item.price} ₽`;
 }
-const asNumber = toggle('7'); //  тип number
-const asString = toggle(7); //    тип string
-show('7. overloads:', [asNumber + 1, asString + '!']); // [8,"7!"]
+show('6. intersection:', priceTag({ id: 7, price: 350 })); // "#7: 350 ₽"
+typeChecks(() => {
+  // @ts-expect-error — нет price: не хватает одной из частей
+  priceTag({ id: 7 });
+});
+
+// То же в результате: функция получила WithId, добавила price —
+// вернула WithId & WithPrice. { ...item, price } — копия item плюс
+// поле price (spread из Блока 1.4).
+function addPrice(item: WithId, price: number): WithId & WithPrice {
+  return { ...item, price };
+}
+show('6. intersection:', addPrice({ id: 7 }, 350)); // {"id":7,"price":350}
+// Запомнить: A & B — «нужны поля и A, и B», в параметре и в результате.
 
 /*
-  Для любопытных:
-  - Перегрузки — редкий инструмент: часто union в параметре или
-    generic (тема 4) решают задачу проще.
-  - Можно типизировать и this внутри функции: function f(this: Window).
-    В React-коде почти не встречается.
-  - Guard для данных типа unknown (ответ сервера) проверяет каждое поле
-    отдельно и выходит длинным. На практике для этого берут библиотеку
-    валидации (Zod — Блок 2.10), руками такое пишут редко.
+  Для любопытных (это темы следующих блоков, сейчас не нужны):
+  - Перегрузки: несколько сигнатур одной функции, когда тип результата
+    зависит от аргумента. Редкий инструмент.
+  - Функция, которая всегда бросает ошибку, имеет тип результата never.
+  - Функция-предикат (item is T), сужение через in и instanceof —
+    Блок 2.1.
 */

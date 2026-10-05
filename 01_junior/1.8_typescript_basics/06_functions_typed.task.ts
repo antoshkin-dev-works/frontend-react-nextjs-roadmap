@@ -10,7 +10,7 @@
   Всё решается материалом 05_functions_typed.demo.ts.
   Карта (задание ← пункт demo): з.1–2 ← п. 2; з.3 ← п. 3; з.4 ← п. 4;
   з.5 ← п. 4 (sortedBy — сортировка с колбэком); з.6 ← п. 5; з.7 ← п. 1;
-  з.8 ← п. 7; з.9 ← п. 4 («чего НЕ писать»).
+  з.8 ← п. 6 (addPrice); з.9 ← п. 4 («чего НЕ писать»).
   Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
   9 — (ревью-вопрос).
 */
@@ -127,36 +127,20 @@ show(
 // ожидается: ["Чайник","Кружка","Тостер"]
 
 // ============================================================
-// ЗАДАНИЕ 6 (type guard): В списке аккаунтов два вида записей.
-// Допишите isAdmin так, чтобы filter вернул Admin[] — тогда у
-// результата станет доступно поле permissions.
+// ЗАДАНИЕ 6 (union в параметре): padLeft добавляет отступ слева.
+// padding — либо число (столько пробелов добавить), либо строка (её и
+// добавить). Подсказка: ' '.repeat(3) — строка из трёх пробелов.
 // ============================================================
-interface Admin {
-  role: 'admin';
-  name: string;
-  permissions: string[];
+function padLeft(value: string, padding: number | string): string {
+  // YOUR CODE HERE
+  return value;
 }
-interface Guest {
-  role: 'guest';
-  name: string;
-}
-type Account = Admin | Guest;
-
-const accounts: Account[] = [
-  { role: 'admin', name: 'Аня', permissions: ['delete'] },
-  { role: 'guest', name: 'Борис' },
-  { role: 'admin', name: 'Вика', permissions: ['edit', 'ban'] },
-];
-
-function isAdmin(account: Account): boolean {
-  // YOUR CODE HERE — и возвращаемый тип тоже
-}
-const admins = accounts.filter(isAdmin);
-show(
-  'Задание 6:',
-  admins.map((admin) => `${admin.name}: ${admin.permissions.join(', ')}`),
-);
-// ожидается: ["Аня: delete","Вика: edit, ban"]
+show('Задание 6:', [padLeft('чай', 2), padLeft('чай', '→ ')]);
+// ожидается: ["  чай","→ чай"]
+typeChecks(() => {
+  // @ts-expect-error — boolean в union не входит
+  padLeft('чай', true);
+});
 
 // ============================================================
 // ЗАДАНИЕ 7 (объясните в комментарии): tsc и так выводит возвращаемый
@@ -169,26 +153,25 @@ show(
 */
 
 // ============================================================
-// ЗАДАНИЕ 8 (сложнее, перегрузки): pick по одному индексу возвращает
-// строку, по массиву индексов — массив строк. Напишите две сигнатуры
-// и реализацию так, чтобы tsc знал точный тип результата.
+// ЗАДАНИЕ 8 (сложнее, intersection в результате): withContacts
+// получает человека и его контакты и возвращает один объект со всеми
+// полями. Исправьте возвращаемый тип и допишите тело — так, чтобы у
+// результата было доступно и name, и email.
 // ============================================================
-function pick(list: string[], index: number | number[]): string | string[] {
-  // YOUR CODE HERE — сигнатуры перегрузок напишите над этой строкой
-  return '';
+type Person = { name: string };
+type Contacts = { email: string };
+
+function withContacts(person: Person, contacts: Contacts): Person {
+  // YOUR CODE HERE — и возвращаемый тип тоже
+  return person;
 }
-const colors = ['красный', 'зелёный', 'синий'];
-const one = pick(colors, 1);
-const many = pick(colors, [0, 2]);
-show('Задание 8:', [one, many]);
-// ожидается: ["зелёный",["красный","синий"]]
+const anna = withContacts({ name: 'Аня' }, { email: 'a@b.ru' });
+show('Задание 8:', anna);
+// ожидается: {"name":"Аня","email":"a@b.ru"}
 typeChecks(() => {
-  // Без перегрузок оба результата — string | string[], и эти строки
-  // не скомпилируются.
-  const oneTyped: string = one;
-  const manyTyped: string[] = many;
-  void oneTyped;
-  void manyTyped;
+  // Пока результат — просто Person, этой строке tsc не даст скомпилироваться.
+  const email: string = anna.email;
+  void email;
 });
 
 // ============================================================
