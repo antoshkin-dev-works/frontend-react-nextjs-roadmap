@@ -187,7 +187,8 @@ type EmailNote = { to: string; subject: string };
 type SmsNote = { phone: string };
 
 function notify(note: EmailNote | SmsNote): string {
-  // YOUR CODE HERE
+  if ('to' in note) return `письмо на ${note.to}`;
+  return `смс на ${note.phone}`;
 }
 show('Задание 8:', [
   notify({ to: 'a@b.ru', subject: 'Заказ' }),
