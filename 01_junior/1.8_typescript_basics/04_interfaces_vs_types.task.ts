@@ -23,8 +23,11 @@ function typeChecks(checks: () => void): void {
 // ЗАДАНИЕ 1 (точные имена): Опишите interface Customer:
 //   id — число, fullName — строка, phone — строка, необязательное.
 // ============================================================
-// YOUR CODE HERE
-type Customer = unknown; // удалите эту строку, когда напишете interface
+interface Customer {
+  id: number;
+  fullName: string;
+  phone?: string;
+}
 
 const ivan: Customer = { id: 1, fullName: 'Иван Петров' };
 show('Задание 1:', ivan);
@@ -40,8 +43,9 @@ typeChecks(() => {
 // обязательное поле discount (число). Используйте extends, поля
 // Customer не повторяйте.
 // ============================================================
-// YOUR CODE HERE
-type VipCustomer = unknown; // удалите эту строку, когда напишете interface
+interface VipCustomer extends Customer {
+  discount: number;
+}
 
 const vip: VipCustomer = { id: 3, fullName: 'Мария Котова', discount: 15 };
 show('Задание 2:', vip);
@@ -58,7 +62,7 @@ typeChecks(() => {
 // ============================================================
 type OrderItems = { items: string[] };
 type Delivery = { address: string };
-type Order = unknown; // YOUR CODE HERE
+type Order = OrderItems & Delivery;
 
 const order: Order = { items: ['чайник'], address: 'ул. Ленина, 1' };
 show('Задание 3:', order);
@@ -74,10 +78,17 @@ typeChecks(() => {
 // 'new', 'paid', 'shipped'. Допишите statusLabel: тексты — ровно
 // 'новый', 'оплачен', 'отправлен'.
 // ============================================================
-type OrderStatus = string; // YOUR CODE HERE
+type OrderStatus = 'new' | 'paid' | 'shipped';
 
 function statusLabel(status: OrderStatus): string {
-  // YOUR CODE HERE
+  switch (status) {
+    case 'new':
+      return 'новый';
+    case 'paid':
+      return 'оплачен';
+    case 'shipped':
+      return 'отправлен';
+  }
 }
 show('Задание 4:', [
   statusLabel('new'),
@@ -97,10 +108,20 @@ typeChecks(() => {
 // Допишите paymentText через switch по method:
 //   card → 'карта *1234', cash → 'наличные, сдача 50'.
 // ============================================================
-type Payment = unknown; // YOUR CODE HERE
+type Payment =
+  { method: 'card'; last4: string } | { method: 'cash'; change: number };
 
 function paymentText(payment: Payment): string {
-  // YOUR CODE HERE
+  switch (payment.method) {
+    case 'card':
+      return `карта *${payment.last4}`;
+    case 'cash':
+      return `наличные, сдача ${payment.change}`;
+    default: {
+      const unreachable: never = payment;
+      return unreachable;
+    }
+  }
 }
 show('Задание 5:', [
   paymentText({ method: 'card', last4: '1234' }),
@@ -131,14 +152,18 @@ function deliveryPrice(courier: Courier): number {
       return 100 + courier.distanceKm * 20;
     case 'post':
       return 300 + courier.weightKg * 50;
-    default:
-      // YOUR CODE HERE
-      return -1;
+    case 'pickup':
+      return 0;
+    default: {
+      const unreachable: never = courier;
+      return unreachable;
+    }
   }
 }
 show('Задание 6:', deliveryPrice({ type: 'courier', distanceKm: 5 }));
 // ожидается: 200
-// YOUR CODE HERE — проверка с pickup + // ожидается: ...
+show('Задание 6:', deliveryPrice({ type: 'pickup' }));
+// ожидается: 0
 
 // ============================================================
 // ЗАДАНИЕ 7 (объясните в комментарии): Для каждого из трёх типов
@@ -147,10 +172,10 @@ show('Задание 6:', deliveryPrice({ type: 'courier', distanceKm: 5 }));
 // (в) [широта, долгота].
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  (а) ...
-  (б) ...
-  (в) ...
+  Ответ (interface или type и почему):
+  (а) interface - так как это форма объекта
+  (б) type - 'asc' | 'desc' — это даже не объект, interface тут просто нечего описывать.
+  (в) type - кортеж [number, number] — это массив фиксированной длины, такую форму можно задать только через type.
 */
 
 // ============================================================
@@ -162,7 +187,8 @@ type EmailNote = { to: string; subject: string };
 type SmsNote = { phone: string };
 
 function notify(note: EmailNote | SmsNote): string {
-  // YOUR CODE HERE
+  if ('to' in note) return `письмо на ${note.to}`;
+  return `смс на ${note.phone}`;
 }
 show('Задание 8:', [
   notify({ to: 'a@b.ru', subject: 'Заказ' }),
@@ -177,6 +203,6 @@ show('Задание 8:', [
 // этого файла.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  ...
+  Ответ (что перестанет ловить tsc):
+  tsc перестанет ловить литеральный тип, и выдаст более широкий string. Из задания 4 type OrderStatus = 'new' | 'paid' | 'shipped'; тип OrderStatus это литералы 'new' либо 'paid' либо 'shipped' если сделать OrderStatus = string, то теперь это может быть любой строкой. TSC перестанет ловить ошибку на строке которой нет. Строка statusLabel('delivered') под @ts-expect-error перестанет быть ошибкой. В приложении опечатка вроде 'shiped' пройдёт сборку, и statusLabel молча вернёт undefined.
 */

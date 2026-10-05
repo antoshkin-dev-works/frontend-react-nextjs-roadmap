@@ -8,6 +8,9 @@
   КАК ЗАПУСТИТЬ:  node 01_junior/1.8_typescript_basics/06_functions_typed.task.ts
   КАК ПРОВЕРИТЬ:  npx tsc -p 01_junior/1.8_typescript_basics
   Всё решается материалом 05_functions_typed.demo.ts.
+  Карта (задание ← пункт demo): з.1–2 ← п. 2; з.3 ← п. 3; з.4 ← п. 4;
+  з.5 ← п. 4 (sortedBy — сортировка с колбэком); з.6 ← п. 5; з.7 ← п. 1;
+  з.8 ← п. 6 (addPrice); з.9 ← п. 4 («чего НЕ писать»).
   Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
   9 — (ревью-вопрос).
 */
@@ -24,8 +27,8 @@ function typeChecks(checks: () => void): void {
 // необязательным параметром и верните ровно 'Иван' или 'Иван Петров' —
 // без лишних пробелов и без 'undefined'.
 // ============================================================
-function fullName(first: string, last: string): string {
-  // YOUR CODE HERE
+function fullName(first: string, last?: string): string {
+  return last === undefined ? first : `${first} ${last}`;
 }
 show('Задание 1:', [fullName('Иван'), fullName('Иван', 'Петров')]);
 // ожидается: ["Иван","Иван Петров"]
@@ -35,8 +38,8 @@ show('Задание 1:', [fullName('Иван'), fullName('Иван', 'Петр�
 // элементов, если на странице perPage штук (по умолчанию 20)?
 // Аннотируйте параметры и возвращаемый тип.
 // ============================================================
-function pageCount(total, perPage) {
-  // YOUR CODE HERE
+function pageCount(total: number, perPage: number = 20): number {
+  return Math.ceil(total / perPage);
 }
 show('Задание 2:', [pageCount(45), pageCount(45, 10), pageCount(0)]);
 // ожидается: [3,5,0]
@@ -49,8 +52,13 @@ typeChecks(() => {
 // ЗАДАНИЕ 3 (rest + на чём сломается): Среднее любого количества
 // чисел. Без аргументов — 0 (а не NaN).
 // ============================================================
-function average() {
-  // YOUR CODE HERE — параметры тоже ваши
+function average(...others: number[]): number {
+  // параметры тоже ваши
+  const sum = others.reduce((acc, num) => {
+    acc += num;
+    return acc;
+  }, 0);
+  return others.length === 0 ? 0 : sum / others.length;
 }
 show('Задание 3:', [average(2, 4, 9), average(5)]);
 // ожидается: [5,5]
@@ -63,13 +71,13 @@ show('Задание 3:', average());
 // типа: notEmpty (строка не пустая) и hasAt (есть символ '@'),
 // и validateAll — true, только если ВСЕ валидаторы вернули true.
 // ============================================================
-type Validator = unknown; // YOUR CODE HERE
+type Validator = (value: string) => boolean;
 
-const notEmpty: Validator = () => false; // YOUR CODE HERE
-const hasAt: Validator = () => false; // YOUR CODE HERE
+const notEmpty: Validator = (value) => value !== '';
+const hasAt: Validator = (value) => value.includes('@');
 
 function validateAll(value: string, validators: Validator[]): boolean {
-  // YOUR CODE HERE
+  return validators.every((validator) => validator(value));
 }
 show('Задание 4:', [
   validateAll('a@b.ru', [notEmpty, hasAt]),
@@ -99,9 +107,8 @@ const items: Item[] = [
   { title: 'Тостер', price: 2500, rating: 3 },
 ];
 
-function sortBy(list: Item[], getKey): Item[] {
-  // YOUR CODE HERE
-  return list;
+function sortBy(list: Item[], getKey: (item: Item) => number): Item[] {
+  return [...list].sort((a, b) => getKey(a) - getKey(b));
 }
 show(
   'Задание 5:',
@@ -120,31 +127,20 @@ show(
 // ожидается: ["Чайник","Кружка","Тостер"]
 
 // ============================================================
-// ЗАДАНИЕ 6 (type guard): Ответ «сервера» пришёл как unknown[].
-// Допишите isUser так, чтобы filter вернул User[] и в нём остались
-// только объекты с числовым id и строковым name.
+// ЗАДАНИЕ 6 (union в параметре): padLeft добавляет отступ слева.
+// padding — либо число (столько пробелов добавить), либо строка (её и
+// добавить). Подсказка: ' '.repeat(3) — строка из трёх пробелов.
 // ============================================================
-interface User {
-  id: number;
-  name: string;
+function padLeft(value: string, padding: number | string): string {
+  // YOUR CODE HERE
+  return value;
 }
-const response: unknown[] = [
-  { id: 1, name: 'Аня' },
-  { id: '2', name: 'Борис' },
-  { id: 3 },
-  null,
-  { id: 4, name: 'Вика' },
-];
-
-function isUser(value: unknown): boolean {
-  // YOUR CODE HERE — и возвращаемый тип тоже
-}
-const users = response.filter(isUser);
-show(
-  'Задание 6:',
-  users.map((user) => user.name),
-);
-// ожидается: ["Аня","Вика"]
+show('Задание 6:', [padLeft('чай', 2), padLeft('чай', '→ ')]);
+// ожидается: ["  чай","→ чай"]
+typeChecks(() => {
+  // @ts-expect-error — boolean в union не входит
+  padLeft('чай', true);
+});
 
 // ============================================================
 // ЗАДАНИЕ 7 (объясните в комментарии): tsc и так выводит возвращаемый
@@ -157,26 +153,25 @@ show(
 */
 
 // ============================================================
-// ЗАДАНИЕ 8 (сложнее, перегрузки): pick по одному индексу возвращает
-// строку, по массиву индексов — массив строк. Напишите две сигнатуры
-// и реализацию так, чтобы tsc знал точный тип результата.
+// ЗАДАНИЕ 8 (сложнее, intersection в результате): withContacts
+// получает человека и его контакты и возвращает один объект со всеми
+// полями. Исправьте возвращаемый тип и допишите тело — так, чтобы у
+// результата было доступно и name, и email.
 // ============================================================
-function pick(list: string[], index: number | number[]): string | string[] {
-  // YOUR CODE HERE — сигнатуры перегрузок напишите над этой строкой
-  return '';
+type Person = { name: string };
+type Contacts = { email: string };
+
+function withContacts(person: Person, contacts: Contacts): Person {
+  // YOUR CODE HERE — и возвращаемый тип тоже
+  return person;
 }
-const colors = ['красный', 'зелёный', 'синий'];
-const one = pick(colors, 1);
-const many = pick(colors, [0, 2]);
-show('Задание 8:', [one, many]);
-// ожидается: ["зелёный",["красный","синий"]]
+const anna = withContacts({ name: 'Аня' }, { email: 'a@b.ru' });
+show('Задание 8:', anna);
+// ожидается: {"name":"Аня","email":"a@b.ru"}
 typeChecks(() => {
-  // Без перегрузок оба результата — string | string[], и эти строки
-  // не скомпилируются.
-  const oneTyped: string = one;
-  const manyTyped: string[] = many;
-  void oneTyped;
-  void manyTyped;
+  // Пока результат — просто Person, этой строке tsc не даст скомпилироваться.
+  const email: string = anna.email;
+  void email;
 });
 
 // ============================================================

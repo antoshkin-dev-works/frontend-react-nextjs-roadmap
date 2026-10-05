@@ -79,6 +79,44 @@ function formatAll(
 show('4. колбэк:', [formatAll([1, 2], asRubles), formatAll([5], asPercent)]);
 // [["1 ₽","2 ₽"],["5%"]]
 
+// Сортировка с колбэком-компаратором — частый случай колбэка.
+// Проблема: sort меняет ИСХОДНЫЙ массив, а не возвращает новый.
+//   words.sort(...) — и сам words уже переставлен у всех, кто его держит.
+// Решение: сначала копия [...words], потом sort по копии.
+// Разбор компаратора (a, b) => a.length - b.length:
+//   результат < 0 — a встаёт раньше b, > 0 — позже, 0 — порядок не важен.
+//   Вычитание «a минус b» даёт сортировку по возрастанию.
+function sortedByLength(words: string[]): string[] {
+  return [...words].sort((a, b) => a.length - b.length);
+}
+const words = ['арбуз', 'кот', 'слон'];
+show('4. sort с копией:', [sortedByLength(words), words]);
+// [["кот","слон","арбуз"],["арбуз","кот","слон"]] — исходный не изменился
+// Запомнить: нужен новый отсортированный массив — [...list].sort(...).
+
+// Соединяем колбэк и сортировку.
+// Проблема: sortedByLength умеет сортировать только по длине. Захотим
+// по другому признаку — придётся писать новую функцию.
+// Решение: признак сортировки передаёт тот, кто вызывает, — колбэком
+// getKey. Он получает элемент и возвращает число, по которому сортируем.
+function sortedBy(
+  words: string[],
+  getKey: (word: string) => number, // тип колбэка — как format в formatAll
+): string[] {
+  return [...words].sort((a, b) => getKey(a) - getKey(b));
+}
+show(
+  '4. sort с колбэком:',
+  sortedBy(words, (word) => word.length),
+); // ["кот","слон","арбуз"]
+// Разбор строки с sort:
+//   [...words]           — копия, исходный не трогаем (как выше);
+//   getKey(a), getKey(b) — вызываем колбэк: «какое число у a, какое у b»;
+//   getKey(a) - getKey(b) — то же вычитание, что в sortedByLength,
+//                           только числа теперь даёт колбэк.
+// Запомнить: колбэк можно вызывать внутри другого колбэка — здесь
+// getKey вызывается внутри компаратора sort.
+
 // void в типе колбэка — «результат не используется», а не «обязан
 // вернуть undefined». Поэтому сюда подходит и функция, что-то возвращающая.
 function forEachItem(
@@ -99,77 +137,63 @@ show('4. void-колбэк:', collected); // ["0:а","1:б"]
 // Вместо них — конкретная стрелка с конкретными типами, как в Formatter.
 
 // ------------------------------------------------------------
-// 5. Функция-предикат (type guard): value is T
+// 5. Union в параметре: принимаем «то или другое»
 // ------------------------------------------------------------
-// Обычная функция с boolean тип не сужает. Возвращаемый тип
-// value is Product говорит tsc: «если вернула true — это Product».
-interface Product {
-  title: string;
-  price: number;
-}
+// Проблема: номер заказа приходит то числом (42), то строкой ('ab-7').
+// Напишем id: number — строку не передать. Напишем string | number —
+// передать можно, но сразу вызвать строковый метод нельзя: вдруг число.
+typeChecks(() => {
+  const shout = (id: string | number): string =>
+    // @ts-expect-error — у number нет toUpperCase, а id может быть числом
+    id.toUpperCase();
+  void shout;
+});
 
-function isProduct(value: unknown): value is Product {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'title' in value &&
-    typeof value.title === 'string' &&
-    'price' in value &&
-    typeof value.price === 'number'
-  );
+// Решение: сначала обычной JS-проверкой typeof узнаём, что пришло.
+// tsc читает эту проверку и внутри каждой ветки знает точный тип.
+function formatId(id: string | number): string {
+  if (typeof id === 'number') {
+    return `#${id}`; //      здесь id: number
+  }
+  return id.toUpperCase(); // здесь id: string — число уже ушло в return выше
 }
-
-const mixed: unknown[] = [
-  { title: 'Чайник', price: 1500 },
-  'мусор',
-  { title: 'Без цены' },
-  null,
-];
-const products = mixed.filter(isProduct); // тип: Product[], а не unknown[]
-show(
-  '5. guard:',
-  products.map((p) => p.title),
-); // ["Чайник"]
+show('5. union:', [formatId(42), formatId('ab-7')]); // ["#42","AB-7"]
+// Запомнить: параметр string | number — внутри сначала typeof,
+// потом в каждой ветке работаем со своим типом.
 
 // ------------------------------------------------------------
-// 6. never: функция, которая не возвращается
+// 6. Intersection в параметре и в результате: «и то, и другое»
 // ------------------------------------------------------------
-// Всегда бросает → возвращаемый тип never. После её вызова tsc
-// считает код недостижимым и сужает тип дальше.
-function fail(message: string): never {
-  throw new Error(message);
-}
-function parsePositive(text: string): number {
-  const n = Number(text);
-  if (!(n > 0)) fail(`не положительное число: ${text}`);
-  return n;
-}
-show('6. never:', parsePositive('42')); // 42
-try {
-  parsePositive('-1');
-} catch (error) {
-  // error в catch — unknown: бросить можно что угодно, не только Error.
-  show('6. never:', error instanceof Error ? error.message : String(error));
-} // "не положительное число: -1"
+// Проблема: функции нужен объект, у которого есть и id, и price.
+// Типы WithId и WithPrice уже есть — заводить третий с теми же полями
+// не хочется.
+type WithId = { id: number };
+type WithPrice = { price: number };
 
-// ------------------------------------------------------------
-// 7. Перегрузки (overloads) — когда тип результата зависит от аргумента
-// ------------------------------------------------------------
-// Несколько сигнатур без тела + одна реализация. Снаружи видны только
-// сигнатуры, реализация обязана подходить под все.
-function toggle(value: string): number;
-function toggle(value: number): string;
-function toggle(value: string | number): string | number {
-  return typeof value === 'string' ? Number(value) : String(value);
+// Решение: в параметре пишем WithId & WithPrice — как Order в теме 2.
+function priceTag(item: WithId & WithPrice): string {
+  return `#${item.id}: ${item.price} ₽`;
 }
-const asNumber = toggle('7'); //  тип number
-const asString = toggle(7); //    тип string
-show('7. overloads:', [asNumber + 1, asString + '!']); // [8,"7!"]
+show('6. intersection:', priceTag({ id: 7, price: 350 })); // "#7: 350 ₽"
+typeChecks(() => {
+  // @ts-expect-error — нет price: не хватает одной из частей
+  priceTag({ id: 7 });
+});
+
+// То же в результате: функция получила WithId, добавила price —
+// вернула WithId & WithPrice. { ...item, price } — копия item плюс
+// поле price (spread из Блока 1.4).
+function addPrice(item: WithId, price: number): WithId & WithPrice {
+  return { ...item, price };
+}
+show('6. intersection:', addPrice({ id: 7 }, 350)); // {"id":7,"price":350}
+// Запомнить: A & B — «нужны поля и A, и B», в параметре и в результате.
 
 /*
-  Для любопытных:
-  - Перегрузки — редкий инструмент: часто union в параметре или
-    generic (тема 4) решают задачу проще.
-  - Можно типизировать и this внутри функции: function f(this: Window).
-    В React-коде почти не встречается.
+  Для любопытных (это темы следующих блоков, сейчас не нужны):
+  - Перегрузки: несколько сигнатур одной функции, когда тип результата
+    зависит от аргумента. Редкий инструмент.
+  - Функция, которая всегда бросает ошибку, имеет тип результата never.
+  - Функция-предикат (item is T), сужение через in и instanceof —
+    Блок 2.1.
 */
