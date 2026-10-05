@@ -49,8 +49,13 @@ typeChecks(() => {
 // ЗАДАНИЕ 3 (rest + на чём сломается): Среднее любого количества
 // чисел. Без аргументов — 0 (а не NaN).
 // ============================================================
-function average() {
-  // YOUR CODE HERE — параметры тоже ваши
+function average(...others: number[]): number {
+  // параметры тоже ваши
+  const sum = others.reduce((acc, num) => {
+    acc += num;
+    return acc;
+  }, 0);
+  return others.length === 0 ? 0 : sum / others.length;
 }
 show('Задание 3:', [average(2, 4, 9), average(5)]);
 // ожидается: [5,5]
