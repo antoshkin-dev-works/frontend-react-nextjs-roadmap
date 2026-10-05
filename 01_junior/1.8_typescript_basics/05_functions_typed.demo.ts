@@ -79,6 +79,21 @@ function formatAll(
 show('4. колбэк:', [formatAll([1, 2], asRubles), formatAll([5], asPercent)]);
 // [["1 ₽","2 ₽"],["5%"]]
 
+// Сортировка с колбэком-компаратором — частый случай колбэка.
+// Проблема: sort меняет ИСХОДНЫЙ массив, а не возвращает новый.
+//   words.sort(...) — и сам words уже переставлен у всех, кто его держит.
+// Решение: сначала копия [...words], потом sort по копии.
+// Разбор компаратора (a, b) => a.length - b.length:
+//   результат < 0 — a встаёт раньше b, > 0 — позже, 0 — порядок не важен.
+//   Вычитание «a минус b» даёт сортировку по возрастанию.
+function sortedByLength(words: string[]): string[] {
+  return [...words].sort((a, b) => a.length - b.length);
+}
+const words = ['арбуз', 'кот', 'слон'];
+show('4. sort с копией:', [sortedByLength(words), words]);
+// [["кот","слон","арбуз"],["арбуз","кот","слон"]] — исходный не изменился
+// Запомнить: нужен новый отсортированный массив — [...list].sort(...).
+
 // void в типе колбэка — «результат не используется», а не «обязан
 // вернуть undefined». Поэтому сюда подходит и функция, что-то возвращающая.
 function forEachItem(
@@ -101,22 +116,12 @@ show('4. void-колбэк:', collected); // ["0:а","1:б"]
 // ------------------------------------------------------------
 // 5. Функция-предикат (type guard): value is T
 // ------------------------------------------------------------
-// Обычная функция с boolean тип не сужает. Возвращаемый тип
-// value is Product говорит tsc: «если вернула true — это Product».
+// Проблема: данные «с сервера» пришли как unknown[] — tsc не знает, что
+// внутри. Отфильтруем обычной функцией, возвращающей boolean, — тип
+// результата так и останется unknown[], к .title не обратиться:
 interface Product {
   title: string;
   price: number;
-}
-
-function isProduct(value: unknown): value is Product {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'title' in value &&
-    typeof value.title === 'string' &&
-    'price' in value &&
-    typeof value.price === 'number'
-  );
 }
 
 const mixed: unknown[] = [
@@ -125,11 +130,38 @@ const mixed: unknown[] = [
   { title: 'Без цены' },
   null,
 ];
+
+typeChecks(() => {
+  const notNull = mixed.filter((value): boolean => value !== null);
+  // @ts-expect-error — notNull: unknown[], у unknown нет поля title
+  notNull.map((item) => item.title);
+});
+
+// Решение: вместо boolean написать возвращаемый тип value is Product.
+// Это обещание tsc: «если функция вернула true — value это Product».
+// tsc верит на слово, поэтому проверка внутри должна быть честной.
+//
+// Разбор: проверка идёт от общего к частному. Справа — что tsc знает
+// о value ПОСЛЕ этой строки (каждое && сужает тип, как if):
+function isProduct(value: unknown): value is Product {
+  return (
+    // старт: unknown — нельзя ничего, даже value.title
+    typeof value === 'object' && // object | null — typeof null тоже 'object' (старая особенность JS)
+    value !== null && //            object — теперь точно объект
+    'title' in value && //          объект с полем title (тип поля пока unknown) — in как в теме 2
+    typeof value.title === 'string' && // title: string
+    'price' in value && //          есть ещё и поле price
+    typeof value.price === 'number' //   price: number — всё, что нужно Product
+  );
+}
+
 const products = mixed.filter(isProduct); // тип: Product[], а не unknown[]
 show(
   '5. guard:',
   products.map((p) => p.title),
 ); // ["Чайник"]
+// Запомнить: value is T — чтобы filter/if сузили тип. Проверка внутри:
+// объект → не null → поле есть → поле нужного типа, для каждого поля.
 
 // ------------------------------------------------------------
 // 6. never: функция, которая не возвращается
@@ -141,7 +173,7 @@ function fail(message: string): never {
 }
 function parsePositive(text: string): number {
   const n = Number(text);
-  if (!(n > 0)) fail(`не положительное число: ${text}`);
+  if (Number.isNaN(n) || n <= 0) fail(`не положительное число: ${text}`);
   return n;
 }
 show('6. never:', parsePositive('42')); // 42
@@ -155,8 +187,12 @@ try {
 // ------------------------------------------------------------
 // 7. Перегрузки (overloads) — когда тип результата зависит от аргумента
 // ------------------------------------------------------------
-// Несколько сигнатур без тела + одна реализация. Снаружи видны только
-// сигнатуры, реализация обязана подходить под все.
+// Проблема: function toggle(value: string | number): string | number —
+// тогда и toggle('7') имеет тип string | number, и toggle('7') + 1
+// не скомпилируется, хотя мы знаем, что там число.
+// Решение: несколько сигнатур без тела + одна реализация. Снаружи видны
+// только сигнатуры («строка → число», «число → строка»), реализация
+// обязана подходить под все.
 function toggle(value: string): number;
 function toggle(value: number): string;
 function toggle(value: string | number): string | number {
