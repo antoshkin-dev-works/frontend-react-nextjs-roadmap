@@ -23,8 +23,11 @@ function typeChecks(checks: () => void): void {
 // ЗАДАНИЕ 1 (точные имена): Опишите interface Customer:
 //   id — число, fullName — строка, phone — строка, необязательное.
 // ============================================================
-// YOUR CODE HERE
-type Customer = unknown; // удалите эту строку, когда напишете interface
+interface Customer {
+  id: number;
+  fullName: string;
+  phone?: string;
+}
 
 const ivan: Customer = { id: 1, fullName: 'Иван Петров' };
 show('Задание 1:', ivan);
