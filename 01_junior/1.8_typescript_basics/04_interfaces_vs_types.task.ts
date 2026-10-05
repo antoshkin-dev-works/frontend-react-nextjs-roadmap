@@ -62,7 +62,7 @@ typeChecks(() => {
 // ============================================================
 type OrderItems = { items: string[] };
 type Delivery = { address: string };
-type Order = unknown; // YOUR CODE HERE
+type Order = OrderItems & Delivery;
 
 const order: Order = { items: ['чайник'], address: 'ул. Ленина, 1' };
 show('Задание 3:', order);
