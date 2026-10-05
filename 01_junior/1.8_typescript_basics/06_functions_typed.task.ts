@@ -35,8 +35,8 @@ show('Задание 1:', [fullName('Иван'), fullName('Иван', 'Петр�
 // элементов, если на странице perPage штук (по умолчанию 20)?
 // Аннотируйте параметры и возвращаемый тип.
 // ============================================================
-function pageCount(total, perPage) {
-  // YOUR CODE HERE
+function pageCount(total: number, perPage: number = 20): number {
+  return Math.ceil(total / perPage);
 }
 show('Задание 2:', [pageCount(45), pageCount(45, 10), pageCount(0)]);
 // ожидается: [3,5,0]
