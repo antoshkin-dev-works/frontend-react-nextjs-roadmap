@@ -142,14 +142,18 @@ function deliveryPrice(courier: Courier): number {
       return 100 + courier.distanceKm * 20;
     case 'post':
       return 300 + courier.weightKg * 50;
-    default:
-      // YOUR CODE HERE
-      return -1;
+    case 'pickup':
+      return 0;
+    default: {
+      const unreachable: never = courier;
+      return unreachable;
+    }
   }
 }
 show('Задание 6:', deliveryPrice({ type: 'courier', distanceKm: 5 }));
 // ожидается: 200
-// YOUR CODE HERE — проверка с pickup + // ожидается: ...
+show('Задание 6:', deliveryPrice({ type: 'pickup' }));
+// ожидается: 0
 
 // ============================================================
 // ЗАДАНИЕ 7 (объясните в комментарии): Для каждого из трёх типов
