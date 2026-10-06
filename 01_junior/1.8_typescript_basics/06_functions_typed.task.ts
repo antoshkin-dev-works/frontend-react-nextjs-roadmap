@@ -172,9 +172,9 @@ typeChecks(() => {
 type Person = { name: string };
 type Contacts = { email: string };
 
-function withContacts(person: Person, contacts: Contacts): Person {
-  // YOUR CODE HERE — и возвращаемый тип тоже
-  return person;
+function withContacts(person: Person, contacts: Contacts): Person & Contacts {
+  // и возвращаемый тип тоже
+  return { ...person, ...contacts };
 }
 const anna = withContacts({ name: 'Аня' }, { email: 'a@b.ru' });
 show('Задание 8:', anna);
