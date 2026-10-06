@@ -59,9 +59,9 @@ typeChecks(() => {
 // ЗАДАНИЕ 2: swap меняет местами элементы пары. Типы тоже должны
 // поменяться местами: [string, number] → [number, string].
 // ============================================================
-function swap(pair: [unknown, unknown]): [unknown, unknown] {
-  // YOUR CODE HERE — сигнатура и тело
-  return pair;
+function swap<A, B>([a, b]: [A, B]): [B, A] {
+  // сигнатура и тело
+  return [b, a];
 }
 const swapped = swap(['Чайник', 1500]);
 show('Задание 2:', swapped);
