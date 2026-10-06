@@ -86,6 +86,44 @@ show('3. labeled():', weight); // {"label":"Вес","value":2.5}
 // Запомнить: type Имя<T> = { … T … } — один тип на все случаи,
 // конкретный T подставляется при использовании: Labeled<number>.
 
+// --- 3б. T внутри массива: T[] — «массив из T» ---
+// Проблема: нужен тип «список + сколько в нём элементов» для списка
+// чего угодно. В Labeled<string[]> массив подставляли снаружи, целиком.
+// А здесь массив — всегда, меняется только тип его элементов.
+// Решение: написать [] в самом типе, а T оставить под тип элемента.
+type Basket<T> = {
+  items: T[]; //    T[] — «массив из T»: Basket<string> → items: string[]
+  count: number; // от T не зависит — число при любом T
+};
+
+// Сравните, где стоит []:
+//   Labeled<string[]> → value: string[]   (T = string[] — массив целиком)
+//   Basket<string>    → items: string[]   (T = string — [] уже в типе)
+
+// Функция «массив → Basket»: T[] в параметре, Basket<T> в результате.
+function toBasket<T>(items: T[]): Basket<T> {
+  return { items, count: items.length };
+}
+
+// Как tsc находит T: прикладывает аргумент к шаблону T[].
+//   аргумент:  string[]
+//   шаблон:    T[]
+//   [] совпали → остаётся T = string → результат Basket<string>.
+// То же было в first из п. 1: там тоже параметр items: T[].
+const drinks = toBasket(['чай', 'кофе']); // T = string → Basket<string>
+show('3б. toBasket:', drinks); // {"items":["чай","кофе"],"count":2}
+
+// С объектами так же: T = тип одного элемента.
+const kitchen = toBasket([{ title: 'Чайник' }]); // T = { title: string }
+const kitchenTitles: string[] = kitchen.items.map((item) => item.title);
+show('3б. titles:', kitchenTitles); // ["Чайник"]
+
+typeChecks(() => {
+  // @ts-expect-error — drinks.items: string[], число туда не положить
+  drinks.items.push(1);
+});
+// Запомнить: передали массив X[] в параметр T[] → T = X (тип элемента).
+
 // ------------------------------------------------------------
 // 4. Generic + замыкание: «коробка» с get и set
 // ------------------------------------------------------------
