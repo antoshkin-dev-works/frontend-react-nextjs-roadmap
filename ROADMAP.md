@@ -283,7 +283,8 @@ frontend-react-nextjs-roadmap/
 ### Блок 1.10. React хуки (2 недели) `[ ]`
 - [ ] `useEffect` (жизненный цикл, cleanup) — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
 - [ ] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
-- [ ] `useMemo`/`useCallback` — `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
+- [ ] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —
+      `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
 - [ ] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока), порог ≥80%
 
@@ -366,11 +367,12 @@ CI/CD.
 - [ ] Кастомные хуки: выделение логики, конвенции именования
 - [ ] Компаунд-компоненты (compound components)
 - [ ] Render props и паттерны композиции (composition over inheritance)
-- [ ] `React.memo`, мемоизация компонентов и её границы
+- [ ] `React.memo`, мемоизация компонентов и её границы; React Compiler — что он
+      мемоизирует сам
 - [ ] Порталы: модалки, дропдауны и тултипы вне потока документа (в паре с focus
       management из Блока 2.3)
 - [ ] React 19: Actions, `useActionState`, `useOptimistic`, `use` — что из этого заменяет
-      ручные loading/error состояния из Блока 1.12
+      ручные loading/error состояния из Блока 1.12; React 19.2: `useEffectEvent`, `<Activity>`
 
 ### Блок 2.3. Продвинутая доступность (a11y) (2 недели) `[ ]`
 - [ ] WCAG: уровни соответствия (A/AA/AAA), как проводить аудит (axe DevTools, Lighthouse)
@@ -392,7 +394,7 @@ CI/CD.
 
 ### Блок 2.5. Server state: TanStack Query (2 недели) `[ ]`
 - [ ] Отличие server state от client state — зачем отдельная библиотека
-- [ ] Кэширование: query keys, `staleTime`/`cacheTime`
+- [ ] Кэширование: query keys, `staleTime`/`gcTime` (до v5 — `cacheTime`)
 - [ ] Инвалидация кэша и рефетчинг
 - [ ] Mutations и optimistic updates
 - [ ] Пагинация и бесконечная прокрутка (`useInfiniteQuery`) — типовая продуктовая лента
@@ -404,9 +406,11 @@ CI/CD.
 - [ ] Server Components vs Client Components — где граница и `"use client"`
 - [ ] Метаданные, `generateMetadata`, SEO-основы Next.js
 
-### Блок 2.7. Next.js: данные и рендеринг (3 недели) `[ ]`
+### Блок 2.7. Next.js: данные и рендеринг (4 недели) `[ ]`
 - [ ] Server Actions: мутации данных без отдельного API-слоя
 - [ ] SSR/SSG/ISR — отличия и когда что выбирать
+- [ ] Кэширование и ревалидация: `use cache` (Cache Components), ревалидация по пути и
+      по тегу — с Next.js 16 кэш включается явно
 - [ ] Streaming и `Suspense` на сервере
 - [ ] Стратегии выбора data fetching под конкретную страницу
 
@@ -433,10 +437,11 @@ CI/CD.
 - [ ] Загрузка файлов: `FormData`, превью, прогресс, ограничения по типу и размеру
 
 ### Блок 2.11. Аутентификация и авторизация (2 недели) `[ ]`
-- [ ] Auth.js/NextAuth: настройка, провайдеры
+- [ ] Better Auth: настройка, провайдеры (Auth.js/NextAuth с 2025 — часть Better Auth,
+      только патчи безопасности; встречается в существующих проектах)
 - [ ] JWT vs сессии — модель хранения токенов
 - [ ] OAuth-провайдеры (Google, GitHub и т.д.)
-- [ ] RBAC: разграничение доступа на уровне UI и middleware Next.js
+- [ ] RBAC: разграничение доступа на уровне UI и `proxy.ts` (до Next.js 16 — `middleware.ts`)
 
 ### Блок 2.12. Backend-интеграция (2 недели) `[ ]`
 - [ ] REST vs GraphQL — trade-offs для фронтенда
@@ -613,19 +618,19 @@ CI/CD.
 - [ ] Верстаю адаптивные интерфейсы без референса под рукой
 - [ ] Пишу TypeScript в strict mode без `any`
 - [ ] Строю React SPA с хуками, роутингом и REST-интеграцией самостоятельно
-- [ ] ≥80% чек-боксов блоков 1.1–1.13 закрыто
+- [ ] Выполнены «Критерии перехода на Middle» (Часть 2)
 
 ### Junior → Middle
 - [ ] Проектирую Next.js приложение с осознанным выбором SSR/SSG/ISR под каждую страницу
 - [ ] Пишу unit/component/E2E тесты без напоминания
 - [ ] Настраиваю CI/CD пайплайн с нуля
-- [ ] ≥80% чек-боксов блоков 2.1–2.16 закрыто
+- [ ] Выполнены «Критерии перехода на Senior» (Часть 3)
 
 ### Middle → Senior
 - [ ] Проектирую архитектуру на масштаб нескольких команд (монорепо/микрофронтенды)
 - [ ] Принимаю обоснованные решения по производительности и безопасности на уровне платформы
 - [ ] Регулярно провожу код-ревью и менторю других разработчиков
-- [ ] ≥80% чек-боксов блоков 3.1–3.10 закрыто
+- [ ] Выполнены «Критерии senior-ready» (Часть 4)
 
 ---
 
@@ -658,5 +663,5 @@ CI/CD.
 
 ---
 
-*Версия: 1.2 · Актуальный статус прогресса — только в PROGRESS.md и чек-боксах выше (см.
+*Версия: 1.3 · Актуальный статус прогресса — только в PROGRESS.md и чек-боксах выше (см.
 Часть 0 → единый источник истины), в этом футере статус намеренно не дублируется.*

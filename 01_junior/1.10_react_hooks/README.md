@@ -5,7 +5,7 @@
 ## Темы
 - `useEffect` (жизненный цикл, cleanup)
 - `useRef`
-- `useMemo`/`useCallback`
+- `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler
 - Правила хуков
 
 ## Файлы (план)
