@@ -269,8 +269,8 @@ frontend-react-nextjs-roadmap/
 ### Блок 1.8. TypeScript: основы (2 недели) `[~]`
 - [x] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
 - [x] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
-- [ ] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
-- [ ] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
+- [x] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
+- [~] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.9. React: основы (4 недели) `[ ]`
