@@ -382,12 +382,16 @@ CI/CD.
 - [ ] Discriminated unions и exhaustive checking (`never`)
 - [ ] Type narrowing: type guards, `in`, `instanceof`, пользовательские предикаты
 - [ ] Mapped types и conditional types
+- [ ] `as const`, `satisfies`; `.d.ts` для библиотек без типов; строгие флаги `tsconfig`
+      (`noUncheckedIndexedAccess`)
 
 ### Блок 2.2. React продвинутый (3 недели) `[ ]`
 - [ ] Context API глубже (база — Блок 1.10): несколько независимых контекстов
 - [ ] Кастомные хуки глубже (база — Блок 1.10): выделение логики, конвенции именования
 - [ ] Компаунд-компоненты (compound components)
 - [ ] Render props и паттерны композиции (composition over inheritance)
+- [ ] Как React рендерит: реконсиляция, батчинг обновлений, роль `key`; конкурентный
+      рендеринг — `useTransition`, `useDeferredValue`
 - [ ] `React.memo`, мемоизация компонентов и её границы; React Compiler — что он
       мемоизирует сам
 - [ ] Порталы: модалки, дропдауны и тултипы вне потока документа (в паре с focus
@@ -429,6 +433,7 @@ CI/CD.
 
 ### Блок 2.7. Next.js: данные и рендеринг (4 недели) `[ ]`
 - [ ] Server Actions: мутации данных без отдельного API-слоя
+- [ ] Route Handlers (`route.ts`): свой API-эндпоинт внутри Next.js-приложения
 - [ ] SSR/SSG/ISR — отличия и когда что выбирать
 - [ ] Кэширование и ревалидация: `use cache` (Cache Components), ревалидация по пути и
       по тегу — с Next.js 16 кэш включается явно
@@ -457,22 +462,29 @@ CI/CD.
 - [ ] Многошаговые (wizard) формы
 - [ ] Загрузка файлов: `FormData`, превью, прогресс, ограничения по типу и размеру
 
-### Блок 2.11. Аутентификация и авторизация (2 недели) `[ ]`
+### Блок 2.11. Аутентификация, авторизация и веб-безопасность (3 недели) `[ ]`
 - [ ] Better Auth: настройка, провайдеры (Auth.js/NextAuth с 2025 — часть Better Auth,
       только патчи безопасности; встречается в существующих проектах)
 - [ ] JWT vs сессии — модель хранения токенов
 - [ ] OAuth-провайдеры (Google, GitHub и т.д.)
 - [ ] RBAC: разграничение доступа на уровне UI и `proxy.ts` (до Next.js 16 — `middleware.ts`)
+- [ ] Веб-безопасность приложения: XSS (`dangerouslySetInnerHTML`, ссылки `javascript:`),
+      CSRF, флаги кук `HttpOnly`/`Secure`/`SameSite`
 
-### Блок 2.12. Backend-интеграция (2 недели) `[ ]`
+### Блок 2.12. Backend-интеграция (3 недели) `[ ]`
 - [ ] REST vs GraphQL — trade-offs для фронтенда
+- [ ] OpenAPI/Swagger: чтение контракта бэкенда и генерация типизированного клиента
 - [ ] tRPC: типобезопасный API-слой без кодогенерации
 - [ ] Prisma ORM: схема, клиент, базовые CRUD
 - [ ] Миграции Prisma
+- [ ] Real-time: WebSocket и SSE — подключение и переподключение (проектирование
+      real-time-системы — Блок 3.9)
 
 ### Блок 2.13. Производительность (2 недели) `[ ]`
 - [ ] Core Web Vitals (LCP, CLS, INP) — что мерить и как
-- [ ] Code-splitting и lazy loading (`next/dynamic`, `React.lazy`)
+- [ ] Code-splitting и lazy loading (`next/dynamic`, `React.lazy`); tree shaking и анализ
+      бандла — что попало в бандл и почему
+- [ ] Сеть: HTTP-кэш (`Cache-Control`, `ETag`), CDN, `preload`/`preconnect`
 - [ ] Изображения: `next/image` поверх `srcset`/`<picture>` из Блока 1.2 — lazy loading,
       art direction, современные форматы (WebP/AVIF) в продакшене
 - [ ] Шрифты: `next/font`, `font-display`, subsetting, variable fonts
@@ -542,6 +554,7 @@ CI/CD.
 - [ ] Монорепозитории: Turborepo/Nx
 - [ ] Границы модулей, public API фич
 - [ ] Shared packages между приложениями монорепо
+- [ ] Миграции и техдолг: codemods, переход на новые мажорные версии (React, Next.js)
 
 ### Блок 3.2. Продвинутый CSS и графика на масштаб (2 недели) `[ ]`
 - [ ] Container queries, `:has()`, cascade layers (`@layer`) — управление специфичностью
@@ -589,8 +602,13 @@ CI/CD.
 - [ ] XSS: векторы атак и защита
 - [ ] CSRF и защита форм/мутаций
 - [ ] Content Security Policy
-- [ ] Безопасное хранение токенов (httpOnly cookies vs localStorage)
+- [ ] Атаки через зависимости (supply chain): lockfile, аудит и быстрое обновление пакетов
 - [ ] OWASP Top 10 применительно к SPA/SSR
+
+> Основы — XSS, CSRF, флаги кук, хранение токенов — в Блоке 2.11 (аудит 2026-10-06:
+> аутентификация строится на Middle, и защищать её нужно там же). Здесь — масштаб
+> платформы: CSP, зависимости, OWASP для SSR. Повод для темы о зависимостях — декабрь
+> 2025: уязвимости в React Server Components потребовали срочно обновлять React и Next.js.
 
 ### Блок 3.8. DevOps для фронтенда (2 недели) `[ ]`
 - [ ] Multi-environment инфраструктура (dev/staging/prod)
