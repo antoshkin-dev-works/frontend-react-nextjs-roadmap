@@ -42,6 +42,7 @@ frontend-react-nextjs-roadmap/
 │   ├── 1.13_routing/               # последний блок уровня Junior
 │   ├── 1.1-1.6_fasttrack/           # практика единого фаст-трек ассессмента на Блоки 1.1–1.6
 │   ├── review/                     # спейсд-репетишн: YYYY-MM-DD_review.task.<ext по блоку>
+│   ├── cards/                      # карточки: разминка на сессии + тренажёр (cards/README.md)
 │   └── README.md                   # только указатели на ROADMAP/PROGRESS, без дублирования статуса
 ├── 02_middle/
 │   └── README.md                   # на старте — только README-заглушка (вход/выход из уровня)
