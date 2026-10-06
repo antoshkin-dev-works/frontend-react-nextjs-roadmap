@@ -141,6 +141,11 @@ function createStore<T>(initial: T) {
   };
 }
 
+// T виден во всём теле функции — как обычный параметр. Его можно писать
+// в любой аннотации внутри: let value: T = initial — то же самое, что
+// выше, только тип указан явно. Пригодится, когда из значения тип не
+// вывести: const list: T[] = [] (почему [] сам не выводится — п. 5).
+
 const counter = createStore(0); // T = number — tsc вывел из 0
 counter.set(5);
 show('4. store:', counter.get()); // 5
@@ -194,7 +199,20 @@ async function loadTitle(): Promise<string> {
   return product.title;
 }
 loadTitle().then((title) => show('6. Promise<T>:', title)); // "Кружка"
-// Запомнить: async-функция с return значения типа X → Promise<X>.
+
+// Колбэк, который возвращает промис: T берётся из того, что он отдаёт.
+// Сопоставление как в п. 3б, только шаблон — функция:
+//   аргумент:  () => Promise<string>   (loadTitle)
+//   шаблон:    () => Promise<T>
+//   остальное совпало → T = string → результат Promise<string>.
+async function logged<T>(load: () => Promise<T>): Promise<T> {
+  const value = await load(); // value: T — то, что отдал промис
+  show('6. logged:', 'загружено');
+  return value; //               T внутри async → снаружи Promise<T>
+}
+logged(loadTitle).then((title) => show('6. logged →', title)); // "Кружка"
+// Запомнить: async-функция с return значения типа X → Promise<X>;
+// колбэк () => Promise<T> — T выводится из того, что отдаёт колбэк.
 
 /*
   Для любопытных (темы Блока 2.1, сейчас не нужны):
