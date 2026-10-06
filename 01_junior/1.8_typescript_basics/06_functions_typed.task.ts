@@ -132,8 +132,10 @@ show(
 // добавить). Подсказка: ' '.repeat(3) — строка из трёх пробелов.
 // ============================================================
 function padLeft(value: string, padding: number | string): string {
-  // YOUR CODE HERE
-  return value;
+  if (typeof padding === 'number') {
+    return ' '.repeat(padding) + value;
+  }
+  return padding + value;
 }
 show('Задание 6:', [padLeft('чай', 2), padLeft('чай', '→ ')]);
 // ожидается: ["  чай","→ чай"]
