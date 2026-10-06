@@ -3,9 +3,11 @@
 **Длительность:** 2 недели
 
 ## Темы
-- HTTP и браузер: методы и коды ответов, заголовки, CORS и preflight, куки vs токен
-  в заголовке
-- `fetch`/`axios`
+- HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
+  DOM/CSSOM → layout/paint), методы и коды ответов, заголовки, CORS и preflight, куки vs
+  токен в заголовке
+- `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
+  фронтенде виден всем
 - `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
   рендера
 - Отмена запросов, паттерны data fetching

@@ -1,11 +1,17 @@
 # Блок 1.9. React: основы
 
-**Длительность:** 3 недели
+**Длительность:** 4 недели
 
 ## Темы
-- JSX, функциональные компоненты, props
-- `useState`, обработка событий
+- JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
+  условные классы
+- Props и их типизация (`children: ReactNode`)
+- `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
+  `setX(x => x + 1)`, иммутабельное обновление объектов и массивов, типизация событий
+  (`ChangeEvent<HTMLInputElement>`) и `useState<T>`
 - Условный рендеринг, списки/keys
+- Где живёт состояние: поднятие состояния, state без дублей (вычислять, а не хранить
+  копию), сброс состояния через `key`
 
 ## Файлы (план)
 - `01_jsx_and_components.demo.tsx`
@@ -16,6 +22,8 @@
 - `06_state_basics.task.tsx`
 - `07_lists_and_keys.demo.tsx`
 - `08_lists_and_keys.task.tsx`
+- `09_state_structure.demo.tsx`
+- `10_state_structure.task.tsx`
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока).

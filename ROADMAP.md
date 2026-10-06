@@ -273,20 +273,39 @@ frontend-react-nextjs-roadmap/
 - [ ] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
 
-### Блок 1.9. React: основы (3 недели) `[ ]`
-- [ ] JSX, функциональные компоненты — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
-- [ ] Props — `03_props.demo.tsx`, `04_props.task.tsx`
-- [ ] `useState`, обработка событий — `05_state_basics.demo.tsx`, `06_state_basics.task.tsx`
+### Блок 1.9. React: основы (4 недели) `[ ]`
+- [ ] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
+      условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
+- [ ] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
+- [ ] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
+      `setX(x => x + 1)`, иммутабельное обновление объектов и массивов, типизация событий
+      (`ChangeEvent<HTMLInputElement>`) и `useState<T>` — `05_state_basics.demo.tsx`,
+      `06_state_basics.task.tsx`
 - [ ] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
+- [ ] Где живёт состояние: поднятие состояния, state без дублей (вычислять, а не хранить
+      копию), сброс состояния через `key` — `09_state_structure.demo.tsx`,
+      `10_state_structure.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока), порог ≥80%
 
-### Блок 1.10. React хуки (2 недели) `[ ]`
-- [ ] `useEffect` (жизненный цикл, cleanup) — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
+### Блок 1.10. React хуки (3 недели) `[ ]`
+- [ ] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
+      запускается дважды — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
 - [ ] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
 - [ ] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —
       `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
 - [ ] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
+- [ ] `useReducer` и `useContext` — базово: состояние со сложными переходами, данные без
+      prop drilling — `09_useReducer_useContext.demo.tsx`, `10_useReducer_useContext.task.tsx`
+- [ ] Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
+      `useToggle`) — `11_custom_hooks.demo.tsx`, `12_custom_hooks.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока), порог ≥80%
+
+> Темы 1.9–1.10 дополнены аудитом 2026-10-06 по главам react.dev/learn — главного
+> Junior-ресурса курса (см. «Книги и ресурсы Junior»): чистота компонента, state как
+> снимок, иммутабельные обновления, поднятие состояния, `useReducer`/`useContext`, свои
+> хуки, типизация React. Список тем блока — допуск для demo (CLAUDE.md → «Рамки блока»):
+> без этих строк demo не смогли бы их показать. Основы `useContext` и своих хуков
+> переехали сюда из Блока 2.2, там осталась продвинутая часть.
 
 ### Блок 1.11. Формы и валидация (1 неделя) `[ ]`
 - [ ] Controlled vs uncontrolled компоненты — `01_controlled_forms.demo.tsx`, `02_controlled_forms.task.tsx`
@@ -294,9 +313,11 @@ frontend-react-nextjs-roadmap/
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.12. Работа с REST API (2 недели) `[ ]`
-- [ ] HTTP и браузер: методы и коды ответов, заголовки, CORS и preflight, куки vs токен
-      в заголовке — `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
-- [ ] `fetch`/`axios` — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
+- [ ] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
+      DOM/CSSOM → layout/paint), методы и коды ответов, заголовки, CORS и preflight, куки vs
+      токен в заголовке — `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
+- [ ] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
+      фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
 - [ ] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
 - [ ] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
@@ -363,8 +384,8 @@ CI/CD.
 - [ ] Mapped types и conditional types
 
 ### Блок 2.2. React продвинутый (3 недели) `[ ]`
-- [ ] Context API: избегание prop drilling, несколько независимых контекстов
-- [ ] Кастомные хуки: выделение логики, конвенции именования
+- [ ] Context API глубже (база — Блок 1.10): несколько независимых контекстов
+- [ ] Кастомные хуки глубже (база — Блок 1.10): выделение логики, конвенции именования
 - [ ] Компаунд-компоненты (compound components)
 - [ ] Render props и паттерны композиции (composition over inheritance)
 - [ ] `React.memo`, мемоизация компонентов и её границы; React Compiler — что он
