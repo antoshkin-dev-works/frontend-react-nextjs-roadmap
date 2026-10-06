@@ -81,14 +81,25 @@ typeChecks(() => {
 // items.slice(start, end) — копия элементов с start до end (end не
 // входит), за пределами массива — пустой [].
 // ============================================================
-type Page = unknown; // YOUR CODE HERE
+type Page<T> = {
+  items: T[];
+  total: number;
+};
 
-function paginate(items: unknown[], page: number, size: number): Page {
-  // YOUR CODE HERE — сигнатура и тело
+function paginate<T>(items: T[], page: number, size: number): Page<T> {
+  // сигнатура и тело
+  const start = (page - 1) * size;
+
+  return {
+    items: items.slice(start, start + size),
+    total: items.length,
+  };
 }
 show('Задание 3:', paginate(['a', 'b', 'c', 'd', 'e'], 2, 2));
 // ожидается: {"items":["c","d"],"total":5}
-// YOUR CODE HERE — show для страницы 4 тех же данных + // ожидается: ...
+// show для страницы 4 тех же данных
+show('Задание 3 (за пределами):', paginate(['a', 'b', 'c', 'd', 'e'], 4, 2));
+// ожидается: {"items":[],"total":5}
 typeChecks(() => {
   const page = paginate(products, 1, 2);
   const titles: string[] = page.items.map((product) => product.title);
