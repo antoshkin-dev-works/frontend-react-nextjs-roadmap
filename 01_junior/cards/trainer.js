@@ -6,6 +6,11 @@
 // Новая колода — новая строка здесь и файл в публикации.
 const DECKS = [
   {
+    id: '1.3',
+    name: 'Основы JavaScript',
+    file: '1.3_javascript_basics.cards.md',
+  },
+  {
     id: '1.4',
     name: 'Структуры данных и замыкания',
     file: '1.4_js_data_structures_closures.cards.md',
@@ -14,6 +19,16 @@ const DECKS = [
     id: '1.5',
     name: 'Асинхронный JavaScript',
     file: '1.5_async_javascript.cards.md',
+  },
+  {
+    id: '1.6',
+    name: 'DOM API и браузер',
+    file: '1.6_dom_api_browser.cards.md',
+  },
+  {
+    id: '1.8',
+    name: 'Основы TypeScript',
+    file: '1.8_typescript_basics.cards.md',
   },
 ];
 const STORE_KEY = 'fe-cards:v1';
