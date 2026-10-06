@@ -39,8 +39,8 @@ const products: Product[] = [
 // ЗАДАНИЕ 1: Сделайте last generic-функцией: какой массив дали,
 // элемент такого же типа (или undefined) и вернули.
 // ============================================================
-function last(items: unknown[]): unknown {
-  // YOUR CODE HERE — и сигнатура тоже
+function last<T>(items: T[]): T | undefined {
+  // и сигнатура тоже
   return items[items.length - 1];
 }
 show('Задание 1:', [last([1, 2, 3]), last(['а', 'б'])]);
