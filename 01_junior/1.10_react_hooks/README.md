@@ -1,12 +1,17 @@
 # Блок 1.10. React хуки
 
-**Длительность:** 2 недели
+**Длительность:** 3 недели
 
 ## Темы
-- `useEffect` (жизненный цикл, cleanup)
+- `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
+  запускается дважды
 - `useRef`
-- `useMemo`/`useCallback`
+- `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler
 - Правила хуков
+- `useReducer` и `useContext` — базово: состояние со сложными переходами, данные без
+  prop drilling
+- Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
+  `useToggle`)
 
 ## Файлы (план)
 - `01_useEffect.demo.tsx`
@@ -17,6 +22,10 @@
 - `06_useMemo_useCallback.task.tsx`
 - `07_rules_of_hooks.demo.tsx`
 - `08_rules_of_hooks.task.tsx`
+- `09_useReducer_useContext.demo.tsx`
+- `10_useReducer_useContext.task.tsx`
+- `11_custom_hooks.demo.tsx`
+- `12_custom_hooks.task.tsx`
 
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока).

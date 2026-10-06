@@ -42,6 +42,7 @@ frontend-react-nextjs-roadmap/
 │   ├── 1.13_routing/               # последний блок уровня Junior
 │   ├── 1.1-1.6_fasttrack/           # практика единого фаст-трек ассессмента на Блоки 1.1–1.6
 │   ├── review/                     # спейсд-репетишн: YYYY-MM-DD_review.task.<ext по блоку>
+│   ├── cards/                      # карточки: разминка на сессии + тренажёр (cards/README.md)
 │   └── README.md                   # только указатели на ROADMAP/PROGRESS, без дублирования статуса
 ├── 02_middle/
 │   └── README.md                   # на старте — только README-заглушка (вход/выход из уровня)
@@ -269,23 +270,43 @@ frontend-react-nextjs-roadmap/
 ### Блок 1.8. TypeScript: основы (2 недели) `[~]`
 - [x] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
 - [x] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
-- [ ] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
-- [ ] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
+- [x] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
+- [~] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
 
-### Блок 1.9. React: основы (3 недели) `[ ]`
-- [ ] JSX, функциональные компоненты — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
-- [ ] Props — `03_props.demo.tsx`, `04_props.task.tsx`
-- [ ] `useState`, обработка событий — `05_state_basics.demo.tsx`, `06_state_basics.task.tsx`
+### Блок 1.9. React: основы (4 недели) `[ ]`
+- [ ] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
+      условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
+- [ ] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
+- [ ] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
+      `setX(x => x + 1)`, иммутабельное обновление объектов и массивов, типизация событий
+      (`ChangeEvent<HTMLInputElement>`) и `useState<T>` — `05_state_basics.demo.tsx`,
+      `06_state_basics.task.tsx`
 - [ ] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
+- [ ] Где живёт состояние: поднятие состояния, state без дублей (вычислять, а не хранить
+      копию), сброс состояния через `key` — `09_state_structure.demo.tsx`,
+      `10_state_structure.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока), порог ≥80%
 
-### Блок 1.10. React хуки (2 недели) `[ ]`
-- [ ] `useEffect` (жизненный цикл, cleanup) — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
+### Блок 1.10. React хуки (3 недели) `[ ]`
+- [ ] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
+      запускается дважды — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
 - [ ] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
-- [ ] `useMemo`/`useCallback` — `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
+- [ ] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —
+      `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
 - [ ] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
+- [ ] `useReducer` и `useContext` — базово: состояние со сложными переходами, данные без
+      prop drilling — `09_useReducer_useContext.demo.tsx`, `10_useReducer_useContext.task.tsx`
+- [ ] Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
+      `useToggle`) — `11_custom_hooks.demo.tsx`, `12_custom_hooks.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока), порог ≥80%
+
+> Темы 1.9–1.10 дополнены аудитом 2026-10-06 по главам react.dev/learn — главного
+> Junior-ресурса курса (см. «Книги и ресурсы Junior»): чистота компонента, state как
+> снимок, иммутабельные обновления, поднятие состояния, `useReducer`/`useContext`, свои
+> хуки, типизация React. Список тем блока — допуск для demo (CLAUDE.md → «Рамки блока»):
+> без этих строк demo не смогли бы их показать. Основы `useContext` и своих хуков
+> переехали сюда из Блока 2.2, там осталась продвинутая часть.
 
 ### Блок 1.11. Формы и валидация (1 неделя) `[ ]`
 - [ ] Controlled vs uncontrolled компоненты — `01_controlled_forms.demo.tsx`, `02_controlled_forms.task.tsx`
@@ -293,9 +314,11 @@ frontend-react-nextjs-roadmap/
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.12. Работа с REST API (2 недели) `[ ]`
-- [ ] HTTP и браузер: методы и коды ответов, заголовки, CORS и preflight, куки vs токен
-      в заголовке — `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
-- [ ] `fetch`/`axios` — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
+- [ ] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
+      DOM/CSSOM → layout/paint), методы и коды ответов, заголовки, CORS и preflight, куки vs
+      токен в заголовке — `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
+- [ ] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
+      фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
 - [ ] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
 - [ ] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
@@ -319,14 +342,26 @@ frontend-react-nextjs-roadmap/
 > фильтры в URL (`useSearchParams`) это базовое требование к каталогу. Идёт после REST API:
 > защищённые маршруты и загрузка данных по параметру роута опираются на Блок 1.12.
 
-### Pet-проекты Junior
-Живут в `projects/` (см. `projects/README.md`) — эти чек-боксы входят в гейт перехода
-на Middle, в отличие от свободной практики в `practice/`.
+### Pet-проект: учебное приложение «Фронтенд-карточки»
+Один проект на весь курс вместо набора однотипных Junior-проектов (решение менти,
+2026-10-06): тренажёр карточек из `01_junior/cards/` вырастает в полноценное
+веб-приложение для изучения фронтенда и расширяется на каждом уровне. Прототип уже
+есть — вёрстка и ванильный JS (`01_junior/cards/trainer.html`). Задачи декомпозирует
+ментор в роли фронтенд-архитектора, менти выполняет их как задачи своего уровня.
+Живёт в `projects/` (см. `projects/README.md`) и входит в гейт перехода на Middle, в
+отличие от свободной практики в `practice/`.
 
-- [ ] Адаптивная лендинг-страница (чистые HTML/CSS/JS)
-- [ ] To-do приложение на React + TypeScript с localStorage
-- [ ] Погодное/новостное приложение с REST API интеграцией
-- [ ] Небольшой SPA-каталог (список + фильтры в URL + детальная страница, React Router)
+- [ ] Junior-этап, после Блока 1.13 — перенос на React + TypeScript (strict) + Vite;
+  приложение использует темы Junior-блоков:
+  - компоненты, состояние и хуки: колоды, карточка, ответ, «знаю / повторить» (1.9–1.10);
+  - форма создания и правки карточки с валидацией (1.11);
+  - колоды и прогресс через REST API, состояния загрузки и ошибки (1.12);
+  - роуты: список колод, колода, карточка по ID, фильтры в URL, страница 404 (1.13);
+  - адаптивная вёрстка и работа с клавиатуры (1.1–1.2).
+
+> Этапы Middle и Senior (Next.js, бэкенд, тесты, CI/CD, дизайн-система…) определяются
+> на плановой сверке при развёртывании `02_middle` и `03_senior` — там же
+> пересматриваются списки pet-проектов этих уровней.
 
 ### Книги и ресурсы Junior
 - *Eloquent JavaScript* — Marijn Haverbeek
@@ -338,8 +373,8 @@ frontend-react-nextjs-roadmap/
 ### Критерии перехода на Middle
 - Все блоки 1.1–1.13 закрыты на `[x]` — ≥80% на ассессменте каждого блока, где он
   предусмотрен (у Блока 1.7 вместо ассессмента критерий приёмки, см. сам блок)
-- Минимум 3 из 4 pet-проектов Junior отмечены `[x]` выше и опубликованы на GitHub
-  с чистой историей коммитов (ссылки — в `projects/README.md`)
+- Junior-этап учебного приложения отмечен `[x]` выше и опубликован на GitHub
+  с чистой историей коммитов (ссылка — в `projects/README.md`)
 - Уверенное владение TypeScript strict mode без `any` в собственном коде
 
 ---
@@ -360,17 +395,22 @@ CI/CD.
 - [ ] Discriminated unions и exhaustive checking (`never`)
 - [ ] Type narrowing: type guards, `in`, `instanceof`, пользовательские предикаты
 - [ ] Mapped types и conditional types
+- [ ] `as const`, `satisfies`; `.d.ts` для библиотек без типов; строгие флаги `tsconfig`
+      (`noUncheckedIndexedAccess`)
 
 ### Блок 2.2. React продвинутый (3 недели) `[ ]`
-- [ ] Context API: избегание prop drilling, несколько независимых контекстов
-- [ ] Кастомные хуки: выделение логики, конвенции именования
+- [ ] Context API глубже (база — Блок 1.10): несколько независимых контекстов
+- [ ] Кастомные хуки глубже (база — Блок 1.10): выделение логики, конвенции именования
 - [ ] Компаунд-компоненты (compound components)
 - [ ] Render props и паттерны композиции (composition over inheritance)
-- [ ] `React.memo`, мемоизация компонентов и её границы
+- [ ] Как React рендерит: реконсиляция, батчинг обновлений, роль `key`; конкурентный
+      рендеринг — `useTransition`, `useDeferredValue`
+- [ ] `React.memo`, мемоизация компонентов и её границы; React Compiler — что он
+      мемоизирует сам
 - [ ] Порталы: модалки, дропдауны и тултипы вне потока документа (в паре с focus
       management из Блока 2.3)
 - [ ] React 19: Actions, `useActionState`, `useOptimistic`, `use` — что из этого заменяет
-      ручные loading/error состояния из Блока 1.12
+      ручные loading/error состояния из Блока 1.12; React 19.2: `useEffectEvent`, `<Activity>`
 
 ### Блок 2.3. Продвинутая доступность (a11y) (2 недели) `[ ]`
 - [ ] WCAG: уровни соответствия (A/AA/AAA), как проводить аудит (axe DevTools, Lighthouse)
@@ -392,7 +432,7 @@ CI/CD.
 
 ### Блок 2.5. Server state: TanStack Query (2 недели) `[ ]`
 - [ ] Отличие server state от client state — зачем отдельная библиотека
-- [ ] Кэширование: query keys, `staleTime`/`cacheTime`
+- [ ] Кэширование: query keys, `staleTime`/`gcTime` (до v5 — `cacheTime`)
 - [ ] Инвалидация кэша и рефетчинг
 - [ ] Mutations и optimistic updates
 - [ ] Пагинация и бесконечная прокрутка (`useInfiniteQuery`) — типовая продуктовая лента
@@ -404,9 +444,12 @@ CI/CD.
 - [ ] Server Components vs Client Components — где граница и `"use client"`
 - [ ] Метаданные, `generateMetadata`, SEO-основы Next.js
 
-### Блок 2.7. Next.js: данные и рендеринг (3 недели) `[ ]`
+### Блок 2.7. Next.js: данные и рендеринг (4 недели) `[ ]`
 - [ ] Server Actions: мутации данных без отдельного API-слоя
+- [ ] Route Handlers (`route.ts`): свой API-эндпоинт внутри Next.js-приложения
 - [ ] SSR/SSG/ISR — отличия и когда что выбирать
+- [ ] Кэширование и ревалидация: `use cache` (Cache Components), ревалидация по пути и
+      по тегу — с Next.js 16 кэш включается явно
 - [ ] Streaming и `Suspense` на сервере
 - [ ] Стратегии выбора data fetching под конкретную страницу
 
@@ -432,21 +475,29 @@ CI/CD.
 - [ ] Многошаговые (wizard) формы
 - [ ] Загрузка файлов: `FormData`, превью, прогресс, ограничения по типу и размеру
 
-### Блок 2.11. Аутентификация и авторизация (2 недели) `[ ]`
-- [ ] Auth.js/NextAuth: настройка, провайдеры
+### Блок 2.11. Аутентификация, авторизация и веб-безопасность (3 недели) `[ ]`
+- [ ] Better Auth: настройка, провайдеры (Auth.js/NextAuth с 2025 — часть Better Auth,
+      только патчи безопасности; встречается в существующих проектах)
 - [ ] JWT vs сессии — модель хранения токенов
 - [ ] OAuth-провайдеры (Google, GitHub и т.д.)
-- [ ] RBAC: разграничение доступа на уровне UI и middleware Next.js
+- [ ] RBAC: разграничение доступа на уровне UI и `proxy.ts` (до Next.js 16 — `middleware.ts`)
+- [ ] Веб-безопасность приложения: XSS (`dangerouslySetInnerHTML`, ссылки `javascript:`),
+      CSRF, флаги кук `HttpOnly`/`Secure`/`SameSite`
 
-### Блок 2.12. Backend-интеграция (2 недели) `[ ]`
+### Блок 2.12. Backend-интеграция (3 недели) `[ ]`
 - [ ] REST vs GraphQL — trade-offs для фронтенда
+- [ ] OpenAPI/Swagger: чтение контракта бэкенда и генерация типизированного клиента
 - [ ] tRPC: типобезопасный API-слой без кодогенерации
 - [ ] Prisma ORM: схема, клиент, базовые CRUD
 - [ ] Миграции Prisma
+- [ ] Real-time: WebSocket и SSE — подключение и переподключение (проектирование
+      real-time-системы — Блок 3.9)
 
 ### Блок 2.13. Производительность (2 недели) `[ ]`
 - [ ] Core Web Vitals (LCP, CLS, INP) — что мерить и как
-- [ ] Code-splitting и lazy loading (`next/dynamic`, `React.lazy`)
+- [ ] Code-splitting и lazy loading (`next/dynamic`, `React.lazy`); tree shaking и анализ
+      бандла — что попало в бандл и почему
+- [ ] Сеть: HTTP-кэш (`Cache-Control`, `ETag`), CDN, `preload`/`preconnect`
 - [ ] Изображения: `next/image` поверх `srcset`/`<picture>` из Блока 1.2 — lazy loading,
       art direction, современные форматы (WebP/AVIF) в продакшене
 - [ ] Шрифты: `next/font`, `font-display`, subsetting, variable fonts
@@ -516,6 +567,7 @@ CI/CD.
 - [ ] Монорепозитории: Turborepo/Nx
 - [ ] Границы модулей, public API фич
 - [ ] Shared packages между приложениями монорепо
+- [ ] Миграции и техдолг: codemods, переход на новые мажорные версии (React, Next.js)
 
 ### Блок 3.2. Продвинутый CSS и графика на масштаб (2 недели) `[ ]`
 - [ ] Container queries, `:has()`, cascade layers (`@layer`) — управление специфичностью
@@ -563,8 +615,13 @@ CI/CD.
 - [ ] XSS: векторы атак и защита
 - [ ] CSRF и защита форм/мутаций
 - [ ] Content Security Policy
-- [ ] Безопасное хранение токенов (httpOnly cookies vs localStorage)
+- [ ] Атаки через зависимости (supply chain): lockfile, аудит и быстрое обновление пакетов
 - [ ] OWASP Top 10 применительно к SPA/SSR
+
+> Основы — XSS, CSRF, флаги кук, хранение токенов — в Блоке 2.11 (аудит 2026-10-06:
+> аутентификация строится на Middle, и защищать её нужно там же). Здесь — масштаб
+> платформы: CSP, зависимости, OWASP для SSR. Повод для темы о зависимостях — декабрь
+> 2025: уязвимости в React Server Components потребовали срочно обновлять React и Next.js.
 
 ### Блок 3.8. DevOps для фронтенда (2 недели) `[ ]`
 - [ ] Multi-environment инфраструктура (dev/staging/prod)
@@ -613,19 +670,19 @@ CI/CD.
 - [ ] Верстаю адаптивные интерфейсы без референса под рукой
 - [ ] Пишу TypeScript в strict mode без `any`
 - [ ] Строю React SPA с хуками, роутингом и REST-интеграцией самостоятельно
-- [ ] ≥80% чек-боксов блоков 1.1–1.13 закрыто
+- [ ] Выполнены «Критерии перехода на Middle» (Часть 2)
 
 ### Junior → Middle
 - [ ] Проектирую Next.js приложение с осознанным выбором SSR/SSG/ISR под каждую страницу
 - [ ] Пишу unit/component/E2E тесты без напоминания
 - [ ] Настраиваю CI/CD пайплайн с нуля
-- [ ] ≥80% чек-боксов блоков 2.1–2.16 закрыто
+- [ ] Выполнены «Критерии перехода на Senior» (Часть 3)
 
 ### Middle → Senior
 - [ ] Проектирую архитектуру на масштаб нескольких команд (монорепо/микрофронтенды)
 - [ ] Принимаю обоснованные решения по производительности и безопасности на уровне платформы
 - [ ] Регулярно провожу код-ревью и менторю других разработчиков
-- [ ] ≥80% чек-боксов блоков 3.1–3.10 закрыто
+- [ ] Выполнены «Критерии senior-ready» (Часть 4)
 
 ---
 
@@ -658,5 +715,5 @@ CI/CD.
 
 ---
 
-*Версия: 1.2 · Актуальный статус прогресса — только в PROGRESS.md и чек-боксах выше (см.
+*Версия: 1.3 · Актуальный статус прогресса — только в PROGRESS.md и чек-боксах выше (см.
 Часть 0 → единый источник истины), в этом футере статус намеренно не дублируется.*

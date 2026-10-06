@@ -10,7 +10,7 @@
   КАК ПРОВЕРИТЬ:  npx tsc -p 01_junior/1.8_typescript_basics
   Всё решается материалом 07_generics_intro.demo.ts.
   Карта (задание ← пункт demo): з.1 ← п. 1; з.2 ← п. 2 (pair);
-  з.3 ← п. 3 (labeled); з.4 ← п. 4; з.5 ← п. 5; з.6 ← п. 1;
+  з.3 ← п. 3б (Basket, toBasket); з.4 ← п. 4; з.5 ← п. 5; з.6 ← п. 1;
   з.7 ← п. 1; з.8 ← п. 6; з.9 ← п. 2.
   Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
   9 — (ревью-вопрос).
@@ -39,8 +39,8 @@ const products: Product[] = [
 // ЗАДАНИЕ 1: Сделайте last generic-функцией: какой массив дали,
 // элемент такого же типа (или undefined) и вернули.
 // ============================================================
-function last(items: unknown[]): unknown {
-  // YOUR CODE HERE — и сигнатура тоже
+function last<T>(items: T[]): T | undefined {
+  // и сигнатура тоже
   return items[items.length - 1];
 }
 show('Задание 1:', [last([1, 2, 3]), last(['а', 'б'])]);
@@ -59,9 +59,9 @@ typeChecks(() => {
 // ЗАДАНИЕ 2: swap меняет местами элементы пары. Типы тоже должны
 // поменяться местами: [string, number] → [number, string].
 // ============================================================
-function swap(pair: [unknown, unknown]): [unknown, unknown] {
-  // YOUR CODE HERE — сигнатура и тело
-  return pair;
+function swap<A, B>([a, b]: [A, B]): [B, A] {
+  // сигнатура и тело
+  return [b, a];
 }
 const swapped = swap(['Чайник', 1500]);
 show('Задание 2:', swapped);
@@ -72,22 +72,34 @@ typeChecks(() => {
 });
 
 // ============================================================
-// ЗАДАНИЕ 3 (generic-тип + на чём сломается): Опишите тип Page<T> —
-// { items: массив T; total: число всех элементов }. Допишите paginate:
-// страницы нумеруются с 1. За пределами списка — пустой items, а не
-// ошибка. Проверку для такого случая допишите сами.
+// ЗАДАНИЕ 3 (generic-тип с массивом + на чём сломается): Опишите тип
+// Page<T> — { items: массив T; total: число всех элементов }. Это та же
+// форма, что Basket<T> в п. 3б demo. Допишите paginate: страницы
+// нумеруются с 1. За пределами списка — пустой items, а не ошибка.
+// Проверку для такого случая допишите сами: страница 4 тех же данных.
 // Подсказка: первый элемент страницы page — индекс (page - 1) * size;
 // items.slice(start, end) — копия элементов с start до end (end не
 // входит), за пределами массива — пустой [].
 // ============================================================
-type Page = unknown; // YOUR CODE HERE
+type Page<T> = {
+  items: T[];
+  total: number;
+};
 
-function paginate(items: unknown[], page: number, size: number): Page {
-  // YOUR CODE HERE — сигнатура и тело
+function paginate<T>(items: T[], page: number, size: number): Page<T> {
+  // сигнатура и тело
+  const start = (page - 1) * size;
+
+  return {
+    items: items.slice(start, start + size),
+    total: items.length,
+  };
 }
 show('Задание 3:', paginate(['a', 'b', 'c', 'd', 'e'], 2, 2));
 // ожидается: {"items":["c","d"],"total":5}
-// YOUR CODE HERE — проверка «за пределами списка» + // ожидается: ...
+// show для страницы 4 тех же данных
+show('Задание 3 (за пределами):', paginate(['a', 'b', 'c', 'd', 'e'], 4, 2));
+// ожидается: {"items":[],"total":5}
 typeChecks(() => {
   const page = paginate(products, 1, 2);
   const titles: string[] = page.items.map((product) => product.title);

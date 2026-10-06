@@ -86,6 +86,44 @@ show('3. labeled():', weight); // {"label":"Вес","value":2.5}
 // Запомнить: type Имя<T> = { … T … } — один тип на все случаи,
 // конкретный T подставляется при использовании: Labeled<number>.
 
+// --- 3б. T внутри массива: T[] — «массив из T» ---
+// Проблема: нужен тип «список + сколько в нём элементов» для списка
+// чего угодно. В Labeled<string[]> массив подставляли снаружи, целиком.
+// А здесь массив — всегда, меняется только тип его элементов.
+// Решение: написать [] в самом типе, а T оставить под тип элемента.
+type Basket<T> = {
+  items: T[]; //    T[] — «массив из T»: Basket<string> → items: string[]
+  count: number; // от T не зависит — число при любом T
+};
+
+// Сравните, где стоит []:
+//   Labeled<string[]> → value: string[]   (T = string[] — массив целиком)
+//   Basket<string>    → items: string[]   (T = string — [] уже в типе)
+
+// Функция «массив → Basket»: T[] в параметре, Basket<T> в результате.
+function toBasket<T>(items: T[]): Basket<T> {
+  return { items, count: items.length };
+}
+
+// Как tsc находит T: прикладывает аргумент к шаблону T[].
+//   аргумент:  string[]
+//   шаблон:    T[]
+//   [] совпали → остаётся T = string → результат Basket<string>.
+// То же было в first из п. 1: там тоже параметр items: T[].
+const drinks = toBasket(['чай', 'кофе']); // T = string → Basket<string>
+show('3б. toBasket:', drinks); // {"items":["чай","кофе"],"count":2}
+
+// С объектами так же: T = тип одного элемента.
+const kitchen = toBasket([{ title: 'Чайник' }]); // T = { title: string }
+const kitchenTitles: string[] = kitchen.items.map((item) => item.title);
+show('3б. titles:', kitchenTitles); // ["Чайник"]
+
+typeChecks(() => {
+  // @ts-expect-error — drinks.items: string[], число туда не положить
+  drinks.items.push(1);
+});
+// Запомнить: передали массив X[] в параметр T[] → T = X (тип элемента).
+
 // ------------------------------------------------------------
 // 4. Generic + замыкание: «коробка» с get и set
 // ------------------------------------------------------------
@@ -102,6 +140,11 @@ function createStore<T>(initial: T) {
     },
   };
 }
+
+// T виден во всём теле функции — как обычный параметр. Его можно писать
+// в любой аннотации внутри: let value: T = initial — то же самое, что
+// выше, только тип указан явно. Пригодится, когда из значения тип не
+// вывести: const list: T[] = [] (почему [] сам не выводится — п. 5).
 
 const counter = createStore(0); // T = number — tsc вывел из 0
 counter.set(5);
@@ -156,7 +199,20 @@ async function loadTitle(): Promise<string> {
   return product.title;
 }
 loadTitle().then((title) => show('6. Promise<T>:', title)); // "Кружка"
-// Запомнить: async-функция с return значения типа X → Promise<X>.
+
+// Колбэк, который возвращает промис: T берётся из того, что он отдаёт.
+// Сопоставление как в п. 3б, только шаблон — функция:
+//   аргумент:  () => Promise<string>   (loadTitle)
+//   шаблон:    () => Promise<T>
+//   остальное совпало → T = string → результат Promise<string>.
+async function logged<T>(load: () => Promise<T>): Promise<T> {
+  const value = await load(); // value: T — то, что отдал промис
+  show('6. logged:', 'загружено');
+  return value; //               T внутри async → снаружи Promise<T>
+}
+logged(loadTitle).then((title) => show('6. logged →', title)); // "Кружка"
+// Запомнить: async-функция с return значения типа X → Promise<X>;
+// колбэк () => Promise<T> — T выводится из того, что отдаёт колбэк.
 
 /*
   Для любопытных (темы Блока 2.1, сейчас не нужны):
