@@ -145,9 +145,9 @@ const task6 = check(
 const orders = ['Чайник'];
 
 function OrderList() {
-  // YOUR CODE HERE — исправьте тело
-  orders.push('Кружка');
-  return <p className="order-list">Заказ: {orders.join(', ')}</p>;
+  // исправьте тело
+  const items = [...orders, 'Кружка'];
+  return <p className="order-list">Заказ: {items.join(', ')}</p>;
 }
 const task7 = check(
   'Задание 7',
