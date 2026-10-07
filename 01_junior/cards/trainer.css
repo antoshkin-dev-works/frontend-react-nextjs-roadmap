@@ -17,6 +17,7 @@
   --code-bg: #f4f6f9;
   --accent: #f7df1e;
   --accent-ink: #14181e;
+  --accent-bg: #fff6c2;
   --again: #b4451f;
   --again-bg: #fbe9e2;
   --focus: #2f6fdb;
@@ -37,6 +38,7 @@
     --code-bg: #0f141a;
     --accent: #f7df1e;
     --accent-ink: #14181e;
+    --accent-bg: #2b2810;
     --again: #ff9a76;
     --again-bg: #331b13;
     --focus: #7aa7ff;
@@ -55,6 +57,7 @@
   --code-bg: #0f141a;
   --accent: #f7df1e;
   --accent-ink: #14181e;
+  --accent-bg: #2b2810;
   --again: #ff9a76;
   --again-bg: #331b13;
   --focus: #7aa7ff;
@@ -148,6 +151,18 @@ body {
   font-size: 1.3rem;
   letter-spacing: -0.01em;
   text-wrap: balance;
+}
+
+/* Название ведёт на главную */
+.header__home {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__home:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .header__description {
@@ -422,24 +437,33 @@ body {
   letter-spacing: 0.08em;
 }
 
-/* Заголовок карточки — первая строка ответа. До ответа он подсказал бы
-   решение, поэтому показывается только вместе с ответом */
-.card__title {
+/* Заголовок карточки — первой строкой разбора: до ответа он подсказал бы
+   решение */
+.card__headline {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.4;
+  font-weight: 500;
+  font-size: 1.12rem;
+  line-height: 1.35;
   text-wrap: balance;
 }
 
 /* code внутри заголовка генерирует marked — класс ему не задать */
-.card__title code {
+.card__headline code {
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.92em;
   font-variant-ligatures: none;
   white-space: nowrap;
+}
+
+/* Разбор в колодах заканчивается абзацем «**Запомнить:** …» — правилом
+   карточки. Подсвечиваем его маркером: это и стоит унести с собой */
+.card__answer-text > p:last-child:has(> strong:first-child) {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--accent-bg);
+  border-radius: 10px;
 }
 
 .card__summary {
@@ -554,12 +578,9 @@ body {
 }
 
 /* Без лигатур: «=>» не должен склеиваться в «⇒» — в учебном коде видно
-   каждый символ, который надо набрать. inline-block переносится только
-   целиком: короткий код не рвётся («return» на одной строке, «undefined»
-   на другой), длинный переносится по пробелам внутри себя. nowrap не
-   годится — длинный код выталкивал страницу вбок на телефоне */
+   каждый символ, который надо набрать. Длинный код в строке переносится,
+   и каждая его часть получает рамку целиком */
 .markdown code {
-  display: inline-block;
   padding: 0 0.3em;
   font-family: var(--font-mono);
   font-size: 0.86em;
@@ -567,6 +588,8 @@ body {
   background: var(--code-bg);
   border: 1px solid var(--line);
   border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .markdown pre {
@@ -578,9 +601,7 @@ body {
   border-radius: 10px;
 }
 
-/* В блоке кода — обычная строка: переносы и прокрутку держит pre */
 .markdown pre code {
-  display: inline;
   padding: 0;
   font-size: 0.82rem;
   line-height: 1.5;
@@ -696,6 +717,19 @@ body {
 @media (max-width: 560px) {
   .controls__key {
     display: none;
+  }
+
+  /* На узком экране «Повторить» не влезал в половину ширины и отнимал
+     место у «Знаю» — ужимаем отступы, чтобы кнопки остались равными */
+  .controls__button {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .controls__icon {
+    width: 18px;
+    height: 18px;
   }
 
   /* На телефоне «Назад» — только иконка; подпись остаётся для скринридера */
