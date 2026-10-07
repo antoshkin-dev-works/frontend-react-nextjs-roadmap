@@ -144,7 +144,7 @@ function createStore<T>(initial: T) {
     },
   };
 }
-const cart = createStore([]); // YOUR CODE HERE — исправьте эту строку
+const cart = createStore<Product[]>([]); // исправьте эту строку
 cart.set([products[0]]);
 show(
   'Задание 5:',
