@@ -572,15 +572,16 @@ body {
 }
 
 /* Без лигатур: «=>» не должен склеиваться в «⇒» — в учебном коде видно
-   каждый символ, который надо набрать. Короткий код в строке не рвём
-   переносом («return» на одной строке, «undefined» на другой) — длинный
-   пиши блоком */
+   каждый символ, который надо набрать. inline-block переносится только
+   целиком: короткий код не рвётся («return» на одной строке, «undefined»
+   на другой), длинный переносится по пробелам внутри себя. nowrap не
+   годится — длинный код выталкивал страницу вбок на телефоне */
 .markdown code {
+  display: inline-block;
   padding: 0 0.3em;
   font-family: var(--font-mono);
   font-size: 0.86em;
   font-variant-ligatures: none;
-  white-space: nowrap;
   background: var(--code-bg);
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -595,7 +596,9 @@ body {
   border-radius: 10px;
 }
 
+/* В блоке кода — обычная строка: переносы и прокрутку держит pre */
 .markdown pre code {
+  display: inline;
   padding: 0;
   font-size: 0.82rem;
   line-height: 1.5;
