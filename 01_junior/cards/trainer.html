@@ -25,7 +25,6 @@
           <h1 class="header__title">Фронтенд-карточки</h1>
           <p class="header__description">
             Сначала ответь сам — вслух или на бумаге, потом открой ответ.
-            «Повторить» — карточка будет попадаться чаще, «Знаю» — реже.
           </p>
         </div>
       </header>
@@ -34,29 +33,72 @@
         <section class="decks">
           <h2 class="visually-hidden">Колоды</h2>
           <ul class="decks__list" id="decks-list"></ul>
-          <p class="decks__stats" id="decks-stats" aria-live="polite"></p>
+          <div class="decks__progress progress" id="progress" hidden>
+            <div class="progress__head">
+              <p
+                class="progress__legend"
+                id="progress-legend"
+                aria-live="polite"
+              ></p>
+              <label class="progress__filter">
+                <input
+                  class="progress__checkbox"
+                  id="only-again"
+                  type="checkbox"
+                />
+                Только «Повторить»
+              </label>
+            </div>
+            <div
+              class="progress__bar"
+              id="progress-bar"
+              aria-hidden="true"
+            ></div>
+          </div>
         </section>
 
         <article class="card" id="card" aria-live="polite">
           <p class="card__notice">Загружаю карточки…</p>
         </article>
 
-        <div class="controls" role="group" aria-label="Ответ на карточку">
+        <div
+          class="controls"
+          id="controls"
+          role="group"
+          aria-label="Ответ на карточку"
+        >
+          <button
+            class="controls__button controls__button--back button"
+            id="back"
+            type="button"
+            aria-keyshortcuts="Z"
+            disabled
+          >
+            <svg
+              class="controls__icon icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M9 14 4 9l5-5" />
+              <path
+                d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"
+              />
+            </svg>
+            <span class="controls__label">Назад</span>
+            <kbd class="controls__key" aria-hidden="true">Z</kbd>
+          </button>
           <div class="controls__buttons" id="controls-buttons">
             <button
-              class="controls__button controls__button--reveal button"
+              class="controls__button controls__button--primary button"
               id="reveal"
               type="button"
+              aria-keyshortcuts="Space"
               disabled
             >
-              Показать ответ
+              <span class="controls__label">Показать ответ</span>
+              <kbd class="controls__key" aria-hidden="true">Пробел</kbd>
             </button>
           </div>
-          <p class="controls__hint">
-            <kbd class="controls__key">Пробел</kbd> — показать ответ ·
-            <kbd class="controls__key">1</kbd> — повторить ·
-            <kbd class="controls__key">2</kbd> — знаю
-          </p>
         </div>
       </main>
 
@@ -67,7 +109,7 @@
             <code class="footer__path">01_junior/cards</code>
           </p>
           <button class="footer__reset button" id="reset" type="button">
-            Сбросить, что знаю и что повторить
+            Сбросить прогресс
           </button>
         </div>
       </footer>
