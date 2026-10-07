@@ -110,8 +110,8 @@ const task4 = check(
 // ошибку отрисовки. Исправьте только эту строку.
 // ============================================================
 function ShovelName() {
-  // YOUR CODE HERE — исправьте строку ниже
-  return <p className="product-name">{shovel}</p>;
+  // исправьте строку ниже
+  return <p className="product-name">{shovel.title}</p>;
 }
 const task5 = check(
   'Задание 5',
