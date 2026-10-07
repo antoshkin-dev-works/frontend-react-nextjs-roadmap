@@ -274,8 +274,8 @@ frontend-react-nextjs-roadmap/
 - [x] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
 
-### Блок 1.9. React: основы (4 недели) `[ ]`
-- [ ] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
+### Блок 1.9. React: основы (4 недели) `[~]`
+- [~] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
       условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
 - [ ] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
 - [ ] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
