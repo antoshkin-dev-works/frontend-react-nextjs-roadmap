@@ -82,7 +82,7 @@ typeChecks(() => {
 function ProductTitle() {
   return (
     <>
-      <h3 className="product-card__title">Чайник</h3>
+      <h3 className="product-name">Чайник</h3>
       <p className="price-tag">1500 ₽</p>
     </>
   );
