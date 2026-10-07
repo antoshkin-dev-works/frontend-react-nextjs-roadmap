@@ -75,8 +75,13 @@ const task2 = check(
 // Скопированная как есть, она не соберётся: исправьте два места.
 // ============================================================
 function DeliveryNote() {
-  // YOUR CODE HERE
-  return null;
+  return (
+    <p className="delivery-note">
+      Доставка: завтра
+      <br />
+      Самовывоз: сегодня
+    </p>
+  );
 }
 const task3 = check(
   'Задание 3',
