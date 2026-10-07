@@ -157,16 +157,16 @@ show(
 // не типизирован: опечатка ниже tsc не ловит. Замените все три any
 // (два в сигнатуре, одно в теле) на параметр типа, остальное не трогать.
 // ============================================================
-/* eslint-disable @typescript-eslint/no-explicit-any -- уберите вместе с any */
-function repeat(value: any, times: number): any[] {
-  // YOUR CODE HERE — только типы
-  const result: any[] = [];
+
+function repeat<T>(value: T, times: number): T[] {
+  // только типы
+  const result: T[] = [];
   for (let i = 0; i < times; i += 1) {
     result.push(value);
   }
   return result;
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
+
 const kettles = repeat(products[0], 2);
 show(
   'Задание 6:',
