@@ -55,8 +55,12 @@ const task1 = check(
 // проверка ждёт только <h3> и <p>.
 // ============================================================
 function ShovelHeader() {
-  // YOUR CODE HERE
-  return null;
+  return (
+    <>
+      <h3 className="product-name">Лопата</h3>
+      <p className="price-tag">900 ₽</p>
+    </>
+  );
 }
 const task2 = check(
   'Задание 2',
