@@ -202,9 +202,13 @@ const flaky = async (): Promise<string> => {
   return 'данные';
 };
 
-function retryOnce(load: () => Promise<unknown>): Promise<unknown> {
-  // YOUR CODE HERE — сигнатура и тело
-  return load();
+async function retryOnce<T>(load: () => Promise<T>): Promise<T> {
+  // сигнатура и тело
+  try {
+    return await load();
+  } catch {
+    return await load();
+  }
 }
 retryOnce(flaky).then(
   (value) => show('Задание 8:', [value, calls]),
