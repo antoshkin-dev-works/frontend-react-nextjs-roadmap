@@ -1,0 +1,195 @@
+/*
+  Стили просмотрщика (viewer) и общей разметки страниц demo/task (lesson).
+  Свои примеры каждый файл оформляет в своём CSS-файле — со своими
+  БЭМ-блоками: CSS открытых файлов остаётся на странице, одинаковые имена
+  блоков в разных файлах перебили бы друг друга.
+*/
+
+/* ---------- Токены ---------- */
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #1b1f24;
+  --muted: #5d6673;
+  --line: #d8dde3;
+  --accent: #087ea4;
+  --error: #b42318;
+  --font-body: system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418;
+    --surface: #1a1f25;
+    --ink: #e7ebef;
+    --muted: #9aa4b0;
+    --line: #2c333b;
+    --accent: #58c4dc;
+    --error: #ff8a7a;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Основа ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- viewer ---------- */
+
+/* 280px — чтобы самое длинное имя файла помещалось в одну строку */
+.viewer {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.viewer__header {
+  padding: 20px 16px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.viewer__title {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.viewer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viewer__link {
+  display: block;
+  padding: 6px 10px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+
+.viewer__link:hover {
+  background: var(--bg);
+}
+
+.viewer__link--active {
+  color: var(--surface);
+  background: var(--accent);
+}
+
+.viewer__link--active:hover {
+  background: var(--accent);
+}
+
+.viewer__main {
+  min-width: 0;
+  padding: 24px;
+}
+
+.viewer__notice {
+  margin: 0;
+  color: var(--muted);
+}
+
+.viewer__error {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--error);
+  background: var(--surface);
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .viewer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewer__header {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .viewer__main {
+    padding: 16px;
+  }
+}
+
+/* ---------- lesson: общая разметка страниц demo/task ---------- */
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.lesson__title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.lesson__lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+.lesson__point {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.lesson__heading {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.lesson__text {
+  margin: 0;
+}
+
+/* Живой пример: то, что нарисовал код пункта. Колонка: каждый результат —
+   с новой строки, по своей ширине */
+.lesson__example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+/* Расстояния между результатами задаёт gap: браузерные отступы <p>, <h3>
+   из примеров здесь лишние */
+.lesson__example > * {
+  margin: 0;
+}
