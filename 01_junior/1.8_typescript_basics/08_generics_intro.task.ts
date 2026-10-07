@@ -111,13 +111,14 @@ typeChecks(() => {
 // значения, начиная с initial: push добавляет, all возвращает список.
 // Сделайте функцию generic, чтобы история цен не принимала строки.
 // ============================================================
-function createHistory(initial: unknown) {
-  // YOUR CODE HERE — сигнатура и тело
+function createHistory<T>(initial: T) {
+  // сигнатура и тело
+  const history: T[] = [initial];
   return {
-    push: (value: unknown): void => {
-      void value;
+    push: (value: T): void => {
+      history.push(value);
     },
-    all: (): unknown[] => [initial],
+    all: (): T[] => [...history],
   };
 }
 const prices = createHistory(100);
