@@ -125,8 +125,11 @@ const task5 = check(
 // price-tag__value. Стили уже подключены — импорт в начале файла.
 // ============================================================
 function MugPriceLarge() {
-  // YOUR CODE HERE
-  return <p className="price-tag">{mug.price} ₽</p>;
+  return (
+    <p className="price-tag">
+      <span className="price-tag__value">{mug.price}</span> ₽
+    </p>
+  );
 }
 const task6 = check(
   'Задание 6',
