@@ -336,19 +336,17 @@ function renderCard() {
       : w < 1
         ? '<span class="card__weight card__weight--rare">попадается реже</span>'
         : '';
-  // Заголовок карточки — её суть и часто готовый ответ: до раскрытия
-  // прячем, после — показываем под ответом как правило
-  const takeaway = c.title
-    ? `<div class="card__takeaway">` +
-      `<p class="card__takeaway-label">Суть</p>` +
-      `<p class="card__takeaway-text">${mdInline(c.title)}</p>` +
-      `</div>`
+  // Заголовок карточки часто и есть готовый ответ: до раскрытия прячем,
+  // после — первой строкой ответа. Последней остаётся «Запомнить», как в
+  // формате карточки, а «Суть» уже есть в тексте ответа
+  const title = c.title
+    ? `<p class="card__title">${mdInline(c.title)}</p>`
     : '';
   const answer = state.revealed
     ? `<section class="card__answer" id="card-answer">` +
       `<h3 class="card__answer-title">Ответ</h3>` +
+      title +
       `<div class="card__answer-text markdown">${md(c.answer)}</div>` +
-      takeaway +
       `</section>`
     : '';
   el.card.innerHTML =

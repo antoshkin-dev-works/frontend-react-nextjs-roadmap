@@ -17,7 +17,6 @@
   --code-bg: #f4f6f9;
   --accent: #f7df1e;
   --accent-ink: #14181e;
-  --accent-bg: #fff6c2;
   --again: #b4451f;
   --again-bg: #fbe9e2;
   --focus: #2f6fdb;
@@ -38,7 +37,6 @@
     --code-bg: #0f141a;
     --accent: #f7df1e;
     --accent-ink: #14181e;
-    --accent-bg: #2b2810;
     --again: #ff9a76;
     --again-bg: #331b13;
     --focus: #7aa7ff;
@@ -57,7 +55,6 @@
   --code-bg: #0f141a;
   --accent: #f7df1e;
   --accent-ink: #14181e;
-  --accent-bg: #2b2810;
   --again: #ff9a76;
   --again-bg: #331b13;
   --focus: #7aa7ff;
@@ -415,8 +412,8 @@ body {
   scroll-margin-top: 16px;
 }
 
-.card__answer-title,
-.card__takeaway-label {
+.card__answer-title {
+  margin: 0 0 10px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 0.78rem;
@@ -425,25 +422,10 @@ body {
   letter-spacing: 0.08em;
 }
 
-.card__answer-title {
-  margin: 0 0 10px;
-}
-
-/* Суть — заголовок карточки. До ответа он подсказал бы решение,
-   после — работает как правило, которое стоит запомнить */
-.card__takeaway {
-  margin-top: 14px;
-  padding: 12px 16px 14px;
-  background: var(--accent-bg);
-  border-radius: 10px;
-}
-
-.card__takeaway-label {
-  margin: 0 0 4px;
-}
-
-.card__takeaway-text {
-  margin: 0;
+/* Заголовок карточки — первая строка ответа. До ответа он подсказал бы
+   решение, поэтому показывается только вместе с ответом */
+.card__title {
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
@@ -451,8 +433,8 @@ body {
   text-wrap: balance;
 }
 
-/* code внутри сути генерирует marked — класс ему не задать */
-.card__takeaway-text code {
+/* code внутри заголовка генерирует marked — класс ему не задать */
+.card__title code {
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.92em;
