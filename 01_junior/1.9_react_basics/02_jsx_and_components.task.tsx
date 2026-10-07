@@ -95,8 +95,8 @@ const task3 = check(
 // вычислите — не пишите числом. Класс абзаца — order-total.
 // ============================================================
 function OrderTotal() {
-  // YOUR CODE HERE
-  return null;
+  const orderInfo = `${order.title} × ${order.count} = ${order.price * order.count} ₽`;
+  return <p className="order-total">{orderInfo}</p>;
 }
 const task4 = check(
   'Задание 4',
