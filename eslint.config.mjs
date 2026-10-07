@@ -23,8 +23,9 @@ export default [
       '01_junior/1.4_js_data_structures_closures/',
       '01_junior/1.5_async_javascript/',
       '01_junior/1.6_dom_api_browser/',
-      // Vite-проект со своим конфигом и своим npm run lint
+      // Vite-проекты со своим конфигом и своим npm run lint
       '01_junior/1.7_tools_git_workflow/playground/',
+      '01_junior/1.9_react_basics/',
     ],
   },
   js.configs.recommended,

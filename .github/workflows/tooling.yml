@@ -37,3 +37,21 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+
+  block-1-9:
+    name: Block 1.9 — eslint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_junior/1.9_react_basics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 01_junior/1.9_react_basics/package-lock.json
+      - run: npm ci
+      # Только линт: в нерешённых task-файлах ошибки типов — это и есть
+      # задания, как tsc Блока 1.8, которого в CI тоже нет
+      - run: npm run lint

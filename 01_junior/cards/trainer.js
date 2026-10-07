@@ -72,6 +72,10 @@ function loadSaved() {
   }
 }
 
+// Ссылка с главной открывает колоду: trainer.html#deck-1.8. Хэш, а не
+// ?deck=: он доходит до страницы и в артефакте, и на любом хостинге.
+const linkedDeck = location.hash.match(/^#deck-(.+)$/)?.[1];
+
 const saved = loadSaved();
 const state = {
   cards: [],
@@ -336,16 +340,15 @@ function renderCard() {
       : w < 1
         ? '<span class="card__weight card__weight--rare">попадается реже</span>'
         : '';
-  // Заголовок карточки часто и есть готовый ответ: до раскрытия прячем,
-  // после — первой строкой ответа. Последней остаётся «Запомнить», как в
-  // формате карточки, а «Суть» уже есть в тексте ответа
-  const title = c.title
-    ? `<p class="card__title">${mdInline(c.title)}</p>`
+  // Заголовок карточки нередко сам подсказывает ответ («reject не
+  // останавливает функцию»): до раскрытия прячем, после — первой строкой разбора
+  const headline = c.title
+    ? `<p class="card__headline">${mdInline(c.title)}</p>`
     : '';
   const answer = state.revealed
     ? `<section class="card__answer" id="card-answer">` +
       `<h3 class="card__answer-title">Ответ</h3>` +
-      title +
+      headline +
       `<div class="card__answer-text markdown">${md(c.answer)}</div>` +
       `</section>`
     : '';
@@ -573,8 +576,15 @@ async function start() {
     setButtons('none');
     return;
   }
+  if (linkedDeck) state.deck = linkedDeck;
   if (state.deck !== 'all' && !DECKS.some((d) => d.id === state.deck)) {
     state.deck = 'all';
+  }
+  if (linkedDeck) {
+    persist();
+    // Хэш больше не нужен: перезагрузка не должна перебивать колоду,
+    // выбранную уже в тренажёре
+    history.replaceState(null, '', location.pathname + location.search);
   }
   el.progress.hidden = false;
   renderDecks();

@@ -25,6 +25,13 @@
 - `09_state_structure.demo.tsx`
 - `10_state_structure.task.tsx`
 
+## Как запустить
+В папке блока: `npm install` (один раз), затем `npm run dev` и открыть
+адрес из терминала — слева список demo/task-файлов. В task-файле у каждого
+задания ✓ или ✗: разметка сверяется с ожидаемой посимвольно. Проверка
+типов — `npm run typecheck`, линт — `npm run lint`. Подробнее —
+TOOLING_GUIDE.md → «Блок 1.9».
+
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока).
 

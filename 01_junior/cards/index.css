@@ -1,0 +1,1085 @@
+/*
+  Главная тренажёра фронтенд-карточек.
+  Левый край, колонка до 1120px: заголовок во всю ширину, под ним живая
+  карточка, дальше — шаги тренировки, разбор карточки с пометками на полях,
+  оглавление колод, клавиши, вопросы и жёлтая полоса призыва.
+  Палитра и шрифты — те же, что в trainer.css: главная и тренажёр — один
+  продукт. Классы — по БЭМ, как в эталонной вёрстке .claude/high-quality-markup/.
+*/
+
+/* ---------- Токены ---------- */
+
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #14181e;
+  --muted: #5a6473;
+  --line: #d6dce4;
+  --code-bg: #f4f6f9;
+  --accent: #f7df1e;
+  --accent-hover: #e9d00c;
+  --accent-ink: #14181e;
+  --accent-ink-hover: #2b313b;
+  --accent-bg: #fff6c2;
+  --again: #b4451f;
+  --focus: #2f6fdb;
+  --shadow: 0 22px 44px -28px rgba(20, 24, 30, 0.45);
+  --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --ink: #e6eaf0;
+    --muted: #98a2b1;
+    --line: #2a313b;
+    --code-bg: #0f141a;
+    --accent: #f7df1e;
+    --accent-hover: #e9d00c;
+    --accent-ink: #14181e;
+    --accent-ink-hover: #2b313b;
+    --accent-bg: #2b2810;
+    --again: #ff9a76;
+    --focus: #7aa7ff;
+    --shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.9);
+    color-scheme: dark;
+  }
+}
+
+/* Явный выбор темы в просмотрщике артефактов */
+:root[data-theme='dark'] {
+  --bg: #0e1116;
+  --surface: #161b22;
+  --ink: #e6eaf0;
+  --muted: #98a2b1;
+  --line: #2a313b;
+  --code-bg: #0f141a;
+  --accent: #f7df1e;
+  --accent-hover: #e9d00c;
+  --accent-ink: #14181e;
+  --accent-ink-hover: #2b313b;
+  --accent-bg: #2b2810;
+  --again: #ff9a76;
+  --focus: #7aa7ff;
+  --shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+/* ---------- Основа ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Как в обёртке артефакта: hidden сильнее display у блока */
+[hidden] {
+  display: none !important;
+}
+
+/* Якоря не прячутся под липкой шапкой */
+html {
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Утилиты ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+/* Сброс браузерных стилей кнопки; оформление — у элемента-владельца */
+.button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Линейная иконка в цвет текста; размер — у элемента-владельца */
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- skip-link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 8px 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
+/* ---------- cta ---------- */
+/* Ссылка-кнопка: все переходы в тренажёр — ссылки, а не кнопки */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.cta--small {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+  border-radius: 10px;
+}
+
+/* На жёлтой полосе — тёмная кнопка с жёлтым текстом */
+.cta--ink {
+  color: var(--accent);
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.cta--ink:hover {
+  background: var(--accent-ink-hover);
+  border-color: var(--accent-ink-hover);
+}
+
+/* ---------- key ---------- */
+/* Клавиша — как в подсказках тренажёра */
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2em;
+  padding: 1px 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+}
+
+.key--large {
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 8px 14px;
+  font-size: 1rem;
+  border-bottom-width: 4px;
+  border-radius: 10px;
+}
+
+/* ---------- section ---------- */
+
+.section {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+
+.section__header {
+  max-width: 40rem;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.section__lead {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.header__logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.header__nav {
+  margin-left: auto;
+}
+
+.header__list {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__link {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.header__link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .header__nav {
+    display: none;
+  }
+}
+
+/* ---------- hero ---------- */
+
+/* clip — повёрнутые карточки колоды под демо не дают прокрутки вбок */
+.hero {
+  overflow-x: clip;
+  padding-block: clamp(36px, 6vw, 72px) clamp(56px, 8vw, 104px);
+}
+
+.hero__title {
+  max-width: 21em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1rem + 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+@media (min-width: 960px) {
+  .hero__body {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 34rem;
+}
+
+.hero__lead {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.hero__more {
+  color: var(--ink);
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.hero__resume {
+  margin: -12px 0 0;
+  font-weight: 500;
+}
+
+.hero__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- demo ---------- */
+/* Демо повторяет карточку тренажёра: те же метки, ответ и кнопки оценки */
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.demo__caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Две карточки под демо — колода, из которой её вытянули */
+.demo__stack {
+  position: relative;
+}
+
+.demo__stack::before,
+.demo__stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.demo__stack::before {
+  transform: translate(-6px, 14px) rotate(-2.5deg) scale(0.97);
+}
+
+.demo__stack::after {
+  transform: translate(8px, 8px) rotate(1.5deg) scale(0.985);
+}
+
+.demo__card {
+  position: relative;
+  z-index: 1;
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.demo__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.demo__id {
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.demo__tag {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.demo__details {
+  margin-top: 16px;
+}
+
+.demo__reveal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.demo__reveal::-webkit-details-marker {
+  display: none;
+}
+
+.demo__reveal:hover {
+  background: var(--accent-hover);
+}
+
+/* Открытый ответ закрывает «Ещё раз» — как в тренажёре, где кнопка
+   «Показать ответ» сменяется оценкой */
+.demo__details[open] > .demo__reveal {
+  display: none;
+}
+
+.demo__answer {
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+/* Фокус сюда переводит скрипт, чтобы скринридер прочёл ответ */
+.demo__answer:focus,
+.demo__result-text:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo__answer {
+    animation: demo-answer-rise 180ms ease-out;
+  }
+}
+
+@keyframes demo-answer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.demo__answer-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.demo__headline {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.demo__grade {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.demo__button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.demo__button:hover {
+  border-color: var(--muted);
+}
+
+.demo__icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* На узком экране кнопки оценки остаются равными, как в тренажёре */
+@media (max-width: 560px) {
+  .demo__card {
+    padding: 16px 16px 18px;
+  }
+
+  .demo__button {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .demo__icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.demo__button--again .demo__icon {
+  color: var(--again);
+}
+
+.demo__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.demo__note {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.demo__result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.demo__result-text {
+  margin: 0;
+}
+
+.demo__result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.demo__restart {
+  padding: 4px 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* «Запомнить» — правило карточки, подсвечено маркером, как в тренажёре */
+.demo__remember,
+.anatomy__remember {
+  padding: 10px 14px;
+  background: var(--accent-bg);
+  border-radius: 10px;
+}
+
+/* ---------- steps ---------- */
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 40px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.steps__number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.steps__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.steps__text {
+  margin: 0;
+  max-width: 34ch;
+}
+
+.steps__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.steps__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- anatomy ---------- */
+/* Разбор одной карточки по частям: слева — что это за часть, справа — она сама */
+
+.anatomy__card {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.anatomy__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px 40px;
+  padding: 22px 24px;
+}
+
+.anatomy__part + .anatomy__part {
+  border-top: 1px dashed var(--line);
+}
+
+@media (min-width: 760px) {
+  .anatomy__part {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .anatomy__part {
+    padding: 18px 16px;
+  }
+}
+
+.anatomy__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.anatomy__note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ---------- decks ---------- */
+
+.decks__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.decks__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.decks__link {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'id name count'
+    'id topics count';
+  align-items: center;
+  gap: 2px 20px;
+  padding: 18px 14px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.decks__link:hover {
+  background: var(--surface);
+}
+
+.decks__id {
+  grid-area: id;
+  justify-self: start;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.decks__id--all {
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+}
+
+.decks__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.decks__topics {
+  grid-area: topics;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.decks__count {
+  grid-area: count;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .decks__link {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'id name'
+      'id topics'
+      'id count';
+    align-items: start;
+    gap: 2px 14px;
+    padding: 16px 4px;
+  }
+}
+
+/* ---------- comfort ---------- */
+
+.comfort__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 48px 64px;
+}
+
+.comfort__keys {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.comfort__term {
+  justify-self: start;
+}
+
+.comfort__action {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.comfort__hint {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.comfort__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Квадратный маркер — как в легенде прогресса в тренажёре */
+.comfort__item {
+  position: relative;
+  padding-left: 24px;
+}
+
+.comfort__item::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Код в обычном тексте вне фрагментов карточек */
+.comfort__code,
+.faq__code {
+  padding: 0 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-variant-ligatures: none;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+/* ---------- faq ---------- */
+
+.faq__list {
+  max-width: 48rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+
+/* Плюс поворачивается в крестик — «закрыть» */
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq__icon {
+    transition: transform 160ms ease-out;
+  }
+}
+
+.faq__answer {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0 4px 20px;
+}
+
+/* ---------- invite ---------- */
+
+.invite {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.invite__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.invite__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.invite__text {
+  margin: 10px 0 0;
+  font-size: 1.0625rem;
+}
+
+/* ---------- markdown ---------- */
+/*
+  Фрагменты карточек — тот же «богатый текст», что генерирует marked в
+  тренажёре, поэтому и стили те же: блок задаёт их тегам внутри себя.
+*/
+
+.markdown {
+  min-width: 0;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p {
+  margin: 0 0 12px;
+}
+
+.markdown strong {
+  font-weight: 600;
+}
+
+/* Без лигатур: «=>» не должен склеиваться в «⇒» — в учебном коде видно
+   каждый символ, который надо набрать */
+.markdown code {
+  padding: 0 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-variant-ligatures: none;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.markdown pre {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.markdown pre code {
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre;
+  background: none;
+  border: 0;
+}
+
+/* ---------- footer ---------- */
+
+.footer__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 28px 36px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.footer__source {
+  margin: 0;
+}
+
+.footer__path {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+.footer__link {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
