@@ -33,8 +33,7 @@ const order = { title: 'Кружка', price: 350, count: 3 };
 // странице он нарисован дважды — как PriceTag в demo.
 // ============================================================
 function ShovelPrice() {
-  // YOUR CODE HERE
-  return null;
+  return <p className="price-tag">900 ₽</p>;
 }
 const task1 = check(
   'Задание 1',
