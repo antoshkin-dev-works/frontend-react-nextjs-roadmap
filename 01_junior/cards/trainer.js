@@ -34,13 +34,35 @@ const DECKS = [
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;
 const MIN_WEIGHT = 0.25;
-const RESET_LABEL = 'Сбросить, что знаю и что повторить';
+const HISTORY_LIMIT = 20;
+const RESET_LABEL = 'Сбросить прогресс';
+
+// Статус карточки выводится из веса — отдельного поля в хранилище нет,
+// поэтому прогресс не расходится с тем, как часто карточка попадается.
+const STATUSES = [
+  { id: 'know', label: 'Знаю' },
+  { id: 'again', label: 'Повторить' },
+  { id: 'neutral', label: 'Без оценки' },
+];
+
+// Иконки Lucide (ISC): инлайн-SVG в цвет текста, оформление — в .icon
+const icon = (className, paths) =>
+  `<svg class="${className} icon" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const ICONS = {
+  again: icon(
+    'controls__icon',
+    '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  ),
+  know: icon('controls__icon', '<path d="M20 6 9 17l-5-5"/>'),
+  next: icon('controls__icon', '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
+  done: icon('decks__done', '<path d="M20 6 9 17l-5-5"/>'),
+};
 
 // При публикации артефактом обёртку документа добавляет сервис, без lang —
 // возвращаем язык, чтобы скринридер читал текст по-русски.
 if (!document.documentElement.lang) document.documentElement.lang = 'ru';
 
-// Веса и выбранная колода — удобство одного браузера.
+// Веса, выбранная колода и фильтр — удобство одного браузера.
 // Если хранилище недоступно, тренажёр работает без памяти.
 function loadSaved() {
   try {
@@ -54,17 +76,25 @@ const saved = loadSaved();
 const state = {
   cards: [],
   deck: saved.deck || 'all',
+  onlyAgain: saved.onlyAgain === true,
   weights: saved.weights || {},
   current: null,
   revealed: false,
-  session: { know: 0, again: 0 },
+  // Колода только что стала выученной — вместо карточки показываем итог
+  done: false,
+  // Последние оценки, чтобы «Назад» вернул случайно нажатую
+  history: [],
 };
 
 function persist() {
   try {
     localStorage.setItem(
       STORE_KEY,
-      JSON.stringify({ weights: state.weights, deck: state.deck }),
+      JSON.stringify({
+        weights: state.weights,
+        deck: state.deck,
+        onlyAgain: state.onlyAgain,
+      }),
     );
   } catch {
     // приватное окно или запрет хранилища — работаем без памяти
@@ -73,9 +103,14 @@ function persist() {
 
 const el = {
   decksList: document.getElementById('decks-list'),
-  decksStats: document.getElementById('decks-stats'),
+  progress: document.getElementById('progress'),
+  progressLegend: document.getElementById('progress-legend'),
+  progressBar: document.getElementById('progress-bar'),
+  onlyAgain: document.getElementById('only-again'),
   card: document.getElementById('card'),
+  controls: document.getElementById('controls'),
   buttons: document.getElementById('controls-buttons'),
+  back: document.getElementById('back'),
   reset: document.getElementById('reset'),
 };
 
@@ -134,8 +169,19 @@ function parseDeck(text, deck) {
 }
 
 const weightOf = (id) => state.weights[id] ?? 1;
+const statusOf = (id) => {
+  const w = weightOf(id);
+  return w < 1 ? 'know' : w > 1 ? 'again' : 'neutral';
+};
+const deckCards = (deck = state.deck) =>
+  state.cards.filter((c) => deck === 'all' || c.deck === deck);
+const countKnown = (cards) =>
+  cards.filter((c) => statusOf(c.id) === 'know').length;
+const isLearned = (cards) =>
+  cards.length > 0 && countKnown(cards) === cards.length;
+// Откуда тянем карточку: с фильтром — только отмеченные «Повторить»
 const pool = () =>
-  state.cards.filter((c) => state.deck === 'all' || c.deck === state.deck);
+  deckCards().filter((c) => !state.onlyAgain || statusOf(c.id) === 'again');
 
 // Взвешенный случайный выбор: «повторить» поднимает вес, «знаю» — снижает.
 function pickNext() {
@@ -154,55 +200,133 @@ function pickNext() {
   return candidates[candidates.length - 1];
 }
 
+// Следующая по списку колода, в которой ещё есть что учить
+function nextDeck() {
+  const at = DECKS.findIndex((d) => d.id === state.deck);
+  if (at < 0) return null;
+  return [...DECKS.slice(at + 1), ...DECKS.slice(0, at)].find((d) => {
+    const cards = deckCards(d.id);
+    return cards.length > 0 && !isLearned(cards);
+  });
+}
+
 function renderDecks() {
-  const counts = { all: state.cards.length };
-  for (const c of state.cards) counts[c.deck] = (counts[c.deck] || 0) + 1;
   const items = [{ id: 'all', name: 'Все колоды' }, ...DECKS];
   el.decksList.innerHTML = items
-    .filter((d) => counts[d.id])
+    .map((d) => ({ ...d, cards: deckCards(d.id) }))
+    .filter((d) => d.cards.length)
     .map((d) => {
       const active = state.deck === d.id;
+      const known = countKnown(d.cards);
+      const total = d.cards.length;
+      const learned = known === total;
       const modifier = active ? ' decks__button--active' : '';
+      const countModifier = learned ? ' decks__count--done' : '';
       const deckId =
         d.id === 'all' ? '' : `<span class="decks__id">${d.id}</span> `;
       return (
         `<li class="decks__item">` +
         `<button class="decks__button${modifier} button" type="button" data-deck="${d.id}" aria-pressed="${active}">` +
         `${deckId}<span class="decks__name">${escapeHtml(d.name)}</span> ` +
-        `<span class="decks__count">${counts[d.id]}<span class="visually-hidden"> карточек</span></span>` +
-        `</button></li>`
+        `<span class="decks__count${countModifier}">` +
+        `<span aria-hidden="true">${known}/${total}</span>${learned ? ICONS.done : ''}` +
+        `<span class="visually-hidden">, знаю ${known} из ${total}</span>` +
+        `</span></button></li>`
       );
     })
     .join('');
+  scrollToActiveDeck();
 }
 
-function renderStats() {
-  const { know, again } = state.session;
-  el.decksStats.textContent =
-    know + again === 0
-      ? `В колоде ${pool().length} карточек.`
-      : `В колоде ${pool().length} · за сегодня: знаю ${know}, повторить ${again}.`;
-}
-
-function setButtons(mode) {
-  if (mode === 'reveal') {
-    el.buttons.innerHTML =
-      '<button class="controls__button controls__button--reveal button" id="reveal" type="button">Показать ответ</button>';
-  } else if (mode === 'grade') {
-    el.buttons.innerHTML =
-      '<button class="controls__button controls__button--again button" id="again" type="button">Повторить</button>' +
-      '<button class="controls__button controls__button--know button" id="know" type="button">Знаю</button>';
-  } else {
-    el.buttons.innerHTML = '';
+// На телефоне колоды — строка с прокруткой: держим выбранную в поле зрения.
+// Только по горизонтали — scrollIntoView дёрнул бы и всю страницу.
+function scrollToActiveDeck() {
+  const active = el.decksList.querySelector('[aria-pressed="true"]');
+  if (!active) return;
+  const list = el.decksList.getBoundingClientRect();
+  const item = active.getBoundingClientRect();
+  if (item.left < list.left || item.right > list.right) {
+    el.decksList.scrollLeft += item.left - list.left - 16;
   }
 }
 
+function renderProgress() {
+  const cards = deckCards();
+  const counts = { know: 0, again: 0, neutral: 0 };
+  for (const c of cards) counts[statusOf(c.id)] += 1;
+  el.progressLegend.innerHTML = STATUSES.map(
+    (s) =>
+      `<span class="progress__item progress__item--${s.id}">` +
+      `${s.label} <b class="progress__value">${counts[s.id]}</b></span>`,
+  ).join('');
+  // Текущая карточка обведена; на экране итога текущей нет
+  const currentId = state.done ? null : state.current?.id;
+  el.progressBar.innerHTML = cards
+    .map((c) => {
+      const current = c.id === currentId ? ' progress__segment--current' : '';
+      return `<span class="progress__segment progress__segment--${statusOf(c.id)}${current}"></span>`;
+    })
+    .join('');
+  el.onlyAgain.checked = state.onlyAgain;
+}
+
+const BUTTONS = {
+  reveal:
+    '<button class="controls__button controls__button--primary button" id="reveal" type="button" aria-keyshortcuts="Space">' +
+    '<span class="controls__label">Показать ответ</span>' +
+    '<kbd class="controls__key" aria-hidden="true">Пробел</kbd></button>',
+  grade:
+    '<button class="controls__button controls__button--again button" id="again" type="button" aria-keyshortcuts="1">' +
+    `${ICONS.again}<span class="controls__text">` +
+    '<span class="controls__label">Повторить</span>' +
+    '<span class="controls__note">покажу чаще</span></span>' +
+    '<kbd class="controls__key" aria-hidden="true">1</kbd></button>' +
+    '<button class="controls__button button" id="know" type="button" aria-keyshortcuts="2">' +
+    `${ICONS.know}<span class="controls__text">` +
+    '<span class="controls__label">Знаю</span>' +
+    '<span class="controls__note">покажу реже</span></span>' +
+    '<kbd class="controls__key" aria-hidden="true">2</kbd></button>',
+  'show-all':
+    '<button class="controls__button controls__button--primary button" id="show-all" type="button">Показать все карточки</button>',
+};
+
+function summaryButtons() {
+  const next = nextDeck();
+  const stay =
+    '<button class="controls__button controls__button--stay button" id="stay" type="button">' +
+    `${next ? `Остаться в ${state.deck}` : 'Продолжить'}</button>`;
+  if (!next) return stay;
+  const cards = deckCards(next.id);
+  return (
+    `<button class="controls__button controls__button--primary controls__button--next button" id="next-deck" type="button" data-deck="${next.id}">` +
+    `<span class="controls__text">` +
+    `<span class="controls__note">Следующая колода · знаю ${countKnown(cards)} из ${cards.length}</span>` +
+    `<span class="controls__label">${next.id} ${escapeHtml(next.name)}</span>` +
+    `</span>${ICONS.next}</button>` +
+    stay
+  );
+}
+
+function setButtons(mode) {
+  if (mode === 'done') {
+    el.buttons.innerHTML = summaryButtons();
+  } else {
+    el.buttons.innerHTML = BUTTONS[mode] ?? '';
+  }
+}
+
+function renderBack() {
+  el.back.disabled = state.history.length === 0;
+}
+
 function renderCard() {
+  if (state.done) {
+    renderSummary();
+    return;
+  }
   const c = state.current;
   if (!c) {
-    el.card.innerHTML =
-      '<p class="card__notice">В этой колоде пока нет карточек.</p>';
-    setButtons('none');
+    renderEmpty();
     return;
   }
   const w = weightOf(c.id);
@@ -212,26 +336,63 @@ function renderCard() {
       : w < 1
         ? '<span class="card__weight card__weight--rare">попадается реже</span>'
         : '';
+  // Заголовок карточки часто и есть готовый ответ: до раскрытия прячем,
+  // после — первой строкой ответа. Последней остаётся «Запомнить», как в
+  // формате карточки, а «Суть» уже есть в тексте ответа
+  const title = c.title
+    ? `<p class="card__title">${mdInline(c.title)}</p>`
+    : '';
   const answer = state.revealed
-    ? `<section class="card__answer">` +
+    ? `<section class="card__answer" id="card-answer">` +
       `<h3 class="card__answer-title">Ответ</h3>` +
+      title +
       `<div class="card__answer-text markdown">${md(c.answer)}</div>` +
       `</section>`
     : '';
   el.card.innerHTML =
     `<div class="card__meta"><span class="card__id">${escapeHtml(c.id)}</span>` +
     `<span class="card__tag">${escapeHtml(c.tag)}</span>${weight}</div>` +
-    `<h2 class="card__title">${mdInline(c.title)}</h2>` +
+    `<h2 class="visually-hidden">Карточка ${escapeHtml(c.id)}</h2>` +
     `<div class="card__question markdown">${md(c.question)}</div>` +
     answer;
   setButtons(state.revealed ? 'grade' : 'reveal');
+}
+
+function renderEmpty() {
+  // С фильтром колода может опустеть — тогда предлагаем снять фильтр
+  if (state.onlyAgain && deckCards().length) {
+    el.card.innerHTML =
+      '<p class="card__notice"><b class="card__notice-title">Повторять нечего.</b> ' +
+      'В этой колоде нет карточек с отметкой «Повторить».</p>';
+    setButtons('show-all');
+    return;
+  }
+  el.card.innerHTML =
+    '<p class="card__notice">В этой колоде пока нет карточек.</p>';
+  setButtons('none');
+}
+
+function renderSummary() {
+  const deck = DECKS.find((d) => d.id === state.deck);
+  const total = deckCards().length;
+  const deckId = deck ? `<span class="card__id">${deck.id}</span>` : '';
+  el.card.innerHTML =
+    `<div class="card__meta">${deckId}` +
+    `<span class="card__tag">${escapeHtml(deck ? deck.name : 'Все колоды')}</span></div>` +
+    `<div class="card__summary"><div class="card__summary-text">` +
+    `<h2 class="card__summary-title">${deck ? 'Колода выучена' : 'Все колоды выучены'}</h2>` +
+    `<p class="card__summary-note">Все карточки в «Знаю». Они продолжат попадаться, ` +
+    `но реже — чтобы не забылись.</p></div>` +
+    `<p class="card__score"><span class="card__score-value">${total}/${total}</span> в «Знаю»</p>` +
+    `</div>`;
+  setButtons('done');
 }
 
 function next() {
   state.current = pickNext();
   state.revealed = false;
   renderCard();
-  renderStats();
+  renderProgress();
 }
 
 function reveal() {
@@ -239,41 +400,123 @@ function reveal() {
   state.revealed = true;
   renderCard();
   document.getElementById('know')?.focus({ preventScroll: true });
+  showAnswer();
+}
+
+// Длинный вопрос уводит ответ под панель кнопок — докручиваем к нему.
+// Только если ответ правда не виден: на широком экране страница не дёргается.
+function showAnswer() {
+  const answer = document.getElementById('card-answer');
+  if (!answer) return;
+  const visibleUntil = el.controls.getBoundingClientRect().top - 48;
+  if (answer.getBoundingClientRect().top < visibleUntil) return;
+  const smooth = window.matchMedia(
+    '(prefers-reduced-motion: no-preference)',
+  ).matches;
+  answer.scrollIntoView({
+    block: 'start',
+    behavior: smooth ? 'smooth' : 'auto',
+  });
 }
 
 function grade(again) {
   if (!state.current || !state.revealed) return;
-  const id = state.current.id;
-  const w = weightOf(id);
-  state.weights[id] = again
+  const card = state.current;
+  const learnedBefore = isLearned(deckCards());
+  state.history.push({ card, weight: state.weights[card.id] });
+  if (state.history.length > HISTORY_LIMIT) state.history.shift();
+  const w = weightOf(card.id);
+  state.weights[card.id] = again
     ? Math.min(MAX_WEIGHT, w * 2)
     : Math.max(MIN_WEIGHT, w / 2);
-  state.session[again ? 'again' : 'know'] += 1;
+  persist();
+  // Итог показываем один раз — в момент, когда колода стала выученной
+  state.done = !learnedBefore && isLearned(deckCards());
+  renderDecks();
+  if (state.done) {
+    state.revealed = false;
+    renderCard();
+    renderProgress();
+  } else {
+    next();
+  }
+  renderBack();
+  window.scrollTo({ top: 0 });
+}
+
+// «Назад» возвращает прошлую карточку с открытым ответом и прежним весом
+function undo() {
+  const last = state.history.pop();
+  if (!last) return;
+  if (last.weight === undefined) delete state.weights[last.card.id];
+  else state.weights[last.card.id] = last.weight;
+  persist();
+  state.current = last.card;
+  state.revealed = true;
+  state.done = false;
+  renderDecks();
+  renderCard();
+  renderProgress();
+  renderBack();
+  document.getElementById('know')?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+}
+
+function selectDeck(id) {
+  state.deck = id;
+  state.current = null;
+  state.done = false;
+  // Отмена — в пределах колоды: чужая карточка после «Назад» сбивала бы
+  state.history = [];
+  persist();
+  renderDecks();
+  renderBack();
+  next();
+}
+
+function setOnlyAgain(value) {
+  state.onlyAgain = value;
+  state.current = null;
+  state.done = false;
   persist();
   next();
-  window.scrollTo({ top: 0 });
+}
+
+function resume() {
+  state.done = false;
+  next();
 }
 
 el.decksList.addEventListener('click', (e) => {
   const button = e.target.closest('[data-deck]');
   if (!button) return;
-  state.deck = button.dataset.deck;
-  state.current = null;
-  persist();
-  renderDecks();
-  next();
+  selectDeck(button.dataset.deck);
+});
+
+el.onlyAgain.addEventListener('change', () => {
+  setOnlyAgain(el.onlyAgain.checked);
 });
 
 el.buttons.addEventListener('click', (e) => {
-  const id = e.target.closest('button')?.id;
-  if (id === 'reveal') reveal();
-  if (id === 'again') grade(true);
-  if (id === 'know') grade(false);
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.id === 'reveal') reveal();
+  if (button.id === 'again') grade(true);
+  if (button.id === 'know') grade(false);
+  if (button.id === 'next-deck') selectDeck(button.dataset.deck);
+  if (button.id === 'stay') resume();
+  if (button.id === 'show-all') setOnlyAgain(false);
 });
 
+el.back.addEventListener('click', undo);
+
 document.addEventListener('keydown', (e) => {
+  // Сочетания с модификаторами — браузерные (Ctrl+1 — первая вкладка),
+  // а зажатая клавиша не должна оценить подряд несколько карточек
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target.closest('input, textarea')) return;
-  if ((e.key === ' ' || e.key === 'Enter') && !state.revealed) {
+  const canReveal = state.current && !state.revealed && !state.done;
+  if ((e.key === ' ' || e.key === 'Enter') && canReveal) {
     if (e.target.closest('button') && e.target.id !== 'reveal') return;
     e.preventDefault();
     reveal();
@@ -281,6 +524,9 @@ document.addEventListener('keydown', (e) => {
     grade(true);
   } else if (e.key === '2') {
     grade(false);
+  } else if (e.code === 'KeyZ') {
+    // code, а не key: на русской раскладке эта клавиша даёт «я»
+    undo();
   }
 });
 
@@ -298,12 +544,15 @@ el.reset.addEventListener('click', () => {
   }
   clearTimeout(resetTimer);
   state.weights = {};
-  state.session = { know: 0, again: 0 };
+  state.history = [];
+  state.done = false;
   persist();
   el.reset.classList.remove('footer__reset--armed');
   el.reset.textContent = 'Сброшено';
+  renderDecks();
   renderCard();
-  renderStats();
+  renderProgress();
+  renderBack();
 });
 
 async function start() {
@@ -327,6 +576,7 @@ async function start() {
   if (state.deck !== 'all' && !DECKS.some((d) => d.id === state.deck)) {
     state.deck = 'all';
   }
+  el.progress.hidden = false;
   renderDecks();
   next();
 }

@@ -14,8 +14,7 @@ GitHub ответ свёрнут.
 - [1.4 — структуры данных и замыкания](1.4_js_data_structures_closures.cards.md)
 - [1.5 — асинхронный JavaScript](1.5_async_javascript.cards.md)
 - [1.6 — DOM API и работа с браузером](1.6_dom_api_browser.cards.md)
-- [1.8 — основы TypeScript](1.8_typescript_basics.cards.md) — темы 01–06,
-  generics добавятся после закрытия `08_generics_intro`
+- [1.8 — основы TypeScript](1.8_typescript_basics.cards.md)
 
 Блоки 1.1, 1.2 и 1.7 — без колод: HTML, CSS и инструменты — не
 программирование.

@@ -111,13 +111,14 @@ typeChecks(() => {
 // значения, начиная с initial: push добавляет, all возвращает список.
 // Сделайте функцию generic, чтобы история цен не принимала строки.
 // ============================================================
-function createHistory(initial: unknown) {
-  // YOUR CODE HERE — сигнатура и тело
+function createHistory<T>(initial: T) {
+  // сигнатура и тело
+  const history: T[] = [initial];
   return {
-    push: (value: unknown): void => {
-      void value;
+    push: (value: T): void => {
+      history.push(value);
     },
-    all: (): unknown[] => [initial],
+    all: (): T[] => [...history],
   };
 }
 const prices = createHistory(100);
@@ -143,7 +144,7 @@ function createStore<T>(initial: T) {
     },
   };
 }
-const cart = createStore([]); // YOUR CODE HERE — исправьте эту строку
+const cart = createStore<Product[]>([]); // исправьте эту строку
 cart.set([products[0]]);
 show(
   'Задание 5:',
@@ -156,16 +157,16 @@ show(
 // не типизирован: опечатка ниже tsc не ловит. Замените все три any
 // (два в сигнатуре, одно в теле) на параметр типа, остальное не трогать.
 // ============================================================
-/* eslint-disable @typescript-eslint/no-explicit-any -- уберите вместе с any */
-function repeat(value: any, times: number): any[] {
-  // YOUR CODE HERE — только типы
-  const result: any[] = [];
+
+function repeat<T>(value: T, times: number): T[] {
+  // только типы
+  const result: T[] = [];
   for (let i = 0; i < times; i += 1) {
     result.push(value);
   }
   return result;
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
+
 const kettles = repeat(products[0], 2);
 show(
   'Задание 6:',
@@ -183,8 +184,9 @@ typeChecks(() => {
 // варианта с unknown?
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  ...
+  Ответ (чем last<T> лучше any и unknown):
+
+  T лучше чем any и unknown, тем что оно получает тип из аргумента, и сохраняет его дальше, а any вообще отключает проверку, а unknown нужно дополнительно проверять.
 */
 
 // ============================================================
@@ -200,9 +202,13 @@ const flaky = async (): Promise<string> => {
   return 'данные';
 };
 
-function retryOnce(load: () => Promise<unknown>): Promise<unknown> {
-  // YOUR CODE HERE — сигнатура и тело
-  return load();
+async function retryOnce<T>(load: () => Promise<T>): Promise<T> {
+  // сигнатура и тело
+  try {
+    return await load();
+  } catch {
+    return await load();
+  }
 }
 retryOnce(flaky).then(
   (value) => show('Задание 8:', [value, calls]),
@@ -226,6 +232,7 @@ typeChecks(() => {
 // вместо него? Сошлитесь на правило из demo, п. 2.
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  ...
+  Ответ (нужен ли generic в printAll и что вместо него):
+
+  Правило из п.2 гласит: generic нужен, когда T связывает минимум ДВА места, мы же получаем функцию, которая ничего не возвращает, а просто печатает результат проходясь по массиву из параметров, печатая его каждый элемент, я бы сказал что generic, здесь избыточен будет достаточно вполне unknown типа. printAll(items: unknown[]): void.
 */

@@ -1,8 +1,8 @@
 /*
   Тренажёр фронтенд-карточек.
-  Одна колонка до 720px: шапка, колоды, карточка, панель ответа под большим
-  пальцем, подвал. Акцент — жёлтый JavaScript. Классы — по БЭМ, как в
-  эталонной вёрстке .claude/high-quality-markup/.
+  Одна колонка до 720px: шапка, колоды с прогрессом, карточка, панель ответа
+  под большим пальцем, подвал. Акцент — жёлтый JavaScript. Классы — по БЭМ,
+  как в эталонной вёрстке .claude/high-quality-markup/.
 */
 
 /* ---------- Токены ---------- */
@@ -13,11 +13,10 @@
   --ink: #14181e;
   --muted: #5a6473;
   --line: #d6dce4;
+  --track: #c5ccd6;
   --code-bg: #f4f6f9;
   --accent: #f7df1e;
   --accent-ink: #14181e;
-  --good: #1f7a4d;
-  --good-bg: #e3f3ea;
   --again: #b4451f;
   --again-bg: #fbe9e2;
   --focus: #2f6fdb;
@@ -34,11 +33,10 @@
     --ink: #e6eaf0;
     --muted: #98a2b1;
     --line: #2a313b;
+    --track: #3a4350;
     --code-bg: #0f141a;
     --accent: #f7df1e;
     --accent-ink: #14181e;
-    --good: #5fd39a;
-    --good-bg: #13291f;
     --again: #ff9a76;
     --again-bg: #331b13;
     --focus: #7aa7ff;
@@ -53,11 +51,10 @@
   --ink: #e6eaf0;
   --muted: #98a2b1;
   --line: #2a313b;
+  --track: #3a4350;
   --code-bg: #0f141a;
   --accent: #f7df1e;
   --accent-ink: #14181e;
-  --good: #5fd39a;
-  --good-bg: #13291f;
   --again: #ff9a76;
   --again-bg: #331b13;
   --focus: #7aa7ff;
@@ -117,6 +114,16 @@ body {
   cursor: pointer;
 }
 
+/* Линейная иконка в цвет текста; размер — у элемента-владельца */
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ---------- page ---------- */
 
 .page {
@@ -155,7 +162,7 @@ body {
 .decks {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .decks__list {
@@ -191,10 +198,17 @@ body {
 }
 
 .decks__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
+}
+
+.decks__count--done {
+  color: var(--ink);
 }
 
 .decks__button--active .decks__count {
@@ -202,11 +216,140 @@ body {
   opacity: 0.75;
 }
 
-.decks__stats {
+.decks__button--active .decks__count--done {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.decks__done {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+/* На телефоне колоды — одна строка с прокруткой: в три ряда они уводили
+   карточку на пол-экрана вниз. Поля — чтобы не срезать рамку фокуса;
+   position — чтобы скрытые подписи чипов (.visually-hidden, absolute)
+   остались внутри прокрутки и не растягивали страницу вширь */
+@media (max-width: 560px) {
+  .decks__list {
+    position: relative;
+    flex-wrap: nowrap;
+    margin: -6px -16px;
+    padding: 6px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .decks__item {
+    flex: none;
+  }
+
+  .decks__button {
+    padding-block: 10px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- progress ---------- */
+/*
+  Статус карточки выводится из веса: «знаю» — вес меньше 1, «повторить» —
+  больше 1. Цвета: «знаю» — цвет текста, «повторить» — --again, без оценки —
+  --track. Зелёного нет намеренно: рядом с оранжевым он неотличим при
+  дальтонизме, а полоска держится только на цвете.
+*/
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress[hidden] {
+  display: none;
+}
+
+.progress__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.progress__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   margin: 0;
-  color: var(--muted);
   font-size: 0.85rem;
+}
+
+.progress__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress__item::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.progress__value {
+  font-family: var(--font-mono);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.progress__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.progress__checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.progress__bar {
+  display: flex;
+  gap: 4px;
+  padding-block: 3px;
+}
+
+.progress__segment {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.progress__item--know::before,
+.progress__segment--know {
+  background: var(--ink);
+}
+
+.progress__item--again::before,
+.progress__segment--again {
+  background: var(--again);
+}
+
+.progress__item--neutral::before,
+.progress__segment--neutral {
+  background: var(--track);
+}
+
+.progress__segment--current {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }
 
 /* ---------- card ---------- */
@@ -246,8 +389,9 @@ body {
 
 .card__weight {
   margin-left: auto;
-  padding: 2px 8px;
+  padding: 1px 8px;
   font-size: 0.78rem;
+  border: 1px solid transparent;
   border-radius: 999px;
 }
 
@@ -257,31 +401,15 @@ body {
 }
 
 .card__weight--rare {
-  color: var(--good);
-  background: var(--good-bg);
-}
-
-.card__title {
-  margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.12rem;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-/* code внутри заголовка генерирует marked — класс ему не задать */
-.card__title code {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.92em;
-  font-variant-ligatures: none;
+  color: var(--muted);
+  border-color: var(--line);
 }
 
 .card__answer {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px dashed var(--line);
+  scroll-margin-top: 16px;
 }
 
 .card__answer-title {
@@ -292,6 +420,73 @@ body {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+/* Заголовок карточки — первая строка ответа. До ответа он подсказал бы
+   решение, поэтому показывается только вместе с ответом */
+.card__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* code внутри заголовка генерирует marked — класс ему не задать */
+.card__title code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92em;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+
+.card__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.card__summary-text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.card__summary-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.card__summary-note {
+  max-width: 46ch;
+  margin: 0;
+}
+
+.card__score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card__score-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
 .card__notice {
@@ -359,8 +554,12 @@ body {
 }
 
 /* Без лигатур: «=>» не должен склеиваться в «⇒» — в учебном коде видно
-   каждый символ, который надо набрать */
+   каждый символ, который надо набрать. inline-block переносится только
+   целиком: короткий код не рвётся («return» на одной строке, «undefined»
+   на другой), длинный переносится по пробелам внутри себя. nowrap не
+   годится — длинный код выталкивал страницу вбок на телефоне */
 .markdown code {
+  display: inline-block;
   padding: 0 0.3em;
   font-family: var(--font-mono);
   font-size: 0.86em;
@@ -379,7 +578,9 @@ body {
   border-radius: 10px;
 }
 
+/* В блоке кода — обычная строка: переносы и прокрутку держит pre */
 .markdown pre code {
+  display: inline;
   padding: 0;
   font-size: 0.82rem;
   line-height: 1.5;
@@ -394,8 +595,8 @@ body {
   position: sticky;
   bottom: 0;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
   padding-top: 12px;
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
@@ -404,15 +605,28 @@ body {
 
 .controls__buttons {
   display: flex;
+  flex: 1;
+  flex-wrap: wrap;
   gap: 10px;
+  min-width: 0;
 }
 
+/* «Повторить» и «Знаю» одного веса и цвета, чтобы не подталкивать к «Знаю».
+   Подсказка «чаще/реже» и клавиша — в самой кнопке, там, где решают */
 .controls__button {
+  display: flex;
   flex: 1;
-  padding: 14px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 16px;
   font-weight: 600;
   font-size: 1rem;
-  border: 1px solid transparent;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
@@ -421,41 +635,81 @@ body {
   cursor: default;
 }
 
-.controls__button--reveal {
+.controls__button--primary {
   color: var(--accent-ink);
   background: var(--accent);
+  border-color: var(--accent);
 }
 
-.controls__button--again {
+.controls__button--back {
+  flex: none;
+}
+
+.controls__button--next {
+  flex: 3 1 260px;
+}
+
+.controls__button--stay {
+  flex: 1 1 auto;
+}
+
+.controls__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.controls__button--again .controls__icon {
   color: var(--again);
-  background: var(--again-bg);
-  border-color: var(--again);
 }
 
-.controls__button--know {
-  color: var(--good);
-  background: var(--good-bg);
-  border-color: var(--good);
+.controls__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
 }
 
-.controls__hint {
-  margin: 0;
-  color: var(--muted);
+.controls__note {
+  font-weight: 400;
   font-size: 0.8rem;
-  text-align: center;
+  color: var(--muted);
+}
+
+/* На жёлтом серый не читается — подпись берёт цвет кнопки */
+.controls__button--primary .controls__note {
+  color: inherit;
 }
 
 .controls__key {
-  padding: 0 5px;
+  padding: 0 6px;
   font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-bottom-width: 2px;
+  border-radius: 5px;
 }
 
 @media (max-width: 560px) {
-  .controls__hint {
+  .controls__key {
     display: none;
+  }
+
+  /* На телефоне «Назад» — только иконка; подпись остаётся для скринридера */
+  .controls__button--back {
+    padding-inline: 12px;
+  }
+
+  .controls__button--back .controls__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
