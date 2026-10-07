@@ -1,0 +1,33 @@
+/*
+  Стили примеров demo 01 (п. 6). Блоки этого файла: price-tag,
+  product-card, cart-summary. В других файлах блока эти имена не берём:
+  CSS открытых файлов остаётся на странице.
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+.price-tag {
+  margin: 0;
+  padding: 4px 10px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.price-tag__value {
+  font-size: 1.25em;
+}
+
+/* Модификатор БЭМ добавляется к блоку, а не заменяет его (п. 7) */
+.price-tag--sale {
+  color: var(--error);
+  border-color: currentColor;
+}
+
+.product-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.cart-summary {
+  margin: 0;
+}
