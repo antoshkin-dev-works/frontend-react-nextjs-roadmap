@@ -62,7 +62,7 @@ pickSize(userSize); // ?
 В обеих переменных лежит `'M'`. Какой вызов скомпилируется, какой нет, и
 почему?
 
-Ответ:
+Ответ: pickSize(defaultSize) скомпилируется, потому что const defaultSize = 'M' выводит литеральный тип 'M', который входит в Size. pickSize(userSize) не скомпилируется: let userSize = 'M' выводит тип string (переменную можно переприсвоить), а string не присваивается к Size — будет ошибка TS2345. Чтобы починить, нужно явно указать тип: let userSize: Size = 'M'; или let userSize = 'M' as const; (или as Size).
 
 ## Тема 2 — interface и type, union и intersection
 
