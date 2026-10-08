@@ -489,6 +489,10 @@ typeChecks(() => {
 // ---------- Шаг 5 — сортировка: generic и колбэк ----------
 // YOUR CODE HERE
 
+function sortedBy<T>(items: T[], getKey: (value: T) => number): T[] {
+  return [...items].sort((a, b) => getKey(a) - getKey(b));
+}
+
 show(
   'Шаг 5:',
   sortedBy(cart, lineTotal).map((line) => line.title),
