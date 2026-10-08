@@ -193,8 +193,8 @@ const task8 = check(
 // Шаблонная строка должна остаться.
 // ============================================================
 function templateClass(price: number, oldPrice: number): string {
-  // YOUR CODE HERE — исправьте строку ниже
-  return `price-tag ${price < oldPrice ? 'price-tag--sale' : ''}`;
+  // исправьте строку ниже
+  return `price-tag${price < oldPrice ? ' price-tag--sale' : ''}`;
 }
 
 function MugTemplatePrice() {
