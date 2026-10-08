@@ -528,7 +528,7 @@ async function loadCatalog(): Promise<Product[]> {
   return catalogItems;
 }
 
-async function main(): Promise {
+async function main(): Promise<void> {
   const catalog = await loadCatalog();
   const newCart = addToCart(
     addToCart([], catalog[0], '1'),
