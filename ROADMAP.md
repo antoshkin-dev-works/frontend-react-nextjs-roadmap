@@ -275,7 +275,7 @@ frontend-react-nextjs-roadmap/
 - [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md`, порог ≥80% (итог 87.5%)
 
 ### Блок 1.9. React: основы (4 недели) `[~]`
-- [~] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
+- [x] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
       условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
 - [ ] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
 - [ ] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
