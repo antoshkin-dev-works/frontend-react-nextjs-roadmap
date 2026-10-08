@@ -98,8 +98,8 @@ frontend-react-nextjs-roadmap/
 ### Формат assessment-файлов
 
 Как `ASSESSMENT_Block_2_N.md` в python-practice. **Механика прохождения — в
-`assessments/README.md`**: коротко, микровопросы (Часть 1) отвечаются устно, в диалоге с
-`/senior-frontend`, а не письменно в `.md`-файле; код практической части (Часть 2) кладётся
+`assessments/README.md`**: коротко, микровопросы (Часть 1) с Блока 1.8 отвечаются письменно,
+в самом файле ассессмента в `assessments/` (фаст-трек 1.1–1.6 — устно); код практической части (Часть 2) кладётся
 в папку блока, рядом с `demo`/`task` файлами, без числового префикса `NN_`.
 
 Обычно один ассессмент = один блок (`ASSESSMENT_Block_X_Y.md`). Исключений два:
@@ -272,7 +272,7 @@ frontend-react-nextjs-roadmap/
 - [x] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
 - [x] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
 - [x] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
+- [~] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md`, порог ≥80%
 
 ### Блок 1.9. React: основы (4 недели) `[~]`
 - [~] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
