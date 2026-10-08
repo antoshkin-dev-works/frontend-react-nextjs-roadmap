@@ -161,7 +161,9 @@ const total: number = totalPrice([100, 250]);
 функции возвращаемый тип `: number`? Зачем у функций, которые вызывают из
 других файлов, его пишут явно?
 
-Ответ:
+Ответ: Ошибка будет в строке const total: number = totalPrice([100, 250]); — TS2322: Type 'number | undefined' is not assignable to type 'number'. tsc выводит тип возврата функции из всех return: ветка if (prices.length === 0) return; даёт undefined, ветка с reduce — number, итог — number | undefined, который нельзя присвоить в number. Если написать : number, tsc покажет ошибку внутри функции на return; (и на ветке reduce тоже не хватает пути — TS2366: Function lacks ending return statement), потому что undefined несовместим с объявленным number.
+
+Явный возвращаемый тип у экспортируемых функций нужен, чтобы зафиксировать контракт API, ловить такие ошибки на месте и не давать выводу типа «разъехаться» при изменениях в реализации.
 
 **9.**
 
