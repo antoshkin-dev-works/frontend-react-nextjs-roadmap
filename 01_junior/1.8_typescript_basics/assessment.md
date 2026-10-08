@@ -169,6 +169,7 @@ const total: number = totalPrice([100, 250]);
 
 ```ts
 function formatQty(qty: number | string): string {
+  if (typeof qty === 'string') return `${qty} шт.`;
   return `${qty.toFixed(0)} шт.`;
 }
 ```
@@ -176,7 +177,9 @@ function formatQty(qty: number | string): string {
 Что скажет tsc и почему? Исправь: строку выводить как есть, число — через
 `toFixed(0)`. Какой тип у `qty` в строке после ветки с `return`?
 
-Ответ:
+Ответ: tsc выдаст ошибку TS2339: Property 'toFixed' does not exist on type 'string' — потому что qty имеет тип number | string, а метод toFixed есть только у number; перед вызовом нужно сузить тип.
+
+После ветки if (typeof qty === 'string') return ... tsc сужает тип qty до number (ветка со string уже завершилась return), поэтому qty.toFixed(0) допустим.
 
 ## Тема 4 — generics
 
