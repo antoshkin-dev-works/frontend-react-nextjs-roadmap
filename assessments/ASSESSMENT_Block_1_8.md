@@ -382,6 +382,20 @@ const delay = <T>(ms: number, value: T): Promise<T> =>
 
 // ---------- Шаг 1 — типы данных ----------
 // YOUR CODE HERE
+type Category = 'кухня' | 'сад';
+
+interface Product {
+  readonly id: number;
+  title: string;
+  category: Category;
+  price: number;
+  discount?: number;
+}
+
+interface CartLine extends Product {
+  count: number;
+}
+
 
 const kettle: Product = {
   id: 1,
