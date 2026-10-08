@@ -1,0 +1,268 @@
+# Ассессмент Блока 1.8 — Часть 1, лист ответов
+
+Отвечай своими словами под каждым вопросом, в строке «Ответ:». В demo и
+карточки не заглядывай. Код здесь не проверяется tsc — так и задумано.
+
+Счёт: 1 — суть и «почему» верны; 0.5 — суть верна, «почему» неточно;
+0 — неверно. Вопросы 14–15 (сложнее) в гейт не входят. Порог — ≥80%.
+
+## Тема 1 — базовые типы
+
+**1.**
+
+```ts
+function shout(value: any): string {
+  return value.toUpperCase();
+}
+
+function shoutSafe(value: unknown): string {
+  return value.toUpperCase();
+}
+
+shout(42);
+```
+
+Что скажет tsc про каждую функцию и что случится при запуске `shout(42)`?
+Что дописать в `shoutSafe`, чтобы она скомпилировалась? Почему `unknown`
+безопаснее `any`?
+
+Ответ: shout с any скомпилируется без ошибок, но при запуске shout(42) упадёт с TypeError: value.toUpperCase is not a function, потому что any отключает проверку типов. shoutSafe с unknown не скомпилируется (TS18046: 'value' is of type 'unknown'), пока не сузим тип, например через if (typeof value === "string") return value.toUpperCase();. unknown безопаснее any, потому что заставляет проверить тип перед использованием, тогда как any просто переносит ошибку в рантайм.
+
+**2.**
+
+```ts
+type Product = { title: string; price: number; discount?: number };
+
+function finalPrice(product: Product): number {
+  return product.price - product.discount;
+}
+```
+
+Что скажет tsc и почему? Что вернула бы эта функция в обычном JS для товара
+без скидки? Как исправить?
+
+Ответ:
+
+**3.**
+
+```ts
+type Size = 'S' | 'M' | 'L';
+
+function pickSize(size: Size): string {
+  return `Размер ${size}`;
+}
+
+let userSize = 'M';
+const defaultSize = 'M';
+
+pickSize(defaultSize); // ?
+pickSize(userSize); // ?
+```
+
+В обеих переменных лежит `'M'`. Какой вызов скомпилируется, какой нет, и
+почему?
+
+Ответ:
+
+## Тема 2 — interface и type, union и intersection
+
+**4.**
+
+```ts
+function deliveryPrice(method: string): number {
+  if (method === 'courier') return 300;
+  if (method === 'pickup') return 0;
+  return 500; // почта
+}
+
+deliveryPrice('Courier');
+```
+
+Что вернёт вызов и почему tsc молчит? Как поменять тип параметра, чтобы
+ошибку поймал tsc, и где именно он её покажет?
+
+Ответ:
+
+**5.**
+
+```ts
+interface User {
+  id: number;
+  name: string;
+}
+```
+
+Нужен тип `Admin` — всё из `User` плюс `permissions: string[]`. Запиши его
+двумя способами: через `interface` и через `type`. Какой выберешь для формы
+объекта и почему? Почему `'admin' | 'editor'` можно описать только через
+`type`?
+
+Ответ:
+
+**6.**
+
+```ts
+type HasEmail = { email: string };
+type HasPhone = { phone: string };
+
+function remindA(contact: HasEmail | HasPhone): void {}
+function remindB(contact: HasEmail & HasPhone): void {}
+
+remindA({ email: 'anna@mail.ru' }); // ?
+remindB({ email: 'anna@mail.ru' }); // ?
+```
+
+Какой вызов скомпилируется и почему? Какие поля `contact` можно читать без
+проверок внутри `remindA` и внутри `remindB`?
+
+Ответ:
+
+## Тема 3 — типизированные функции
+
+**7.**
+
+```ts
+function sortedBy(items: string[], getKey: (item: string) => number): string[] {
+  return items.sort((a, b) => getKey(a) - getKey(b));
+}
+
+const names = ['Вера', 'Аня', 'Борис'];
+const byLength = sortedBy(names, (name) => name.length);
+console.log(names);
+```
+
+Что напечатает последняя строка и почему? Как исправить `sortedBy`? Что
+делает компаратор `(a, b) => getKey(a) - getKey(b)`?
+
+Ответ:
+
+**8.**
+
+```ts
+function totalPrice(prices: number[]) {
+  if (prices.length === 0) return;
+  return prices.reduce((sum, price) => sum + price, 0);
+}
+
+const total: number = totalPrice([100, 250]);
+```
+
+Где tsc покажет ошибку и почему именно там? Что изменится, если написать у
+функции возвращаемый тип `: number`? Зачем у функций, которые вызывают из
+других файлов, его пишут явно?
+
+Ответ:
+
+**9.**
+
+```ts
+function formatQty(qty: number | string): string {
+  return `${qty.toFixed(0)} шт.`;
+}
+```
+
+Что скажет tsc и почему? Исправь: строку выводить как есть, число — через
+`toFixed(0)`. Какой тип у `qty` в строке после ветки с `return`?
+
+Ответ:
+
+## Тема 4 — generics
+
+**10.**
+
+```ts
+function firstOr<T>(items: T[], fallback: T): T {
+  return items.length > 0 ? items[0] : fallback;
+}
+
+const price = firstOr([100, 250], 0);
+const title = firstOr(['Чайник'], 'Без названия');
+firstOr([100, 250], 'нет'); // ?
+```
+
+Чему равен `T` в первых двух вызовах и как tsc его находит? Что будет с
+третьим вызовом и почему?
+
+Ответ:
+
+**11.**
+
+```ts
+function logValue<T>(value: T): void {
+  console.log(value);
+}
+
+function box<T>(value: T): { value: T } {
+  return { value };
+}
+```
+
+В какой функции generic нужен, а где хватит `unknown`? Что потеряет код,
+который вызывает `box`, если заменить в ней `T` на `unknown`?
+
+Ответ:
+
+**12.**
+
+```ts
+function createStore<T>(initial: T) {
+  let value = initial;
+  return {
+    get: (): T => value,
+    set: (next: T): void => {
+      value = next;
+    },
+  };
+}
+
+const tags = createStore([]);
+tags.set(['новинка']); // ?
+```
+
+Что скажет tsc на последней строке и почему? Как исправить вызов
+`createStore`? Где в React встретится то же самое?
+
+Ответ:
+
+**13.**
+
+```ts
+async function loadTitle(): string {
+  return 'Кружка';
+}
+```
+
+Почему tsc ругается на возвращаемый тип, хотя в `return` строка? Какой тип
+написать и что получит `const title = await loadTitle()`?
+
+Ответ:
+
+## Сложнее (в гейт не входят)
+
+**14.**
+
+```ts
+function forEachItem(items: string[], callback: (item: string) => void): void {
+  items.forEach((item) => callback(item));
+}
+
+const collected: string[] = [];
+forEachItem(['а', 'б'], (item) => collected.push(item));
+```
+
+`push` возвращает число, а колбэк описан как `=> void`. Почему tsc это
+пропускает?
+
+Ответ:
+
+**15.**
+
+```ts
+const ROLES = ['admin', 'editor', 'viewer'] as const;
+type Role = (typeof ROLES)[number];
+```
+
+Что даёт каждая часть: `as const`, `typeof ROLES`, `[number]`? Чем это лучше,
+чем написать `type Role = 'admin' | 'editor' | 'viewer'` руками?
+
+Ответ:
