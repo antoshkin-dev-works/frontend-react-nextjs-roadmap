@@ -90,6 +90,14 @@ interface User {
   id: number;
   name: string;
 }
+
+interface Admin extends User {
+  permissions: string[];
+}
+
+type Admin = User & {
+  permissions: string[];
+};
 ```
 
 Нужен тип `Admin` — всё из `User` плюс `permissions: string[]`. Запиши его
@@ -97,7 +105,7 @@ interface User {
 объекта и почему? Почему `'admin' | 'editor'` можно описать только через
 `type`?
 
-Ответ:
+Ответ: Для формы объекта я выберу interface: он расширяется через extends, даёт понятные сообщения об ошибках и «сливается» при повторном объявлении. 'admin' | 'editor' описывается только через type, потому что interface задаёт форму объекта, а union — это объединение нескольких типов, что интерфейсом выразить нельзя.
 
 **6.**
 
