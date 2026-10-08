@@ -252,7 +252,7 @@ async function loadTitle(): string {
 Почему tsc ругается на возвращаемый тип, хотя в `return` строка? Какой тип
 написать и что получит `const title = await loadTitle()`?
 
-Ответ:
+Ответ: tsc ругается, потому что async-функция всегда возвращает Promise: строка return 'Кружка' оборачивается в промис, поэтому объявленный : string несовместим — ошибка TS1064 (или TS2322): тип должен быть Promise<string>. Правильно писать async function loadTitle(): Promise<string>, тогда const title = await loadTitle() получит тип string (значение 'Кружка').
 
 ## Сложнее (в гейт не входят)
 
