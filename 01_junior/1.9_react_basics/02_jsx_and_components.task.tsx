@@ -161,8 +161,8 @@ const task7 = check(
 // 'price-tag'. Компоненты ниже уже вызывают её для кружки и лопаты.
 // ============================================================
 function priceTagClass(price: number, oldPrice: number): string {
-  // YOUR CODE HERE
-  return '';
+  const isPrice = price < oldPrice ? 'price-tag price-tag--sale' : 'price-tag';
+  return isPrice;
 }
 
 function MugSalePrice() {
