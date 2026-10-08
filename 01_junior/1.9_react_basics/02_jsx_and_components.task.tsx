@@ -161,8 +161,7 @@ const task7 = check(
 // 'price-tag'. Компоненты ниже уже вызывают её для кружки и лопаты.
 // ============================================================
 function priceTagClass(price: number, oldPrice: number): string {
-  // YOUR CODE HERE
-  return '';
+  return price < oldPrice ? 'price-tag price-tag--sale' : 'price-tag';
 }
 
 function MugSalePrice() {
@@ -194,8 +193,8 @@ const task8 = check(
 // Шаблонная строка должна остаться.
 // ============================================================
 function templateClass(price: number, oldPrice: number): string {
-  // YOUR CODE HERE — исправьте строку ниже
-  return `price-tag ${price < oldPrice ? 'price-tag--sale' : ''}`;
+  // исправьте строку ниже
+  return `price-tag${price < oldPrice ? ' price-tag--sale' : ''}`;
 }
 
 function MugTemplatePrice() {
@@ -230,8 +229,10 @@ const task9 = check(
 // это опасно?
 // ============================================================
 /*
-  YOUR ANSWER HERE:
-  ...
+  Ответ (какое правило из п. 5 нарушено и чем это опасно):
+
+  Нарушено правило: рендер компонента должен быть чистым — нельзя выполнять побочные эффекты (писать в document.title) прямо в теле компонента.
+  Опасно это тем, что тело функции-компонента выполняется при каждом рендере (и может вызываться React несколько раз, в т.ч. в StrictMode), так что запись в DOM происходит непредсказуемо часто и в неподходящий момент.
 */
 
 // ------------------------------------------------------------

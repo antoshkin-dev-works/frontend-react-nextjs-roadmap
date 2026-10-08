@@ -98,8 +98,8 @@ frontend-react-nextjs-roadmap/
 ### Формат assessment-файлов
 
 Как `ASSESSMENT_Block_2_N.md` в python-practice. **Механика прохождения — в
-`assessments/README.md`**: коротко, микровопросы (Часть 1) отвечаются устно, в диалоге с
-`/senior-frontend`, а не письменно в `.md`-файле; код практической части (Часть 2) кладётся
+`assessments/README.md`**: коротко, микровопросы (Часть 1) с Блока 1.8 отвечаются письменно,
+в самом файле ассессмента в `assessments/` (фаст-трек 1.1–1.6 — устно); код практической части (Часть 2) кладётся
 в папку блока, рядом с `demo`/`task` файлами, без числового префикса `NN_`.
 
 Обычно один ассессмент = один блок (`ASSESSMENT_Block_X_Y.md`). Исключений два:
@@ -267,15 +267,15 @@ frontend-react-nextjs-roadmap/
 > непонятный баг в React (Блок 1.9). Расширение `.md`, а не `.js` — материал блока это
 > шпаргалки и конфиги, а не исполняемый код (см. Часть 0 → naming convention).
 
-### Блок 1.8. TypeScript: основы (2 недели) `[~]`
+### Блок 1.8. TypeScript: основы (2 недели) `[x]`
 - [x] Примитивные типы — `01_basic_types.demo.ts`, `02_basic_types.task.ts`
 - [x] Interfaces vs type alias — `03_interfaces_vs_types.demo.ts`, `04_interfaces_vs_types.task.ts`
 - [x] Функции с типами, union/intersection в сигнатурах — `05_functions_typed.demo.ts`, `06_functions_typed.task.ts`
 - [x] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md` (создать при прохождении блока), порог ≥80%
+- [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md`, порог ≥80% (итог 87.5%)
 
 ### Блок 1.9. React: основы (4 недели) `[~]`
-- [~] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
+- [x] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
       условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
 - [ ] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
 - [ ] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
