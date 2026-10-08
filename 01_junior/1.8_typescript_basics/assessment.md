@@ -237,7 +237,9 @@ tags.set(['новинка']); // ?
 Что скажет tsc на последней строке и почему? Как исправить вызов
 `createStore`? Где в React встретится то же самое?
 
-Ответ:
+Ответ: tsc выдаст ошибку TS2345: Argument of type 'string[]' is not assignable to parameter of type 'never[]' — потому что createStore([]) выводит T из пустого массива как never[], и set ожидает never[], а ['новинка'] — это string[]. Исправить вызов можно явным указанием типа: createStore<string[]>([]) или createStore([] as string[]), тогда T = string[] и set примет string[].
+
+То же самое часто встречается в React с useState: useState([]) выводит never[], и нужно писать useState<string[]>([]), иначе setState(['новинка']) не скомпилируется.
 
 **13.**
 
