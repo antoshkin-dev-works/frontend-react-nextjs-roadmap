@@ -41,7 +41,7 @@ function finalPrice(product: Product): number {
 Что скажет tsc и почему? Что вернула бы эта функция в обычном JS для товара
 без скидки? Как исправить?
 
-Ответ:
+Ответ: tsc выдаст ошибку TS18048: 'product.discount' is possibly 'undefined', потому что discount?: number — это number | undefined, и вычитать undefined из числа нельзя. В обычном JS для товара без скидки функция вернула бы NaN (price - undefined), а не цену. Исправить можно так: return product.price - (product.discount ?? 0); — ?? подставит 0, если скидка undefined или null.
 
 **3.**
 
