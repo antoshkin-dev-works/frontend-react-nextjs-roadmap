@@ -515,6 +515,28 @@ typeChecks(() => {
 
 // ---------- Шаг 6 — загрузка каталога: Promise ----------
 // YOUR CODE HERE
+**Шаг 6 — загрузка каталога: Promise.**
+
+- `loadCatalog` — async-функция без параметров: через `delay(10, [kettle, mug])`
+  возвращает каталог товаров. Возвращаемый тип — явно.
+- `main` — async-функция: загружает каталог, собирает новую корзину — первый
+  товар каталога × `'1'`, второй × `2` — и печатает
+  `show('Шаг 6:', checkout(<эта корзина>, buyer))`.
+
+async function loadCatalog(): Promise<Product[]> {
+  const catalogItems = await delay(10, [kettle, mug]);
+  return catalogItems;
+}
+
+async function main(): Promise {
+  const catalog = await loadCatalog();
+  const newCart = addToCart(
+    addToCart([], catalog[0], '1'),
+    catalog[1],
+    2
+  );
+  show('Шаг 6:', checkout(newCart, buyer));
+}
 
 typeChecks(() => {
   // @ts-expect-error — каталог приходит промисом, а не массивом
