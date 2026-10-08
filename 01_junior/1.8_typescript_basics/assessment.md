@@ -81,7 +81,7 @@ deliveryPrice('Courier');
 Что вернёт вызов и почему tsc молчит? Как поменять тип параметра, чтобы
 ошибку поймал tsc, и где именно он её покажет?
 
-Ответ:
+Ответ: Вызов deliveryPrice('Courier') вернёт 500 (ветка «почта» по умолчанию), потому что сравнение 'Courier' === 'courier' ложно — регистр не совпадает. tsc молчит, потому что параметр типизирован как string, а 'Courier' — валидная строка, компилятор не знает про ожидаемые значения. Нужно заменить тип на union литералов: method: 'courier' | 'pickup' | 'post', тогда tsc покажет ошибку в месте вызова deliveryPrice('Courier') — TS2345: Argument of type '"Courier"' is not assignable to parameter of type '"courier" | "pickup" | "post"'
 
 **5.**
 
