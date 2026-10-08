@@ -471,6 +471,11 @@ type Delivery = { address: string };
 
 // YOUR CODE HERE
 
+function checkout(cart: CartLine[], user: Contacts & Delivery): string {
+  const total = cart.reduce((sum, line) => sum + lineTotal(line), 0);
+  return `${user.name}: ${cart.length} поз. на ${formatPrice(total)}$, доставка — ${user.address}`;
+}
+
 const buyer = { name: 'Аня', email: 'anna@mail.ru', address: 'ул. Садовая, 5' };
 show('Шаг 4:', checkout(cart, buyer));
 // ожидается: "Аня: 2 поз. на 3750 ₽, доставка — ул. Садовая, 5"
