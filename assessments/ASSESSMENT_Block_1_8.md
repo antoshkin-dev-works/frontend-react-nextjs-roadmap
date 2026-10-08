@@ -440,6 +440,15 @@ show('Шаг 2:', [formatPrice(2700), formatPrice(5, '$')]);
 // ---------- Шаг 3 — добавление в корзину ----------
 // YOUR CODE HERE
 
+function parseCount(quantity: string | number): number {
+  return Number(quantity);
+}
+
+function addToCart(carts: CartLine[], product: Product, productQuantity: number | string): strint[] {
+  const line: CartLine = { ...product, count: parseCount(productQuantity)};
+  return [...carts, line];
+}
+
 show('Шаг 3:', [parseCount('2'), parseCount(3)]);
 // ожидается: [2,3]
 const empty: CartLine[] = [];
