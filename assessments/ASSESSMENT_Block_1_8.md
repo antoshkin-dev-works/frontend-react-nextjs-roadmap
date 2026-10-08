@@ -420,6 +420,15 @@ typeChecks(() => {
 // ---------- Шаг 2 — цена строки корзины ----------
 // YOUR CODE HERE
 
+function lineTotal(cartLine: CartLine, discount?: number): number {
+  const sum = cartLine.price * cartLine.count;
+  return sum - sum * ((discount ?? 0) / 100);
+}
+
+function formatPrice(total: number, curruncy: string = '₽'): string {
+  return `${total} ${curruncy}`;
+}
+
 show('Шаг 2:', [
   lineTotal({ ...kettle, count: 2 }),
   lineTotal({ ...mug, count: 3 }),
