@@ -420,9 +420,9 @@ typeChecks(() => {
 // ---------- Шаг 2 — цена строки корзины ----------
 // YOUR CODE HERE
 
-function lineTotal(cartLine: CartLine, discount?: number): number {
+function lineTotal(cartLine: CartLine): number {
   const sum = cartLine.price * cartLine.count;
-  return sum - sum * ((discount ?? 0) / 100);
+  return sum - sum * ((cartLine.discount ?? 0) / 100);
 }
 
 function formatPrice(total: number, curruncy: string = '₽'): string {
@@ -444,7 +444,7 @@ function parseCount(quantity: string | number): number {
   return Number(quantity);
 }
 
-function addToCart(carts: CartLine[], product: Product, productQuantity: number | string): strint[] {
+function addToCart(carts: CartLine[], product: Product, productQuantity: number | string): CartLine[] {
   const line: CartLine = { ...product, count: parseCount(productQuantity)};
   return [...carts, line];
 }
@@ -473,7 +473,7 @@ type Delivery = { address: string };
 
 function checkout(cart: CartLine[], user: Contacts & Delivery): string {
   const total = cart.reduce((sum, line) => sum + lineTotal(line), 0);
-  return `${user.name}: ${cart.length} поз. на ${formatPrice(total)}$, доставка — ${user.address}`;
+  return `${user.name}: ${cart.length} поз. на ${formatPrice(total)}, доставка — ${user.address}`;
 }
 
 const buyer = { name: 'Аня', email: 'anna@mail.ru', address: 'ул. Садовая, 5' };
@@ -515,13 +515,6 @@ typeChecks(() => {
 
 // ---------- Шаг 6 — загрузка каталога: Promise ----------
 // YOUR CODE HERE
-**Шаг 6 — загрузка каталога: Promise.**
-
-- `loadCatalog` — async-функция без параметров: через `delay(10, [kettle, mug])`
-  возвращает каталог товаров. Возвращаемый тип — явно.
-- `main` — async-функция: загружает каталог, собирает новую корзину — первый
-  товар каталога × `'1'`, второй × `2` — и печатает
-  `show('Шаг 6:', checkout(<эта корзина>, buyer))`.
 
 async function loadCatalog(): Promise<Product[]> {
   const catalogItems = await delay(10, [kettle, mug]);
