@@ -189,10 +189,9 @@ interface DeliveryPriceProps {
 }
 
 function DeliveryPrice({ product }: DeliveryPriceProps) {
-  // YOUR CODE HERE — сделайте компонент чистым
-  // eslint-disable-next-line react-hooks/immutability -- удалить при решении
-  product.price = product.price + 200;
-  return <p className="price-tag">{product.price} ₽ с доставкой</p>;
+  // сделайте компонент чистым
+  const sale = product.price + 200;
+  return <p className="price-tag">{sale} ₽ с доставкой</p>;
 }
 const task6 = check(
   'Задание 6',
