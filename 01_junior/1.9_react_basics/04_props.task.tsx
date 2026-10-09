@@ -155,25 +155,21 @@ const task4 = check(
 // Product (interface — в начале файла), вызов — product={mug}. Ценник
 // по-прежнему рисует SalePriceTag.
 // ============================================================
-// YOUR CODE HERE — переделайте ProductCardProps, ProductCard и mugCard
+// переделайте ProductCardProps, ProductCard и mugCard
 interface ProductCardProps {
-  title: string;
-  price: number;
-  oldPrice: number;
+  product: Product;
 }
 
-function ProductCard({ title, price, oldPrice }: ProductCardProps) {
+function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="product-card">
-      <h3 className="product-name">{title}</h3>
-      <SalePriceTag price={price} oldPrice={oldPrice} />
+      <h3 className="product-name">{product.title}</h3>
+      <SalePriceTag price={product.price} oldPrice={product.oldPrice} />
     </article>
   );
 }
 
-const mugCard = (
-  <ProductCard title={mug.title} price={mug.price} oldPrice={mug.price} />
-);
+const mugCard = <ProductCard product={mug} />;
 const task5 = check(
   'Задание 5',
   mugCard,
