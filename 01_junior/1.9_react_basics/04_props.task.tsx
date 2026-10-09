@@ -19,6 +19,7 @@
   check(…) под каждым заданием — проверка из check.tsx, как в task 02:
   рисует компонент и сравнивает его HTML с ожидаемым посимвольно.
 */
+import type { ReactNode } from 'react';
 import './01_jsx_and_components.demo.css';
 import './03_props.demo.css';
 import { check } from './check';
@@ -206,9 +207,12 @@ const task6 = check(
 // CalloutProps и компонент. Тип для содержимого импортируйте сами —
 // строка импорта есть в п. 7 demo.
 // ============================================================
-// YOUR CODE HERE — импорт типа, interface CalloutProps, параметр и тело
-function Callout() {
-  return null;
+// импорт типа, interface CalloutProps, параметр и тело
+interface CalloutProps {
+  children: ReactNode;
+}
+function Callout({ children }: CalloutProps) {
+  return <aside className="callout">{children}</aside>;
 }
 const task7 = check(
   'Задание 7',
