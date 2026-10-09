@@ -1,0 +1,35 @@
+/*
+  Стили примеров темы 03–04: их подключают demo 03 и парный task 04.
+  Блоки: product-card, panel. Ценник и название товара — блоки price-tag
+  и product-name из 01_jsx_and_components.demo.css: demo 03 подключает
+  тот файл тоже, здесь эти имена не переопределяем.
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+.product-card {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+/* Содержимое children приходит со своими отступами браузера (у <p> —
+   margin): внутри панели расстояние задаёт gap */
+.panel > * {
+  margin: 0;
+}
+
+.panel__title {
+  font-size: 1rem;
+}
