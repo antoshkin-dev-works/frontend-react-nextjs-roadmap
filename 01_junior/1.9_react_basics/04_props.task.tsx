@@ -237,9 +237,9 @@ interface GiftWrapProps {
   price?: number;
 }
 
-function GiftWrap({ price }: GiftWrapProps) {
-  // YOUR CODE HERE — исправьте компонент
-  const shown = price || 100;
+function GiftWrap({ price = 100 }: GiftWrapProps) {
+  // исправьте компонент
+  const shown = price ?? 0;
   return <p className="gift-wrap">Упаковка: {shown} ₽</p>;
 }
 const task8 = check(
