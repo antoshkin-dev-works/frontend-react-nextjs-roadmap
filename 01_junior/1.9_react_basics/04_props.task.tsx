@@ -239,8 +239,7 @@ interface GiftWrapProps {
 
 function GiftWrap({ price = 100 }: GiftWrapProps) {
   // исправьте компонент
-  const shown = price ?? 0;
-  return <p className="gift-wrap">Упаковка: {shown} ₽</p>;
+  return <p className="gift-wrap">Упаковка: {price} ₽</p>;
 }
 const task8 = check(
   'Задание 8',
