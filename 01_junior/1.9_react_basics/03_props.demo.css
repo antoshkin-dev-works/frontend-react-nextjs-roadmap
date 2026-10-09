@@ -20,7 +20,8 @@
   justify-items: start;
   gap: 6px;
   padding: 8px 12px;
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
 }
 
 /* Содержимое children приходит со своими отступами браузера (у <p> —
