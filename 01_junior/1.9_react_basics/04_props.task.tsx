@@ -54,9 +54,14 @@ function SalePriceTag({ price, oldPrice }: SalePriceTagProps) {
 // order-line. Название и количество приходят в props title и count —
 // вызовы ниже уже написаны.
 // ============================================================
-// YOUR CODE HERE — interface OrderLineProps, параметр и тело OrderLine
-function OrderLine() {
-  return null;
+// interface OrderLineProps, параметр и тело OrderLine
+interface OrderLineProps {
+  title: string;
+  count: number;
+}
+
+function OrderLine({ title, count }: OrderLineProps) {
+  return <p className="order-line">{`${title} × ${count}`}</p>;
 }
 const task1 = check(
   'Задание 1',
