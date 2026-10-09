@@ -111,8 +111,11 @@ const task2 = check(
 // показывает ошибку отрисовки. Напишите interface StockNoteProps и
 // исправьте строку с параметром; тело компонента не трогайте.
 // ============================================================
-// YOUR CODE HERE — interface StockNoteProps и строка с параметром
-function StockNote({ count: number }) {
+// interface StockNoteProps и строка с параметром
+interface StockNoteProps {
+  count: number;
+}
+function StockNote({ count }: StockNoteProps) {
   return <p className="stock-note">Осталось: {count} шт.</p>;
 }
 const task3 = check(
