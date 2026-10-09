@@ -130,9 +130,14 @@ const task3 = check(
 // unit; unit можно не передавать — тогда единица «шт.». Напишите
 // interface UnitPriceProps и компонент.
 // ============================================================
-// YOUR CODE HERE — interface UnitPriceProps, параметр и тело UnitPrice
-function UnitPrice() {
-  return null;
+// interface UnitPriceProps, параметр и тело UnitPrice
+interface UnitPriceProps {
+  price: number;
+  unit?: string;
+}
+
+function UnitPrice({ price, unit = 'шт.' }: UnitPriceProps) {
+  return <p className="price-tag">{`${price} ₽ / ${unit}`}</p>;
 }
 const task4 = check(
   'Задание 4',
