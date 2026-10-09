@@ -91,12 +91,12 @@ function PriceTag(props: PriceTagProps) {
   );
 }
 
-// YOUR CODE HERE — исправьте три вызова ниже
+// исправьте три вызова ниже
 const priceTags = (
   <>
-    <PriceTag title="Кружка" price="350" />
-    <PriceTag title="Лопата" prise={900} />
-    <PriceTag price={1500} />
+    <PriceTag title="Кружка" price={350} />
+    <PriceTag title="Лопата" price={900} />
+    <PriceTag title="Чайник" price={1500} />
   </>
 );
 const task2 = check(
