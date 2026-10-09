@@ -190,8 +190,8 @@ interface DeliveryPriceProps {
 
 function DeliveryPrice({ product }: DeliveryPriceProps) {
   // сделайте компонент чистым
-  const sale = product.price + 200;
-  return <p className="price-tag">{sale} ₽ с доставкой</p>;
+  const total = product.price + 200;
+  return <p className="price-tag">{total} ₽ с доставкой</p>;
 }
 const task6 = check(
   'Задание 6',
