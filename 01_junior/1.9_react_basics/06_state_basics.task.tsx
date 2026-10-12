@@ -85,9 +85,20 @@ const task1 = checkActions(
 // type="button"). Клик по кнопке — +1. Разметка — как у Quantity в
 // п. 2 demo.
 // ============================================================
-// YOUR CODE HERE — state, обработчик и разметка FavoriteButton
+// state, обработчик и разметка FavoriteButton
 function FavoriteButton() {
-  return null;
+  const [quantity, setQuantity] = useState(0);
+  function handleClick() {
+    setQuantity(quantity + 1);
+  }
+  return (
+    <p className="shop-row">
+      В избранном: {quantity}
+      <button className="shop-button" type="button" onClick={handleClick}>
+        ♡
+      </button>
+    </p>
+  );
 }
 const task2 = checkActions(
   'Задание 2',
