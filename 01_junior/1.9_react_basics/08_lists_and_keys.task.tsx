@@ -175,7 +175,7 @@ const task5 = check(
 function CartLine({ product }: { product: Product }) {
   const [count, setCount] = useState(1);
   return (
-    <li key={product.id} className="shop-row">
+    <li className="shop-row">
       {product.title}: {count} шт.
       <button
         className="shop-button"
@@ -191,12 +191,12 @@ function CartLine({ product }: { product: Product }) {
 
 function ReversibleCart() {
   const [items, setItems] = useState(products);
-  // YOUR CODE HERE — перенесите key
+  // перенесите key
   return (
     <>
       <ul className="catalog">
         {items.map((product) => (
-          <CartLine product={product} />
+          <CartLine key={product.id} product={product} />
         ))}
       </ul>
       <button
