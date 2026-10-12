@@ -87,14 +87,14 @@ const task1 = checkActions(
 // ============================================================
 // state, обработчик и разметка FavoriteButton
 function FavoriteButton() {
-  const [quantity, setQuantity] = useState(0);
-  function handleClick() {
-    setQuantity(quantity + 1);
+  const [favorites, setFavorites] = useState(0);
+  function addFavorites() {
+    setFavorites(favorites + 1);
   }
   return (
     <p className="shop-row">
-      В избранном: {quantity}
-      <button className="shop-button" type="button" onClick={handleClick}>
+      В избранном: {favorites}
+      <button className="shop-button" type="button" onClick={addFavorites}>
         ♡
       </button>
     </p>
