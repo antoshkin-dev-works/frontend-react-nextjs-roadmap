@@ -285,10 +285,10 @@ const firstOrder = {
 
 function OrderDelivery() {
   const [order, setOrder] = useState(firstOrder);
+  console.log(order);
   function handleMove() {
-    // YOUR CODE HERE — исправьте обработчик
-    const next = { ...order };
-    next.delivery.city = 'Казань';
+    // исправьте обработчик
+    const next = { ...order, delivery: { ...order.delivery, city: 'Казань' } };
     setOrder(next);
   }
   return (
