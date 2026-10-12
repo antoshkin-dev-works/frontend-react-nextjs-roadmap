@@ -70,9 +70,18 @@ const task1 = check(
 // нет — <span> с классом stock-note «под заказ». Один return: условие —
 // внутри JSX.
 // ============================================================
-// YOUR CODE HERE — разметка StockInfo
+// разметка StockInfo
 function StockInfo({ product }: { product: Product }) {
-  return null;
+  return (
+    <p className="shop-row">
+      {product.title}
+      {product.stock > 0 ? (
+        <span>{product.stock} шт.</span>
+      ) : (
+        <span className="stock-note">под заказ</span>
+      )}
+    </p>
+  );
 }
 const task2 = check(
   'Задание 2',
