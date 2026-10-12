@@ -25,6 +25,7 @@
   браузер — <input> в нём записан без /.
 */
 import { useState } from 'react';
+import type { ChangeEvent } from 'react';
 import './05_state_basics.demo.css';
 import { checkActions } from './check';
 
@@ -207,8 +208,10 @@ const task5 = checkActions(
 // ============================================================
 function PromoCode() {
   const [code, setCode] = useState('');
-  // YOUR CODE HERE — параметр с типом и тело handleChange
-  function handleChange() {}
+  // параметр с типом и тело handleChange
+  function handleChange(e: ChangeEvent<HTMLInputElement>) {
+    setCode(e.target.value);
+  }
   return (
     <>
       <label className="shop-field">
@@ -219,7 +222,7 @@ function PromoCode() {
           onChange={handleChange}
         />
       </label>
-      <p>Код: {code}</p>
+      <p>Код: {code.toUpperCase()}</p>
     </>
   );
 }
