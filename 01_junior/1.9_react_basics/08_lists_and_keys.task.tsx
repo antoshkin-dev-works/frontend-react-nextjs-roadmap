@@ -227,12 +227,12 @@ function RemovableCart() {
   function handleRemoveKettle() {
     setItems(items.filter((product) => product.id !== kettle.id));
   }
-  // YOUR CODE HERE — исправьте key
+  // исправьте key
   return (
     <>
       <ul className="catalog">
-        {items.map((product, index) => (
-          <CartLine key={index} product={product} />
+        {items.map((product) => (
+          <CartLine key={product.id} product={product} />
         ))}
       </ul>
       <button
