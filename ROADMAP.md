@@ -282,7 +282,7 @@ frontend-react-nextjs-roadmap/
       `setX(x => x + 1)`, иммутабельное обновление объектов и массивов, типизация событий
       (`ChangeEvent<HTMLInputElement>`) и `useState<T>` — `05_state_basics.demo.tsx`,
       `06_state_basics.task.tsx`
-- [ ] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
+- [x] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
 - [ ] Где живёт состояние: поднятие состояния, state без дублей (вычислять, а не хранить
       копию), сброс состояния через `key` — `09_state_structure.demo.tsx`,
       `10_state_structure.task.tsx`
