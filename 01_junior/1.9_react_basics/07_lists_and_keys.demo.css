@@ -8,12 +8,13 @@
   Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
 */
 
+/* Маркеры списка не убираем: без list-style Safari перестаёт объявлять
+   <ul> списком для скринридера */
 .catalog {
   display: grid;
   gap: 6px;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-left: 20px;
 }
 
 .stock-note {

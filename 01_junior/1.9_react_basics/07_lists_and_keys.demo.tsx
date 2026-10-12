@@ -6,7 +6,7 @@
   КАК ПРОВЕРИТЬ:  npm run typecheck и npm run lint (там же)
 
   Как читать: как в demo 05 — код пункта здесь, результат на странице в
-  рамке с тем же номером; примеры живые. В п. 5–7 нужна консоль: F12 →
+  рамке с тем же номером; примеры живые. В п. 6 нужна консоль: F12 →
   вкладка Console. Примеры, которые tsc не пропустит, лежат в typeChecks
   под @ts-expect-error.
 */
@@ -212,8 +212,11 @@ typeChecks(() => {
   );
   void wrong;
 });
-// void — «функция ничего не вернула» (Блок 1.8, 05, п. 4): в <ul> попал
-// массив пустот, а не <li>. Нужно ( … ) вместо { … } — или return.
+// void — тип результата функции без return, как `: void` у typeChecks в
+// начале файла: в <ul> попал массив «ничего», а не <li>. Нужно ( … )
+// вместо { … } — или return.
+// Комментарий внутри JSX пишут в {/* … */} — так @ts-expect-error
+// встаёт прямо над строкой с ошибкой.
 // Нарисовать не все товары — сначала filter, потом map:
 //   products.filter((p) => p.stock > 0).map((p) => <li key={p.id}>…</li>)
 // Запомнить: список — {items.map((item) => <li key={item.id}>…</li>)}.
@@ -282,7 +285,7 @@ function CartRow({ product }: { product: Product }) {
         className="shop-button"
         type="button"
         aria-label={`${product.title}: +1`}
-        onClick={() => setCount(count + 1)}
+        onClick={() => setCount((c) => c + 1)}
       >
         +1
       </button>
@@ -398,7 +401,7 @@ export default function ListsAndKeysDemo() {
       <h1 className="lesson__title">07 · Условный рендеринг, списки и key</h1>
       <p className="lesson__lead">
         Код пунктов — в файле 07_lists_and_keys.demo.tsx, здесь — живые примеры.
-        Для п. 5–7 откройте консоль: F12 → Console.
+        Для п. 6 откройте консоль: F12 → Console.
       </p>
 
       <section className="lesson__point">
