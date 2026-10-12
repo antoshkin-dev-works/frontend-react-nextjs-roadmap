@@ -145,10 +145,8 @@ const task3 = checkActions(
 function RenameProduct() {
   const [product, setProduct] = useState({ title: 'Чайник', price: 1500 });
   function handleRename() {
-    // YOUR CODE HERE — исправьте обработчик
-    // eslint-disable-next-line react-hooks/immutability -- удалить при решении
-    product.title = 'Чайник электрический';
-    setProduct(product);
+    // исправьте обработчик
+    setProduct({ ...product, title: 'Чайник электрический' });
   }
   return (
     <p className="shop-row">
