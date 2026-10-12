@@ -98,9 +98,18 @@ const task2 = check(
 // shop-button, type="button"). Кнопка — только у товара, которого нет
 // на складе; у остальных — одно название.
 // ============================================================
-// YOUR CODE HERE — разметка NotifyLine
+// разметка NotifyLine
 function NotifyLine({ product }: { product: Product }) {
-  return null;
+  return (
+    <p className="shop-row">
+      {product.title}
+      {product.stock === 0 && (
+        <button className="shop-button" type="button">
+          Сообщить о поступлении
+        </button>
+      )}
+    </p>
+  );
 }
 const task3 = check(
   'Задание 3',
