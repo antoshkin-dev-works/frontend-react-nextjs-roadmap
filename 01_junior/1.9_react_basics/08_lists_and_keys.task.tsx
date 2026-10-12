@@ -286,11 +286,11 @@ const task8 = check(
 // «`key` is not a prop». Исправьте: номер приходит отдельным prop, key
 // в map остаётся.
 // ============================================================
-function NumberedItem({ key, title }: { key: number; title: string }) {
-  // YOUR CODE HERE — номер отдельным prop
+function NumberedItem({ id, title }: { id: number; title: string }) {
+  // номер отдельным prop
   return (
     <li>
-      № {key} {title}
+      № {id} {title}
     </li>
   );
 }
@@ -299,7 +299,7 @@ function NumberedCatalog() {
   return (
     <ul className="catalog">
       {products.map((product) => (
-        <NumberedItem key={product.id} title={product.title} />
+        <NumberedItem key={product.id} title={product.title} id={product.id} />
       ))}
     </ul>
   );
