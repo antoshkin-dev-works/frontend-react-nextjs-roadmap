@@ -210,7 +210,8 @@ function PromoCode() {
   const [code, setCode] = useState('');
   // параметр с типом и тело handleChange
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
-    setCode(e.target.value);
+    const userInput = e.target.value;
+    setCode(userInput.toUpperCase());
   }
   return (
     <>
@@ -222,7 +223,7 @@ function PromoCode() {
           onChange={handleChange}
         />
       </label>
-      <p>Код: {code.toUpperCase()}</p>
+      <p>Код: {code}</p>
     </>
   );
 }
