@@ -172,12 +172,12 @@ const task4 = checkActions(
 function Wishlist() {
   const [items, setItems] = useState(['Чайник', 'Кружка']);
   function handleAddLamp() {
-    // YOUR CODE HERE — исправьте добавление
-    items.push('Лампа');
-    setItems(items);
+    // исправьте добавление
+    setItems([...items, 'Лампа']);
   }
   function handleRemoveMug() {
-    // YOUR CODE HERE — уберите «Кружка» из списка
+    // уберите «Кружка» из списка
+    setItems(items.filter((item) => item !== 'Кружка'));
   }
   return (
     <p className="shop-row">
