@@ -259,7 +259,10 @@ const task7 = checkActions(
 // stock-note «В избранном пока ничего».
 // ============================================================
 function WishList({ items }: { items: Product[] }) {
-  // YOUR CODE HERE — пустое состояние
+  // пустое состояние
+  if (items.length === 0) {
+    return <p className="stock-note">В избранном пока ничего</p>;
+  }
   return (
     <ul className="catalog">
       {items.map((product) => (
