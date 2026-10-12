@@ -241,8 +241,8 @@ const task6 = checkActions(
 // строку — с useState; задание решено, когда tsc в нём молчит.
 // ============================================================
 function RecentlyViewed() {
-  // YOUR CODE HERE — исправьте строку с useState
-  const [viewed, setViewed] = useState([]);
+  // исправьте строку с useState
+  const [viewed, setViewed] = useState<string[] | []>([]);
   return (
     <p className="shop-row">
       Смотрели: {viewed.join(', ')}
