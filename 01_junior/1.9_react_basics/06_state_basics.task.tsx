@@ -35,31 +35,43 @@ import { checkActions } from './check';
 // компонента. Исправьте три onClick (pickSize не трогайте) и удалите
 // обе директивы: npm run lint без ошибок в этом задании.
 // ============================================================
-/* eslint-disable react-hooks/set-state-in-render -- удалить при решении */
+
 function SizePicker() {
   const [size, setSize] = useState('M');
   function pickSize(next: string) {
     setSize(next);
   }
-  // YOUR CODE HERE — исправьте три onClick
+  // исправьте три onClick
   return (
     <>
       <p>Размер: {size}</p>
       <p className="shop-row">
-        <button className="shop-button" type="button" onClick={pickSize('S')}>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => pickSize('S')}
+        >
           S
         </button>
-        <button className="shop-button" type="button" onClick={pickSize('M')}>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => pickSize('M')}
+        >
           M
         </button>
-        <button className="shop-button" type="button" onClick={pickSize('L')}>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => pickSize('L')}
+        >
           L
         </button>
       </p>
     </>
   );
 }
-/* eslint-enable react-hooks/set-state-in-render -- удалить при решении */
+
 const task1 = checkActions(
   'Задание 1',
   <SizePicker />,
