@@ -147,9 +147,15 @@ const task4 = check(
 // ЗАДАНИЕ 5 (список, п. 5): Напишите PriceList — список <ul> с классом
 // catalog: на каждый товар из items — <li> «Чайник: 1500 ₽».
 // ============================================================
-// YOUR CODE HERE — разметка PriceList
+// разметка PriceList
 function PriceList({ items }: { items: Product[] }) {
-  return null;
+  return (
+    <ul className="catalog">
+      {items.map((product) => (
+        <li key={product.id}>{`${product.title}: ${product.price} ₽`}</li>
+      ))}
+    </ul>
+  );
 }
 const task5 = check(
   'Задание 5',
