@@ -285,7 +285,6 @@ const firstOrder = {
 
 function OrderDelivery() {
   const [order, setOrder] = useState(firstOrder);
-  console.log(order);
   function handleMove() {
     // исправьте обработчик
     const next = { ...order, delivery: { ...order.delivery, city: 'Казань' } };
