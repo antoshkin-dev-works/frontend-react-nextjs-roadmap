@@ -116,9 +116,9 @@ const task2 = checkActions(
 function BonusPoints() {
   const [points, setPoints] = useState(0);
   function handleBonus() {
-    // YOUR CODE HERE — исправьте оба вызова
-    setPoints(points + 1);
-    setPoints(points + 1);
+    // исправьте оба вызова
+    setPoints((p) => p + 1);
+    setPoints((p) => p + 1);
   }
   return (
     <p className="shop-row">
