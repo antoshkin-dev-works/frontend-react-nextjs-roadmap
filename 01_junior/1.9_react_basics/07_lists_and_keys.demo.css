@@ -1,0 +1,34 @@
+/*
+  Стили примеров темы 07–08: их подключают demo 07 и парный task 08;
+  demo 09 и task 10 берут отсюда список и подписи.
+  Строки и кнопки — блоки shop-row и shop-button из
+  05_state_basics.demo.css: demo 07 подключает тот файл тоже, здесь эти
+  имена не переопределяем.
+  Блоки: catalog (список товаров), stock-note (приглушённая подпись),
+  badge (число на значке).
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+/* Маркеры списка не убираем: без list-style Safari перестаёт объявлять
+   <ul> списком для скринридера */
+.catalog {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.stock-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.badge {
+  min-width: 1.5em;
+  padding: 0 6px;
+  color: var(--surface);
+  font-size: 0.875rem;
+  text-align: center;
+  background: var(--accent);
+  border-radius: 999px;
+}

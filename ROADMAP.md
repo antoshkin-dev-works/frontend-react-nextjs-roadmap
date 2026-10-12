@@ -278,11 +278,11 @@ frontend-react-nextjs-roadmap/
 - [x] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
       условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
 - [x] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
-- [~] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
+- [x] `useState`, обработка событий: render и commit, state как снимок, функция-обновитель
       `setX(x => x + 1)`, иммутабельное обновление объектов и массивов, типизация событий
       (`ChangeEvent<HTMLInputElement>`) и `useState<T>` — `05_state_basics.demo.tsx`,
       `06_state_basics.task.tsx`
-- [ ] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
+- [x] Условный рендеринг, списки/keys — `07_lists_and_keys.demo.tsx`, `08_lists_and_keys.task.tsx`
 - [ ] Где живёт состояние: поднятие состояния, state без дублей (вычислять, а не хранить
       копию), сброс состояния через `key` — `09_state_structure.demo.tsx`,
       `10_state_structure.task.tsx`

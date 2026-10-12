@@ -25,6 +25,7 @@
   браузер — <input> в нём записан без /.
 */
 import { useState } from 'react';
+import type { ChangeEvent } from 'react';
 import './05_state_basics.demo.css';
 import { checkActions } from './check';
 
@@ -35,31 +36,43 @@ import { checkActions } from './check';
 // компонента. Исправьте три onClick (pickSize не трогайте) и удалите
 // обе директивы: npm run lint без ошибок в этом задании.
 // ============================================================
-/* eslint-disable react-hooks/set-state-in-render -- удалить при решении */
+
 function SizePicker() {
   const [size, setSize] = useState('M');
   function pickSize(next: string) {
     setSize(next);
   }
-  // YOUR CODE HERE — исправьте три onClick
+  // исправьте три onClick
   return (
     <>
       <p>Размер: {size}</p>
       <p className="shop-row">
-        <button className="shop-button" type="button" onClick={pickSize('S')}>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => pickSize('S')}
+        >
           S
         </button>
-        <button className="shop-button" type="button" onClick={pickSize('M')}>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => pickSize('M')}
+        >
           M
         </button>
-        <button className="shop-button" type="button" onClick={pickSize('L')}>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => pickSize('L')}
+        >
           L
         </button>
       </p>
     </>
   );
 }
-/* eslint-enable react-hooks/set-state-in-render -- удалить при решении */
+
 const task1 = checkActions(
   'Задание 1',
   <SizePicker />,
@@ -73,9 +86,20 @@ const task1 = checkActions(
 // type="button"). Клик по кнопке — +1. Разметка — как у Quantity в
 // п. 2 demo.
 // ============================================================
-// YOUR CODE HERE — state, обработчик и разметка FavoriteButton
+// state, обработчик и разметка FavoriteButton
 function FavoriteButton() {
-  return null;
+  const [favorites, setFavorites] = useState(0);
+  function addFavorites() {
+    setFavorites(favorites + 1);
+  }
+  return (
+    <p className="shop-row">
+      В избранном: {favorites}
+      <button className="shop-button" type="button" onClick={addFavorites}>
+        ♡
+      </button>
+    </p>
+  );
 }
 const task2 = checkActions(
   'Задание 2',
@@ -93,9 +117,9 @@ const task2 = checkActions(
 function BonusPoints() {
   const [points, setPoints] = useState(0);
   function handleBonus() {
-    // YOUR CODE HERE — исправьте оба вызова
-    setPoints(points + 1);
-    setPoints(points + 1);
+    // исправьте оба вызова
+    setPoints((p) => p + 1);
+    setPoints((p) => p + 1);
   }
   return (
     <p className="shop-row">
@@ -122,10 +146,8 @@ const task3 = checkActions(
 function RenameProduct() {
   const [product, setProduct] = useState({ title: 'Чайник', price: 1500 });
   function handleRename() {
-    // YOUR CODE HERE — исправьте обработчик
-    // eslint-disable-next-line react-hooks/immutability -- удалить при решении
-    product.title = 'Чайник электрический';
-    setProduct(product);
+    // исправьте обработчик
+    setProduct({ ...product, title: 'Чайник электрический' });
   }
   return (
     <p className="shop-row">
@@ -151,12 +173,12 @@ const task4 = checkActions(
 function Wishlist() {
   const [items, setItems] = useState(['Чайник', 'Кружка']);
   function handleAddLamp() {
-    // YOUR CODE HERE — исправьте добавление
-    items.push('Лампа');
-    setItems(items);
+    // исправьте добавление
+    setItems([...items, 'Лампа']);
   }
   function handleRemoveMug() {
-    // YOUR CODE HERE — уберите «Кружка» из списка
+    // уберите «Кружка» из списка
+    setItems(items.filter((item) => item !== 'Кружка'));
   }
   return (
     <p className="shop-row">
@@ -186,8 +208,11 @@ const task5 = checkActions(
 // ============================================================
 function PromoCode() {
   const [code, setCode] = useState('');
-  // YOUR CODE HERE — параметр с типом и тело handleChange
-  function handleChange() {}
+  // параметр с типом и тело handleChange
+  function handleChange(e: ChangeEvent<HTMLInputElement>) {
+    const userInput = e.target.value;
+    setCode(userInput.toUpperCase());
+  }
   return (
     <>
       <label className="shop-field">
@@ -216,8 +241,8 @@ const task6 = checkActions(
 // строку — с useState; задание решено, когда tsc в нём молчит.
 // ============================================================
 function RecentlyViewed() {
-  // YOUR CODE HERE — исправьте строку с useState
-  const [viewed, setViewed] = useState([]);
+  // исправьте строку с useState
+  const [viewed, setViewed] = useState<string[]>([]);
   return (
     <p className="shop-row">
       Смотрели: {viewed.join(', ')}
@@ -261,9 +286,8 @@ const firstOrder = {
 function OrderDelivery() {
   const [order, setOrder] = useState(firstOrder);
   function handleMove() {
-    // YOUR CODE HERE — исправьте обработчик
-    const next = { ...order };
-    next.delivery.city = 'Казань';
+    // исправьте обработчик
+    const next = { ...order, delivery: { ...order.delivery, city: 'Казань' } };
     setOrder(next);
   }
   return (
@@ -290,7 +314,11 @@ const task8 = checkActions(
 // после setQuantity — по шагам, 2–3 фразы.
 // ============================================================
 /*
-  YOUR ANSWER HERE (прав ли коллега и что происходит после setQuantity):
+  Ответ (прав ли коллега и что происходит после setQuantity):
+
+  Это не так, Реакт не перерисовыват всю страницу, он с помощью фаз render и commit определает что именно изменилось и сравнивает с тем что было, и перерисовывает только то что действительно изменилось.
+  render - вызывает QuantityWithNote и получает его jsx, в этот момент ничего не меняется на странице.
+  commit - React сравнивает новый JSX с прошлым и меняет в DOM только разницу
 */
 
 // ------------------------------------------------------------
