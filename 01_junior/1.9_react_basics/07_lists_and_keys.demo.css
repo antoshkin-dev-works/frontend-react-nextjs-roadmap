@@ -1,0 +1,32 @@
+/*
+  Стили примеров темы 07–08: их подключают demo 07 и парный task 08.
+  Строки и кнопки — блоки shop-row и shop-button из
+  05_state_basics.demo.css: demo 07 подключает тот файл тоже, здесь эти
+  имена не переопределяем.
+  Блоки: catalog (список товаров), stock-note (приглушённая подпись),
+  badge (число на значке).
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+.catalog {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stock-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.badge {
+  min-width: 1.5em;
+  padding: 0 6px;
+  color: var(--surface);
+  font-size: 0.875rem;
+  text-align: center;
+  background: var(--accent);
+  border-radius: 999px;
+}
