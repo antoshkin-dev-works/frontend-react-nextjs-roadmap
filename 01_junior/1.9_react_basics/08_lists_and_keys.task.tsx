@@ -49,9 +49,10 @@ const products = [kettle, mug, lamp];
 // нет на складе, там нет совсем. Напишите HitCard: stock = 0 — ничего;
 // иначе — абзац с классом shop-row «Чайник: 1500 ₽».
 // ============================================================
-// YOUR CODE HERE — проверка stock и разметка HitCard
+// проверка stock и разметка HitCard
 function HitCard({ product }: { product: Product }) {
-  return null;
+  if (product.stock === 0) return null;
+  return <p className="shop-row">{`${product.title}: ${product.price} ₽`}</p>;
 }
 const task1 = check(
   'Задание 1',
