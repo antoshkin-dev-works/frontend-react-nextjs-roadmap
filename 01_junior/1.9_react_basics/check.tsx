@@ -15,7 +15,10 @@
   checkActions('Задание 1', <Компонент />, действия, 'ожидаемая разметка')
   — для state (тема 05): рисует компонент в невидимый блок, выполняет
   действия по порядку и сравнивает разметку после них. Действия:
-    { click: 'текст кнопки' }               — клик по кнопке;
+    { click: 'текст кнопки' }               — клик по кнопке; у кнопки
+                                              с aria-label — по нему
+                                              (так у «+1» в строках
+                                              списка разные имена);
     { type: 'текст', into: 'подпись поля' } — ввод в поле внутри <label>,
                                               подпись которого так
                                               начинается.
@@ -139,9 +142,11 @@ const describe = (action: Action): string =>
     ? `клик «${action.click}»`
     : `ввод «${action.type}» в поле «${action.into}»`;
 
-function findButton(container: HTMLElement, text: string) {
+// Имя кнопки — как у скринридера: aria-label заменяет текст
+function findButton(container: HTMLElement, name: string) {
   return Array.from(container.querySelectorAll('button')).find(
-    (button) => button.textContent === text,
+    (button) =>
+      (button.getAttribute('aria-label') ?? button.textContent) === name,
   );
 }
 
