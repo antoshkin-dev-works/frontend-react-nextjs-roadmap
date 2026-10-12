@@ -242,7 +242,7 @@ const task6 = checkActions(
 // ============================================================
 function RecentlyViewed() {
   // исправьте строку с useState
-  const [viewed, setViewed] = useState<string[] | []>([]);
+  const [viewed, setViewed] = useState<string[]>([]);
   return (
     <p className="shop-row">
       Смотрели: {viewed.join(', ')}
