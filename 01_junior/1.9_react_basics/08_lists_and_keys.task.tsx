@@ -126,11 +126,11 @@ const task3 = check(
 // «Избранное0», а tsc и ESLint молчат. Исправьте условие.
 // ============================================================
 function WishlistBadge({ items }: { items: string[] }) {
-  // YOUR CODE HERE — исправьте условие у значка
+  // исправьте условие у значка
   return (
     <p className="shop-row">
       Избранное
-      {items.length && <span className="badge">{items.length}</span>}
+      {items.length > 0 && <span className="badge">{items.length}</span>}
     </p>
   );
 }
