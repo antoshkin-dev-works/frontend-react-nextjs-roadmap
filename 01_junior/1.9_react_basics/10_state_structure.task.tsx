@@ -347,7 +347,7 @@ function PackPicker({ unit }: { unit: string }) {
 
 function OrderMode() {
   const [isWholesale, setIsWholesale] = useState(false);
-  // YOUR CODE HERE — исправьте ветки тернарника
+  // исправьте ветки тернарника
   return (
     <>
       <button
@@ -357,7 +357,11 @@ function OrderMode() {
       >
         {isWholesale ? 'В розницу' : 'Оптом'}
       </button>
-      {isWholesale ? <PackPicker unit="кор." /> : <PackPicker unit="шт." />}
+      {isWholesale ? (
+        <PackPicker key={'retail'} unit="кор." />
+      ) : (
+        <PackPicker key={'unit'} unit="шт." />
+      )}
     </>
   );
 }
