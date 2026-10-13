@@ -294,7 +294,7 @@ function RatingPicker({ product }: { product: Product }) {
 function RatingTabs() {
   const [selectedId, setSelectedId] = useState(kettle.id);
   const selected = products.find((product) => product.id === selectedId);
-  // YOUR CODE HERE — исправьте строку с RatingPicker
+  // исправьте строку с RatingPicker
   return (
     <>
       <p className="shop-row">
@@ -309,7 +309,9 @@ function RatingTabs() {
           </button>
         ))}
       </p>
-      {selected !== undefined && <RatingPicker product={selected} />}
+      {selected !== undefined && (
+        <RatingPicker key={selected.id} product={selected} />
+      )}
     </>
   );
 }
