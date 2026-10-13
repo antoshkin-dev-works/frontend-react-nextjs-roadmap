@@ -123,7 +123,7 @@ function CompareRow({ product, onRemove }: CompareRowProps) {
 function CompareList() {
   const [items, setItems] = useState(products);
   if (items.length === 0) {
-    return <p>Список не имеет продуктов</p>;
+    return <p>Список сравнения пуст</p>;
   }
 
   function handleRemove(id: number) {
