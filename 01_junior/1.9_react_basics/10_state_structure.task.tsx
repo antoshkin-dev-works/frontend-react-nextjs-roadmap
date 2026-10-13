@@ -44,9 +44,14 @@ const products = [kettle, mug, lamp];
 // сразу. Поднимите state в GiftPicker: он помнит id подарка, строка
 // получает в props isChosen и onChoose. Разметку строки не меняйте.
 // ============================================================
-// YOUR CODE HERE — interface GiftRowProps, GiftRow и state в GiftPicker
-function GiftRow({ product }: { product: Product }) {
-  const [isChosen, setIsChosen] = useState(false);
+// interface GiftRowProps, GiftRow и state в GiftPicker
+interface GiftRowProps {
+  product: Product;
+  isChosen: boolean;
+  onChoose: () => void;
+}
+
+function GiftRow({ product, isChosen, onChoose }: GiftRowProps) {
   return (
     <li className="shop-row">
       {product.title}
@@ -55,7 +60,7 @@ function GiftRow({ product }: { product: Product }) {
         className="shop-button"
         type="button"
         aria-label={`${product.title}: в подарок`}
-        onClick={() => setIsChosen(true)}
+        onClick={onChoose}
       >
         В подарок
       </button>
@@ -64,10 +69,16 @@ function GiftRow({ product }: { product: Product }) {
 }
 
 function GiftPicker() {
+  const [openId, setOpenId] = useState<number | null>(null);
   return (
     <ul className="catalog">
       {products.map((product) => (
-        <GiftRow key={product.id} product={product} />
+        <GiftRow
+          key={product.id}
+          isChosen={product.id === openId}
+          product={product}
+          onChoose={() => setOpenId(product.id)}
+        />
       ))}
     </ul>
   );
