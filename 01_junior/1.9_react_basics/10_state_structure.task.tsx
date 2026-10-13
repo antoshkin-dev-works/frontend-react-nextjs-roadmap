@@ -157,11 +157,10 @@ const task2 = checkActions(
 // ============================================================
 function StockSummary() {
   const [items, setItems] = useState(products);
-  // YOUR CODE HERE — вычислите inStockCount
-  const [inStockCount, setInStockCount] = useState(2);
+  // вычислите inStockCount
+  const inStockCount = items.filter((item) => item.stock > 0).length;
   function handleAddKettle() {
     setItems([...items, kettle]);
-    setInStockCount(inStockCount + 1);
   }
   function handleRemoveLamp() {
     setItems(items.filter((product) => product.id !== lamp.id));
