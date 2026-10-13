@@ -69,15 +69,15 @@ function GiftRow({ product, isChosen, onChoose }: GiftRowProps) {
 }
 
 function GiftPicker() {
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [giftId, setGiftId] = useState<number | null>(null);
   return (
     <ul className="catalog">
       {products.map((product) => (
         <GiftRow
           key={product.id}
-          isChosen={product.id === openId}
+          isChosen={product.id === giftId}
           product={product}
-          onChoose={() => setOpenId(product.id)}
+          onChoose={() => setGiftId(product.id)}
         />
       ))}
     </ul>
