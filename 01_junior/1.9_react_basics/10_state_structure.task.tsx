@@ -358,9 +358,9 @@ function OrderMode() {
         {isWholesale ? 'В розницу' : 'Оптом'}
       </button>
       {isWholesale ? (
-        <PackPicker key={'retail'} unit="кор." />
+        <PackPicker key={'wholesale'} unit="кор." />
       ) : (
-        <PackPicker key={'unit'} unit="шт." />
+        <PackPicker key={'retail'} unit="шт." />
       )}
     </>
   );
