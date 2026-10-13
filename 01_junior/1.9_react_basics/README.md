@@ -33,7 +33,8 @@
 TOOLING_GUIDE.md → «Блок 1.9».
 
 ## Ассессмент
-См. `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока).
+См. `assessments/ASSESSMENT_Block_1_9.md`. Практическая часть — файл
+`shop-cart.tsx` в этой папке, в просмотрщике — «shop-cart».
 
 ## Статус
 Актуальный статус — только в [ROADMAP.md](../../ROADMAP.md#часть-2-уровень-junior-0--junior-ориентир-57-месяцев) (чек-бокс блока) и [PROGRESS.md](../../PROGRESS.md). Этот файл не дублирует статус.

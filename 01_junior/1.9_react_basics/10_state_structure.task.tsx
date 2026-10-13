@@ -44,9 +44,14 @@ const products = [kettle, mug, lamp];
 // сразу. Поднимите state в GiftPicker: он помнит id подарка, строка
 // получает в props isChosen и onChoose. Разметку строки не меняйте.
 // ============================================================
-// YOUR CODE HERE — interface GiftRowProps, GiftRow и state в GiftPicker
-function GiftRow({ product }: { product: Product }) {
-  const [isChosen, setIsChosen] = useState(false);
+// interface GiftRowProps, GiftRow и state в GiftPicker
+interface GiftRowProps {
+  product: Product;
+  isChosen: boolean;
+  onChoose: () => void;
+}
+
+function GiftRow({ product, isChosen, onChoose }: GiftRowProps) {
   return (
     <li className="shop-row">
       {product.title}
@@ -55,7 +60,7 @@ function GiftRow({ product }: { product: Product }) {
         className="shop-button"
         type="button"
         aria-label={`${product.title}: в подарок`}
-        onClick={() => setIsChosen(true)}
+        onClick={onChoose}
       >
         В подарок
       </button>
@@ -64,10 +69,16 @@ function GiftRow({ product }: { product: Product }) {
 }
 
 function GiftPicker() {
+  const [giftId, setGiftId] = useState<number | null>(null);
   return (
     <ul className="catalog">
       {products.map((product) => (
-        <GiftRow key={product.id} product={product} />
+        <GiftRow
+          key={product.id}
+          isChosen={product.id === giftId}
+          product={product}
+          onChoose={() => setGiftId(product.id)}
+        />
       ))}
     </ul>
   );
@@ -88,12 +99,12 @@ const task1 = checkActions(
 // ============================================================
 interface CompareRowProps {
   product: Product;
-  // YOUR CODE HERE — тип onRemove
-  onRemove: () => void;
+  // тип onRemove
+  onRemove: (id: number) => void;
 }
 
 function CompareRow({ product, onRemove }: CompareRowProps) {
-  // YOUR CODE HERE — вызов onRemove
+  // вызов onRemove
   return (
     <li className="shop-row">
       {product.title}: {product.price} ₽
@@ -101,7 +112,7 @@ function CompareRow({ product, onRemove }: CompareRowProps) {
         className="shop-button"
         type="button"
         aria-label={`${product.title}: убрать`}
-        onClick={onRemove}
+        onClick={() => onRemove(product.id)}
       >
         Убрать
       </button>
@@ -111,9 +122,14 @@ function CompareRow({ product, onRemove }: CompareRowProps) {
 
 function CompareList() {
   const [items, setItems] = useState(products);
+  if (items.length === 0) {
+    return <p>Список сравнения пуст</p>;
+  }
+
   function handleRemove(id: number) {
     setItems(items.filter((product) => product.id !== id));
   }
+
   return (
     <ul className="catalog">
       {items.map((product) => (
@@ -141,11 +157,10 @@ const task2 = checkActions(
 // ============================================================
 function StockSummary() {
   const [items, setItems] = useState(products);
-  // YOUR CODE HERE — вычислите inStockCount
-  const [inStockCount, setInStockCount] = useState(2);
+  // вычислите inStockCount
+  const inStockCount = items.filter((item) => item.stock > 0).length;
   function handleAddKettle() {
     setItems([...items, kettle]);
-    setInStockCount(inStockCount + 1);
   }
   function handleRemoveLamp() {
     setItems(items.filter((product) => product.id !== lamp.id));
@@ -175,9 +190,8 @@ const task3 = checkActions(
 // StockLabel.
 // ============================================================
 function StockLabel({ stock }: { stock: number }) {
-  // YOUR CODE HERE — исправьте StockLabel
-  const [shownStock] = useState(stock);
-  return <p className="stock-note">На складе: {shownStock} шт.</p>;
+  // исправьте StockLabel
+  return <p className="stock-note">На складе: {stock} шт.</p>;
 }
 
 function Delivery() {
@@ -210,10 +224,12 @@ const task4 = checkActions(
 // ============================================================
 function FocusProduct() {
   const [items, setItems] = useState(products);
-  // YOUR CODE HERE — id вместо объекта
-  const [selected, setSelected] = useState(kettle);
+  // id вместо объекта
+  const [selectedId, setSelectedId] = useState(kettle.id);
+  const selected = items.find((product) => product.id === selectedId);
+
   function handleRemoveSelected() {
-    setItems(items.filter((product) => product.id !== selected.id));
+    setItems(items.filter((product) => product.id !== selectedId));
   }
   return (
     <>
@@ -225,7 +241,7 @@ function FocusProduct() {
               className="shop-button"
               type="button"
               aria-label={`${product.title}: выбрать`}
-              onClick={() => setSelected(product)}
+              onClick={() => setSelectedId(product.id)}
             >
               Выбрать
             </button>
@@ -233,7 +249,9 @@ function FocusProduct() {
         ))}
       </ul>
       <p className="shop-row">
-        Выбран: {selected.title}
+        {selected === undefined
+          ? 'Ничего не выбрано'
+          : `Выбран: ${selected.title}`}
         <button
           className="shop-button"
           type="button"
@@ -276,7 +294,7 @@ function RatingPicker({ product }: { product: Product }) {
 function RatingTabs() {
   const [selectedId, setSelectedId] = useState(kettle.id);
   const selected = products.find((product) => product.id === selectedId);
-  // YOUR CODE HERE — исправьте строку с RatingPicker
+  // исправьте строку с RatingPicker
   return (
     <>
       <p className="shop-row">
@@ -291,7 +309,9 @@ function RatingTabs() {
           </button>
         ))}
       </p>
-      {selected !== undefined && <RatingPicker product={selected} />}
+      {selected !== undefined && (
+        <RatingPicker key={selected.id} product={selected} />
+      )}
     </>
   );
 }
@@ -327,7 +347,7 @@ function PackPicker({ unit }: { unit: string }) {
 
 function OrderMode() {
   const [isWholesale, setIsWholesale] = useState(false);
-  // YOUR CODE HERE — исправьте ветки тернарника
+  // исправьте ветки тернарника
   return (
     <>
       <button
@@ -337,7 +357,11 @@ function OrderMode() {
       >
         {isWholesale ? 'В розницу' : 'Оптом'}
       </button>
-      {isWholesale ? <PackPicker unit="кор." /> : <PackPicker unit="шт." />}
+      {isWholesale ? (
+        <PackPicker key={'wholesale'} unit="кор." />
+      ) : (
+        <PackPicker key={'retail'} unit="шт." />
+      )}
     </>
   );
 }
@@ -354,8 +378,14 @@ const task7 = checkActions(
 // работает при каждой отрисовке». Прав ли он? 2–3 фразы.
 // ============================================================
 /*
-  YOUR ANSWER HERE (прав ли коллега и почему):
+  Ответ (прав ли коллега и почему):
 
+  Нет, коллега не прав: число в наличии вычисляется из items, и второй
+  state его только дублирует. Такой state надо обновлять вручную в
+  каждом обработчике, который меняет items, — забыли в одном, и число
+  врёт (ровно баг задания 3: «Убрать лампу» его не поправила). filter
+  правда работает при каждой отрисовке, но на нескольких товарах это
+  микросекунды — экономия не стоит риска рассинхрона.
 */
 
 // ------------------------------------------------------------
