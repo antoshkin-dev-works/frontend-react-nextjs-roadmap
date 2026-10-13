@@ -224,10 +224,12 @@ const task4 = checkActions(
 // ============================================================
 function FocusProduct() {
   const [items, setItems] = useState(products);
-  // YOUR CODE HERE — id вместо объекта
-  const [selected, setSelected] = useState(kettle);
+  // id вместо объекта
+  const [selectedId, setSelectedId] = useState(kettle.id);
+  const selected = items.find((product) => product.id === selectedId);
+
   function handleRemoveSelected() {
-    setItems(items.filter((product) => product.id !== selected.id));
+    setItems(items.filter((product) => product.id !== selectedId));
   }
   return (
     <>
@@ -239,7 +241,7 @@ function FocusProduct() {
               className="shop-button"
               type="button"
               aria-label={`${product.title}: выбрать`}
-              onClick={() => setSelected(product)}
+              onClick={() => setSelectedId(product.id)}
             >
               Выбрать
             </button>
@@ -247,7 +249,9 @@ function FocusProduct() {
         ))}
       </ul>
       <p className="shop-row">
-        Выбран: {selected.title}
+        {selected === undefined
+          ? 'Ничего не выбрано'
+          : `Выбран: ${selected.title}`}
         <button
           className="shop-button"
           type="button"
