@@ -190,9 +190,8 @@ const task3 = checkActions(
 // StockLabel.
 // ============================================================
 function StockLabel({ stock }: { stock: number }) {
-  // YOUR CODE HERE — исправьте StockLabel
-  const [shownStock] = useState(stock);
-  return <p className="stock-note">На складе: {shownStock} шт.</p>;
+  // исправьте StockLabel
+  return <p className="stock-note">На складе: {stock} шт.</p>;
 }
 
 function Delivery() {
