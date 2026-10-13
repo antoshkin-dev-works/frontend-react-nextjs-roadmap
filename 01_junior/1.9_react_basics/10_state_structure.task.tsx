@@ -99,12 +99,12 @@ const task1 = checkActions(
 // ============================================================
 interface CompareRowProps {
   product: Product;
-  // YOUR CODE HERE — тип onRemove
-  onRemove: () => void;
+  // тип onRemove
+  onRemove: (id: number) => void;
 }
 
 function CompareRow({ product, onRemove }: CompareRowProps) {
-  // YOUR CODE HERE — вызов onRemove
+  // вызов onRemove
   return (
     <li className="shop-row">
       {product.title}: {product.price} ₽
@@ -112,7 +112,7 @@ function CompareRow({ product, onRemove }: CompareRowProps) {
         className="shop-button"
         type="button"
         aria-label={`${product.title}: убрать`}
-        onClick={onRemove}
+        onClick={() => onRemove(product.id)}
       >
         Убрать
       </button>
@@ -122,9 +122,14 @@ function CompareRow({ product, onRemove }: CompareRowProps) {
 
 function CompareList() {
   const [items, setItems] = useState(products);
+  if (items.length === 0) {
+    return <p>Список не имеет продуктов</p>;
+  }
+
   function handleRemove(id: number) {
     setItems(items.filter((product) => product.id !== id));
   }
+
   return (
     <ul className="catalog">
       {items.map((product) => (
