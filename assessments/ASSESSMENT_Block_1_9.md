@@ -292,7 +292,10 @@ function CartLine({ product, onRemove }: CartLineProps) {
 
 tsc ругается на `onClick={onRemove}`. Исправь эту строку.
 
-Ответ:
+Ответ: tsc ругается на `onClick={onRemove}` потому что в интерфуйсе в onRemove мы передаем id, но при клике в обработчике не передаем аргументом id. Для этого нужно  в обработчике передать срелку которая вернет onRemove(product.id).
+<!-- <button type="button" onClick={() => onRemove(product.id)}>
+  Убрать
+</button> -->
 
 ## Сложнее (в гейт не входит)
 
