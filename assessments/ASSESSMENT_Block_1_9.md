@@ -210,7 +210,7 @@ function ProductList() {
 В консоли: `Each child in a list should have a unique "key" prop`. Но key же
 есть. Почему React всё равно предупреждает? Одной фразой.
 
-Ответ:
+Ответ: key стоит внутри ProductRow на <li>, а React требует его на элементе <ProductRow> в map — то есть <ProductRow key={product.id} product={product} />, потому что ключ нужен именно элементу массива, а не тому, что компонент возвращает внутри.
 
 **8.**
 
