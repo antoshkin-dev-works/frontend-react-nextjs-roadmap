@@ -499,6 +499,68 @@ function DeliveryOption({ option }: { option: Delivery }) {
 
 Ответ:
 
+Почему пункт не может закрыть соседа
+Состояние isOpen живёт внутри каждого DeliveryOption и никак не связано с другими. Каждый пункт знает только про себя, поэтому клики по нескольким пунктам открывают их все сразу — «закрыть соседа» изнутри одного компонента невозможно, он не имеет доступа к состоянию брата.
+
+Где должен жить state
+В общем родителе — в компоненте, который рендерит список deliveries. Только он видит все пункты и может хранить «какой из них сейчас открыт».
+
+Что именно хранить
+Не булево на каждый пункт, а идентификатор открытого пункта (или null, если открытых нет):
+
+tsx
+const [openId, setOpenId] = useState<number | null>(null);
+Так по определению открытым может быть только один: новое значение openId автоматически «закрывает» предыдущий.
+
+Какие props получит DeliveryOption
+tsx
+interface DeliveryOptionProps {
+  option: Delivery;
+  isOpen: boolean;
+  onToggle: (id: number) => void;
+}
+option: Delivery — данные пункта (как было);
+
+isOpen: boolean — открыт ли именно этот пункт (родитель вычисляет openId === option.id);
+
+onToggle: (id: number) => void — колбэк, который просит родителя переключить открытый пункт.
+
+Как это выглядит целиком
+tsx
+function DeliveryOption({ option, isOpen, onToggle }: DeliveryOptionProps) {
+  return (
+    <li>
+      {option.title}
+      <button type="button" onClick={() => onToggle(option.id)}>
+        Подробнее
+      </button>
+      {isOpen && <p>{option.note}</p>}
+    </li>
+  );
+}
+
+function DeliveryList({ deliveries }: { deliveries: Delivery[] }) {
+  const [openId, setOpenId] = useState<number | null>(null);
+
+  const handleToggle = (id: number) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <ul>
+      {deliveries.map((d) => (
+        <DeliveryOption
+          key={d.id}
+          option={d}
+          isOpen={openId === d.id}
+          onToggle={handleToggle}
+        />
+      ))}
+    </ul>
+  );
+}
+Теперь DeliveryOption — «глупый» компонент без собственного состояния, а вся логика «открыт только один» сосредоточена в родителе. Клик по другому пункту перезаписывает openId, и предыдущий автоматически закрывается; повторный клик по открытому (prev === id ? null : id) закрывает его.
+
 **13.**
 
 ```tsx
