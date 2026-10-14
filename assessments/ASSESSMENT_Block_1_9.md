@@ -154,6 +154,7 @@ function DeliveryForm() {
   const [form, setForm] = useState({ city: '', phone: '' });
   function handleCityChange(e: ChangeEvent<HTMLInputElement>) {
     // ← одна строка
+    setForm(e.target.value);
   }
   return (
     <label>
@@ -167,7 +168,7 @@ function DeliveryForm() {
 Допиши одну строку: в state — новый город из поля, а телефон остаётся
 прежним.
 
-Ответ:
+Ответ: Нужно дописать setForm(e.target.value), положить в сеттер значение из поля ввода пользователем.
 
 **6.**
 
