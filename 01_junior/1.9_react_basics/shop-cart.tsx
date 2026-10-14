@@ -54,8 +54,18 @@ const noop = () => {};
 //   <span class="price-tag">2000 ₽</span>
 // ============================================================
 // YOUR CODE HERE — interface PriceProps и Price
-function Price() {
-  return null;
+
+interface PriceProps {
+  price: number;
+  currency?: string;
+}
+
+function Price({ price, currency = '₽' }: PriceProps) {
+  return (
+    <span className="price-tag">
+      {price} {currency}
+    </span>
+  );
 }
 const step1 = check(
   'Шаг 1',
