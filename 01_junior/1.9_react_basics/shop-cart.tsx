@@ -54,8 +54,18 @@ const noop = () => {};
 //   <span class="price-tag">2000 ₽</span>
 // ============================================================
 // YOUR CODE HERE — interface PriceProps и Price
-function Price() {
-  return null;
+
+interface PriceProps {
+  price: number;
+  currency?: string;
+}
+
+function Price({ price, currency = '₽' }: PriceProps) {
+  return (
+    <span className="price-tag">
+      {price} {currency}
+    </span>
+  );
 }
 const step1 = check(
   'Шаг 1',
@@ -84,8 +94,41 @@ const step1 = check(
 //         aria-label="Свеча: в корзину">В корзину</button></li>
 // ============================================================
 // YOUR CODE HERE — interface ProductRowProps и ProductRow
-function ProductRow() {
-  return null;
+interface ProductRowProps {
+  product: Product;
+  inCart: boolean;
+  onAdd: (id: number) => void;
+}
+
+function ProductRow({ product, inCart, onAdd }: ProductRowProps) {
+  if (product.stock === 0) {
+    return (
+      <li className="shop-row">
+        {product.title}
+        <span className="stock-note">нет в наличии</span>
+      </li>
+    );
+  }
+
+  return (
+    <li className="shop-row">
+      {product.title}
+      <span className="price-tag">{product.price} ₽</span>
+
+      {inCart ? (
+        <span className="stock-note">в корзине</span>
+      ) : (
+        <button
+          className="shop-button"
+          type="button"
+          aria-label={`${product.title}: в корзину`}
+          onClick={() => onAdd(product.id)}
+        >
+          В корзину
+        </button>
+      )}
+    </li>
+  );
 }
 const step2 = check(
   'Шаг 2',
@@ -108,8 +151,27 @@ const step2 = check(
 //   <p class="stock-note">Каталог пуст</p>
 // ============================================================
 // YOUR CODE HERE — interface CatalogProps и Catalog
-function Catalog() {
-  return null;
+interface CatalogProps {
+  products: Product[];
+  cartIds: number[];
+  onAdd: (id: number) => void;
+}
+
+function Catalog({ products, cartIds, onAdd }: CatalogProps) {
+  return products.length > 0 ? (
+    <ul className="catalog">
+      {products.map((product) => (
+        <ProductRow
+          key={product.id}
+          product={product}
+          inCart={cartIds.includes(product.id)}
+          onAdd={onAdd}
+        />
+      ))}
+    </ul>
+  ) : (
+    <p className="stock-note">Каталог пуст</p>
+  );
 }
 const step3 = check(
   'Шаг 3',
@@ -132,8 +194,14 @@ const step3 = check(
 //   <p class="stock-note">Корзина пуста</p>
 // ============================================================
 // YOUR CODE HERE — CartSummary
-function CartSummary() {
-  return null;
+function CartSummary(products: Product[]) {
+  const cartFinalSum = products.reduce(
+    (acc, product) => acc + product.price,
+    0,
+  );
+  console.log(cartFinalSum);
+
+  return <p>{cartFinalSum}</p>;
 }
 const step4 = check(
   'Шаг 4',

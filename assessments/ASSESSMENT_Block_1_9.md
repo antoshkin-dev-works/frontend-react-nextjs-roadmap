@@ -1,15 +1,18 @@
 # Ассессмент Блока 1.9 — лист ответов
 
-Отвечай своими словами под каждым вопросом, в строке «Ответ:». В demo и
-карточки не заглядывай. Код здесь не проверяется tsc и не запускается — так
-и задумано. Все примеры — в режиме разработки (`npm run dev`, StrictMode
-включён, как в просмотрщике блока).
+Отвечай своими словами, в строке «Ответ:» под вопросом. Demo, карточки и чат
+не открывай. Не знаешь — так и пиши: «не знаю». Это честный 0 и подсказка,
+что повторить. Код здесь tsc не проверяет и не запускает, так задумано. Все
+примеры — в режиме разработки (`npm run dev`, StrictMode включён, как в
+просмотрщике блока).
 
-Счёт: 1 — суть и «почему» верны; 0.5 — суть верна, «почему» неточно;
-0 — неверно. Вопросы 15–16 (сложнее) в гейт не входят. Порог — ≥80%.
+Формат — микровопросы (см. `assessments/README.md`): вопрос спрашивает одно,
+ответ — 1–2 строки или одна строка кода.
 
-Где спрашивают «почему» — называй и последствие: что сломается и что увидит
-пользователь.
+Счёт: 1 — верно, 0 — неверно. Вопросы 1–3 остались из первой версии
+ассессмента (2026-10-13). Их менти писал сам, поэтому они засчитываются по
+прежней шкале: 1 — суть и «почему» верны, 0.5 — верна половина, 0 — неверно.
+Вопрос 11 (сложнее) в гейт не входит. Порог — ≥80%.
 
 Данные в вопросах — товары, как в demo 07–09:
 
@@ -45,6 +48,17 @@ function RecentlyViewed({ title }: { title: string }) {
 изменится, если открыть другой файл блока и вернуться? Как исправить?
 
 Ответ:
+На странице будет «Вы смотрели: Тостер, Тостер» (или больше дублей), потому что viewed.push(title) вызывается при каждом рендере, а модульная переменная не сбрасывается и мутируется прямо в теле компонента, что нарушает чистоту рендера. Если открыть другой файл блока и вернуться но мы увидим еще больше дублей. исправить можно так: исправил в коде функции.
+
+Исправление менти вписал в код вопроса. Ментор перенёс его сюда без
+изменений, а в вопросе вернул исходный код:
+
+```tsx
+function RecentlyViewed({ title }: { title: string }) {
+  const items = [...viewed, title];
+  return <p>Вы смотрели: {viewed.join(', ')}</p>;
+}
+```
 
 **2.**
 
@@ -63,7 +77,11 @@ function ProductCard({ product }: { product: Product }) {
 в атрибуте `class` у пледа и почему? Перепиши `className`. Почему
 модификатор пишут рядом с `product-card`, а не вместо него?
 
-Ответ:
+Ответ: Потому что className задан обычной строкой в двойных кавычках, а не в фигурных скобках — JSX в этом случае не интерполирует выражение, а воспринимает {...} как текст. Модификатор product-card--sold-out не добавится, и товар без остатка визуально не будет отличаться.
+Пишут рядом потом, что product-card — это базовый класс с основной стилизацией (размеры, отступы, layout), а product-card--sold-out — модификатор по БЭМ, который лишь дополняет/переопределяет отдельные свойства (например, приглушает цвет, добавляет зачёркивание). Если оставить только модификатор, элемент потеряет базовые стили и сломается; поэтому пишут оба класса: class="product-card product-card--sold-out".
+<!-- <article
+  className={`product-card${soldOut ? ' product-card--sold-out' : ''}`}
+> -->
 
 ## Тема 2 — props
 
@@ -91,355 +109,257 @@ function Badge({ label, count }: BadgeProps) {
 Что скажет tsc про каждый тег? Что нарисовал бы третий тег в JS без типов и
 почему такая ошибка там опасна?
 
-Ответ:
+Ответ: 1. <Badge label="Корзина" /> — ошибка: проп count обязательный и отсутствует; 2. count="3" — ошибка: строка не присваивается к number; 3. cuont={3} — ошибка: свойства cuont нет в BadgeProps, а count отсутствует. В JS без типов третий тег нарисует «Корзина: undefined», потому что опечатка в имени пропа молча даёт undefined, и это опасно — баг не падает и легко уходит в продакшен незамеченным.
 
 **4.**
 
 ```tsx
-interface PriceProps {
-  price: number;
-  currency?: string;
-}
-
-function Price({ price: number, currency: string }) {
+function Panel({ title }: { title: string }) {
   return (
-    <p className="price-tag">
-      {number} {string}
-    </p>
+    <section className="panel">
+      <h3>{title}</h3>
+    </section>
   );
 }
+
+// на странице:
+// <Panel title="Тостер">
+//   <p>2000 ₽</p>
+// </Panel>
 ```
 
-Коллега хотел указать типы props. Что на самом деле значит `price: number`
-в этой записи и что скажет tsc? Перепиши сигнатуру с `PriceProps` так, чтобы
-`<Price price={350} />` рисовал «350 ₽». Что нарисовал бы этот тег без
-значения по умолчанию?
+tsc ругается на `<Panel>`, а цена на странице не появляется. Что дописать в
+`Panel`, чтобы `<p>2000 ₽</p>` рисовался под заголовком? Две строки: в тип и
+в JSX.
 
 Ответ:
+
+В Panel нужно дописать: 
+
+function Panel({ title, price }: { title: string, price: number }) {
+  return (
+    <!-- <section className="panel">
+      <h3>{title}</h3>
+      <p>{price} ₽</p>
+    </section>
+  );
+} -->
+
+## Тема 3 — useState и события
 
 **5.**
 
 ```tsx
-function SalePrice({ product }: { product: Product }) {
-  product.price = product.price - 200;
-  return <p className="price-tag">{product.price} ₽</p>;
-}
-
-// на странице: <SalePrice product={toaster} />
-```
-
-Ожидали 1800 ₽. Что на странице и почему именно это число? Как исправить?
-
-Ответ:
-
-## Тема 3 — useState и события
-
-**6.**
-
-```tsx
-function addToCart(title: string) {
-  console.log(`${title} в корзине`);
-}
-
-function AddButton() {
-  return (
-    <button type="button" onClick={addToCart('Плед')}>
-      В корзину
-    </button>
-  );
-}
-```
-
-Когда в консоли появится «Плед в корзине» и сколько раз? Что произойдёт по
-клику? Что скажет tsc? Исправь.
-
-Ответ:
-
-**7.**
-
-```tsx
-function Stars() {
-  const [stars, setStars] = useState(0);
-  function handleAddTwo() {
-    setStars(stars + 1);
-    setStars(stars + 1);
-    console.log(stars);
-  }
-  return (
-    <p>
-      {stars} ★
-      <button type="button" onClick={handleAddTwo}>
-        +2
-      </button>
-    </p>
-  );
-}
-```
-
-Нажали «+2» один раз. Что на странице и что в консоли? Почему? Исправь,
-чтобы прибавлялось 2.
-
-Ответ:
-
-**8.**
-
-```tsx
-function Wishlist() {
-  const [items, setItems] = useState(['Плед']);
-  function handleAdd() {
-    items.push('Свеча');
-    setItems(items);
-  }
-  return (
-    <p>
-      Избранное: {items.join(', ')}
-      <button type="button" onClick={handleAdd}>
-        + Свеча
-      </button>
-    </p>
-  );
-}
-```
-
-Клик — на странице по-прежнему «Избранное: Плед». Почему React не нарисовал
-компонент заново? Как правильно добавить «Свеча» и как потом её убрать?
-
-Ответ:
-
-**9.**
-
-```tsx
-function Search() {
-  const [query, setQuery] = useState('');
-  function handleChange(e) {
-    setQuery(e.target.value);
+function DeliveryForm() {
+  const [form, setForm] = useState({ city: '', phone: '' });
+  function handleCityChange(e: ChangeEvent<HTMLInputElement>) {
+    // ← одна строка
+    setForm(e.target.value);
   }
   return (
     <label>
-      Поиск: {query}
-      <input type="search" onChange={handleChange} />
+      Город: {form.city}
+      <input type="text" onChange={handleCityChange} />
     </label>
   );
 }
 ```
 
-Что скажет tsc и почему? Почему со стрелкой прямо в JSX —
-`onChange={(e) => setQuery(e.target.value)}` — ошибки нет? Какой тип нужен
-у `e`?
+Допиши одну строку: в state — новый город из поля, а телефон остаётся
+прежним.
 
-Ответ:
+Ответ: Нужно дописать setForm(e.target.value), положить в сеттер значение из поля ввода пользователем.
+
+**6.**
+
+```tsx
+function CompareButton() {
+  const [comparedId, setComparedId] = useState(null);
+  return (
+    <button type="button" onClick={() => setComparedId(toaster.id)}>
+      Сравнение: {comparedId ?? 'нет'}
+    </button>
+  );
+}
+```
+
+tsc ругается на `setComparedId(toaster.id)`. Почему? Одной фразой.
+
+Ответ: tsc ругается потому, что useState(null) вывел тип состояния как null, и присвоить ему number (toaster.id) нельзя.
 
 ## Тема 4 — условный рендеринг, списки и key
+
+**7.**
+
+```tsx
+function ProductRow({ product }: { product: Product }) {
+  return <li key={product.id}>{product.title}</li>;
+}
+
+function ProductList() {
+  return (
+    <ul>
+      {[toaster, blanket, candle].map((product) => (
+        <ProductRow product={product} />
+      ))}
+    </ul>
+  );
+}
+```
+
+В консоли: `Each child in a list should have a unique "key" prop`. Но key же
+есть. Почему React всё равно предупреждает? Одной фразой.
+
+Ответ: key стоит внутри ProductRow на <li>, а React требует его на элементе <ProductRow> в map — то есть <ProductRow key={product.id} product={product} />, потому что ключ нужен именно элементу массива, а не тому, что компонент возвращает внутри.
+
+**8.**
+
+```tsx
+function CartList({ items }: { items: Product[] }) {
+  // ← одна строка
+  if (items.length === 0) return 'Корзина пуста';
+
+  return (
+    <ul>
+      {items.map((product) => (
+        <li key={product.id}>{product.title}</li>
+      ))}
+    </ul>
+  );
+}
+
+// на странице: <CartList items={[]} /> — пусто
+```
+
+Допиши одну строку: при пустой корзине — текст «Корзина пуста» вместо
+пустого списка.
+
+Ответ: Нужно дописать проверку перед возвратом из функции, что если корзина пуста, то показать нужно строку «Корзина пуста».
+
+## Тема 5 — где живёт состояние
+
+**9.**
+
+```tsx
+function Cart() {
+  const [items, setItems] = useState([toaster, candle]);
+  // const [total, setTotal] = useState(2300);
+  const total = items.reduce((acc, num) => acc + num, 0);
+  function handleAddBlanket() {
+    setItems([...items, blanket]);
+  }
+  function handleRemoveCandle() {
+    setItems(items.filter((product) => product.id !== candle.id));
+  }
+  return (
+    <p>
+      Товаров: {items.length}, итого: {total} ₽
+      <button type="button" onClick={handleAddBlanket}>
+        + Плед
+      </button>
+      <button type="button" onClick={handleRemoveCandle}>
+        Убрать свечу
+      </button>
+    </p>
+  );
+}
+```
+
+Нажали «Убрать свечу»: товаров 1, а итого — прежние 2300 ₽. Какой одной
+строкой задать `total`, чтобы такая ошибка стала невозможной?
+
+Ответ: Нужно перестать дублироварь состояние, и вычислять значение из items.
 
 **10.**
 
 ```tsx
-function Favorites({ count }: { count: number }) {
-  return (
-    <p>
-      Избранное
-      {count && <span className="badge">{count}</span>}
-    </p>
-  );
+interface CartLineProps {
+  product: Product;
+  onRemove: (id: number) => void;
 }
 
-// на странице: <Favorites count={0} />
+function CartLine({ product, onRemove }: CartLineProps) {
+  return (
+    <li>
+      {product.title}
+      <button type="button" onClick={onRemove}>
+        Убрать
+      </button>
+    </li>
+  );
+}
 ```
 
-Что на странице при `count = 0` и почему? Почему tsc и ESLint молчат?
-Исправь.
+tsc ругается на `onClick={onRemove}`. Исправь эту строку.
 
-Ответ:
+Ответ: tsc ругается на `onClick={onRemove}` потому что в интерфуйсе в onRemove мы передаем id, но при клике в обработчике не передаем аргументом id. Для этого нужно  в обработчике передать срелку которая вернет onRemove(product.id).
+<!-- <button type="button" onClick={() => onRemove(product.id)}>
+  Убрать
+</button> -->
+
+## Сложнее (в гейт не входит)
 
 **11.**
 
 ```tsx
-function RatingRow({ product }: { product: Product }) {
-  const [rating, setRating] = useState(0);
+function CartRow({ product }: { product: Product }) {
+  const [count, setCount] = useState(1);
   return (
     <li>
-      {product.title}: {rating} ★
+      {product.title}: {count} шт.
       <button
         type="button"
-        aria-label={`${product.title}: +★`}
-        onClick={() => setRating((r) => r + 1)}
+        aria-label={`${product.title}: +1`}
+        onClick={() => setCount((c) => c + 1)}
       >
-        +★
+        +1
       </button>
     </li>
   );
 }
 
-function Ratings() {
+function CartRows() {
   const [items, setItems] = useState([toaster, blanket, candle]);
   return (
     <>
       <ul>
-        {items.map((product, index) => (
-          <RatingRow key={index} product={product} />
+        {items.map((product) => (
+          <CartRow key={Math.random()} product={product} />
         ))}
       </ul>
-      <button type="button" onClick={() => setItems(items.slice(1))}>
-        Убрать первый
+      <button type="button" onClick={() => setItems([...items].reverse())}>
+        Перевернуть список
       </button>
     </>
   );
 }
 ```
 
-Тостеру поставили 1 ★, потом нажали «Убрать первый». Что покажет список и
-почему? Какой `key` нужен и почему он это исправит?
+У тостера нажали «+1» — стало «2 шт.». Потом «Перевернуть список». Сколько
+штук теперь у тостера и почему? 1–2 фразы.
 
-Ответ:
+Ответ: После переворота у тостера снова 1 шт., потому что key={Math.random()} меняется при каждом рендере — React считает все CartRow новыми элементами, размонтирует их вместе с состоянием count и монтирует заново с начальным 1.
 
-## Тема 5 — где живёт состояние
+## Итог Части 1 (проверено 2026-10-14)
 
-**12.**
+Балл ставится по первому ответу. Код ответов 4, 5, 8 и 9 проверен tsc, пример
+вопроса 11 — в браузере.
 
-```tsx
-interface Delivery {
-  id: number;
-  title: string;
-  note: string;
-}
+| №   | Балл | Комментарий                                                                                                                  |
+| --- | ---- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 0.5  | Прежняя шкала. Страница и причина верны. Исправление не работает: рисуется `viewed`, а `items` не используется, на странице «Вы смотрели: » |
+| 2   | 1    | Прежняя шкала                                                                                                                |
+| 3   | 0.5  | Прежняя шкала. Ошибки tsc верны. В JS будет «Корзина: »: `undefined` в JSX не рисуется                                        |
+| 4   | 0    | Вместо `children` добавлен новый prop `price`. `<p>2000 ₽</p>` между тегами по-прежнему не рисуется, у tsc две ошибки. Нужно `children: ReactNode` в типе и `{children}` в JSX (demo 03, п. 7) |
+| 5   | 0    | `setForm(e.target.value)` кладёт в state строку вместо объекта, телефон теряется, tsc: TS2345. Нужно `setForm({ ...form, city: e.target.value })` (demo 05, п. 5) |
+| 6   | 1    | —                                                                                                                            |
+| 7   | 1    | —                                                                                                                            |
+| 8   | 1    | Возврат строки работает. В demo — `<p>Корзина пуста</p>`: сообщение в элементе удобнее стилизовать                           |
+| 9   | 0    | Идея верна (считать из `items`, второй state убран), но строка не работает: `acc + num` складывает число с объектом товара, tsc: TS2365, в JS — `0[object Object][object Object]`. Нужно `acc + product.price` (demo 09, п. 3) |
+| 10  | 1    | —                                                                                                                            |
+| 11  | ✓    | Сложнее, в гейт не входит                                                                                                    |
 
-function DeliveryOption({ option }: { option: Delivery }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <li>
-      {option.title}
-      <button type="button" onClick={() => setIsOpen(true)}>
-        Подробнее
-      </button>
-      {isOpen && <p>{option.note}</p>}
-    </li>
-  );
-}
-
-// список: {deliveries.map((d) => <DeliveryOption key={d.id} option={d} />)}
-```
-
-Нужно, чтобы описание было открыто только у одного способа доставки, а
-сейчас открываются все, по которым кликнули. Почему пункт не может закрыть
-соседа? Где должен жить state, что именно в нём хранить и какие props
-получит `DeliveryOption` (имена и типы)?
-
-Ответ:
-
-**13.**
-
-```tsx
-function CartBadge({ count }: { count: number }) {
-  const [shown] = useState(count);
-  return <span className="badge">{shown}</span>;
-}
-
-function CartHeader() {
-  const [count, setCount] = useState(1);
-  return (
-    <p>
-      Корзина <CartBadge count={count} />
-      <button type="button" onClick={() => setCount(count + 1)}>
-        + товар
-      </button>
-    </p>
-  );
-}
-```
-
-Нажали «+ товар»: родитель передал 2, а значок показывает 1. Почему?
-Исправь `CartBadge`.
-
-Ответ:
-
-**14.**
-
-```tsx
-function Review({ product }: { product: Product }) {
-  const [stars, setStars] = useState(0);
-  return (
-    <p>
-      {product.title}: {stars} ★
-      <button type="button" onClick={() => setStars((s) => s + 1)}>
-        +★
-      </button>
-    </p>
-  );
-}
-
-function Reviews() {
-  const [selectedId, setSelectedId] = useState(toaster.id);
-  const products = [toaster, blanket];
-  const selected = products.find((product) => product.id === selectedId);
-  return (
-    <>
-      {products.map((product) => (
-        <button
-          key={product.id}
-          type="button"
-          onClick={() => setSelectedId(product.id)}
-        >
-          {product.title}
-        </button>
-      ))}
-      {selected !== undefined && <Review product={selected} />}
-    </>
-  );
-}
-```
-
-Тостеру поставили 3 ★ и переключились на «Плед» — у пледа тоже 3 ★. Почему
-оценка перешла к другому товару? Исправь одной правкой.
-
-Ответ:
-
-## Сложнее (в гейт не входят)
-
-**15.**
-
-```tsx
-function OrderNote() {
-  const [quantity, setQuantity] = useState(1);
-  return (
-    <>
-      <label>
-        Комментарий
-        <input key={quantity} type="text" />
-      </label>
-      <p>
-        {quantity} шт.
-        <button type="button" onClick={() => setQuantity(quantity + 1)}>
-          +1
-        </button>
-      </p>
-    </>
-  );
-}
-```
-
-В поле написали «позвонить заранее» и нажали «+1». Что станет с текстом? А
-если убрать `key={quantity}`? Объясни через render и commit.
-
-Ответ:
-
-**16.**
-
-```tsx
-function NumberedRow({ key, product }: { key: number; product: Product }) {
-  return (
-    <li>
-      {key}. {product.title}
-    </li>
-  );
-}
-
-// в списке: <NumberedRow key={product.id} product={product} />
-```
-
-tsc молчит. Что нарисует строка и что React напишет в консоли? Как передать
-номер в компонент?
-
-Ответ:
+Микровопросы: 6/10 (60%). Сводный итог — в конце файла, после Части 2.
 
 ## Часть 2 — практика: каталог и корзина
 
@@ -449,12 +369,13 @@ tsc молчит. Что нарисует строка и что React напи�
 - Шаг решён, когда у него на странице ✓ и у tsc нет ошибок на строках шага.
 - `any` не использовать.
 - Проверки (`check`, `checkActions`) — условие задачи, не меняй их.
-- Demo 01–09 открывать можно — как документацию (в Части 1 — нельзя).
+- Demo 01–09 открывать можно — как документацию (в Части 1 — нельзя). Чат —
+  нельзя.
 - Каждый шаг — отдельный коммит.
 
 Счёт: шаг — 1, если ✓ и требования шага выполнены; 0.5 — ✓, но нарушено
 требование шага. Шагов 6, шаг 7 (сложнее) в гейт не входит.
 
-Итог — по формуле из `ROADMAP.md` → Часть 0: микровопросы X/14 × 50% +
+Итог — по формуле из `ROADMAP.md` → Часть 0: микровопросы X/10 × 50% +
 практика Y/6 × 50%, порог ≥80%. Ментор допишет его в конец файла после
 проверки обеих частей.
