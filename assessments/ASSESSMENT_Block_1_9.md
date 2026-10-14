@@ -323,7 +323,24 @@ function Search() {
 `onChange={(e) => setQuery(e.target.value)}` — ошибки нет? Какой тип нужен
 у `e`?
 
-Ответ:
+Ответ: 
+
+Что скажет tsc
+text
+Parameter 'e' implicitly has an 'any' type.
+(при noImplicitAny). Потому что handleChange — отдельная функция без аннотации типа, и TypeScript не может вывести тип её параметра из того, что она передаётся в onChange: контекстная типизация работает только для функций, объявленных прямо в позиции пропа.
+
+Почему со стрелкой в JSX ошибки нет
+Когда функция написана inline — onChange={(e) => setQuery(e.target.value)} — TypeScript видит её в контексте пропа onChange и контекстно выводит тип e из типа ChangeEventHandler<HTMLInputElement>. Отдельная функция такой контекст теряет, поэтому её параметр становится неявным any.
+
+Какой тип нужен у e
+tsx
+import { ChangeEvent } from 'react';
+
+function handleChange(e: ChangeEvent<HTMLInputElement>) {
+  setQuery(e.target.value);
+}
+Именно ChangeEvent<HTMLInputElement> — потому что обработчик вешается на <input>, и e.target должен быть типизирован как HTMLInputElement, чтобы у него было свойство value.
 
 ## Тема 4 — условный рендеринг, списки и key
 
