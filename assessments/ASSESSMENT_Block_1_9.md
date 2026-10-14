@@ -693,6 +693,41 @@ tsc молчит. Что нарисует строка и что React напи�
 
 Ответ:
 
+Что нарисует строка и что в консоли
+key — зарезервированное имя в React, это не обычный проп. React перехватывает его при создании элемента и не передаёт в компонент. Поэтому в NumberedRow проп key придёт как undefined.
+
+На странице будет:
+
+text
+. Тостер
+— то есть точка, пробел и название без номера (вместо undefined React отрисует пустоту).
+
+В консоли React напишет предупреждение:
+
+text
+Warning: NumberedRow: `key` is not a prop. Trying to access it will result
+in `undefined` being returned. If you need to access the same value within
+the child component, you should pass it as a different prop.
+tsc молчит, потому что в интерфейсе пропсов объявлено поле key: number, и с точки зрения типов всё сходится — TypeScript не знает, что key в React имеет особый смысл.
+
+Как передать номер в компонент
+Использовать другое имя пропа, например index или number:
+
+tsx
+function NumberedRow({ index, product }: { index: number; product: Product }) {
+  return (
+    <li>
+      {index}. {product.title}
+    </li>
+  );
+}
+
+// в списке:
+<NumberedRow key={product.id} index={index} product={product} />
+key при этом остаётся для React (по product.id), а номер передаётся отдельным пропом index.
+
+
+
 ## Часть 2 — практика: каталог и корзина
 
 Код — в файле `01_junior/1.9_react_basics/shop-cart.tsx`, условия шагов —
