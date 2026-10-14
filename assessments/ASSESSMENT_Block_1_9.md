@@ -586,6 +586,12 @@ function CartHeader() {
 Исправь `CartBadge`.
 
 Ответ:
+если значение нужно только для отображения (правильный здесь): убрать состояние вообще и рендерить проп напрямую:
+
+tsx
+function CartBadge({ count }: { count: number }) {
+  return <span className="badge">{count}</span>;
+}
 
 **14.**
 
