@@ -151,8 +151,27 @@ const step2 = check(
 //   <p class="stock-note">Каталог пуст</p>
 // ============================================================
 // YOUR CODE HERE — interface CatalogProps и Catalog
-function Catalog() {
-  return null;
+interface CatalogProps {
+  products: Product[];
+  cartIds: number[];
+  onAdd: (id: number) => void;
+}
+
+function Catalog({ products, cartIds, onAdd }: CatalogProps) {
+  return products.length > 0 ? (
+    <ul className="catalog">
+      {products.map((product) => (
+        <ProductRow
+          key={product.id}
+          product={product}
+          inCart={cartIds.includes(product.id)}
+          onAdd={onAdd}
+        />
+      ))}
+    </ul>
+  ) : (
+    <p className="stock-note">Каталог пуст</p>
+  );
 }
 const step3 = check(
   'Шаг 3',
