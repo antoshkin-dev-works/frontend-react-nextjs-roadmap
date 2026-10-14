@@ -185,7 +185,7 @@ function CompareButton() {
 
 tsc ругается на `setComparedId(toaster.id)`. Почему? Одной фразой.
 
-Ответ:
+Ответ: tsc ругается потому, что useState(null) вывел тип состояния как null, и присвоить ему number (toaster.id) нельзя.
 
 ## Тема 4 — условный рендеринг, списки и key
 
