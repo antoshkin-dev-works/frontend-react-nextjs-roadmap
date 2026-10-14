@@ -94,8 +94,41 @@ const step1 = check(
 //         aria-label="Свеча: в корзину">В корзину</button></li>
 // ============================================================
 // YOUR CODE HERE — interface ProductRowProps и ProductRow
-function ProductRow() {
-  return null;
+interface ProductRowProps {
+  product: Product;
+  inCart: boolean;
+  onAdd: (id: number) => void;
+}
+
+function ProductRow({ product, inCart, onAdd }: ProductRowProps) {
+  if (product.stock === 0) {
+    return (
+      <li className="shop-row">
+        {product.title}
+        <span className="stock-note">нет в наличии</span>
+      </li>
+    );
+  }
+
+  return (
+    <li className="shop-row">
+      {product.title}
+      <span className="price-tag">{product.price} ₽</span>
+
+      {inCart ? (
+        <span className="stock-note">в корзине</span>
+      ) : (
+        <button
+          className="shop-button"
+          type="button"
+          aria-label={`${product.title}: в корзину`}
+          onClick={() => onAdd(product.id)}
+        >
+          В корзину
+        </button>
+      )}
+    </li>
+  );
 }
 const step2 = check(
   'Шаг 2',
