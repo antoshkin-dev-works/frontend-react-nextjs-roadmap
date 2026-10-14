@@ -134,6 +134,17 @@ tsc ругается на `<Panel>`, а цена на странице не по
 
 Ответ:
 
+В Panel нужно дописать: 
+
+function Panel({ title, price }: { title: string, price: number }) {
+  return (
+    <!-- <section className="panel">
+      <h3>{title}</h3>
+      <p>{price} ₽</p>
+    </section>
+  );
+} -->
+
 ## Тема 3 — useState и события
 
 **5.**
