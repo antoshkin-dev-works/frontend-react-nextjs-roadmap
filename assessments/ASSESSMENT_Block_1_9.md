@@ -121,6 +121,28 @@ function Price({ price: number, currency: string }) {
 значения по умолчанию?
 
 Ответ:
+Это деструктуризация с переименованием: проп price переименовывается в локальную переменную number, а currency — в string. То есть коллега перепутал аннотацию типа с переименованием, и внутри функции number и string — это просто значения пропсов, а не типы.
+
+tsc скажет:
+
+text
+Binding element 'number' implicitly has an 'any' type.
+Binding element 'string' implicitly has an 'any' type.
+(при noImplicitAny), плюс PriceProps вообще не используется, а в JSX {number} {string} подставит значения — но пропсы останутся без типов.
+
+Правильная сигнатура
+tsx
+function Price({ price, currency = '₽' }: PriceProps) {
+  return (
+    <p className="price-tag">
+      {price} {currency}
+    </p>
+  );
+}
+Что нарисует <Price price={350} /> без значения по умолчанию text 350
+— то есть число и пробел, а currency будет undefined (React отрисует пустоту), поэтому «350 ₽» не получится без currency = '₽'.
+
+
 
 **5.**
 
