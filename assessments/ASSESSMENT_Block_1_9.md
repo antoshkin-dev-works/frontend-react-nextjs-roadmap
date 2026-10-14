@@ -218,7 +218,7 @@ function ProductList() {
 function CartList({ items }: { items: Product[] }) {
   // ← одна строка
   if (items.length === 0) return 'Корзина пуста';
-  
+
   return (
     <ul>
       {items.map((product) => (
@@ -243,10 +243,10 @@ function CartList({ items }: { items: Product[] }) {
 ```tsx
 function Cart() {
   const [items, setItems] = useState([toaster, candle]);
-  const [total, setTotal] = useState(2300);
+  // const [total, setTotal] = useState(2300);
+  const total = items.reduce((acc, num) => acc + num, 0);
   function handleAddBlanket() {
     setItems([...items, blanket]);
-    setTotal(total + blanket.price);
   }
   function handleRemoveCandle() {
     setItems(items.filter((product) => product.id !== candle.id));
@@ -268,7 +268,7 @@ function Cart() {
 Нажали «Убрать свечу»: товаров 1, а итого — прежние 2300 ₽. Какой одной
 строкой задать `total`, чтобы такая ошибка стала невозможной?
 
-Ответ:
+Ответ: Нужно перестать дублироварь состояние, и вычислять значение из items.
 
 **10.**
 
