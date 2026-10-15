@@ -194,14 +194,21 @@ const step3 = check(
 //   <p class="stock-note">Корзина пуста</p>
 // ============================================================
 // YOUR CODE HERE — CartSummary
-function CartSummary(products: Product[]) {
-  const cartFinalSum = products.reduce(
-    (acc, product) => acc + product.price,
-    0,
-  );
-  console.log(cartFinalSum);
+interface CartSummaryProps {
+  products: Product[];
+}
 
-  return <p>{cartFinalSum}</p>;
+function CartSummary({ products }: CartSummaryProps) {
+  const outcome = products.reduce((sum, product) => sum + product.price, 0);
+
+  return outcome > 0 ? (
+    <p className="shop-row">
+      Товаров: {products.length}, итого:{' '}
+      <span className="price-tag">{outcome} ₽</span>
+    </p>
+  ) : (
+    <p className="stock-note">Корзина пуста</p>
+  );
 }
 const step4 = check(
   'Шаг 4',
