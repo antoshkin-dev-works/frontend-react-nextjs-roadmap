@@ -296,7 +296,30 @@ const step5 = checkActions(
 // ============================================================
 // YOUR CODE HERE — ShopPage
 function ShopPage() {
-  return null;
+  const [cartIds, setCartIds] = useState<number[]>([]);
+  const cartItems = catalog.filter((p) => cartIds.includes(p.id));
+
+  function handleAdd(id: number) {
+    setCartIds((prev) => [...prev, id]);
+  }
+
+  function handleRemove(id: number) {
+    setCartIds((prev) => prev.filter((p) => p != id));
+  }
+
+  return (
+    <>
+      <Catalog products={catalog} cartIds={cartIds} onAdd={handleAdd} />
+      <CartSummary products={cartItems} />
+      {cartItems.length > 0 && (
+        <ul className="catalog">
+          {cartItems.map((item) => (
+            <CartLine key={item.id} product={item} onRemove={handleRemove} />
+          ))}
+        </ul>
+      )}
+    </>
+  );
 }
 const step6a = checkActions(
   'Шаг 6 (а) — подарок и удаление',
