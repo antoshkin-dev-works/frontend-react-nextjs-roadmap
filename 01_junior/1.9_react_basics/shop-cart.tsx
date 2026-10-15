@@ -24,6 +24,7 @@
 */
 // Импорты из react (useState, тип события) допишите сами, когда
 // понадобятся, — как в demo 05.
+import { useState } from 'react';
 import './01_jsx_and_components.demo.css';
 import './05_state_basics.demo.css';
 import './07_lists_and_keys.demo.css';
@@ -194,14 +195,21 @@ const step3 = check(
 //   <p class="stock-note">Корзина пуста</p>
 // ============================================================
 // YOUR CODE HERE — CartSummary
-function CartSummary(products: Product[]) {
-  const cartFinalSum = products.reduce(
-    (acc, product) => acc + product.price,
-    0,
-  );
-  console.log(cartFinalSum);
+interface CartSummaryProps {
+  products: Product[];
+}
 
-  return <p>{cartFinalSum}</p>;
+function CartSummary({ products }: CartSummaryProps) {
+  const outcome = products.reduce((sum, product) => sum + product.price, 0);
+
+  return outcome > 0 ? (
+    <p className="shop-row">
+      Товаров: {products.length}, итого:{' '}
+      <span className="price-tag">{outcome} ₽</span>
+    </p>
+  ) : (
+    <p className="stock-note">Корзина пуста</p>
+  );
 }
 const step4 = check(
   'Шаг 4',
@@ -229,8 +237,39 @@ const step4 = check(
 // «Убрать» вызывает onRemove с id товара.
 // ============================================================
 // YOUR CODE HERE — interface CartLineProps и CartLine
-function CartLine() {
-  return null;
+interface CartLineProps {
+  product: Product;
+  onRemove: (id: number) => void;
+}
+
+function CartLine({ product, onRemove }: CartLineProps) {
+  const [isPacked, setIsPacked] = useState(false);
+
+  return (
+    <li className="shop-row">
+      {product.title}
+      {isPacked ? (
+        <span className="stock-note">подарочная упаковка</span>
+      ) : (
+        <button
+          className="shop-button"
+          type="button"
+          aria-label={`${product.title}: в подарок`}
+          onClick={() => setIsPacked(!isPacked)}
+        >
+          В подарок
+        </button>
+      )}
+      <button
+        className="shop-button"
+        type="button"
+        aria-label={`${product.title}: убрать`}
+        onClick={() => onRemove(product.id)}
+      >
+        Убрать
+      </button>
+    </li>
+  );
 }
 const step5 = checkActions(
   'Шаг 5',
@@ -257,7 +296,30 @@ const step5 = checkActions(
 // ============================================================
 // YOUR CODE HERE — ShopPage
 function ShopPage() {
-  return null;
+  const [cartIds, setCartIds] = useState<number[]>([]);
+  const cartItems = catalog.filter((p) => cartIds.includes(p.id));
+
+  function handleAdd(id: number) {
+    setCartIds((prev) => [...prev, id]);
+  }
+
+  function handleRemove(id: number) {
+    setCartIds((prev) => prev.filter((p) => p != id));
+  }
+
+  return (
+    <>
+      <Catalog products={catalog} cartIds={cartIds} onAdd={handleAdd} />
+      <CartSummary products={cartItems} />
+      {cartItems.length > 0 && (
+        <ul className="catalog">
+          {cartItems.map((item) => (
+            <CartLine key={item.id} product={item} onRemove={handleRemove} />
+          ))}
+        </ul>
+      )}
+    </>
+  );
 }
 const step6a = checkActions(
   'Шаг 6 (а) — подарок и удаление',

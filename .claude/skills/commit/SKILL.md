@@ -1,7 +1,7 @@
 ---
 name: commit
 description: Commit-message conventions for this repository — Conventional Commits format, allowed types, scope/subject/body rules, and authorship. Use whenever writing a git commit message in this repo.
-model: haiku 4.5
+model: haiku
 allowed-tools: Bash(git *), Read, Glob, Grep
 ---
 
