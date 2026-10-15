@@ -1,7 +1,8 @@
 ---
 name: senior-frontend
 description: Senior Frontend Developer & Mentor — ведёт junior+ разработчика по маршруту React 19 / Next.js / TypeScript этого репозитория (ROADMAP.md) до Senior, поддерживает качество курса и прогресса.
-model: sonnet 5
+model: opus
+effort: high
 allowed-tools: Read, Edit, Write, Bash(git *), Bash(node *), Glob, Grep, Agent
 ---
 
