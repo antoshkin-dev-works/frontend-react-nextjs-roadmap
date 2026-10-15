@@ -24,6 +24,7 @@
 */
 // Импорты из react (useState, тип события) допишите сами, когда
 // понадобятся, — как в demo 05.
+import { useState } from 'react';
 import './01_jsx_and_components.demo.css';
 import './05_state_basics.demo.css';
 import './07_lists_and_keys.demo.css';
@@ -236,8 +237,39 @@ const step4 = check(
 // «Убрать» вызывает onRemove с id товара.
 // ============================================================
 // YOUR CODE HERE — interface CartLineProps и CartLine
-function CartLine() {
-  return null;
+interface CartLineProps {
+  product: Product;
+  onRemove: (id: number) => void;
+}
+
+function CartLine({ product, onRemove }: CartLineProps) {
+  const [isPacked, setIsPacked] = useState(false);
+
+  return (
+    <li className="shop-row">
+      {product.title}
+      {isPacked ? (
+        <span className="stock-note">подарочная упаковка</span>
+      ) : (
+        <button
+          className="shop-button"
+          type="button"
+          aria-label={`${product.title}: в подарок`}
+          onClick={() => setIsPacked(!isPacked)}
+        >
+          В подарок
+        </button>
+      )}
+      <button
+        className="shop-button"
+        type="button"
+        aria-label={`${product.title}: убрать`}
+        onClick={() => onRemove(product.id)}
+      >
+        Убрать
+      </button>
+    </li>
+  );
 }
 const step5 = checkActions(
   'Шаг 5',
