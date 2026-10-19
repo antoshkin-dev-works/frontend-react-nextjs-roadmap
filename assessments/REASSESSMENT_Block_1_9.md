@@ -62,7 +62,14 @@ function Notice({ title }: NoticeProps) {
 tsc молчит, а «Привезём завтра» на странице нет. Исправь `Notice`, чтобы
 `<p>` рисовался под заголовком.
 
-Ответ:
+Ответ: нужно добавить проп children, чтобы компонент выглядел так: function Notice({ title, children }: NoticeProps) {
+  return (
+    <aside className="notice">
+      <h3>{title}</h3>
+      {children}
+    </aside>
+  );
+}
 
 **2.**
 
