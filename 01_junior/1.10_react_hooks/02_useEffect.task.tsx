@@ -54,7 +54,7 @@ const candle: Product = { id: 6, title: 'Свеча', price: 300, stock: 10 };
 // ============================================================
 function FavoritesCounter() {
   const [count, setCount] = useState(0);
-  // YOUR CODE HERE — эффект: заголовок вкладки «Избранное: N»
+  // эффект: заголовок вкладки «Избранное: N»
   useEffect(() => {
     document.title = `Избранное: ${count}`;
   });
