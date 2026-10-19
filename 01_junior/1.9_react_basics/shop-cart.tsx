@@ -25,6 +25,7 @@
 // Импорты из react (useState, тип события) допишите сами, когда
 // понадобятся, — как в demo 05.
 import { useState } from 'react';
+import type { ChangeEvent } from 'react';
 import './01_jsx_and_components.demo.css';
 import './05_state_basics.demo.css';
 import './07_lists_and_keys.demo.css';
@@ -281,16 +282,20 @@ const step5 = checkActions(
 );
 
 // ============================================================
-// ШАГ 6 (где живёт состояние): ShopPage — каталог и корзина вместе.
-// - state — только id товаров в корзине (массив чисел), сначала
-//   пустой. Копии товаров в state не храните.
-// - Товары корзины — вычисляются из catalog по этим id.
-// - «В корзину» в каталоге добавляет id, «Убрать» в корзине — убирает.
-// Разметка, сверху вниз:
-//   Catalog со всем catalog;
-//   CartSummary с товарами корзины;
-//   только если корзина не пуста — <ul class="catalog"> со строкой
-//   CartLine на каждый товар корзины, key — id товара.
+// ШАГ 6 (где живёт состояние): ShopPage — страница магазина. Новой
+// разметки нет: страница собирается из компонентов шагов 3–5, а сама
+// хранит только то, что лежит в корзине.
+// 1. State — id товаров в корзине (number[]), сначала пустой массив.
+//    Сами товары в state не кладите — только id.
+// 2. Товары корзины — вычислите из catalog: те, чей id есть в state
+//    (includes, как в шаге 3).
+// 3. Две функции: одна добавляет id в state, другая убирает. Первую
+//    передайте в onAdd каталогу, вторую — в onRemove строкам корзины.
+// 4. Разметка, сверху вниз:
+//    Catalog — весь catalog, cartIds — state, onAdd — из п. 3;
+//    CartSummary — товары корзины из п. 2;
+//    только если корзина не пуста — <ul class="catalog"> с CartLine
+//    на каждый товар корзины, key — id товара.
 // Проверки: (а) Тостер и Свеча — в корзину, Свеча — в подарок, Тостер
 // — убрать; (б) Свеча — в корзину, потом убрать.
 // ============================================================
@@ -354,7 +359,26 @@ const step6b = checkActions(
 // ============================================================
 // YOUR CODE HERE — CatalogSearch
 function CatalogSearch() {
-  return null;
+  const [query, setQuery] = useState('');
+  const findedItems = catalog.filter((c) => c.title.includes(query));
+
+  function handleSearch(e: ChangeEvent<HTMLInputElement>) {
+    console.log(e.target.value);
+    setQuery(e.target.value);
+  }
+  return (
+    <>
+      <label className="shop-field">
+        Поиск
+        <input
+          className="shop-field__input"
+          type="search"
+          onChange={handleSearch}
+        />
+      </label>
+      <Catalog products={findedItems} cartIds={[]} onAdd={noop} />
+    </>
+  );
 }
 const step7a = checkActions(
   'Шаг 7 (а) — нашлось',

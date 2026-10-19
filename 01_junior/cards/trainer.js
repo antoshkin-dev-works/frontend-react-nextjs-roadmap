@@ -30,6 +30,11 @@ const DECKS = [
     name: 'Основы TypeScript',
     file: '1.8_typescript_basics.cards.md',
   },
+  {
+    id: '1.9',
+    name: 'Основы React',
+    file: '1.9_react_basics.cards.md',
+  },
 ];
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;

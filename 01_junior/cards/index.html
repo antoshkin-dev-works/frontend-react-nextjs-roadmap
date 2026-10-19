@@ -9,7 +9,7 @@
     <title>Фронтенд-карточки</title>
     <meta
       name="description"
-      content="Тренажёр по основам JavaScript и TypeScript: сначала отвечаешь сам, потом сверяешься с разбором. Трудные карточки попадаются чаще."
+      content="Тренажёр по основам JavaScript, TypeScript и React: сначала отвечаешь сам, потом сверяешься с разбором. Трудные карточки попадаются чаще."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,9 +57,9 @@
           <div class="hero__body">
             <div class="hero__intro">
               <p class="hero__lead">
-                Тренажёр по основам JavaScript и TypeScript. Сначала отвечаешь
-                сам, потом открываешь разбор с выводом, схемой и правилом в одну
-                строку. Что даётся трудно, попадается чаще.
+                Тренажёр по основам JavaScript, TypeScript и React. Сначала
+                отвечаешь сам, потом открываешь разбор с выводом, схемой и
+                правилом в одну строку. Что даётся трудно, попадается чаще.
               </p>
               <div class="hero__actions">
                 <a class="cta" href="trainer.html" data-start>
@@ -69,7 +69,7 @@
               </div>
               <p class="hero__resume" id="hero-resume" hidden></p>
               <p class="hero__note">
-                <span data-total>32 карточки</span> в пяти колодах. Без
+                <span data-total>35 карточек</span> в шести колодах. Без
                 регистрации, прогресс хранится в браузере.
               </p>
             </div>
@@ -372,8 +372,7 @@ let — новая переменная на каждой итерации:
           <div class="section__header">
             <h2 class="section__title" id="decks-title">Колоды</h2>
             <p class="section__lead">
-              От основ JavaScript до TypeScript. Начни с любой колоды или смешай
-              все.
+              От основ JavaScript до React. Начни с любой колоды или смешай все.
             </p>
           </div>
           <!-- Новая колода — пункт здесь и строка в DECKS в trainer.js -->
@@ -439,6 +438,14 @@ let — новая переменная на каждой итерации:
                 <span class="decks__count" data-count>8 карточек</span>
               </a>
             </li>
+            <li class="decks__item" data-deck-file="1.9_react_basics.cards.md">
+              <a class="decks__link" href="trainer.html#deck-1.9">
+                <span class="decks__id">1.9</span>
+                <span class="decks__name">Основы React</span>
+                <span class="decks__topics">Props, children, state</span>
+                <span class="decks__count" data-count>3 карточки</span>
+              </a>
+            </li>
             <li class="decks__item">
               <a class="decks__link" href="trainer.html#deck-all">
                 <span class="decks__id decks__id--all">все</span>
@@ -446,7 +453,7 @@ let — новая переменная на каждой итерации:
                 <span class="decks__topics">
                   Карточки из всех колод в одной тренировке
                 </span>
-                <span class="decks__count" data-total>32 карточки</span>
+                <span class="decks__count" data-total>35 карточек</span>
               </a>
             </li>
           </ul>
@@ -595,7 +602,8 @@ let — новая переменная на каждой итерации:
               Открой первую карточку
             </h2>
             <p class="invite__text">
-              Пять колод по основам JavaScript и TypeScript. Без регистрации.
+              Шесть колод по основам JavaScript, TypeScript и React. Без
+              регистрации.
             </p>
           </div>
           <a class="invite__cta cta cta--ink" href="trainer.html">
