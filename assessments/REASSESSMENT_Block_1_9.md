@@ -96,7 +96,7 @@ tsc: `Property 'children' is missing in type '{ title: string; }' but
 required in type 'BoxProps'`. Перепиши вызов `<Box>` так, чтобы под
 заголовком был `<p>300 ₽</p>`. `Box` не меняй.
 
-Ответ:
+Ответ: <Box title="Свеча"><p>300 ₽</p></Box>;
 
 ## Тема 2 — объект в state
 
