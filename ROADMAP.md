@@ -275,7 +275,7 @@ frontend-react-nextjs-roadmap/
 - [x] Введение в generics — `07_generics_intro.demo.ts`, `08_generics_intro.task.ts`
 - [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_8.md`, порог ≥80% (итог 87.5%)
 
-### Блок 1.9. React: основы (4 недели) `[~]`
+### Блок 1.9. React: основы (4 недели) `[x]`
 - [x] JSX, функциональные компоненты, чистота компонента; стили компонентов: `className`,
       условные классы — `01_jsx_and_components.demo.tsx`, `02_jsx_and_components.task.tsx`
 - [x] Props и их типизация (`children: ReactNode`) — `03_props.demo.tsx`, `04_props.task.tsx`
@@ -287,7 +287,8 @@ frontend-react-nextjs-roadmap/
 - [x] Где живёт состояние: поднятие состояния, state без дублей (вычислять, а не хранить
       копию), сброс состояния через `key` — `09_state_structure.demo.tsx`,
       `10_state_structure.task.tsx`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md` (создать при прохождении блока), порог ≥80%
+- [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md`, порог ≥80% (итог 75.8% →
+      переассессмент `REASSESSMENT_Block_1_9.md`, 95.8%)
 
 ### Блок 1.10. React хуки (3 недели) `[ ]`
 - [ ] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
