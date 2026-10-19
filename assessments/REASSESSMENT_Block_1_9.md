@@ -174,4 +174,11 @@ function CartLine({ product }: { product: Product }) {
 Ценники в магазине рисует `Price`. Перепиши строку ценника в `CartLine`
 так, чтобы формат ценника менялся в одном месте.
 
-Ответ:
+Ответ: function CartLine({ product }: { product: Product }) {
+  return (
+    <li className="shop-row">
+      {product.title}
+      <Price price={product.price} />
+    </li>
+  );
+}
