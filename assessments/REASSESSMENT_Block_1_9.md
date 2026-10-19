@@ -107,6 +107,7 @@ function LampStock() {
   const [lamp, setLamp] = useState({ title: 'Лампа', price: 1000, stock: 3 });
   function handleBuy() {
     // ← одна строка
+    setLamp({...lamp, stock: lamp.stock - 1});
   }
   return (
     <p>
@@ -122,7 +123,10 @@ function LampStock() {
 Допиши одну строку: «Купить» уменьшает остаток на 1, название и цена
 остаются.
 
-Ответ:
+Ответ: нужно дописать функцию-обновитель, вот так setLamp({...lamp, stock: lamp.stock - 1});
+setLamp({ ...lamp, stock: lamp.stock - 1 });
+
+Если важна устойчивость к быстрым повторным кликам до перерендера, надёжнее функциональная форма: setLamp(prev => ({ ...prev, stock: prev.stock - 1 })); — она берёт актуальное предыдущее состояние из очереди, а не из замыкания рендера.
 
 **4.**
 
