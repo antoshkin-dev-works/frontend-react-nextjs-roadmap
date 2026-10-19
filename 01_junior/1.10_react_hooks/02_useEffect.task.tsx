@@ -133,7 +133,7 @@ const task2 = checkTitle(
 function SaleCountdown() {
   const [seconds, setSeconds] = useState(60);
   useEffect(() => {
-    // YOUR CODE HERE — номер таймера и cleanup
+    // номер таймера и cleanup
     const id = setInterval(() => setSeconds((s) => s - 1), 1000);
 
     return () => clearInterval(id);
