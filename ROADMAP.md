@@ -290,8 +290,8 @@ frontend-react-nextjs-roadmap/
 - [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md`, порог ≥80% (итог 75.8% →
       переассессмент `REASSESSMENT_Block_1_9.md`, 95.8%)
 
-### Блок 1.10. React хуки (3 недели) `[ ]`
-- [ ] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
+### Блок 1.10. React хуки (3 недели) `[~]`
+- [~] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
       запускается дважды — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
 - [ ] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
 - [ ] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —

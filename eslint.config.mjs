@@ -26,6 +26,7 @@ export default [
       // Vite-проекты со своим конфигом и своим npm run lint
       '01_junior/1.7_tools_git_workflow/playground/',
       '01_junior/1.9_react_basics/',
+      '01_junior/1.10_react_hooks/',
     ],
   },
   js.configs.recommended,

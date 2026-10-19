@@ -1,0 +1,34 @@
+/*
+  Стили примеров темы 01–02: их подключают demo 01 и парный task 02.
+  Блоки: shop-row (строка: текст и кнопки в ряд), shop-button — те же,
+  что в Блоке 1.9 (05_state_basics.demo.css). В других темах блока эти
+  имена не переопределяем: CSS открытых файлов остаётся на странице.
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+.shop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.shop-button {
+  padding: 4px 12px;
+  color: var(--ink);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.shop-button:hover {
+  border-color: var(--accent);
+}
+
+.shop-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
