@@ -25,6 +25,7 @@
 // Импорты из react (useState, тип события) допишите сами, когда
 // понадобятся, — как в demo 05.
 import { useState } from 'react';
+import type { ChangeEvent } from 'react';
 import './01_jsx_and_components.demo.css';
 import './05_state_basics.demo.css';
 import './07_lists_and_keys.demo.css';
@@ -354,7 +355,26 @@ const step6b = checkActions(
 // ============================================================
 // YOUR CODE HERE — CatalogSearch
 function CatalogSearch() {
-  return null;
+  const [query, setQuery] = useState('');
+  const findedItems = catalog.filter((c) => c.title.includes(query));
+
+  function handleSearch(e: ChangeEvent<HTMLInputElement>) {
+    console.log(e.target.value);
+    setQuery(e.target.value);
+  }
+  return (
+    <>
+      <label className="shop-field">
+        Поиск
+        <input
+          className="shop-field__input"
+          type="search"
+          onChange={handleSearch}
+        />
+      </label>
+      <Catalog products={findedItems} cartIds={[]} onAdd={noop} />
+    </>
+  );
 }
 const step7a = checkActions(
   'Шаг 7 (а) — нашлось',
