@@ -55,3 +55,20 @@ jobs:
       # Только линт: в нерешённых task-файлах ошибки типов — это и есть
       # задания, как tsc Блока 1.8, которого в CI тоже нет
       - run: npm run lint
+
+  block-1-10:
+    name: Block 1.10 — eslint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_junior/1.10_react_hooks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 01_junior/1.10_react_hooks/package-lock.json
+      - run: npm ci
+      # Только линт — как у Блока 1.9
+      - run: npm run lint
