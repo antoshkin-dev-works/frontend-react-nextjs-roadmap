@@ -88,7 +88,7 @@ function ProductTitle({ product }: { product: Product }) {
   useEffect(() => {
     document.title = `${product.title} — карточка товара`;
     // YOUR CODE HERE — исправьте массив зависимостей
-  }, []);
+  }, [product.title]);
   return <p className="shop-row">Карточка: {product.title}</p>;
 }
 
