@@ -25,6 +25,24 @@
   Сценарий прогоняется дважды, каждый раз с нуля: если второй прогон дал
   другую разметку, компонент или обработчик меняет данные снаружи — ✗.
   Здесь HTML снимает браузер (innerHTML): <input> записан без /.
+  Разметка снимается сразу после клика — первый кадр: эффекты уже
+  отработали, но state, который эффект поменял через setX после этой
+  отрисовки, в снимок ещё не попал (он проявится только после следующего
+  действия). Если «сейчас» отстаёт от стенда — этот state задаёт эффект.
+
+  Для эффектов (Блок 1.10) — ещё две проверки. Обе рисуют компонент в
+  StrictMode, как просмотрщик, выполняют действия, а в конце убирают
+  компонент со страницы (unmount):
+    checkTitle('Задание 1', <Компонент />, действия, 'заголовок')
+      — заголовок вкладки после действий; перед прогоном — «Магазин»;
+    checkLog('Задание 1', <Компонент />, действия, ['строка', …])
+      — журнал прогона по порядку: строки log('…') из компонента, метки
+        «— клик «…» —» и «— уход со страницы —» и вызовы setInterval /
+        clearInterval (clearInterval — только для запущенного таймера).
+        С { hidden: true } ни компонент, ни журнал не показываются —
+        для заданий «запишите, что будет в журнале».
+  log('…') — для заданий вместо console.log: во время проверки строка идёт
+  в журнал, на странице — в консоль.
 */
 import { StrictMode } from 'react';
 import type { ReactNode } from 'react';
@@ -133,14 +151,26 @@ export function check(title: string, node: ReactNode, expected: string) {
 
 export type Action = { click: string } | { type: string; into: string };
 
-// rendered: false — компонент упал; на странице его тогда не рисуем
+// rendered: false — компонент упал; на странице его тогда не рисуем.
+// title — заголовок вкладки после действий (для checkTitle)
 type Run =
-  { before: string; after: string } | { error: string; rendered: boolean };
+  | { before: string; after: string; title: string }
+  | { error: string; rendered: boolean };
 
 const describe = (action: Action): string =>
   'click' in action
     ? `клик «${action.click}»`
     : `ввод «${action.type}» в поле «${action.into}»`;
+
+// Журнал checkLog: пока идёт его прогон — массив строк, иначе null
+let journal: string[] | null = null;
+
+export function log(message: string) {
+  if (journal) journal.push(message);
+  else console.log(message);
+}
+
+const mark = (text: string) => journal?.push(`— ${text} —`);
 
 // Имя кнопки — как у скринридера: aria-label заменяет текст
 function findButton(container: HTMLElement, name: string) {
@@ -194,6 +224,7 @@ function run(node: ReactNode, actions: Action[]): Run {
     const before = container.innerHTML;
 
     for (const action of actions) {
+      mark(describe(action));
       if ('click' in action) {
         const button = findButton(container, action.click);
         if (!button) {
@@ -210,10 +241,11 @@ function run(node: ReactNode, actions: Action[]): Run {
       const failedAfter = renderError();
       if (failedAfter) return failedAfter;
     }
-    return { before, after: container.innerHTML };
+    return { before, after: container.innerHTML, title: document.title };
   } catch (error) {
     return { error: messageOf(error), rendered: false };
   } finally {
+    mark('уход со страницы');
     root.unmount();
   }
 }
@@ -270,6 +302,131 @@ export function checkActions(
       node={node}
       showNode={!('error' in first) || first.rendered}
       steps={actions.map(describe).join(', ')}
+      problem={problem}
+    />
+  );
+}
+
+// ---------- checkTitle и checkLog: проверки эффектов ----------
+
+const showRun = (result: Run): boolean =>
+  !('error' in result) || result.rendered;
+
+export function checkTitle(
+  title: string,
+  node: ReactNode,
+  actions: Action[],
+  expected: string,
+) {
+  document.title = 'Магазин';
+  const result = run(node, actions);
+  let problem: Problem | null = null;
+  if ('error' in result) {
+    problem = { reason: result.error, rows: [] };
+  } else if (result.title !== expected) {
+    problem = {
+      reason: 'Заголовок вкладки после действий не совпал.',
+      rows: [
+        ['ожидается', expected],
+        ['сейчас', result.title],
+      ],
+    };
+  }
+
+  return (
+    <Report
+      title={title}
+      node={node}
+      showNode={showRun(result)}
+      steps={actions.map(describe).join(', ')}
+      problem={problem}
+    />
+  );
+}
+
+type SetIntervalFn = (handler: TimerHandler, timeout?: number) => number;
+type ClearIntervalFn = (id?: number) => void;
+
+// Пока идёт прогон checkLog, setInterval и clearInterval пишут в журнал,
+// что их вызвали: так видно, остановлен ли таймер на самом деле. Настоящие
+// функции браузера возвращаются на место в finally. Типы таймеров у
+// браузера и у Node расходятся (у Node — объект Timeout), поэтому подмена
+// — через приведение к узким типам выше.
+function recordJournal(callback: () => Run): { result: Run; lines: string[] } {
+  const lines: string[] = [];
+  const active = new Set<number>();
+  const originalSet = window.setInterval;
+  const originalClear = window.clearInterval;
+  const realSet = originalSet.bind(window) as unknown as SetIntervalFn;
+  const realClear = originalClear.bind(window) as unknown as ClearIntervalFn;
+  const recordingSet: SetIntervalFn = (handler, timeout) => {
+    const id = realSet(handler, timeout);
+    active.add(id);
+    lines.push('setInterval');
+    return id;
+  };
+  const recordingClear: ClearIntervalFn = (id) => {
+    if (id !== undefined && active.delete(id)) lines.push('clearInterval');
+    realClear(id);
+  };
+  window.setInterval = recordingSet as unknown as typeof window.setInterval;
+  window.clearInterval =
+    recordingClear as unknown as typeof window.clearInterval;
+  journal = lines;
+  try {
+    return { result: callback(), lines };
+  } finally {
+    journal = null;
+    window.setInterval = originalSet;
+    window.clearInterval = originalClear;
+  }
+}
+
+const formatLines = (lines: string[]): string =>
+  lines.length > 0 ? lines.join('\n') : '(пусто)';
+
+// Для { hidden: true }: сколько строк ответа совпало с начала журнала
+function hiddenReason(lines: string[], expected: string[]): string {
+  let same = 0;
+  while (same < expected.length && lines[same] === expected[same]) same++;
+  return (
+    `Журнал не совпал с ответом. Совпало строк с начала: ${same} из ` +
+    `${expected.length}; в журнале строк — ${lines.length}.`
+  );
+}
+
+export function checkLog(
+  title: string,
+  node: ReactNode,
+  actions: Action[],
+  expected: string[],
+  options: { hidden?: boolean } = {},
+) {
+  const { result, lines } = recordJournal(() => run(node, actions));
+  const same =
+    lines.length === expected.length &&
+    lines.every((line, i) => line === expected[i]);
+  let problem: Problem | null = null;
+  if ('error' in result) {
+    problem = { reason: result.error, rows: [] };
+  } else if (!same) {
+    problem = options.hidden
+      ? { reason: hiddenReason(lines, expected), rows: [] }
+      : {
+          reason: 'Журнал не совпал.',
+          rows: [
+            ['ожидается', formatLines(expected)],
+            ['сейчас', formatLines(lines)],
+          ],
+        };
+  }
+
+  return (
+    <Report
+      title={title}
+      node={node}
+      showNode={!options.hidden && showRun(result)}
+      steps={[...actions.map(describe), 'уход со страницы'].join(', ')}
       problem={problem}
     />
   );
