@@ -14,105 +14,115 @@ import './01_useEffect.demo.css';
 import './03_useRef.demo.css';
 
 // ------------------------------------------------------------
-// 1. useRef: значение, которое живёт между рендерами
+// 1. useRef: значение, которое переживает рендер
 // ------------------------------------------------------------
-// Проблема: секундомер сборки заказа. «Старт» заводит таймер, «Стоп»
-// останавливает его по номеру (Блок 1.5, 01, п. 6.3). Номер таймера
-// хранят в обычной переменной компонента.
-function PackingTimerBroken() {
-  const [seconds, setSeconds] = useState(0);
+// Проблема: после «Оформить» заказ уходит через 3 секунды, а до этого
+// его можно отменить. Отправку откладывает setTimeout, отменяет её
+// clearTimeout по номеру таймера (Блок 1.5, 01, п. 6.3). Номер хранят в
+// обычной переменной компонента.
+function OrderBroken() {
+  const [status, setStatus] = useState('заказ не оформлен');
   let id: number | undefined;
-  function handleStart() {
-    window.clearInterval(id);
+  function handleOrder() {
     // eslint-disable-next-line react-hooks/immutability -- «Проблема» п. 1
-    id = window.setInterval(() => setSeconds((s) => s + 1), 1000);
+    id = window.setTimeout(() => setStatus('заказ оформлен'), 3000);
+    setStatus('оформим через 3 с…');
   }
-  function handleStop() {
-    window.clearInterval(id);
+  function handleCancel() {
+    window.clearTimeout(id);
+    setStatus('отменено');
   }
   return (
     <p className="shop-row">
-      Без ref: {seconds} с
+      Без ref: {status}
       <button
         className="shop-button"
         type="button"
         // eslint-disable-next-line react-hooks/immutability -- «Проблема» п. 1
-        onClick={handleStart}
+        onClick={handleOrder}
       >
-        Старт
+        Оформить
       </button>
-      <button className="shop-button" type="button" onClick={handleStop}>
-        Стоп
+      <button className="shop-button" type="button" onClick={handleCancel}>
+        Отменить
       </button>
     </p>
   );
 }
-// Нажмите «Старт», подождите пару секунд и нажмите «Стоп» — счёт идёт
-// дальше. Каждый тик зовёт setSeconds, а это повторный рендер: функция
-// компонента вызывается заново, и let id в ней — новая переменная, снова
-// undefined. «Стоп» берёт handleStop из повторного рендера, и тот видит
-// эту новую id, а не ту, куда записали номер. Остановить теперь можно только
-// обновлением страницы (F5).
-// «Стоп» сразу после «Старт», до первого тика, сработает: рендера ещё не
-// было, id та же. Поэтому ошибка и коварная.
+// Нажмите «Оформить», затем сразу «Отменить»: появится «отменено», а через
+// 3 секунды — всё равно «заказ оформлен». Отмена не сработала.
+// Почему — по шагам. Компонент — функция, и каждый рендер — новый её
+// вызов: свои переменные и свои обработчики, как со снимком state (Блок
+// 1.9, 05, п. 4).
+//   рендер 1     let id = undefined; на кнопках — функции рендера 1
+//   «Оформить»   handleOrder рендера 1 кладёт номер таймера (пусть 7) в
+//                id рендера 1 и зовёт setStatus → повторный рендер
+//   рендер 2     let id = undefined — это уже другая переменная; на
+//                кнопках теперь функции рендера 2
+//   «Отменить»   handleCancel рендера 2 читает свою id и зовёт
+//                clearTimeout(undefined) — это ничего не останавливает.
+//                Таймер 7 сработает
+// Переменная в теле компонента живёт один рендер — как локальная
+// переменная любой функции живёт один вызов.
 // ESLint это ловит. Без директив он скажет у присваивания:
 //   Error: Cannot reassign variable after render completes
 //   Reassigning `id` after render has completed can cause inconsistent
 //   behavior on subsequent renders. Consider using state instead.
-// и то же правило — у onClick={handleStart}: эта функция меняет id.
-// Решение: ref — объект { current: … }, который React хранит между
-// рендерами, как state. Его создаёт useRef из пакета react.
-function PackingTimer() {
-  const [seconds, setSeconds] = useState(0);
+// и то же правило — у onClick={handleOrder}: эта функция меняет id.
+// Решение: хранить номер не в переменной, а в ref. ref — объект
+// { current: … }; его хранит React, и в каждом рендере useRef отдаёт
+// тот же самый объект.
+function Order() {
+  const [status, setStatus] = useState('заказ не оформлен');
   const idRef = useRef<number | undefined>(undefined);
-  function handleStart() {
-    window.clearInterval(idRef.current);
-    idRef.current = window.setInterval(() => setSeconds((s) => s + 1), 1000);
+  function handleOrder() {
+    idRef.current = window.setTimeout(() => setStatus('заказ оформлен'), 3000);
+    setStatus('оформим через 3 с…');
   }
-  function handleStop() {
-    window.clearInterval(idRef.current);
+  function handleCancel() {
+    window.clearTimeout(idRef.current);
+    setStatus('отменено');
   }
   return (
     <p className="shop-row">
-      С ref: {seconds} с
-      <button className="shop-button" type="button" onClick={handleStart}>
-        Старт
+      С ref: {status}
+      <button className="shop-button" type="button" onClick={handleOrder}>
+        Оформить
       </button>
-      <button className="shop-button" type="button" onClick={handleStop}>
-        Стоп
+      <button className="shop-button" type="button" onClick={handleCancel}>
+        Отменить
       </button>
     </p>
   );
 }
+// Те же шаги с ref:
+//   рендер 1     useRef создаёт объект { current: undefined }
+//   «Оформить»   idRef.current = 7; setStatus → повторный рендер
+//   рендер 2     useRef возвращает тот же объект — в нём current = 7
+//   «Отменить»   clearTimeout(7): таймер остановлен, «отменено» остаётся
 // Разбор:
 //   useRef<number | undefined>(undefined)
-//       — в первом рендере React создаёт объект { current: undefined },
-//         в каждом следующем возвращает тот же самый объект. Тип в <…> —
-//         как у useState<T> (Блок 1.9, 05, п. 8): number или undefined,
-//         пока таймера нет;
-//   idRef.current = window.setInterval(…)
-//       — номер кладут в поле current. Объект один на все рендеры,
-//         поэтому handleStop из любого рендера видит этот номер;
-//   window.clearInterval(idRef.current)  (первая строка handleStart)
-//       — второй «Старт» сначала остановит прошлый таймер, а не заведёт
-//         второй. clearInterval(undefined) ничего не делает.
-// window.setInterval — тот же таймер браузера, что setInterval. Просто
-// в этой папке tsc видит ещё и типы Node.js (их подключает Vite), а там
-// setInterval возвращает объект Timeout, а не число. С window. tsc знает:
-// таймер браузерный, номер — number.
+//       — undefined — начальное значение current. Тип в <…> — как у
+//         useState<T> (Блок 1.9, 05, п. 8): номер таймера или
+//         undefined, пока таймера нет;
+//   idRef.current = …  — записать: меняется поле того же объекта;
+//   idRef.current      — прочитать: в любом рендере и обработчике
+//                        одно и то же значение.
+// window.setTimeout — тот же таймер браузера. Без window. tsc в этой
+// папке видит ещё и типы Node.js (их подключает Vite), а там номер
+// таймера — объект, а не число.
 // Если знаете классовые компоненты: ref — как поле экземпляра
-// this.timerId.
-// ESLint советовал state — тоже сработает, но номер таймера на странице не
-// показывают. Для таких значений и есть ref — разница в п. 2.
-// Для любопытных: уйдите со страницы при запущенном секундомере — таймер
-// останется. Его останавливают в cleanup эффекта (01, п. 3).
-// Запомнить: значение нужно между рендерами, но не на странице —
-// useRef, читать и писать через .current.
+// this.timerId. render вызывается много раз, а поле одно.
+// ESLint советовал state: он тоже переживает рендер. Чем state и ref
+// отличаются — п. 2.
+// Запомнить: переменная в теле компонента живёт один рендер; значение,
+// которое должно пережить рендер, — в useRef, через .current.
 
 // ------------------------------------------------------------
 // 2. ref не вызывает рендер: что на странице — state
 // ------------------------------------------------------------
-// Проблема: число «Нравится» хранят в ref и показывают на странице.
+// Проблема: ref, как и state, переживает рендер (п. 1). Зачем тогда
+// state? Попробуем хранить в ref число «Нравится» и показывать его.
 function LikesBroken() {
   const likesRef = useRef(0);
   function handleLike() {
@@ -130,16 +140,21 @@ function LikesBroken() {
     </p>
   );
 }
-// Нажмите несколько раз: в консоли 1, 2, 3, а на странице 0. Запись в
-// current — просто запись в поле объекта: React о ней не знает, рендера
-// нет, на странице остаётся прошлый JSX. ESLint это ловит (без директивы
-// над строкой):
+// Нажмите три раза: в консоли 1, 2, 3, а на странице 0. По шагам:
+//   рендер 1     likes = likesRef.current, то есть 0 → в JSX ♥ 0
+//   «Нравится»   likesRef.current = 1 — запись в поле объекта. setX никто
+//                не вызвал, React об изменении не знает: повторного
+//                рендера нет
+//   на странице  JSX рендера 1: ♥ 0. Число в ref есть, но рендера, который
+//                прочитал бы его заново, не было
+// ESLint это ловит (без директивы над const likes):
 //   Error: Cannot access refs during render
 //   React refs are values that are not needed for rendering. Refs should
 //   only be accessed outside of render, such as in event handlers or
 //   effects. Accessing a ref value (the `current` property) during render
 //   can cause your component not to update as expected
-// Решение: то, что видно на странице, — state.
+// Решение: то, что видно на странице, — state. setLikes и сообщает React,
+// что нужен повторный рендер.
 function Likes() {
   const [likes, setLikes] = useState(0);
   return (
@@ -155,15 +170,23 @@ function Likes() {
     </p>
   );
 }
-// Разбор — state и ref:
-//   state  — setX → повторный рендер → commit: страница обновилась (Блок
-//            1.9, 05, п. 3);
-//   ref    — current = … → рендера нет: значение лежит в объекте, пока его
-//            не прочитают.
-// Поэтому ref читают и пишут в обработчиках и эффектах, а не в теле
-// компонента и не в JSX — это и сказал ESLint.
-// Запомнить: видно на странице — state; нужно только обработчикам и
-// эффектам — ref.
+// Разбор — useState и useRef рядом:
+//                       useState               useRef
+//   переживает рендер   да                     да
+//   изменить            setLikes(likes + 1)    likesRef.current = …
+//   после изменения     повторный рендер →     ничего: React не знает
+//                       commit (Блок 1.9,
+//                       05, п. 3)
+//   для чего            то, что на странице    то, что нужно только
+//                                              обработчикам: номер
+//                                              таймера (п. 1), элемент
+//                                              (п. 3)
+// Номер таймера из п. 1 можно держать и в state — сработает, но каждый
+// setX — лишний повторный рендер ради значения, которого на странице нет.
+// А ref нельзя читать при рендере — ни в теле компонента, ни в JSX: на
+// странице окажется устаревшее значение. Это и сказал ESLint.
+// Запомнить: видно на странице — useState; нужно только обработчикам —
+// useRef.
 
 // ------------------------------------------------------------
 // 3. ref на DOM-элемент: фокус в поле
@@ -248,16 +271,15 @@ export default function UseRefDemo() {
 
       <section className="lesson__point">
         <h2 className="lesson__heading">
-          1. Значение, которое живёт между рендерами
+          1. Значение, которое переживает рендер
         </h2>
         <div className="lesson__example">
-          <PackingTimerBroken />
-          <PackingTimer />
+          <OrderBroken />
+          <Order />
         </div>
         <p className="lesson__text">
-          Первая строка — «Проблема»: нажмите «Старт», подождите пару секунд,
-          затем «Стоп». Вторая — «Решение». Первый таймер останавливает только
-          F5.
+          Первая строка — «Проблема»: нажмите «Оформить», сразу «Отменить» и
+          подождите 3 секунды. Вторая — «Решение».
         </p>
       </section>
 
