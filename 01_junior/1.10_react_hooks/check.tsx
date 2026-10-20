@@ -43,6 +43,13 @@
         для заданий «запишите, что будет в журнале».
   log('…') — для заданий вместо console.log: во время проверки строка идёт
   в журнал, на странице — в консоль.
+
+  Для ref на DOM-элемент (тема 03) — checkFocus('Задание 1', <Компонент />,
+  действия, 'подпись поля'): в какое поле встал курсор после действий.
+  Компонент нарисован вне страницы, поэтому настоящего фокуса нет: на время
+  прогона focus() не ставит курсор, а запоминает подпись поля (<label>), у
+  которого его вызвали. Считается последний вызов. Если искать поле по
+  документу (getElementById), поле компонента в проверке не найдётся.
 */
 import { StrictMode } from 'react';
 import type { ReactNode } from 'react';
@@ -427,6 +434,76 @@ export function checkLog(
       node={node}
       showNode={!options.hidden && showRun(result)}
       steps={[...actions.map(describe), 'уход со страницы'].join(', ')}
+      problem={problem}
+    />
+  );
+}
+
+// ---------- checkFocus: проверка ref на DOM-элемент ----------
+
+// label — подпись поля, у которого вызвали focus(); onPage — поле было на
+// странице, а не в компоненте проверки (тот нарисован вне страницы)
+interface FocusCall {
+  label: string;
+  onPage: boolean;
+}
+
+// Пока идёт прогон, focus() только записывает, у какого поля его вызвали.
+// Настоящий метод возвращается на место в finally.
+function recordFocus(callback: () => Run): {
+  result: Run;
+  calls: FocusCall[];
+} {
+  const calls: FocusCall[] = [];
+  const originalFocus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (this: HTMLElement) {
+    calls.push({
+      label: this.closest('label')?.textContent?.trim() || '(без подписи)',
+      onPage: document.body.contains(this),
+    });
+  };
+  try {
+    return { result: callback(), calls };
+  } finally {
+    HTMLElement.prototype.focus = originalFocus;
+  }
+}
+
+export function checkFocus(
+  title: string,
+  node: ReactNode,
+  actions: Action[],
+  label: string,
+) {
+  const { result, calls } = recordFocus(() => run(node, actions));
+  const last = calls.at(-1);
+  let problem: Problem | null = null;
+  if ('error' in result) {
+    problem = { reason: result.error, rows: [] };
+  } else if (!last || last.onPage) {
+    problem = {
+      reason:
+        'focus() у поля этого компонента не вызывали. Поиск по документу ' +
+        '(getElementById) поле не найдёт: проверка рисует компонент вне ' +
+        'страницы.',
+      rows: [],
+    };
+  } else if (!last.label.startsWith(label)) {
+    problem = {
+      reason: 'Курсор встал не в то поле.',
+      rows: [
+        ['ожидается', label],
+        ['сейчас', last.label],
+      ],
+    };
+  }
+
+  return (
+    <Report
+      title={title}
+      node={node}
+      showNode={showRun(result)}
+      steps={actions.map(describe).join(', ')}
       problem={problem}
     />
   );

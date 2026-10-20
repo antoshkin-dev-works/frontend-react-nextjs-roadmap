@@ -1,0 +1,28 @@
+/*
+  Стили примеров темы 03–04: их подключают demo 03 и парный task 04.
+  Блок shop-field (подпись и поле ввода) — тот же, что в Блоке 1.9
+  (05_state_basics.demo.css). shop-row и shop-button — из
+  01_useEffect.demo.css. В других темах блока эти имена не
+  переопределяем: CSS открытых файлов остаётся на странице.
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+.shop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shop-field__input {
+  padding: 4px 8px;
+  color: var(--ink);
+  font: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.shop-field__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

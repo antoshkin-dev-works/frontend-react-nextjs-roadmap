@@ -215,7 +215,12 @@ const task4 = checkLog(
 // товара; cleanup — log(`отписка: ${…}`). Журнал — в проверке ниже.
 // ============================================================
 function PriceAlert({ product }: { product: Product }) {
-  // YOUR CODE HERE — эффект с cleanup и массивом зависимостей
+  // эффект с cleanup и массивом зависимостей
+  useEffect(() => {
+    log(`подписка: ${product.title}`);
+
+    return () => log(`отписка: ${product.title}`);
+  }, [product.title]);
   return (
     <p className="shop-row">
       Цена: {product.title} — {product.price} ₽
@@ -274,12 +279,8 @@ const task5 = checkLog(
 // ============================================================
 function CartSum() {
   const [items, setItems] = useState([toaster, candle]);
-  // YOUR CODE HERE — total без эффекта и без state
-  const [total, setTotal] = useState(0);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- уберите вместе с эффектом
-    setTotal(items.reduce((sum, product) => sum + product.price, 0));
-  }, [items]);
+  // total без эффекта и без state
+  const total = items.reduce((sum, p) => sum + p.price, 0);
   return (
     <p className="shop-row">
       Итого: {total} ₽
@@ -311,11 +312,17 @@ const task6 = checkActions(
 function FavoriteNotice() {
   const [count, setCount] = useState(1);
   const [notice, setNotice] = useState('');
-  // YOUR CODE HERE — сообщения в обработчиках, без эффекта
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- уберите вместе с эффектом
+  // сообщения в обработчиках, без эффекта
+
+  function addToFavorites() {
+    setCount(count + 1);
     setNotice('Сохранено в избранное');
-  }, [count]);
+  }
+
+  function removeFromFavorites() {
+    setCount(count - 1);
+    setNotice('Убрано из избранного');
+  }
   return (
     <p className="shop-row">
       В избранном: {count} {notice}
@@ -323,7 +330,7 @@ function FavoriteNotice() {
         className="shop-button"
         type="button"
         aria-label="В избранное"
-        onClick={() => setCount(count + 1)}
+        onClick={addToFavorites}
       >
         ♥
       </button>
@@ -331,7 +338,7 @@ function FavoriteNotice() {
         className="shop-button"
         type="button"
         aria-label="Убрать из избранного"
-        onClick={() => setCount(count - 1)}
+        onClick={removeFromFavorites}
       >
         ✕
       </button>
@@ -356,11 +363,11 @@ const task7 = checkActions(
 function PriceFilter() {
   const [likes, setLikes] = useState(0);
   const [maxPrice, setMaxPrice] = useState(1000);
-  // YOUR CODE HERE — эффект только при смене maxPrice
+  // эффект только при смене maxPrice
   const filter = { maxPrice };
   useEffect(() => {
     log(`фильтр: до ${filter.maxPrice} ₽`);
-  }, [filter]);
+  }, [filter.maxPrice]);
   return (
     <p className="shop-row">
       ♥ {likes}
@@ -403,8 +410,11 @@ const task8 = checkLog(
 // двумя фразами: что вы ответите и что предложите вместо этого?
 // ============================================================
 /*
-  YOUR ANSWER HERE (что ответить и что предложить вместо):
+  Ответ (что ответить и что предложить вместо):
 
+  Двойной вызов эффекта в dev-режиме — это ожидаемое поведение StrictMode (намеренный mount → unmount → mount для выявления эффектов без корректного cleanup), а не баг. Убирать <StrictMode> не нужно — он полезен и не влияет на production.
+
+  Что предложить вместо: проверить, что эффект подписки возвращает корректную функцию очистки (отписку), и убедиться, что логика идемпотентна — тогда двойной прогон в dev безопасен.
 */
 
 // ------------------------------------------------------------
