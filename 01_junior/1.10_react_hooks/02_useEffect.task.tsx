@@ -363,11 +363,11 @@ const task7 = checkActions(
 function PriceFilter() {
   const [likes, setLikes] = useState(0);
   const [maxPrice, setMaxPrice] = useState(1000);
-  // YOUR CODE HERE — эффект только при смене maxPrice
+  // эффект только при смене maxPrice
   const filter = { maxPrice };
   useEffect(() => {
     log(`фильтр: до ${filter.maxPrice} ₽`);
-  }, [filter]);
+  }, [filter.maxPrice, maxPrice]);
   return (
     <p className="shop-row">
       ♥ {likes}
