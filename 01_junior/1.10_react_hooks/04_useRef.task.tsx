@@ -58,11 +58,7 @@ function PriceRefresh() {
   return (
     <p className="shop-row">
       Автообновление: {status}
-      <button
-        className="shop-button"
-        type="button"
-        onClick={handleOn}
-      >
+      <button className="shop-button" type="button" onClick={handleOn}>
         Включить
       </button>
       <button className="shop-button" type="button" onClick={handleOff}>
@@ -90,13 +86,12 @@ const task1 = checkLog(
 // Переведите счётчик на state; ref и директиву уберите.
 // ============================================================
 function CompareCounter() {
-  // YOUR CODE HERE — число на странице — в state
-  const countRef = useRef(0);
+  // число на странице — в state
+  const [count, setCount] = useState(0);
+
   function handleAdd() {
-    countRef.current = countRef.current + 1;
+    setCount(count + 1);
   }
-  // eslint-disable-next-line react-hooks/refs -- уберите вместе с ref
-  const count = countRef.current;
   return (
     <p className="shop-row">
       К сравнению: {count}
