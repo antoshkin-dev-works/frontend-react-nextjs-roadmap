@@ -312,11 +312,17 @@ const task6 = checkActions(
 function FavoriteNotice() {
   const [count, setCount] = useState(1);
   const [notice, setNotice] = useState('');
-  // YOUR CODE HERE — сообщения в обработчиках, без эффекта
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- уберите вместе с эффектом
+  // сообщения в обработчиках, без эффекта
+
+  function addToFavorites() {
+    setCount(count + 1);
     setNotice('Сохранено в избранное');
-  }, [count]);
+  }
+
+  function removeFromFavorites() {
+    setCount(count - 1);
+    setNotice('Убрано из избранного');
+  }
   return (
     <p className="shop-row">
       В избранном: {count} {notice}
@@ -324,7 +330,7 @@ function FavoriteNotice() {
         className="shop-button"
         type="button"
         aria-label="В избранное"
-        onClick={() => setCount(count + 1)}
+        onClick={addToFavorites}
       >
         ♥
       </button>
@@ -332,7 +338,7 @@ function FavoriteNotice() {
         className="shop-button"
         type="button"
         aria-label="Убрать из избранного"
-        onClick={() => setCount(count - 1)}
+        onClick={removeFromFavorites}
       >
         ✕
       </button>
