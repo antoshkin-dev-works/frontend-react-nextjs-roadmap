@@ -129,13 +129,17 @@ const task2 = checkActions(
 // должен встать в поле «Адрес доставки». Сделайте это через ref.
 // ============================================================
 function DeliveryAddress() {
-  // YOUR CODE HERE — ref на поле и focus() в обработчике
-  function handleEdit() {}
+  // ref на поле и focus() в обработчике
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  function handleEdit() {
+    inputRef.current?.focus();
+  }
   return (
     <p className="shop-row">
       <label className="shop-field">
         Адрес доставки
-        <input className="shop-field__input" type="text" />
+        <input ref={inputRef} className="shop-field__input" type="text" />
       </label>
       <button className="shop-button" type="button" onClick={handleEdit}>
         Изменить
