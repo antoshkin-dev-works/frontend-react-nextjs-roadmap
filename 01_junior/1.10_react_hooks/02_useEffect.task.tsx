@@ -279,12 +279,8 @@ const task5 = checkLog(
 // ============================================================
 function CartSum() {
   const [items, setItems] = useState([toaster, candle]);
-  // YOUR CODE HERE — total без эффекта и без state
-  const [total, setTotal] = useState(0);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- уберите вместе с эффектом
-    setTotal(items.reduce((sum, product) => sum + product.price, 0));
-  }, [items]);
+  // total без эффекта и без state
+  const total = items.reduce((sum, p) => sum + p.price, 0);
   return (
     <p className="shop-row">
       Итого: {total} ₽
