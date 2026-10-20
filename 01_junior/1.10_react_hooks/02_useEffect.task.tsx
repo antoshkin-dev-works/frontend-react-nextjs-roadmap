@@ -367,7 +367,7 @@ function PriceFilter() {
   const filter = { maxPrice };
   useEffect(() => {
     log(`фильтр: до ${filter.maxPrice} ₽`);
-  }, [filter.maxPrice, maxPrice]);
+  }, [filter.maxPrice]);
   return (
     <p className="shop-row">
       ♥ {likes}
