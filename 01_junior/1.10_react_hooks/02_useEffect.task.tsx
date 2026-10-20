@@ -215,7 +215,12 @@ const task4 = checkLog(
 // товара; cleanup — log(`отписка: ${…}`). Журнал — в проверке ниже.
 // ============================================================
 function PriceAlert({ product }: { product: Product }) {
-  // YOUR CODE HERE — эффект с cleanup и массивом зависимостей
+  // эффект с cleanup и массивом зависимостей
+  useEffect(() => {
+    log(`подписка: ${product.title}`);
+
+    return () => log(`отписка: ${product.title}`);
+  }, [product.title]);
   return (
     <p className="shop-row">
       Цена: {product.title} — {product.price} ₽
