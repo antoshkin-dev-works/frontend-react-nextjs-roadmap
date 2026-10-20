@@ -44,15 +44,15 @@ import { checkActions, checkFocus, checkLog } from './check';
 // ============================================================
 function PriceRefresh() {
   const [status, setStatus] = useState('выключено');
-  // YOUR CODE HERE — номер таймера в ref вместо let
-  let id: number | undefined;
+  // номер таймера в ref вместо let
+  const idRef = useRef<number | undefined>(undefined);
+
   function handleOn() {
-    // eslint-disable-next-line react-hooks/immutability -- уберите вместе с let
-    id = window.setInterval(() => setStatus('цена обновлена'), 5000);
+    idRef.current = window.setInterval(() => setStatus('цена обновлена'), 5000);
     setStatus('включено');
   }
   function handleOff() {
-    window.clearInterval(id);
+    window.clearInterval(idRef.current);
     setStatus('выключено');
   }
   return (
@@ -61,7 +61,6 @@ function PriceRefresh() {
       <button
         className="shop-button"
         type="button"
-        // eslint-disable-next-line react-hooks/immutability -- уберите вместе с let
         onClick={handleOn}
       >
         Включить
