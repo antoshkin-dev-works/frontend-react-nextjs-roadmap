@@ -161,15 +161,17 @@ const task4 = checkFocus(
 // Перейдите на ref; id у поля уберите.
 // ============================================================
 function PromoCode({ label }: { label: string }) {
-  // YOUR CODE HERE — ref вместо getElementById
+  // ref вместо getElementById
+  const inputRef = useRef<HTMLInputElement>(null);
+
   function handleEnter() {
-    document.getElementById('promo')?.focus();
+    inputRef.current?.focus();
   }
   return (
     <p className="shop-row">
       <label className="shop-field">
         {label}
-        <input id="promo" className="shop-field__input" type="text" />
+        <input ref={inputRef} className="shop-field__input" type="text" />
       </label>
       <button
         className="shop-button"
