@@ -59,8 +59,11 @@ function filterInStock(products: Product[], inStockOnly: boolean) {
 function StockCatalog() {
   const [inStockOnly, setInStockOnly] = useState(false);
   const [inCart, setInCart] = useState(0);
-  // YOUR CODE HERE — фильтр через useMemo
-  const visible = filterInStock(catalog, inStockOnly);
+  // фильтр через useMemo
+  const visible = useMemo(
+    () => filterInStock(catalog, inStockOnly),
+    [inStockOnly],
+  );
   return (
     <p className="shop-row">
       {visible.map((product) => product.title).join(', ')} · в корзине: {inCart}
