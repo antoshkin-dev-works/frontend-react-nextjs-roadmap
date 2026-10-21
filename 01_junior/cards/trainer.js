@@ -35,6 +35,11 @@ const DECKS = [
     name: 'Основы React',
     file: '1.9_react_basics.cards.md',
   },
+  {
+    id: '1.10',
+    name: 'React: хуки',
+    file: '1.10_react_hooks.cards.md',
+  },
 ];
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;

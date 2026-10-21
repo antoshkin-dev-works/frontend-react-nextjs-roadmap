@@ -17,6 +17,7 @@ GitHub ответ свёрнут.
 - [1.6 — DOM API и работа с браузером](1.6_dom_api_browser.cards.md)
 - [1.8 — основы TypeScript](1.8_typescript_basics.cards.md)
 - [1.9 — основы React](1.9_react_basics.cards.md)
+- [1.10 — React: хуки](1.10_react_hooks.cards.md)
 
 Блоки 1.1, 1.2 и 1.7 — без колод: HTML, CSS и инструменты — не
 программирование.

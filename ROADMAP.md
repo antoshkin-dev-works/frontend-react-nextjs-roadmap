@@ -293,8 +293,8 @@ frontend-react-nextjs-roadmap/
 ### Блок 1.10. React хуки (3 недели) `[~]`
 - [x] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
       запускается дважды — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
-- [~] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
-- [ ] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —
+- [x] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
+- [~] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —
       `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
 - [ ] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
 - [ ] `useReducer` и `useContext` — базово: состояние со сложными переходами, данные без

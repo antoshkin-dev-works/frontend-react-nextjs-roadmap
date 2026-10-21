@@ -30,7 +30,7 @@
     checkFocus   — в какое поле встал курсор после кликов: подпись поля
                    (<label>), у которого вызвали focus().
 */
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import './01_useEffect.demo.css';
 import './03_useRef.demo.css';
 import { checkActions, checkFocus, checkLog } from './check';
@@ -161,15 +161,17 @@ const task4 = checkFocus(
 // Перейдите на ref; id у поля уберите.
 // ============================================================
 function PromoCode({ label }: { label: string }) {
-  // YOUR CODE HERE — ref вместо getElementById
+  // ref вместо getElementById
+  const inputRef = useRef<HTMLInputElement>(null);
+
   function handleEnter() {
-    document.getElementById('promo')?.focus();
+    inputRef.current?.focus();
   }
   return (
     <p className="shop-row">
       <label className="shop-field">
         {label}
-        <input id="promo" className="shop-field__input" type="text" />
+        <input ref={inputRef} className="shop-field__input" type="text" />
       </label>
       <button
         className="shop-button"
@@ -206,11 +208,22 @@ const task5 = checkFocus(
 // Атрибут autoFocus не используйте — задание про ref и эффект.
 // ============================================================
 function SearchField() {
-  // YOUR CODE HERE — ref на поле и эффект при появлении
+  // ref на поле и эффект при появлении
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
   return (
     <label className="shop-field">
       Поиск по каталогу
-      <input className="shop-field__input" type="search" />
+      <input
+        ref={inputRef}
+        className="shop-field__input"
+        name="search"
+        type="search"
+      />
     </label>
   );
 }
@@ -243,8 +256,9 @@ const task6 = checkFocus(
 // {viewsRef.current}. Одной-двумя фразами: что вы ответите?
 // ============================================================
 /*
-  YOUR ANSWER HERE (что ответить):
+  Ответ (что ответить):
 
+  Счетчик просмотров товаров должен обновляться на странице, а значит это состояние, а не ref.
 */
 
 // ------------------------------------------------------------
