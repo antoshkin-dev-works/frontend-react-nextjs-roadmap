@@ -125,12 +125,12 @@ const task1 = checkActions(
 // ============================================================
 function StockNotice({ product }: { product: Product }) {
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — условие внутрь эффекта
-  if (product.stock > 0) {
-    useEffect(() => {
+  // условие внутрь эффекта
+  useEffect(() => {
+    if (product.stock > 0) {
       log(`в наличии: ${product.title}`);
-    }, [product]);
-  }
+    }
+  }, [product]);
   return (
     <p className="shop-row">
       {product.title} · ♥ {likes}
