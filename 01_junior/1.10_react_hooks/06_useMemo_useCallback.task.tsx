@@ -275,7 +275,7 @@ function FilterSubscription() {
   useEffect(() => {
     const unsubscribe = subscribe(filter);
     return unsubscribe;
-  }, [filter, filter.maxPrice]);
+  }, [filter]);
   return (
     <p className="shop-row">
       Фильтр: до {filter.maxPrice} ₽ · ♥ {likes}
@@ -322,6 +322,8 @@ const task6 = checkLog(
 // ============================================================
 /*
   YOUR ANSWER HERE (что ответить):
+
+  Это было зря, так как бессмыслено все оборачивать в useMemo и useCallback. Это нужно делать только по необходимости.
 */
 
 // ------------------------------------------------------------
