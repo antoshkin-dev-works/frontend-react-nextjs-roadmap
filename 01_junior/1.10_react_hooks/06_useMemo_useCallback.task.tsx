@@ -112,8 +112,8 @@ function searchByTitle(products: Product[], query: string) {
 
 function CatalogSearch() {
   const [query, setQuery] = useState('');
-  // YOUR CODE HERE — зависимости useMemo
-  const found = useMemo(() => searchByTitle(catalog, query), []);
+  // зависимости useMemo
+  const found = useMemo(() => searchByTitle(catalog, query), [query]);
   return (
     <p className="shop-row">
       <label className="shop-field">
