@@ -199,6 +199,14 @@ function Cart() {
 //   useReducer(cartReducer, [toaster])
 //       — как useState: начальный state — вторым аргументом; возвращает
 //         [state, dispatch];
+//   onAdd={(product) => dispatch({ type: 'add', product })}
+//       — функция в props, как handleAdd в «Проблеме», только записана
+//         стрелкой прямо здесь. product — её параметр: значение передаёт
+//         CartView, когда по клику вызывает onAdd(toaster) (Блок 1.9, 09,
+//         п. 2). Тип Product tsc берёт из CartViewProps — как item в
+//         items.map((item) => …). { type: 'add', product } — короткая
+//         запись { type: 'add', product: product } (Блок 1.4, 03). id в
+//         onRemove — так же: CartView вызывает onRemove(candle.id);
 //   dispatch({ type: 'add', product })
 //       — React вызывает cartReducer(items, это действие) и рисует заново
 //         с тем, что он вернул. Сразу после dispatch в том же обработчике
