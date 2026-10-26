@@ -192,13 +192,13 @@ const task3 = checkLog(
 // ============================================================
 function PriceNotice({ product }: { product: Product }) {
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — функция внутри эффекта
-  function notifyPrice() {
-    log(`цена: ${product.title} — ${product.price} ₽`);
-  }
+  // функция внутри эффекта
   useEffect(() => {
+    function notifyPrice() {
+      log(`цена: ${product.title} — ${product.price} ₽`);
+    }
     notifyPrice();
-  }, [notifyPrice]);
+  }, [product.price, product.title]);
   return (
     <p className="shop-row">
       {product.title} · ♥ {likes}
