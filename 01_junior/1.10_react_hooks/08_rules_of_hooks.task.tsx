@@ -236,28 +236,31 @@ const task3 = checkActions(
 // компонент WishItem со своим useState — как CartLine в Блоке 1.9
 // (task 08, з.6).
 // ============================================================
+function WishItem({ product }: { product: Product }) {
+  const [count, setCount] = useState(0);
+  return (
+    <li className="shop-row">
+      {product.title} · ♥ {count}
+      <button
+        className="shop-button"
+        type="button"
+        aria-label={`Нравится: ${product.title}`}
+        onClick={() => setCount(count + 1)}
+      >
+        ♥
+      </button>
+    </li>
+  );
+}
+
 function WishList() {
   const [products, setProducts] = useState([toaster, blanket]);
-  // YOUR CODE HERE — строка списка — свой компонент со своим useState
-  const likes = products.map(() => useState(0));
+  // строка списка — свой компонент со своим useState
   return (
     <div>
       <ul>
-        {products.map((product, index) => {
-          const [count, setCount] = likes[index];
-          return (
-            <li className="shop-row" key={product.id}>
-              {product.title} · ♥ {count}
-              <button
-                className="shop-button"
-                type="button"
-                aria-label={`Нравится: ${product.title}`}
-                onClick={() => setCount(count + 1)}
-              >
-                ♥
-              </button>
-            </li>
-          );
+        {products.map((product) => {
+          return <WishItem key={product.id} product={product} />;
         })}
       </ul>
       <button
