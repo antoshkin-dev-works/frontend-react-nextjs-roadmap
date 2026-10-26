@@ -296,7 +296,7 @@ frontend-react-nextjs-roadmap/
 - [x] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
 - [x] `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler —
       `05_useMemo_useCallback.demo.tsx`, `06_useMemo_useCallback.task.tsx`
-- [ ] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
+- [~] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
 - [ ] `useReducer` и `useContext` — базово: состояние со сложными переходами, данные без
       prop drilling — `09_useReducer_useContext.demo.tsx`, `10_useReducer_useContext.task.tsx`
 - [ ] Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
