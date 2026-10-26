@@ -6,8 +6,9 @@
   КАК ПРОВЕРИТЬ:  npm run typecheck и npm run lint (там же)
 
   Как читать: как в demo 01 — код пункта здесь, результат на странице в
-  рамке с тем же номером. Оба хука — базово: useReducer — когда у state
-  много переходов, useContext — когда данные нужны глубоко внизу дерева.
+  рамке с тем же номером. Оба хука — базово: useReducer — когда state
+  меняется многими способами, useContext — когда данные нужны глубоко
+  внизу дерева.
   Правила хуков (demo 07) для них те же.
 */
 import { createContext, useContext, useReducer, useState } from 'react';
@@ -27,8 +28,11 @@ const candle: Product = { id: 6, title: 'Свеча', price: 300, stock: 10 };
 const products = [toaster, blanket, candle];
 
 // ------------------------------------------------------------
-// 1. useReducer: все переходы state — в одной функции
+// 1. useReducer: все изменения state — в одной функции
 // ------------------------------------------------------------
+// Изменение state — что делаем с корзиной и что получаем: было «Тостер»,
+// добавили Свечу — стало «Тостер, Свеча». У корзины три таких изменения:
+// добавить, убрать, очистить.
 // Разметка корзины — общая для «Проблемы» и «Решения». Что делать по
 // клику, решает родитель: функции приходят в props (Блок 1.9, 09, п. 2).
 interface CartViewProps {
@@ -122,8 +126,8 @@ function CartBroken() {
 // Чтобы понять, как может меняться корзина, надо прочитать все
 // обработчики — а они разбросаны по компоненту и JSX. Одно и то же
 // действие «добавить» написано дважды, и копии разошлись.
-// Решение: все переходы — в одной функции, reducer. Компонент только
-// сообщает, что случилось: dispatch({ type: 'add', product }).
+// Решение: все изменения корзины — в одной функции, reducer. Компонент
+// только сообщает, что случилось: dispatch({ type: 'add', product }).
 type CartAction =
   | { type: 'add'; product: Product }
   | { type: 'remove'; id: number }
@@ -179,7 +183,7 @@ function Cart() {
 //         case 'remove' — action.id;
 //   function cartReducer(items, action): Product[]
 //       — reducer: (текущий state, действие) → следующий state. Обычная
-//         функция вне компонента: все переходы корзины — здесь;
+//         функция вне компонента: все изменения корзины — здесь;
 //   switch (action.type) { case … }
 //       — по case на действие; каждый сразу возвращает state. Все три
 //         варианта CartAction обработаны, поэтому default не нужен: tsc
@@ -203,11 +207,11 @@ function Cart() {
 // вычислить новый state. В разработке StrictMode вызывает его дважды
 // (react.dev → useReducer) — console.log или запрос в нём сработают два
 // раза.
-// useState или useReducer: один-два простых перехода — useState; много
-// переходов или одно действие из разных мест — useReducer.
+// useState или useReducer: одно-два простых изменения — useState; много
+// изменений или одно действие из разных мест — useReducer.
 // Если знаете Redux: reducer и dispatch — та же идея, только state одного
 // компонента, без библиотеки.
-// Запомнить: useReducer — все переходы state в одной функции
+// Запомнить: useReducer — все изменения state в одной функции
 // (state, действие) → новый state; компонент только вызывает
 // dispatch({ type: … }).
 
@@ -357,7 +361,7 @@ export default function ReducerContextDemo() {
 
       <section className="lesson__point">
         <h2 className="lesson__heading">
-          1. useReducer: переходы в одном месте
+          1. useReducer: изменения state в одном месте
         </h2>
         <CartBroken />
         <p className="lesson__text">
