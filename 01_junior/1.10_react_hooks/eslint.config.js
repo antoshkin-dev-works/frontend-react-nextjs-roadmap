@@ -23,10 +23,13 @@ export default tseslint.config(
   // В нерешённом task-файле параметры заглушек ещё не используются
   // (// YOUR CODE HERE) — это бэклог, а не ошибка: warn видно, но
   // npm run lint и CI не падают. Как в корне репозитория.
+  // rules-of-hooks — так же: в task 08 нарушение правил хуков — стартовый
+  // код заданий, а задание решено, только когда предупреждений нет.
   {
     files: ['**/*.task.tsx'],
     rules: {
       '@typescript-eslint/no-unused-vars': 'warn',
+      'react-hooks/rules-of-hooks': 'warn',
     },
   },
 );

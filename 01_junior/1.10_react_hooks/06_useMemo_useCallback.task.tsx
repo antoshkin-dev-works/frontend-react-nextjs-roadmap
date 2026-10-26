@@ -25,7 +25,7 @@
                    demo 05.
     checkActions — разметка сразу после действий, как в Блоке 1.9.
 */
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import './01_useEffect.demo.css';
 import { checkActions, checkLog, log } from './check';
 
@@ -112,8 +112,8 @@ function searchByTitle(products: Product[], query: string) {
 
 function CatalogSearch() {
   const [query, setQuery] = useState('');
-  // YOUR CODE HERE — зависимости useMemo
-  const found = useMemo(() => searchByTitle(catalog, query), []);
+  // зависимости useMemo
+  const found = useMemo(() => searchByTitle(catalog, query), [query]);
   return (
     <p className="shop-row">
       <label className="shop-field">
@@ -145,10 +145,10 @@ const task2 = checkActions(
 // ============================================================
 function StockInfo({ product }: { product: Product }) {
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — showStock через useCallback
-  function showStock() {
+  // showStock через useCallback
+  const showStock = useCallback(() => {
     log(`остаток: ${product.title} — ${product.stock} шт.`);
-  }
+  }, [product]);
   useEffect(() => {
     showStock();
   }, [showStock]);
@@ -192,13 +192,13 @@ const task3 = checkLog(
 // ============================================================
 function PriceNotice({ product }: { product: Product }) {
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — функция внутри эффекта
-  function notifyPrice() {
-    log(`цена: ${product.title} — ${product.price} ₽`);
-  }
+  // функция внутри эффекта
   useEffect(() => {
+    function notifyPrice() {
+      log(`цена: ${product.title} — ${product.price} ₽`);
+    }
     notifyPrice();
-  }, [notifyPrice]);
+  }, [product.price, product.title]);
   return (
     <p className="shop-row">
       {product.title} · ♥ {likes}
@@ -238,7 +238,17 @@ const task4 = checkLog(
 //   д) случай б, но в проекте включён React Compiler.
 // ============================================================
 /*
-  YOUR ANSWER HERE (useMemo / useCallback / ничего для а–д и почему):
+  Ответ (useMemo / useCallback / ничего для а–д и почему):
+
+  а) ничего — потому что вычисления ничтожны
+  б) useMemo — так как достаточно тяжёлые вычисления
+  в) ничего не нужно — так как handleBuy используется только в onClick,
+     не передаётся в мемоизированные дети и не является зависимостью
+     эффекта — мемоизация не даёт выигрыша, useCallback бессмыслен
+  г) useCallback — так как функция нужна ещё и эффекту, её нужно
+     мемоизировать
+  д) ничего не нужно писать руками, так как в проекте используется
+     React Compiler
 */
 
 // ============================================================
@@ -260,8 +270,8 @@ function subscribe(filter: PriceFilter) {
 function FilterSubscription() {
   const [maxPrice, setMaxPrice] = useState(1000);
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — один и тот же объект filter, пока maxPrice тот же
-  const filter = { maxPrice };
+  // один и тот же объект filter, пока maxPrice тот же
+  const filter = useMemo(() => ({ maxPrice }), [maxPrice]);
   useEffect(() => {
     const unsubscribe = subscribe(filter);
     return unsubscribe;
@@ -311,7 +321,12 @@ const task6 = checkLog(
 // фразами: что вы ответите?
 // ============================================================
 /*
-  YOUR ANSWER HERE (что ответить):
+  Ответ (что ответить):
+
+  Это было зря, так как бессмысленно всё оборачивать в useMemo и
+  useCallback. Это нужно делать только по необходимости.
+  Компилятор мемоизирует сам. useMemo или useCallback — только если
+  увидели, что эффект всё равно запускается лишний раз.
 */
 
 // ------------------------------------------------------------

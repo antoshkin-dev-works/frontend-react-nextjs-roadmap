@@ -8,8 +8,8 @@
 - `useRef`
 - `useMemo`/`useCallback`: зачем нужна мемоизация и что теперь делает React Compiler
 - Правила хуков
-- `useReducer` и `useContext` — базово: состояние со сложными переходами, данные без
-  prop drilling
+- `useReducer` и `useContext` — базово: состояние, которое меняется многими
+  способами, данные без prop drilling
 - Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
   `useToggle`)
 
