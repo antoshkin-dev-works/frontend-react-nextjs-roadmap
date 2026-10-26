@@ -247,7 +247,9 @@ function CatalogBroken() {
 //   Check the render method of `CatalogBroken`.
 // key нужен элементам массива, который вернул map. Здесь это
 // <CatalogItemBroken>, и key у них нет. key на <li> внутри компонента
-// ничего не даёт: там <li> один, а не список.
+// ничего не даёт: там <li> один, а не список. Без key React берёт номер
+// элемента в массиве — как key={index} из п. 7, со всеми его проблемами
+// (react.dev → Rendering Lists).
 // Решение: key — на том, что возвращает map.
 function CatalogItem({ product }: { product: Product }) {
   return (
