@@ -62,26 +62,31 @@ function qtyReducer(qty: number, action: QtyAction): number {
 }
 
 function QtyPicker() {
-  // YOUR CODE HERE — useReducer вместо useState, кнопки — через dispatch
-  const [qty, setQty] = useState(1);
+  // useReducer вместо useState, кнопки — через dispatch
+  const [state, dispatch] = useReducer(qtyReducer, 1);
+
   return (
     <p className="shop-row">
-      Тостер: {qty} шт.
+      Тостер: {state} шт.
       <button
         className="shop-button"
         type="button"
-        onClick={() => setQty(qty + 1)}
+        onClick={() => dispatch({ type: 'increment' })}
       >
         +1
       </button>
       <button
         className="shop-button"
         type="button"
-        onClick={() => setQty(qty - 1)}
+        onClick={() => dispatch({ type: 'decrement' })}
       >
         −1
       </button>
-      <button className="shop-button" type="button" onClick={() => setQty(1)}>
+      <button
+        className="shop-button"
+        type="button"
+        onClick={() => dispatch({ type: 'reset' })}
+      >
         Сбросить
       </button>
     </p>
