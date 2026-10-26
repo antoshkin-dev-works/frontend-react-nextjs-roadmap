@@ -217,8 +217,11 @@ function Cart() {
 // раза.
 // useState или useReducer: одно-два простых изменения — useState; много
 // изменений или одно действие из разных мест — useReducer.
-// Если знаете Redux: reducer и dispatch — та же идея, только state одного
-// компонента, без библиотеки.
+// Для любопытных: идея — из архитектуры Flux (Facebook, 2014): данные
+// идут в одну сторону — действие → dispatcher → store → интерфейс.
+// Redux упростил её: один store, а меняет его чистый reducer. useReducer
+// — те же reducer и dispatch, только для state одного компонента и без
+// библиотеки. Сами библиотеки (Redux Toolkit, Zustand) — Блок 2.4.
 // Запомнить: useReducer — все изменения state в одной функции
 // (state, действие) → новый state; компонент только вызывает
 // dispatch({ type: … }).
