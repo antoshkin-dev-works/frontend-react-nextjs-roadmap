@@ -270,12 +270,12 @@ function subscribe(filter: PriceFilter) {
 function FilterSubscription() {
   const [maxPrice, setMaxPrice] = useState(1000);
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — один и тот же объект filter, пока maxPrice тот же
-  const filter = { maxPrice };
+  // один и тот же объект filter, пока maxPrice тот же
+  const filter = useMemo(() => ({ maxPrice }), [maxPrice]);
   useEffect(() => {
     const unsubscribe = subscribe(filter);
     return unsubscribe;
-  }, [filter]);
+  }, [filter, filter.maxPrice]);
   return (
     <p className="shop-row">
       Фильтр: до {filter.maxPrice} ₽ · ♥ {likes}
