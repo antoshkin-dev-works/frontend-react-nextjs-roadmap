@@ -63,11 +63,11 @@ function qtyReducer(qty: number, action: QtyAction): number {
 
 function QtyPicker() {
   // useReducer вместо useState, кнопки — через dispatch
-  const [state, dispatch] = useReducer(qtyReducer, 1);
+  const [qty, dispatch] = useReducer(qtyReducer, 1);
 
   return (
     <p className="shop-row">
-      Тостер: {state} шт.
+      Тостер: {qty} шт.
       <button
         className="shop-button"
         type="button"
