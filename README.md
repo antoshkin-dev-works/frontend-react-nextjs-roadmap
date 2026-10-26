@@ -24,9 +24,9 @@ Next.js (App Router) с тестами, CI/CD и архитектурой на �
 
 | Уровень | Блоки | Статус |
 |---|---|---|
-| 0 → Junior | [`01_junior`](01_junior) (1.1–1.13 + review/) | 🔄 в процессе |
-| Junior → Middle | [`02_middle`](02_middle) (2.1–2.16) | ⏳ заблокировано (см. критерии перехода) |
-| Middle → Senior | [`03_senior`](03_senior) (3.1–3.10) | ⏳ заблокировано (см. критерии перехода) |
+| 0 → Junior | [`01_junior`](01_junior) (1.1–1.15 + review/) | 🔄 в процессе |
+| Junior → Middle | [`02_middle`](02_middle) (2.1–2.17) | ⏳ заблокировано (см. критерии перехода) |
+| Middle → Senior | [`03_senior`](03_senior) (3.1–3.11) | ⏳ заблокировано (см. критерии перехода) |
 
 ✅ завершено · 🔄 в процессе · ⏳ запланировано/заблокировано
 
@@ -62,7 +62,7 @@ cd frontend-react-nextjs-roadmap
 frontend-react-nextjs-roadmap/
 ├── .github/workflows/    — CI (markdown link-check)
 ├── .claude/skills/       — commit, senior-frontend (менторский скилл)
-├── 01_junior/            — блоки 1.1–1.13 + review/ (спейсд-репетишн)
+├── 01_junior/            — блоки 1.1–1.15 + review/ (спейсд-репетишн)
 │   └── 1.1_html5_semantics_a11y/
 │       ├── 01_semantic_html.demo.html
 │       ├── 02_semantic_html.task.html
