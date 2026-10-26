@@ -51,12 +51,13 @@ const candle: Product = { id: 6, title: 'Свеча', price: 300, stock: 10 };
 // «Плед». Сделайте так, чтобы смена товара её не ломала.
 // ============================================================
 function CartCard({ product }: { product: Product }) {
-  // YOUR CODE HERE — хуки до раннего return
+  // хуки до раннего return
   const [count, setCount] = useState(1);
+  const [gift, setGift] = useState(false);
+
   if (product.stock === 0) {
     return <p className="shop-row">{product.title}: ждём поставку</p>;
   }
-  const [gift, setGift] = useState(false);
   return (
     <p className="shop-row">
       {product.title}: {count} шт.{gift && ' · в подарок'}
