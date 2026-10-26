@@ -194,14 +194,14 @@ const task2 = checkLog(
 // state вместо 0.
 // ============================================================
 function GiftCards() {
-  // YOUR CODE HERE — useState наверху компонента
+  // useState наверху компонента
+  const [cards, setCards] = useState(0);
   function handleAdd() {
-    const [cards, setCards] = useState(0);
     setCards(cards + 1);
   }
   return (
     <p className="shop-row">
-      Открыток: 0
+      Открыток: {cards}
       <button className="shop-button" type="button" onClick={handleAdd}>
         Добавить открытку
       </button>
