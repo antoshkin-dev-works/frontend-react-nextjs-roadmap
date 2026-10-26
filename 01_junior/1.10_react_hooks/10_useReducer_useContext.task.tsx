@@ -110,9 +110,8 @@ type CompareAction = { type: 'add'; product: Product } | { type: 'clear' };
 function compareReducer(items: Product[], action: CompareAction): Product[] {
   switch (action.type) {
     case 'add':
-      // YOUR CODE HERE — исправьте этот case
-      items.push(action.product);
-      return items;
+      // исправьте этот case
+      return [...items, action.product];
     case 'clear':
       return [];
   }
