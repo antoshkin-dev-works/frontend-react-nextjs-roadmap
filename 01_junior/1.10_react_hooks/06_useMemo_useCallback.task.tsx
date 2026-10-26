@@ -25,7 +25,7 @@
                    demo 05.
     checkActions — разметка сразу после действий, как в Блоке 1.9.
 */
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import './01_useEffect.demo.css';
 import { checkActions, checkLog, log } from './check';
 
@@ -145,10 +145,10 @@ const task2 = checkActions(
 // ============================================================
 function StockInfo({ product }: { product: Product }) {
   const [likes, setLikes] = useState(0);
-  // YOUR CODE HERE — showStock через useCallback
-  function showStock() {
+  // showStock через useCallback
+  const showStock = useCallback(() => {
     log(`остаток: ${product.title} — ${product.stock} шт.`);
-  }
+  }, [product]);
   useEffect(() => {
     showStock();
   }, [showStock]);
