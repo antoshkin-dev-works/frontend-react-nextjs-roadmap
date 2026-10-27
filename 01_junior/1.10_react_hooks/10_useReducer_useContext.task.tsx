@@ -165,8 +165,8 @@ const task2 = checkActions(
 const CityContext = createContext('Москва');
 
 function DeliveryNote() {
-  // YOUR CODE HERE — город из CityContext
-  const city = 'Москва';
+  // город из CityContext
+  const city = useContext(CityContext);
   return <p className="shop-row">Доставка: {city}</p>;
 }
 
@@ -181,7 +181,7 @@ function Checkout() {
 
 function CheckoutPage() {
   const [city, setCity] = useState('Москва');
-  // YOUR CODE HERE — провайдер CityContext вокруг Checkout
+  // провайдер CityContext вокруг Checkout
   return (
     <div>
       <p className="shop-row">
@@ -201,7 +201,9 @@ function CheckoutPage() {
           Казань
         </button>
       </p>
-      <Checkout />
+      <CityContext value={city}>
+        <Checkout />
+      </CityContext>
     </div>
   );
 }
@@ -233,13 +235,13 @@ function Account() {
 
 function UserPage() {
   const [user, setUser] = useState('гость');
-  // YOUR CODE HERE — где стоит провайдер
+  // где стоит провайдер
   return (
     <div>
-      <header>
-        <Greeting />
-      </header>
       <UserContext value={user}>
+        <header>
+          <Greeting />
+        </header>
         <button
           className="shop-button"
           type="button"
@@ -274,8 +276,13 @@ const task4 = checkActions(
 //      уровень вниз.
 // ============================================================
 /*
-  YOUR ANSWER HERE (useState / useReducer для а–б, props / контекст для
+  Ответ (useState / useReducer для а–б, props / контекст для
   в–г и почему):
+
+  a) useState - так как меняется только одна кнопка в одном компоненте
+  б) useReducer - так как это уже сложное состояние со многими изменениями state, и лучше его будет хранить и изменять в одном месте для консистентности данных
+  в) useContext - так как данные нужны на разных уровнях и больше чем двум компонентам
+  г) props - так как всего один уровень вниз.
 */
 
 // ============================================================
@@ -289,10 +296,16 @@ const task4 = checkActions(
 // ============================================================
 const SaleContext = createContext(false);
 
+function SaleNote() {
+  const isSale = useContext(SaleContext);
+  return (
+    <p className="shop-row">{isSale ? 'Распродажа: −20%' : 'Цены обычные'}</p>
+  );
+}
+
 function SaleShop() {
   const [sale, setSale] = useState(false);
-  // YOUR CODE HERE — строка, которая читает SaleContext
-  const isSale = useContext(SaleContext);
+  // строка, которая читает SaleContext
   return (
     <SaleContext value={sale}>
       <div>
@@ -303,9 +316,7 @@ function SaleShop() {
         >
           Начать распродажу
         </button>
-        <p className="shop-row">
-          {isSale ? 'Распродажа: −20%' : 'Цены обычные'}
-        </p>
+        <SaleNote />
       </div>
     </SaleContext>
   );
@@ -324,7 +335,12 @@ const task6 = checkActions(
 // фразами: что вы ответите?
 // ============================================================
 /*
-  YOUR ANSWER HERE (что ответить):
+  Ответ (что ответить):
+
+  Это не глюк, а проверка, что reducer — чистая функция: на тех же данных
+  возвращает тот же результат и ничего не делает снаружи. Запрос на сервер
+  — действие снаружи, поэтому при двойном вызове уходит дважды. Перенести
+  запрос из reducer в обработчик рядом с dispatch, StrictMode не отключать.
 */
 
 // ------------------------------------------------------------
