@@ -34,8 +34,9 @@ import { checkActions } from './check';
 // ничего не переключает. Допишите useToggle.
 // ============================================================
 function useToggle(initial: boolean): [boolean, () => void] {
-  // YOUR CODE HERE — state и функция-переключатель
-  return [initial, () => {}];
+  // state и функция-переключатель
+  const [on, setOn] = useState(initial);
+  return [on, () => setOn(!on)];
 }
 
 function Reviews() {
