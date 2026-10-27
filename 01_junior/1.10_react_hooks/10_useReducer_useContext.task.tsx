@@ -165,8 +165,8 @@ const task2 = checkActions(
 const CityContext = createContext('Москва');
 
 function DeliveryNote() {
-  // YOUR CODE HERE — город из CityContext
-  const city = 'Москва';
+  // город из CityContext
+  const city = useContext(CityContext);
   return <p className="shop-row">Доставка: {city}</p>;
 }
 
@@ -181,7 +181,7 @@ function Checkout() {
 
 function CheckoutPage() {
   const [city, setCity] = useState('Москва');
-  // YOUR CODE HERE — провайдер CityContext вокруг Checkout
+  // провайдер CityContext вокруг Checkout
   return (
     <div>
       <p className="shop-row">
@@ -201,7 +201,9 @@ function CheckoutPage() {
           Казань
         </button>
       </p>
-      <Checkout />
+      <CityContext value={city}>
+        <Checkout />
+      </CityContext>
     </div>
   );
 }
