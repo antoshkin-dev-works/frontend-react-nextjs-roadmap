@@ -21,9 +21,15 @@
                                               списка разные имена);
     { type: 'текст', into: 'подпись поля' } — ввод в поле внутри <label>,
                                               подпись которого так
-                                              начинается.
+                                              начинается;
+    { reload: true }                        — перезагрузка: компонент
+                                              убирают и рисуют заново,
+                                              localStorage остаётся.
   Сценарий прогоняется дважды, каждый раз с нуля: если второй прогон дал
   другую разметку, компонент или обработчик меняет данные снаружи — ✗.
+  localStorage на время прогона пустой, а после прогона в нём снова то,
+  что было: записи компонента в проверке не попадают на стенд и в
+  следующий прогон.
   Здесь HTML снимает браузер (innerHTML): <input> записан без /.
   Разметка снимается сразу после клика — первый кадр: эффекты уже
   отработали, но state, который эффект поменял через setX после этой
@@ -55,6 +61,7 @@ import { StrictMode } from 'react';
 import type { ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
+import type { Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 type Snapshot = { html: string } | { error: string };
@@ -156,7 +163,8 @@ export function check(title: string, node: ReactNode, expected: string) {
 
 // ---------- checkActions: проверка с кликами и вводом ----------
 
-export type Action = { click: string } | { type: string; into: string };
+export type Action =
+  { click: string } | { type: string; into: string } | { reload: true };
 
 // rendered: false — компонент упал; на странице его тогда не рисуем.
 // title — заголовок вкладки после действий (для checkTitle)
@@ -164,10 +172,11 @@ type Run =
   | { before: string; after: string; title: string }
   | { error: string; rendered: boolean };
 
-const describe = (action: Action): string =>
-  'click' in action
-    ? `клик «${action.click}»`
-    : `ввод «${action.type}» в поле «${action.into}»`;
+const describe = (action: Action): string => {
+  if ('click' in action) return `клик «${action.click}»`;
+  if ('reload' in action) return 'перезагрузка';
+  return `ввод «${action.type}» в поле «${action.into}»`;
+};
 
 // Журнал checkLog: пока идёт его прогон — массив строк, иначе null
 let journal: string[] | null = null;
@@ -208,14 +217,35 @@ function typeInto(input: HTMLInputElement, text: string) {
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
+// localStorage прогона: перед ним — запомнить всё и очистить, после —
+// очистить и вернуть запомненное
+function takeStorage(): [string, string][] {
+  const saved = Object.keys(localStorage).map((key): [string, string] => [
+    key,
+    localStorage.getItem(key) ?? '',
+  ]);
+  localStorage.clear();
+  return saved;
+}
+
+function restoreStorage(saved: [string, string][]) {
+  localStorage.clear();
+  for (const [key, value] of saved) localStorage.setItem(key, value);
+}
+
 // Один прогон с нуля: свой корень React в блоке вне страницы. flushSync —
 // чтобы React применил обновление сразу, до следующей строки.
 function run(node: ReactNode, actions: Action[]): Run {
   const container = document.createElement('div');
   const errors: unknown[] = [];
-  const root = createRoot(container, {
-    onUncaughtError: (error) => errors.push(error),
-  });
+  const saved = takeStorage();
+  const createRun = () =>
+    createRoot(container, {
+      onUncaughtError: (error) => errors.push(error),
+    });
+  const draw = (target: Root) =>
+    flushSync(() => target.render(<StrictMode>{node}</StrictMode>));
+  let root = createRun();
   const renderError = (): Run | null =>
     errors.length > 0
       ? {
@@ -225,7 +255,7 @@ function run(node: ReactNode, actions: Action[]): Run {
       : null;
 
   try {
-    flushSync(() => root.render(<StrictMode>{node}</StrictMode>));
+    draw(root);
     const failed = renderError();
     if (failed) return failed;
     const before = container.innerHTML;
@@ -238,6 +268,11 @@ function run(node: ReactNode, actions: Action[]): Run {
           return { error: `Нет кнопки «${action.click}».`, rendered: true };
         }
         flushSync(() => button.click());
+      } else if ('reload' in action) {
+        // Как перезагрузка страницы: state пропадает, localStorage — нет
+        root.unmount();
+        root = createRun();
+        draw(root);
       } else {
         const input = findInput(container, action.into);
         if (!input) {
@@ -254,6 +289,7 @@ function run(node: ReactNode, actions: Action[]): Run {
   } finally {
     mark('уход со страницы');
     root.unmount();
+    restoreStorage(saved);
   }
 }
 
