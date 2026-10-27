@@ -69,19 +69,13 @@ function useCounter(initial: number): [number, () => void] {
   return [count, () => setCount(count + 1)];
 }
 
-function LikeButton({
-  likes,
-  setCount,
-}: {
-  likes: number;
-  setCount: () => void;
-}) {
+function LikeButton({ likes, onLike }: { likes: number; onLike: () => void }) {
   return (
     <button
       className="shop-button"
       type="button"
       aria-label="Нравится"
-      onClick={setCount}
+      onClick={onLike}
     >
       ♥ {likes}
     </button>
@@ -94,11 +88,11 @@ function LikesBadge({ likes }: { likes: number }) {
 
 function ProductCard() {
   // один useCounter на кнопку и строку
-  const [count, setCount] = useCounter(0);
+  const [likes, like] = useCounter(0);
   return (
     <div>
-      <LikeButton likes={count} setCount={setCount} />
-      <LikesBadge likes={count} />
+      <LikeButton likes={likes} onLike={like} />
+      <LikesBadge likes={likes} />
     </div>
   );
 }
