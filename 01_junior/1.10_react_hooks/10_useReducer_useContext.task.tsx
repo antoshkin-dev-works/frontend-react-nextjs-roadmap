@@ -296,24 +296,10 @@ const task4 = checkActions(
 // ============================================================
 const SaleContext = createContext(false);
 
-type SaleShopInnerProp = {
-  setSale: React.Dispatch<React.SetStateAction<boolean>>;
-};
-
-function SaleShopInner({ setSale }: SaleShopInnerProp) {
+function SaleNote() {
   const isSale = useContext(SaleContext);
-
   return (
-    <div>
-      <button
-        className="shop-button"
-        type="button"
-        onClick={() => setSale(true)}
-      >
-        Начать распродажу
-      </button>
-      <p className="shop-row">{isSale ? 'Распродажа: −20%' : 'Цены обычные'}</p>
-    </div>
+    <p className="shop-row">{isSale ? 'Распродажа: −20%' : 'Цены обычные'}</p>
   );
 }
 
@@ -322,7 +308,16 @@ function SaleShop() {
   // строка, которая читает SaleContext
   return (
     <SaleContext value={sale}>
-      <SaleShopInner setSale={setSale} />
+      <div>
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => setSale(true)}
+        >
+          Начать распродажу
+        </button>
+        <SaleNote />
+      </div>
     </SaleContext>
   );
 }
