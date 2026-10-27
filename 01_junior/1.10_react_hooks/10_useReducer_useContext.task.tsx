@@ -235,13 +235,13 @@ function Account() {
 
 function UserPage() {
   const [user, setUser] = useState('гость');
-  // YOUR CODE HERE — где стоит провайдер
+  // где стоит провайдер
   return (
     <div>
-      <header>
-        <Greeting />
-      </header>
       <UserContext value={user}>
+        <header>
+          <Greeting />
+        </header>
         <button
           className="shop-button"
           type="button"
