@@ -32,4 +32,12 @@ export default tseslint.config(
       'react-hooks/rules-of-hooks': 'warn',
     },
   },
+  // Практика ассессмента — тот же бэклог: параметры заглушек ждут решения
+  // шага. Правила хуков здесь остаются ошибками.
+  {
+    files: ['shop-hooks.tsx'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+    },
+  },
 );

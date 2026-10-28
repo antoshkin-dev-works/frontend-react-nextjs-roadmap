@@ -1,0 +1,411 @@
+# Ассессмент Блока 1.10 — лист ответов
+
+Отвечай своими словами, в строке «Ответ:» под вопросом. Demo, карточки
+(и тренажёр) и чат не открывай. Не знаешь — так и пиши: «не знаю». Это
+честный 0 и подсказка, что повторить. Код здесь tsc не проверяет и не
+запускает, так задумано. Все примеры — в режиме разработки (`npm run dev`,
+StrictMode включён, как в просмотрщике блока). Импорты из `react` в
+примерах опущены.
+
+Формат — микровопросы (см. `assessments/README.md`): вопрос спрашивает одно,
+ответ — 1–2 строки или одна строка кода.
+
+**Счёт.** 1 — верно, 0 — неверно, без половин; балл — по первому ответу.
+Тем в блоке шесть — по 2 вопроса на тему, 12 в гейт. Вопрос 13 (сложнее) в
+гейт не входит. Каждый ответ — отдельный коммит; проверка — по «проверяй».
+
+Данные в вопросах — товары, как в demo:
+
+```tsx
+interface Product {
+  id: number;
+  title: string;
+  price: number;
+  stock: number;
+}
+
+const toaster: Product = { id: 4, title: 'Тостер', price: 2000, stock: 2 };
+const blanket: Product = { id: 5, title: 'Плед', price: 1200, stock: 0 };
+const candle: Product = { id: 6, title: 'Свеча', price: 300, stock: 10 };
+const catalog = [toaster, blanket, candle];
+```
+
+## Тема 1 — useEffect
+
+**1.**
+
+```tsx
+function CartTitle() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    document.title = `Корзина: ${count} шт.`;
+  }, []);
+  return (
+    <p>
+      В корзине: {count}
+      <button type="button" onClick={() => setCount(count + 1)}>
+        В корзину
+      </button>
+    </p>
+  );
+}
+```
+
+Нажали «В корзину» три раза. Что в заголовке вкладки?
+
+Ответ:
+
+**2.**
+
+```tsx
+function SaleTimer() {
+  const [seconds, setSeconds] = useState(300);
+  useEffect(() => {
+    const id = setInterval(() => setSeconds((s) => s - 1), 1000);
+    // ← одна строка
+  }, []);
+  return <p>Распродажа: осталось {seconds} с</p>;
+}
+```
+
+Баннер `SaleTimer` убрали со страницы, а таймер тикает дальше. Допиши одну
+строку.
+
+Ответ:
+
+## Тема 2 — useRef
+
+**3.**
+
+```tsx
+function Review() {
+  const [status, setStatus] = useState('отзыв не отправлен');
+  let id: number | undefined;
+  function handleSend() {
+    id = window.setTimeout(() => setStatus('отзыв отправлен'), 3000);
+    setStatus('отправим через 3 с');
+  }
+  function handleCancel() {
+    window.clearTimeout(id);
+    setStatus('отменено');
+  }
+  return (
+    <p>
+      {status}
+      <button type="button" onClick={handleSend}>
+        Отправить
+      </button>
+      <button type="button" onClick={handleCancel}>
+        Отменить
+      </button>
+    </p>
+  );
+}
+```
+
+Нажали «Отправить», сразу «Отменить» — через 3 с на странице всё равно
+«отзыв отправлен». Почему отмена не сработала? Одной фразой.
+
+Ответ:
+
+**4.**
+
+```tsx
+function Views() {
+  const viewsRef = useRef(0);
+  function handleView() {
+    viewsRef.current = viewsRef.current + 1;
+  }
+  return (
+    <p>
+      Просмотров: {viewsRef.current}
+      <button type="button" onClick={handleView}>
+        Смотреть
+      </button>
+    </p>
+  );
+}
+```
+
+Нажали «Смотреть» три раза. Что на странице?
+
+Ответ:
+
+## Тема 3 — useMemo и useCallback
+
+**5.**
+
+```tsx
+function Catalog() {
+  const [maxPrice, setMaxPrice] = useState(1500);
+  const visible = useMemo(
+    () => catalog.filter((product) => product.price <= maxPrice),
+    [],
+  );
+  return (
+    <p>
+      {visible.map((product) => product.title).join(', ')}
+      <button type="button" onClick={() => setMaxPrice(2500)}>
+        До 2500 ₽
+      </button>
+    </p>
+  );
+}
+```
+
+На старте — «Плед, Свеча». Нажали «До 2500 ₽». Что на странице?
+
+Ответ:
+
+**6.**
+
+```tsx
+function Price({ product }: { product: Product }) {
+  const [likes, setLikes] = useState(0);
+  function showPrice() {
+    console.log(`цена: ${product.title} — ${product.price} ₽`);
+  }
+  useEffect(() => {
+    showPrice();
+  }, [showPrice]);
+  return (
+    <p>
+      ♥ {likes}
+      <button type="button" onClick={() => setLikes(likes + 1)}>
+        ♥
+      </button>
+      <button type="button" onClick={showPrice}>
+        Цена сейчас
+      </button>
+    </p>
+  );
+}
+
+// на странице: <Price product={toaster} />
+```
+
+После каждого ♥ в консоли новая строка «цена: Тостер — 2000 ₽», хотя товар
+тот же. Почему эффект запускается снова? Одной фразой.
+
+Ответ:
+
+## Тема 4 — правила хуков
+
+**7.**
+
+```tsx
+function Like() {
+  function handleLike() {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const [likes, setLikes] = useState(0);
+    setLikes(likes + 1);
+  }
+  return (
+    <button type="button" onClick={handleLike}>
+      ♥
+    </button>
+  );
+}
+```
+
+Нажали ♥. Что произойдёт?
+
+Ответ:
+
+**8.**
+
+```tsx
+function CardTitle({ product }: { product: Product }) {
+  if (product.stock > 0) {
+    useEffect(() => {
+      document.title = product.title;
+    }, [product]);
+  }
+  return <p>{product.title}</p>;
+}
+```
+
+ESLint: `React Hook "useEffect" is called conditionally`. Хук вынесли из
+`if`:
+
+```tsx
+function CardTitle({ product }: { product: Product }) {
+  useEffect(() => {
+    // ← одна строка
+    document.title = product.title;
+  }, [product]);
+  return <p>{product.title}</p>;
+}
+```
+
+Допиши одну строку: заголовок по-прежнему меняется только у товара в
+наличии.
+
+Ответ:
+
+## Тема 5 — useReducer и useContext
+
+**9.**
+
+```tsx
+type CartAction = { type: 'add'; product: Product } | { type: 'clear' };
+
+function cartReducer(items: Product[], action: CartAction): Product[] {
+  switch (action.type) {
+    case 'add':
+      items.push(action.product);
+      return items;
+    case 'clear':
+      return [];
+  }
+}
+
+function Cart() {
+  const [items, dispatch] = useReducer(cartReducer, [toaster]);
+  return (
+    <p>
+      Корзина: {items.map((item) => item.title).join(', ')}
+      <button
+        type="button"
+        onClick={() => dispatch({ type: 'add', product: candle })}
+      >
+        + Свеча
+      </button>
+    </p>
+  );
+}
+```
+
+Нажали «+ Свеча». Что на странице?
+
+Ответ:
+
+**10.**
+
+```tsx
+const DiscountContext = createContext(0);
+
+function Price({ product }: { product: Product }) {
+  const discount = useContext(DiscountContext);
+  return <>{product.price - (product.price * discount) / 100} ₽</>;
+}
+
+function Page() {
+  return (
+    <p>
+      <DiscountContext value={10}>
+        <Price product={toaster} />
+      </DiscountContext>
+      {' · '}
+      <Price product={candle} />
+    </p>
+  );
+}
+```
+
+Что покажут две цены?
+
+Ответ:
+
+## Тема 6 — свои хуки
+
+**11.**
+
+```tsx
+function useToggle(initial: boolean): [boolean, () => void] {
+  const [on, setOn] = useState(initial);
+  return [on, () => setOn(!on)];
+}
+
+function DetailsButton() {
+  const [open, toggle] = useToggle(false);
+  return (
+    <button type="button" onClick={toggle}>
+      {open ? 'Свернуть' : 'Подробнее'}
+    </button>
+  );
+}
+
+function DetailsText() {
+  const [open] = useToggle(false);
+  return open && <p>2 слота, 800 Вт</p>;
+}
+
+// на странице:
+// <div>
+//   <DetailsButton />
+//   <DetailsText />
+// </div>
+```
+
+Нажали «Подробнее». Что на странице?
+
+Ответ:
+
+**12.**
+
+```tsx
+function useToggle(initial: boolean): [boolean, () => void] {
+  const [on, setOn] = useState(initial);
+  // ← одна строка
+}
+```
+
+Допиши одну строку: хук возвращает значение и функцию, которая меняет его
+на противоположное.
+
+Ответ:
+
+## Сложнее (в гейт не входит)
+
+**13.**
+
+```tsx
+function cartReducer(
+  items: Product[],
+  action: { type: 'add'; product: Product },
+): Product[] {
+  return [...items, action.product];
+}
+
+function Cart() {
+  const [items, dispatch] = useReducer(cartReducer, [toaster]);
+  function handleAdd() {
+    dispatch({ type: 'add', product: candle });
+    console.log(items.length);
+  }
+  return (
+    <p>
+      Корзина: {items.map((item) => item.title).join(', ')}
+      <button type="button" onClick={handleAdd}>
+        + Свеча
+      </button>
+    </p>
+  );
+}
+```
+
+Нажали «+ Свеча». Что выведет `console.log`?
+
+Ответ:
+
+## Часть 2 — практика: магазин на хуках
+
+Код — в файле `01_junior/1.10_react_hooks/shop-hooks.tsx`, условия шагов —
+в нём же. Запуск: `npm run dev` в папке блока → «shop-hooks» в списке слева.
+
+- Шаг решён, когда у него на странице ✓ и `npm run lint` не показывает на
+  строках шага ни ошибок, ни предупреждений.
+- `any` не использовать.
+- Проверки (`check`, `checkActions`, `checkTitle`, `checkLog`, `checkFocus`)
+  и код с пометкой «не меняйте» — условие задачи, не меняй их.
+- Demo 01–11 открывать можно — как документацию (в Части 1 — нельзя). Чат —
+  нельзя.
+- Каждый шаг — отдельный коммит.
+
+Счёт: шаг — 1, если ✓ и требования шага выполнены; 0.5 — ✓, но нарушено
+требование шага. Шагов 6, шаг 7 (сложнее) в гейт не входит.
+
+Итог — по формуле из `ROADMAP.md` → Часть 0: микровопросы X/12 × 50% +
+практика Y/6 × 50%, порог ≥80%. Ментор допишет его в конец файла после
+проверки обеих частей.
