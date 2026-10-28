@@ -113,9 +113,13 @@ function useLocalStorage(
   key: string,
   initial: string,
 ): [string, (next: string) => void] {
-  // YOUR CODE HERE — читать из localStorage и записывать в него
-  const [value, setValue] = useState(initial);
-  return [value, setValue];
+  // читать из localStorage и записывать в него
+  const [value, setValue] = useState(localStorage.getItem(key) ?? initial);
+  function setStored(next: string) {
+    setValue(next);
+    localStorage.setItem(key, next);
+  }
+  return [value, setStored];
 }
 
 function CatalogSort() {
