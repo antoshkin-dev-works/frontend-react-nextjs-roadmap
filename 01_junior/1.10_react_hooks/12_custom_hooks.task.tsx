@@ -191,8 +191,11 @@ const task3 = checkActions(
 // сравнивайте с 'true' (Блок 1.6, 05).
 // ============================================================
 function useStoredToggle(key: string): [boolean, () => void] {
-  // YOUR CODE HERE
-  return [false, () => {}];
+  const [value, setValue] = useLocalStorage(key, 'false');
+  const isOn = value === 'true';
+  const toggle = () => setValue(isOn ? 'false' : 'true');
+
+  return [isOn, toggle];
 }
 
 function StockFilter() {
