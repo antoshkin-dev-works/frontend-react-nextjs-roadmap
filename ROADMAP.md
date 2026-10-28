@@ -299,9 +299,10 @@ frontend-react-nextjs-roadmap/
 - [x] Правила хуков — `07_rules_of_hooks.demo.tsx`, `08_rules_of_hooks.task.tsx`
 - [x] `useReducer` и `useContext` — базово: состояние, которое меняется многими способами,
       данные без prop drilling — `09_useReducer_useContext.demo.tsx`, `10_useReducer_useContext.task.tsx`
-- [~] Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
+- [x] Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
       `useToggle`) — `11_custom_hooks.demo.tsx`, `12_custom_hooks.task.tsx`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока), порог ≥80%
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md`, практика — `shop-hooks.tsx`,
+      порог ≥80%
 
 > Темы 1.9–1.10 дополнены аудитом 2026-10-06 по главам react.dev/learn — главного
 > Junior-ресурса курса (см. «Книги и ресурсы Junior»): чистота компонента, state как
