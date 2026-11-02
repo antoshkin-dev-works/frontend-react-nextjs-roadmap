@@ -72,7 +72,7 @@ type CartAction =
   | { type: 'remove'; id: number }
   | { type: 'clear' };
 
-// YOUR CODE HERE — тело cartReducer
+// тело cartReducer
 function cartReducer(items: Product[], action: CartAction): Product[] {
   switch (action.type) {
     case 'add':
@@ -144,7 +144,7 @@ const step1b = checkActions(
 // Скидка по карте магазина в процентах; по умолчанию — 0 (не меняйте)
 const DiscountContext = createContext(0);
 
-// YOUR CODE HERE — скидка из DiscountContext
+// скидка из DiscountContext
 function Price({ price }: { price: number }) {
   const discount = useContext(DiscountContext);
   return (
@@ -166,7 +166,7 @@ const step2 = check(
 // ШАГ 3 (свой хук, useEffect): useDocumentTitle(title) — ставит
 // заголовок вкладки: title. Заголовок обновляется, когда title другой.
 // ============================================================
-// YOUR CODE HERE — тело useDocumentTitle
+// тело useDocumentTitle
 function useDocumentTitle(title: string) {
   useEffect(() => {
     document.title = title;
@@ -202,7 +202,7 @@ const step3 = checkTitle(
 //   <p class="shop-row">Распродажа: осталось 300 с</p>
 // Проверка смотрит журнал вызовов setInterval / clearInterval.
 // ============================================================
-// YOUR CODE HERE — таймер
+// таймер
 function SaleBanner() {
   const [seconds, setSeconds] = useState(300);
 
@@ -232,7 +232,7 @@ const step4 = checkLog(
 // getElementById не используйте: поле — элемент этого компонента.
 // Разметка уже готова, допишите ref и обработчик.
 // ============================================================
-// YOUR CODE HERE — ref на поле и обработчик «Найти»
+// ref на поле и обработчик «Найти»
 function SearchBox() {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -277,7 +277,7 @@ const step5 = checkFocus('Шаг 5', <SearchBox />, [{ click: 'Найти' }], '
 //      <p class="stock-note">Корзина пуста</p>
 // 6. Заголовок вкладки — «Корзина: 2 шт.»: useDocumentTitle из шага 3.
 // ============================================================
-// YOUR CODE HERE — ShopPage
+// ShopPage
 function ShopPage() {
   const [cart, dispatch] = useReducer(cartReducer, []);
   const [discount, setDiscount] = useState(0);
@@ -366,7 +366,7 @@ function filterByPrice(products: Product[], maxPrice: number) {
   return products.filter((product) => product.price <= maxPrice);
 }
 
-// YOUR CODE HERE — фильтр только при другом maxPrice
+// фильтр только при другом maxPrice
 function CatalogFilter() {
   const [maxPrice, setMaxPrice] = useState(1500);
   const [likes, setLikes] = useState(0);
