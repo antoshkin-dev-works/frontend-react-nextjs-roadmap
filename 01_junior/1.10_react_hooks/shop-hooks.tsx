@@ -30,6 +30,7 @@ import {
   useContext,
   useEffect,
   useReducer,
+  useRef,
   useState,
 } from 'react';
 import './01_useEffect.demo.css';
@@ -231,13 +232,19 @@ const step4 = checkLog(
 // ============================================================
 // YOUR CODE HERE — ref на поле и обработчик «Найти»
 function SearchBox() {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  function handleSearch() {
+    inputRef.current?.focus();
+  }
+
   return (
     <p className="shop-row">
       <label className="shop-field">
         Поиск
-        <input className="shop-field__input" type="search" />
+        <input ref={inputRef} className="shop-field__input" type="search" />
       </label>
-      <button className="shop-button" type="button">
+      <button className="shop-button" type="button" onClick={handleSearch}>
         Найти
       </button>
     </p>
