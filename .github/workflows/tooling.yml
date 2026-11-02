@@ -72,3 +72,20 @@ jobs:
       - run: npm ci
       # Только линт — как у Блока 1.9
       - run: npm run lint
+
+  block-1-11:
+    name: Block 1.11 — eslint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_junior/1.11_forms_validation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 01_junior/1.11_forms_validation/package-lock.json
+      - run: npm ci
+      # Только линт — как у Блока 1.9
+      - run: npm run lint
