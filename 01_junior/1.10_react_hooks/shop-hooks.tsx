@@ -65,6 +65,17 @@ type CartAction =
 
 // YOUR CODE HERE — тело cartReducer
 function cartReducer(items: Product[], action: CartAction): Product[] {
+  switch (action.type) {
+    case 'add':
+      if (items.some((item) => item.id === action.product.id)) {
+        return items;
+      }
+      return [...items, action.product];
+    case 'remove':
+      return items.filter((item) => item.id !== action.id);
+    case 'clear':
+      return [];
+  }
   return items;
 }
 
