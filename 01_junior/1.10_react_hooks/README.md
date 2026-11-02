@@ -34,7 +34,8 @@
 TOOLING_GUIDE.md → «Блок 1.9».
 
 ## Ассессмент
-См. `assessments/ASSESSMENT_Block_1_10.md` (создать при прохождении блока).
+См. `assessments/ASSESSMENT_Block_1_10.md`; практика (Часть 2) — `shop-hooks.tsx` в этой
+папке.
 
 ## Статус
 Актуальный статус — только в [ROADMAP.md](../../ROADMAP.md#часть-2-уровень-junior-0--junior-ориентир-57-месяцев) (чек-бокс блока) и [PROGRESS.md](../../PROGRESS.md). Этот файл не дублирует статус.

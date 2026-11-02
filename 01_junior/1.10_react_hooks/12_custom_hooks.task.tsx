@@ -113,9 +113,13 @@ function useLocalStorage(
   key: string,
   initial: string,
 ): [string, (next: string) => void] {
-  // YOUR CODE HERE — читать из localStorage и записывать в него
-  const [value, setValue] = useState(initial);
-  return [value, setValue];
+  // читать из localStorage и записывать в него
+  const [value, setValue] = useState(localStorage.getItem(key) ?? initial);
+  function setStored(next: string) {
+    setValue(next);
+    localStorage.setItem(key, next);
+  }
+  return [value, setStored];
 }
 
 function CatalogSort() {
@@ -169,7 +173,12 @@ const task3 = checkActions(
 // клика и что — после перезагрузки страницы? Одной фразой — почему.
 // ============================================================
 /*
-  YOUR ANSWER HERE (сразу после клика / после перезагрузки и почему):
+  Ответ (сразу после клика / после перезагрузки и почему):
+
+  Сразу после клика — «Москва», после перезагрузки — «Казань».
+
+  Почему: у каждого вызова useLocalStorage свой state, а localStorage
+  читается только при первой отрисовке.
 */
 
 // ============================================================
@@ -182,8 +191,11 @@ const task3 = checkActions(
 // сравнивайте с 'true' (Блок 1.6, 05).
 // ============================================================
 function useStoredToggle(key: string): [boolean, () => void] {
-  // YOUR CODE HERE
-  return [false, () => {}];
+  const [value, setValue] = useLocalStorage(key, 'false');
+  const isOn = value === 'true';
+  const toggle = () => setValue(isOn ? 'false' : 'true');
+
+  return [isOn, toggle];
 }
 
 function StockFilter() {
@@ -210,7 +222,11 @@ const task5 = checkActions(
 // Хуков внутри нет. Одной-двумя фразами: что вы ответите?
 // ============================================================
 /*
-  YOUR ANSWER HERE (что ответить):
+  Ответ (что ответить):
+
+  Верните имя formatPrice: use в имени — только у функции, внутри
+  которой есть хуки. Иначе ESLint начнёт проверять её по правилам хуков
+  и запретит обычный вызов, например useFormatPrice(p.price) внутри map.
 */
 
 // ------------------------------------------------------------
