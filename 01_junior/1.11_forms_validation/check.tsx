@@ -21,7 +21,13 @@
                                               списка разные имена);
     { type: 'текст', into: 'подпись поля' } — ввод в поле внутри <label>,
                                               подпись которого так
-                                              начинается;
+                                              начинается; поле — <input>
+                                              или <textarea>;
+    { choose: 'value', into: 'подпись' }    — выбор пункта <select>;
+    { toggle: 'подпись' }                   — клик по флажку;
+    { enter: 'подпись поля' }               — Enter в поле: отправляет
+                                              форму поля; поля вне формы
+                                              Enter не отправляет;
     { reload: true }                        — перезагрузка: компонент
                                               убирают и рисуют заново,
                                               localStorage остаётся.
@@ -30,7 +36,14 @@
   localStorage на время прогона пустой, а после прогона в нём снова то,
   что было: записи компонента в проверке не попадают на стенд и в
   следующий прогон.
-  Здесь HTML снимает браузер (innerHTML): <input> записан без /.
+  Клик по кнопке type="submit" тоже отправляет форму. Форма вне страницы
+  сама не отправляется, поэтому отправку проверка делает сама: посылает
+  событие submit. Если обработчик не вызвал e.preventDefault(), это ✗:
+  браузер перезагрузил бы страницу.
+  Здесь HTML снимает браузер (innerHTML): <input> записан без /. Положение
+  флажка и выбранный пункт в HTML сами не меняются, поэтому перед снимком
+  проверка переносит их в атрибуты checked и selected: в снимке видно, что
+  поле показывает на самом деле.
   Разметка снимается сразу после клика — первый кадр: эффекты уже
   отработали, но state, который эффект поменял через setX после этой
   отрисовки, в снимок ещё не попал (он проявится только после следующего
@@ -164,7 +177,12 @@ export function check(title: string, node: ReactNode, expected: string) {
 // ---------- checkActions: проверка с кликами и вводом ----------
 
 export type Action =
-  { click: string } | { type: string; into: string } | { reload: true };
+  | { click: string }
+  | { type: string; into: string }
+  | { choose: string; into: string }
+  | { toggle: string }
+  | { enter: string }
+  | { reload: true };
 
 // rendered: false — компонент упал; на странице его тогда не рисуем.
 // title — заголовок вкладки после действий (для checkTitle)
@@ -175,6 +193,11 @@ type Run =
 const describe = (action: Action): string => {
   if ('click' in action) return `клик «${action.click}»`;
   if ('reload' in action) return 'перезагрузка';
+  if ('choose' in action) {
+    return `выбор «${action.choose}» в поле «${action.into}»`;
+  }
+  if ('toggle' in action) return `флажок «${action.toggle}»`;
+  if ('enter' in action) return `Enter в поле «${action.enter}»`;
   return `ввод «${action.type}» в поле «${action.into}»`;
 };
 
@@ -196,22 +219,47 @@ function findButton(container: HTMLElement, name: string) {
   );
 }
 
-function findInput(container: HTMLElement, label: string) {
+type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+function findField(container: HTMLElement, label: string) {
   const found = Array.from(container.querySelectorAll('label')).find(
     (element) => element.textContent?.startsWith(label),
   );
-  return found?.querySelector('input') ?? null;
+  return found?.querySelector<Field>('input, select, textarea') ?? null;
 }
 
 // React замечает ввод, только если value поменял «родной» сеттер браузера
-// и пришло событие input (его React слушает для onChange)
-function typeInto(input: HTMLInputElement, text: string) {
-  const setValue = Object.getOwnPropertyDescriptor(
-    HTMLInputElement.prototype,
-    'value',
-  )?.set;
-  setValue?.call(input, text);
-  input.dispatchEvent(new Event('input', { bubbles: true }));
+// и пришло событие: input — для поля и textarea, change — для select
+function setFieldValue(field: Field, text: string) {
+  const proto =
+    field instanceof HTMLSelectElement
+      ? HTMLSelectElement.prototype
+      : field instanceof HTMLTextAreaElement
+        ? HTMLTextAreaElement.prototype
+        : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(field, text);
+  const eventName = field instanceof HTMLSelectElement ? 'change' : 'input';
+  field.dispatchEvent(new Event(eventName, { bubbles: true }));
+}
+
+// Отправка формы вне страницы. Возвращает причину ✗ или null
+function submitForm(form: HTMLFormElement): string | null {
+  const event = new Event('submit', { bubbles: true, cancelable: true });
+  flushSync(() => form.dispatchEvent(event));
+  return event.defaultPrevented
+    ? null
+    : 'Форма отправлена без e.preventDefault(): браузер перезагрузил бы страницу.';
+}
+
+// Снимок разметки: положение флажков и выбранный пункт — в атрибутах
+function htmlOf(container: HTMLElement): string {
+  container
+    .querySelectorAll<HTMLInputElement>('input[type="checkbox"]')
+    .forEach((box) => box.toggleAttribute('checked', box.checked));
+  container
+    .querySelectorAll('option')
+    .forEach((option) => option.toggleAttribute('selected', option.selected));
+  return container.innerHTML;
 }
 
 const messageOf = (error: unknown): string =>
@@ -258,7 +306,7 @@ function run(node: ReactNode, actions: Action[]): Run {
     draw(root);
     const failed = renderError();
     if (failed) return failed;
-    const before = container.innerHTML;
+    const before = htmlOf(container);
 
     for (const action of actions) {
       mark(describe(action));
@@ -267,23 +315,47 @@ function run(node: ReactNode, actions: Action[]): Run {
         if (!button) {
           return { error: `Нет кнопки «${action.click}».`, rendered: true };
         }
+        const form = button.type === 'submit' ? button.form : null;
+        // Форму вне страницы браузер не отправит и напишет об этом в
+        // консоль: его действие отменяем, отправляет submitForm
+        if (form) {
+          button.addEventListener('click', (e) => e.preventDefault(), {
+            once: true,
+          });
+        }
         flushSync(() => button.click());
+        const notPrevented = form && submitForm(form);
+        if (notPrevented) return { error: notPrevented, rendered: true };
       } else if ('reload' in action) {
         // Как перезагрузка страницы: state пропадает, localStorage — нет
         root.unmount();
         root = createRun();
         draw(root);
+      } else if ('toggle' in action) {
+        const box = findField(container, action.toggle);
+        if (!(box instanceof HTMLInputElement)) {
+          return { error: `Нет флажка «${action.toggle}».`, rendered: true };
+        }
+        flushSync(() => box.click());
+      } else if ('enter' in action) {
+        const field = findField(container, action.enter);
+        if (!field) {
+          return { error: `Нет поля «${action.enter}».`, rendered: true };
+        }
+        const notPrevented = field.form && submitForm(field.form);
+        if (notPrevented) return { error: notPrevented, rendered: true };
       } else {
-        const input = findInput(container, action.into);
-        if (!input) {
+        const field = findField(container, action.into);
+        if (!field) {
           return { error: `Нет поля «${action.into}».`, rendered: true };
         }
-        flushSync(() => typeInto(input, action.type));
+        const text = 'choose' in action ? action.choose : action.type;
+        flushSync(() => setFieldValue(field, text));
       }
       const failedAfter = renderError();
       if (failedAfter) return failedAfter;
     }
-    return { before, after: container.innerHTML, title: document.title };
+    return { before, after: htmlOf(container), title: document.title };
   } catch (error) {
     return { error: messageOf(error), rendered: false };
   } finally {
