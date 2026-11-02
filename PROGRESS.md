@@ -16,6 +16,28 @@
 
 ---
 
+## 2026-11-02 — Блок 1.11: старт, demo 01
+
+- Что сделано:
+  - Ветка `practice/junior-1.11` от `main` после мержа 1.10. Папка блока —
+    копия Vite-проекта 1.10 (по `TOOLING_GUIDE.md`): `package.json` и lock с
+    новым именем, папка в `ignores` корневого ESLint, своя задача в CI.
+  - `01_controlled_forms.demo.tsx`, 8 пунктов: value + onChange, value без
+    onChange, onSubmit и preventDefault, флажок, select и textarea, число из
+    поля, defaultValue + ref, что выбрать. Рамки сверены с ROADMAP: Actions —
+    Блок 2.2, React Hook Form и файлы — Блок 2.10, только строкой «для
+    любопытных»; валидация — demo 03.
+  - Прогон: `npm run typecheck` и `npm run lint` чистые; все пункты пройдены
+    в браузере настоящим вводом, кликами и Enter; тексты предупреждений в
+    demo — из консоли.
+- Проблемы/вопросы:
+  - `FormEvent` в `@types/react` 19.3 помечен устаревшим: в demo —
+    `SubmitEvent<HTMLFormElement>` из пакета react.
+- Следующий шаг: менти читает demo 01 и называет непонятные пункты, пункты
+  переписываются; только потом task 02 с проверкой перед выдачей.
+
+---
+
 ## 2026-11-02 — Блок 1.10: ассессмент пройден, 91.7%
 
 - Что сделано:

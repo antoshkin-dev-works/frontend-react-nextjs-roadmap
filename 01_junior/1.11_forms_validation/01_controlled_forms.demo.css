@@ -1,0 +1,70 @@
+/*
+  Стили примеров темы 01–02: их подключают demo 01, парный task 02 и
+  файлы следующих тем блока.
+  Блоки shop-row, shop-button и shop-field — те же, что в Блоке 1.10
+  (01_useEffect.demo.css, 03_useRef.demo.css). Новые: shop-form (форма:
+  поля и кнопка в колонку) и shop-check (флажок и подпись в ряд). В других
+  темах блока эти имена не переопределяем: CSS открытых файлов остаётся на
+  странице.
+  Цвета — токены просмотрщика (viewer.css): так работает тёмная тема.
+*/
+
+.shop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.shop-button {
+  padding: 4px 12px;
+  color: var(--ink);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.shop-button:hover {
+  border-color: var(--accent);
+}
+
+.shop-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.shop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shop-field__input {
+  padding: 4px 8px;
+  color: var(--ink);
+  font: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.shop-field__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.shop-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.shop-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
