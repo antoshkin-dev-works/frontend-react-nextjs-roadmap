@@ -247,7 +247,8 @@ function CardTitle({ product }: { product: Product }) {
 Допиши одну строку: заголовок по-прежнему меняется только у товара в
 наличии.
 
-Ответ:
+Ответ: if (product.stock > 0) document.title = product.title;
+(условие переносится внутрь эффекта — хук вызывается всегда, а логика остаётся условной.)
 
 ## Тема 5 — useReducer и useContext
 
