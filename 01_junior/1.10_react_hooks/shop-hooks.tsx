@@ -27,8 +27,10 @@
 // demo.
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useReducer,
   useRef,
   useState,
@@ -368,7 +370,8 @@ function filterByPrice(products: Product[], maxPrice: number) {
 function CatalogFilter() {
   const [maxPrice, setMaxPrice] = useState(1500);
   const [likes, setLikes] = useState(0);
-  const visible = filterByPrice(catalog, maxPrice);
+  // const visible = filterByPrice(catalog, maxPrice);
+  const visible = useMemo(() => filterByPrice(catalog, maxPrice), [maxPrice]);
   return (
     <p className="shop-row">
       {visible.map((product) => product.title).join(', ')} · ♥ {likes}
