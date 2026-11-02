@@ -25,7 +25,7 @@
 */
 // Остальные импорты из react допишите сами, когда понадобятся, — как в
 // demo.
-import { createContext, useReducer, useState } from 'react';
+import { createContext, useContext, useReducer, useState } from 'react';
 import './01_useEffect.demo.css';
 import './03_useRef.demo.css';
 import {
@@ -137,7 +137,10 @@ const DiscountContext = createContext(0);
 
 // YOUR CODE HERE — скидка из DiscountContext
 function Price({ price }: { price: number }) {
-  return <span className="price-tag">{price} ₽</span>;
+  const discount = useContext(DiscountContext);
+  return (
+    <span className="price-tag">{price - (price * discount) / 100} ₽</span>
+  );
 }
 const step2 = check(
   'Шаг 2',
