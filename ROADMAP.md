@@ -290,7 +290,7 @@ frontend-react-nextjs-roadmap/
 - [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_9.md`, порог ≥80% (итог 75.8% →
       переассессмент `REASSESSMENT_Block_1_9.md`, 95.8%)
 
-### Блок 1.10. React хуки (3 недели) `[~]`
+### Блок 1.10. React хуки (3 недели) `[x]`
 - [x] `useEffect` (жизненный цикл, cleanup); когда эффект не нужен; почему в StrictMode эффект
       запускается дважды — `01_useEffect.demo.tsx`, `02_useEffect.task.tsx`
 - [x] `useRef` — `03_useRef.demo.tsx`, `04_useRef.task.tsx`
@@ -301,7 +301,7 @@ frontend-react-nextjs-roadmap/
       данные без prop drilling — `09_useReducer_useContext.demo.tsx`, `10_useReducer_useContext.task.tsx`
 - [x] Свои хуки — базово: вынести повторяющуюся логику в функцию `use…` (`useLocalStorage`,
       `useToggle`) — `11_custom_hooks.demo.tsx`, `12_custom_hooks.task.tsx`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md`, практика — `shop-hooks.tsx`,
+- [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_10.md`, практика — `shop-hooks.tsx`,
       порог ≥80%
 
 > Темы 1.9–1.10 дополнены аудитом 2026-10-06 по главам react.dev/learn — главного
