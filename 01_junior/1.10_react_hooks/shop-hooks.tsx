@@ -25,7 +25,13 @@
 */
 // Остальные импорты из react допишите сами, когда понадобятся, — как в
 // demo.
-import { createContext, useContext, useReducer, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useReducer,
+  useState,
+} from 'react';
 import './01_useEffect.demo.css';
 import './03_useRef.demo.css';
 import {
@@ -158,7 +164,11 @@ const step2 = check(
 // заголовок вкладки: title. Заголовок обновляется, когда title другой.
 // ============================================================
 // YOUR CODE HERE — тело useDocumentTitle
-function useDocumentTitle(title: string) {}
+function useDocumentTitle(title: string) {
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+}
 
 // Счётчик для проверки шага 3 (не меняйте)
 function TitleCheck() {
