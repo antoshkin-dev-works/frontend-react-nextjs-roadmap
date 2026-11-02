@@ -44,6 +44,7 @@ function SearchBox() {
         <input
           className="shop-field__input"
           type="search"
+          value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
       </label>
