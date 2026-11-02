@@ -277,7 +277,52 @@ const step5 = checkFocus('Шаг 5', <SearchBox />, [{ click: 'Найти' }], '
 // ============================================================
 // YOUR CODE HERE — ShopPage
 function ShopPage() {
-  return null;
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [discount, setDiscount] = useState(0);
+
+  useDocumentTitle(`Корзина: ${cart.length} шт.`);
+
+  const total = cart.reduce((sum, product) => sum + product.price, 0);
+
+  return (
+    <>
+      <button
+        className="shop-button"
+        type="button"
+        onClick={() => setDiscount(discount === 0 ? 10 : 0)}
+      >
+        {discount === 0 ? 'Карта магазина: нет' : 'Карта магазина: −10%'}
+      </button>
+
+      <DiscountContext value={discount}>
+        <ul className="catalog">
+          {catalog.map((product) => (
+            <li className="shop-row" key={product.id}>
+              {product.title}
+              <Price price={product.price} />
+
+              <button
+                className="shop-button"
+                type="button"
+                aria-label={`${product.title}: в корзину`}
+                onClick={() => dispatch({ type: 'add', product })}
+              >
+                В корзину
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {cart.length === 0 ? (
+          <p className="stock-note">Корзина пуста</p>
+        ) : (
+          <p className="shop-row">
+            Товаров: {cart.length}, итого: <Price price={total} />
+          </p>
+        )}
+      </DiscountContext>
+    </>
+  );
 }
 const step6a = checkActions(
   'Шаг 6 (а) — корзина и карта магазина',
