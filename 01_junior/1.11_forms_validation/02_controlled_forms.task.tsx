@@ -121,24 +121,31 @@ function AddressForm() {
   const [address, setAddress] = useState('');
   const [saved, setSaved] = useState('нет');
   // YOUR CODE HERE — форма и обработчик отправки
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSaved(address);
+    setAddress('');
+  }
   return (
     <>
-      <label className="shop-field">
-        Адрес
-        <input
-          className="shop-field__input"
-          type="text"
-          value={address}
-          onChange={(e) => setAddress(e.target.value)}
-        />
-      </label>
-      <button
-        className="shop-button"
-        type="button"
-        onClick={() => setSaved(address)}
-      >
-        Сохранить
-      </button>
+      <form className="shop-form" onSubmit={handleSubmit}>
+        <label className="shop-field">
+          Адрес
+          <input
+            className="shop-field__input"
+            type="text"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+          />
+        </label>
+        <button
+          className="shop-button"
+          type="submit"
+          onClick={() => setSaved(address)}
+        >
+          Сохранить
+        </button>
+      </form>
       <p>Сохранён: {saved}</p>
     </>
   );
