@@ -81,12 +81,22 @@ function Recipient() {
       <label className="shop-field">
         Получатель
         {/* YOUR CODE HERE — поле, в котором можно печатать */}
-        <input className="shop-field__input" type="text" value={recipient} />
+        <input
+          className="shop-field__input"
+          type="text"
+          value={recipient}
+          onChange={(e) => setRecipient(e.target.value)}
+        />
       </label>
       <label className="shop-field">
         Артикул
         {/* YOUR CODE HERE — поле только для показа */}
-        <input className="shop-field__input" type="text" value="T-100" />
+        <input
+          className="shop-field__input"
+          type="text"
+          value="T-100"
+          readOnly
+        />
       </label>
       <p>Заказ на: {recipient}</p>
     </>
