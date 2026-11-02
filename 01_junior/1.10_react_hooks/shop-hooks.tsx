@@ -201,7 +201,15 @@ const step3 = checkTitle(
 // ============================================================
 // YOUR CODE HERE — таймер
 function SaleBanner() {
-  return <p className="shop-row">Распродажа: осталось 300 с</p>;
+  const [seconds, setSeconds] = useState(300);
+
+  useEffect(() => {
+    const timerId = setInterval(() => setSeconds((s) => s - 1), 1000);
+
+    return () => clearInterval(timerId);
+  }, []);
+
+  return <p className="shop-row">Распродажа: осталось {seconds} с</p>;
 }
 const step4 = checkLog(
   'Шаг 4',
