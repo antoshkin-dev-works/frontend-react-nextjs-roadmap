@@ -312,7 +312,7 @@ frontend-react-nextjs-roadmap/
 > переехали сюда из Блока 2.2, там осталась продвинутая часть.
 
 ### Блок 1.11. Формы и валидация (1 неделя) `[~]`
-- [~] Controlled vs uncontrolled компоненты — `01_controlled_forms.demo.tsx`, `02_controlled_forms.task.tsx`
+- [x] Controlled vs uncontrolled компоненты — `01_controlled_forms.demo.tsx`, `02_controlled_forms.task.tsx`
 - [ ] Базовая клиентская валидация — `03_validation_basics.demo.tsx`, `04_validation_basics.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md` (создать при прохождении блока), порог ≥80%
 
