@@ -28,7 +28,9 @@
     { enter: 'подпись поля' }               — Enter в поле: отправляет
                                               форму поля; поля вне формы
                                               Enter не отправляет;
-    { reload: true }                        — перезагрузка: компонент
+    { blur: 'подпись поля' }                — уход с поля (Tab или щелчок
+                                              мимо): срабатывает onBlur;
+    { reload: true }                      — перезагрузка: компонент
                                               убирают и рисуют заново,
                                               localStorage остаётся.
   Сценарий прогоняется дважды, каждый раз с нуля: если второй прогон дал
@@ -39,7 +41,9 @@
   Клик по кнопке type="submit" тоже отправляет форму. Форма вне страницы
   сама не отправляется, поэтому отправку проверка делает сама: посылает
   событие submit. Если обработчик не вызвал e.preventDefault(), это ✗:
-  браузер перезагрузил бы страницу.
+  браузер перезагрузил бы страницу. Как и браузер, перед отправкой
+  проверка смотрит required и type="email" (тема 03): не прошли, а у формы
+  нет noValidate — форма не отправляется, onSubmit не вызывается.
   Здесь HTML снимает браузер (innerHTML): <input> записан без /. Положение
   флажка и выбранный пункт в HTML сами не меняются, поэтому перед снимком
   проверка переносит их в атрибуты checked и selected: в снимке видно, что
@@ -182,6 +186,7 @@ export type Action =
   | { choose: string; into: string }
   | { toggle: string }
   | { enter: string }
+  | { blur: string }
   | { reload: true };
 
 // rendered: false — компонент упал; на странице его тогда не рисуем.
@@ -198,6 +203,7 @@ const describe = (action: Action): string => {
   }
   if ('toggle' in action) return `флажок «${action.toggle}»`;
   if ('enter' in action) return `Enter в поле «${action.enter}»`;
+  if ('blur' in action) return `уход с поля «${action.blur}»`;
   return `ввод «${action.type}» в поле «${action.into}»`;
 };
 
@@ -242,8 +248,12 @@ function setFieldValue(field: Field, text: string) {
   field.dispatchEvent(new Event(eventName, { bubbles: true }));
 }
 
-// Отправка формы вне страницы. Возвращает причину ✗ или null
+// Отправка формы вне страницы. Возвращает причину ✗ или null.
+// checkValidity — проверка браузера (required, type="email"): как при
+// настоящей отправке, непрошедшая форма без noValidate не отправляется.
+// Подсказку у поля браузер вне страницы не рисует.
 function submitForm(form: HTMLFormElement): string | null {
+  if (!form.noValidate && !form.checkValidity()) return null;
   const event = new Event('submit', { bubbles: true, cancelable: true });
   flushSync(() => form.dispatchEvent(event));
   return event.defaultPrevented
@@ -344,6 +354,15 @@ function run(node: ReactNode, actions: Action[]): Run {
         }
         const notPrevented = field.form && submitForm(field.form);
         if (notPrevented) return { error: notPrevented, rendered: true };
+      } else if ('blur' in action) {
+        const field = findField(container, action.blur);
+        if (!field) {
+          return { error: `Нет поля «${action.blur}».`, rendered: true };
+        }
+        // onBlur в React слушает событие focusout: оно всплывает до корня
+        flushSync(() =>
+          field.dispatchEvent(new FocusEvent('focusout', { bubbles: true })),
+        );
       } else {
         const field = findField(container, action.into);
         if (!field) {
