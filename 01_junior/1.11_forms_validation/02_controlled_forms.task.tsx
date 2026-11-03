@@ -170,19 +170,23 @@ const task3b = checkActions(
 // ============================================================
 function StockFilter() {
   // YOUR CODE HERE — состояние флажка
-  const [inStock, setInStock] = useState('');
+  const [inStock, setInStock] = useState(false);
   return (
     <>
       <label className="shop-check">
-        <input type="checkbox" onChange={(e) => setInStock(e.target.value)} />
+        <input
+          type="checkbox"
+          onChange={(e) => setInStock(e.target.checked)}
+          checked={inStock}
+        />
         Только в наличии
       </label>
       <p className="shop-row">
-        Фильтр: {inStock}
+        Фильтр: {inStock ? 'да' : 'нет'}
         <button
           className="shop-button"
           type="button"
-          onClick={() => setInStock('')}
+          onClick={() => setInStock(false)}
         >
           Сбросить
         </button>
