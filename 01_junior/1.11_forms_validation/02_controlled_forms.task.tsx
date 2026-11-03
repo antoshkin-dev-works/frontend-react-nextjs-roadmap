@@ -262,7 +262,7 @@ const task5 = checkActions(
 // ============================================================
 function GiftQuantity() {
   // YOUR CODE HERE — в state число, а не строка
-  const [quantity, setQuantity] = useState('1');
+  const [quantity, setQuantity] = useState(1);
   return (
     <>
       <label className="shop-field">
@@ -271,7 +271,7 @@ function GiftQuantity() {
           className="shop-field__input"
           type="number"
           value={quantity}
-          onChange={(e) => setQuantity(e.target.value)}
+          onChange={(e) => setQuantity(Number(e.target.value))}
         />
       </label>
       <p>С подарком: {quantity + 1} шт.</p>
