@@ -54,7 +54,8 @@ function StockAlert() {
           {/* YOUR CODE HERE — атрибуты проверки браузера */}
           <input
             className="shop-field__input"
-            type="text"
+            type="email"
+            required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
