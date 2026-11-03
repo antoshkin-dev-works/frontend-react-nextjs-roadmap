@@ -40,7 +40,7 @@ function SearchBox() {
     <>
       <label className="shop-field">
         Поиск
-        {/* YOUR CODE HERE — поле показывает state */}
+        {/* поле показывает state */}
         <input
           className="shop-field__input"
           type="search"
@@ -80,7 +80,7 @@ function Recipient() {
     <>
       <label className="shop-field">
         Получатель
-        {/* YOUR CODE HERE — поле, в котором можно печатать */}
+        {/* поле, в котором можно печатать */}
         <input
           className="shop-field__input"
           type="text"
@@ -90,7 +90,7 @@ function Recipient() {
       </label>
       <label className="shop-field">
         Артикул
-        {/* YOUR CODE HERE — поле только для показа */}
+        {/* поле только для показа */}
         <input
           className="shop-field__input"
           type="text"
@@ -120,7 +120,7 @@ const task2 = checkActions(
 function AddressForm() {
   const [address, setAddress] = useState('');
   const [saved, setSaved] = useState('нет');
-  // YOUR CODE HERE — форма и обработчик отправки
+  // форма и обработчик отправки
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setSaved(address);
@@ -138,11 +138,7 @@ function AddressForm() {
             onChange={(e) => setAddress(e.target.value)}
           />
         </label>
-        <button
-          className="shop-button"
-          type="submit"
-          onClick={() => setSaved(address)}
-        >
+        <button className="shop-button" type="submit">
           Сохранить
         </button>
       </form>
@@ -169,7 +165,7 @@ const task3b = checkActions(
 // и кнопка флажок не снимает. Исправьте state, флажок, строку и кнопку.
 // ============================================================
 function StockFilter() {
-  // YOUR CODE HERE — состояние флажка
+  // состояние флажка
   const [inStock, setInStock] = useState(false);
   return (
     <>
@@ -214,7 +210,7 @@ const task4b = checkActions(
 // строке под полями — значения через двоеточие, например: 3: Греет слабо
 // ============================================================
 function ReviewForm() {
-  // YOUR CODE HERE — state, value и onChange обоих полей, строка под ними
+  // state, value и onChange обоих полей, строка под ними
   const [grade, setGrade] = useState('5');
   const [comment, setComment] = useState('Всё отлично');
 
@@ -261,7 +257,7 @@ const task5 = checkActions(
 // количество в state числом.
 // ============================================================
 function GiftQuantity() {
-  // YOUR CODE HERE — в state число, а не строка
+  // в state число, а не строка
   const [quantity, setQuantity] = useState(1);
   return (
     <>
@@ -292,11 +288,11 @@ const task6 = checkActions(
 // ============================================================
 function ZipForm() {
   const [sent, setSent] = useState('нет');
-  // YOUR CODE HERE — ref на поле; при отправке прочитать его текст
-  const sentRef = useRef<HTMLInputElement>(null);
+  // ref на поле; при отправке прочитать его текст
+  const zipRef = useRef<HTMLInputElement>(null);
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(sentRef.current?.value ?? '');
+    setSent(zipRef.current?.value ?? '');
   }
   return (
     <>
@@ -306,8 +302,8 @@ function ZipForm() {
           <input
             className="shop-field__input"
             type="text"
-            ref={sentRef}
-            defaultValue={420000}
+            ref={zipRef}
+            defaultValue="420000"
           />
         </label>
         <button className="shop-button" type="submit">
@@ -335,7 +331,7 @@ const task7 = checkActions(
 //   г) поле с кнопкой «Очистить» рядом.
 // ============================================================
 /*
-  YOUR ANSWER HERE (а, б, в, г):
+  Ответ (а, б, в, г):
   а) управляемое
 
   б) неуправляемое
