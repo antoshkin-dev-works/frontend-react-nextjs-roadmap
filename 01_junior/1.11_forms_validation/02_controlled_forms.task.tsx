@@ -215,22 +215,33 @@ const task4b = checkActions(
 // ============================================================
 function ReviewForm() {
   // YOUR CODE HERE — state, value и onChange обоих полей, строка под ними
+  const [grade, setGrade] = useState('5');
+  const [comment, setComment] = useState('Всё отлично');
+
   return (
     <>
       <label className="shop-field">
         Оценка
-        <select className="shop-field__input">
+        <select
+          className="shop-field__input"
+          value={grade}
+          onChange={(e) => setGrade(e.target.value)}
+        >
           <option value="3">Средне</option>
-          <option value="5" selected>
-            Отлично
-          </option>
+          <option value="5">Отлично</option>
         </select>
       </label>
       <label className="shop-field">
         Отзыв
-        <textarea className="shop-field__input">Всё отлично</textarea>
+        <textarea
+          className="shop-field__input"
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+        />
       </label>
-      <p>Значения поля — сюда</p>
+      <p>
+        {grade}: {comment}
+      </p>
     </>
   );
 }
