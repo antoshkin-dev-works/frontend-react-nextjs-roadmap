@@ -353,35 +353,63 @@ const task7 = checkActions(
 // заказ, например: «Заказ: Анна, courier, упаковка: да», — а поля
 // возвращаются к emptyOrder.
 // ============================================================
-const emptyOrder = { name: '', delivery: 'pickup', gift: false };
+type Order = { name: string; delivery: string; gift: boolean };
+const emptyOrder: Order = { name: '', delivery: 'pickup', gift: false };
 
 function OrderForm() {
-  // YOUR CODE HERE — value / checked и onChange у полей, отправка
-  const [order, setOrder] = useState(emptyOrder);
-  const [placed, setPlaced] = useState('нет');
+  // value / checked и onChange у полей, отправка
+  const [order, setOrder] = useState<Order>(emptyOrder);
+  const [placed, setPlaced] = useState<Order | null>(null);
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPlaced(order);
+    setOrder({ ...emptyOrder });
+  }
+
   return (
     <>
-      <form className="shop-form">
+      <form className="shop-form" onSubmit={handleSubmit}>
         <label className="shop-field">
           Имя
-          <input className="shop-field__input" type="text" />
+          <input
+            className="shop-field__input"
+            type="text"
+            value={order.name}
+            onChange={(e) => setOrder({ ...order, name: e.target.value })}
+          />
         </label>
         <label className="shop-field">
           Доставка
-          <select className="shop-field__input">
+          <select
+            className="shop-field__input"
+            value={order.delivery}
+            onChange={(e) => setOrder({ ...order, delivery: e.target.value })}
+          >
             <option value="pickup">Самовывоз</option>
             <option value="courier">Курьер</option>
           </select>
         </label>
         <label className="shop-check">
-          <input type="checkbox" />
+          <input
+            type="checkbox"
+            onChange={(e) => setOrder({ ...order, gift: e.target.checked })}
+            checked={order.gift}
+          />
           Подарочная упаковка
         </label>
         <button className="shop-button" type="submit">
           Оформить
         </button>
       </form>
-      <p>Заказ: {placed}</p>
+      {placed ? (
+        <p>
+          Заказ:{' '}
+          {`${placed.name}, ${placed.delivery}, упаковка: ${placed.gift ? 'да' : 'нет'}`}
+        </p>
+      ) : (
+        <p>Заказов нет</p>
+      )}
     </>
   );
 }
