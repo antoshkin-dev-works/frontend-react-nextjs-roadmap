@@ -12,6 +12,12 @@
 - `03_validation_basics.demo.tsx`
 - `04_validation_basics.task.tsx`
 
+## Как запустить
+В папке блока: `npm install` (один раз), затем `npm run dev` и открыть
+адрес из терминала — слева список demo/task-файлов. Проверка типов —
+`npm run typecheck`, линт — `npm run lint`. Устроено, как в Блоке 1.9 —
+TOOLING_GUIDE.md → «Блок 1.9».
+
 ## Ассессмент
 См. `assessments/ASSESSMENT_Block_1_11.md` (создать при прохождении блока).
 

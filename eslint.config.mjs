@@ -27,6 +27,7 @@ export default [
       '01_junior/1.7_tools_git_workflow/playground/',
       '01_junior/1.9_react_basics/',
       '01_junior/1.10_react_hooks/',
+      '01_junior/1.11_forms_validation/',
     ],
   },
   js.configs.recommended,
