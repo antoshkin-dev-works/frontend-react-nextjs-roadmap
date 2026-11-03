@@ -24,7 +24,7 @@
   разметке дописывайте после уже имеющихся — так порядок атрибутов совпадёт
   с проверкой.
 */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { SubmitEvent } from 'react';
 import './01_controlled_forms.demo.css';
 import { checkActions } from './check';
@@ -293,8 +293,10 @@ const task6 = checkActions(
 function ZipForm() {
   const [sent, setSent] = useState('нет');
   // YOUR CODE HERE — ref на поле; при отправке прочитать его текст
+  const sentRef = useRef<HTMLInputElement>(null);
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSent(sentRef.current?.value ?? '');
   }
   return (
     <>
@@ -304,8 +306,8 @@ function ZipForm() {
           <input
             className="shop-field__input"
             type="text"
-            value="420000"
-            readOnly
+            ref={sentRef}
+            defaultValue={420000}
           />
         </label>
         <button className="shop-button" type="submit">
