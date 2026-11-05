@@ -172,7 +172,7 @@ function PromoCode() {
   return (
     <>
       {/* YOUR CODE HERE — один атрибут формы */}
-      <form className="shop-form" onSubmit={handleSubmit}>
+      <form className="shop-form" noValidate onSubmit={handleSubmit}>
         <label className="shop-field">
           Промокод
           <input
