@@ -496,7 +496,10 @@ const task7b = checkActions(
 // ============================================================
 /*
   YOUR ANSWER HERE (а, б, в, г):
-
+  а) required + type="email" (нативная валидация, без novalidate)
+  б) pattern="\S.*" (или trim в JS на submit/input)
+  в) form novalidate + свои <p class="shop-error"> и aria-describedby
+  г) пустой aria-invalid до первого input/blur (валидация по событию, не при рендере)
 */
 
 // ============================================================
