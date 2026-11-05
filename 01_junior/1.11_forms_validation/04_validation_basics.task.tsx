@@ -274,18 +274,18 @@ const task4b = checkActions(
 // ============================================================
 function CityOrder() {
   const [city, setCity] = useState('');
-  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const [ordered, setOrdered] = useState('нет');
   // YOUR CODE HERE — ошибка из city и флаг submitted вместо error в state
+  const error = city.trim() === '' ? 'Введите город' : '';
+  const showError = submitted && error !== '';
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (city.trim() === '') {
-      setError('Введите город');
-      return;
-    }
-    setError('');
+    setSubmitted(true);
+    if (error !== '') return;
     setOrdered(city);
     setCity('');
+    setSubmitted(false);
   }
   return (
     <>
@@ -300,7 +300,7 @@ function CityOrder() {
             onChange={(e) => setCity(e.target.value)}
           />
         </label>
-        {error !== '' && <p className="shop-error">{error}</p>}
+        {showError && <p className="shop-error">{error}</p>}
         <button className="shop-button" type="submit">
           Заказать
         </button>
