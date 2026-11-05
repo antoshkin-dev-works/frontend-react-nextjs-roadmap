@@ -407,6 +407,7 @@ function validateGift(order: GiftOrder): GiftErrors {
   const errors: GiftErrors = {};
   if (order.name.trim() === '') errors.name = 'Введите получателя';
   // YOUR CODE HERE — правило для количества
+  if (order.quantity < 1) errors.quantity = 'Минимум 1 шт.';
   return errors;
 }
 
@@ -419,6 +420,7 @@ function GiftForm() {
     e.preventDefault();
     setSubmitted(true);
     // YOUR CODE HERE — проверка, пустой ли объект ошибок
+    if (Object.keys(errors).length > 0) return;
     if (errors.name !== undefined) return;
     setOrdered(`${order.name}, ${order.quantity} шт.`);
     setOrder(emptyGift);
