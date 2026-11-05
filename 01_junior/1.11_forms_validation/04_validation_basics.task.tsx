@@ -231,9 +231,15 @@ function Recipient() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
+            aria-invalid={error !== ''}
+            aria-describedby={error !== '' ? 'recipient-error' : undefined}
           />
         </label>
-        {error !== '' && <p className="shop-error">{error}</p>}
+        {error !== '' && (
+          <p className="shop-error" id="recipient-error">
+            {error}
+          </p>
+        )}
         <button className="shop-button" type="submit">
           Сохранить
         </button>
