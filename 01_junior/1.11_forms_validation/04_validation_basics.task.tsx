@@ -358,6 +358,7 @@ function CallbackForm() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            onBlur={() => setSubmitted(true)}
           />
         </label>
         {showError && <p className="shop-error">{error}</p>}
