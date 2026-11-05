@@ -99,10 +99,16 @@ function DeliveryCity() {
   const [city, setCity] = useState('');
   const [saved, setSaved] = useState('нет');
   // YOUR CODE HERE — state ошибки, проверка до сохранения, абзац с ошибкой
+  const [error, setError] = useState('');
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (city.trim() === '') {
+      setError('Введите город');
+      return;
+    }
     setSaved(city);
     setCity('');
+    setError('');
   }
   return (
     <>
@@ -117,6 +123,7 @@ function DeliveryCity() {
             onChange={(e) => setCity(e.target.value)}
           />
         </label>
+        {error !== '' && <p className="shop-error">{error}</p>}
         <button className="shop-button" type="submit">
           Сохранить
         </button>
