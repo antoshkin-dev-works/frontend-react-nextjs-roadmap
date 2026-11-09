@@ -29,4 +29,12 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': 'warn',
     },
   },
+  // Практика ассессмента — тот же бэклог: параметры заглушек ждут решения
+  // шага.
+  {
+    files: ['shop-forms.tsx'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+    },
+  },
 );
