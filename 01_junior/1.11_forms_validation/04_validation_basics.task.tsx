@@ -513,6 +513,7 @@ const task7b = checkActions(
 // ============================================================
 type Contact = { name: string; email: string };
 type ContactErrors = { name?: string; email?: string };
+type Touched = { name?: boolean; email?: boolean };
 const emptyContact: Contact = { name: '', email: '' };
 
 function validateContact(contact: Contact): ContactErrors {
@@ -525,16 +526,16 @@ function validateContact(contact: Contact): ContactErrors {
 function ContactForm() {
   const [contact, setContact] = useState<Contact>(emptyContact);
   // YOUR CODE HERE — touched для каждого поля
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState<Touched>({});
   const [sent, setSent] = useState('нет');
   const errors = validateContact(contact);
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setTouched(true);
+    setTouched({ name: true, email: true });
     if (Object.keys(errors).length > 0) return;
     setSent(`${contact.name}, ${contact.email}`);
     setContact(emptyContact);
-    setTouched(false);
+    setTouched({});
   }
   return (
     <>
@@ -546,10 +547,10 @@ function ContactForm() {
             type="text"
             value={contact.name}
             onChange={(e) => setContact({ ...contact, name: e.target.value })}
-            onBlur={() => setTouched(true)}
+            onBlur={() => setTouched({ ...touched, name: true })}
           />
         </label>
-        {touched && errors.name !== undefined && (
+        {touched.name && errors.name !== undefined && (
           <p className="shop-error">{errors.name}</p>
         )}
         <label className="shop-field">
@@ -559,10 +560,10 @@ function ContactForm() {
             type="email"
             value={contact.email}
             onChange={(e) => setContact({ ...contact, email: e.target.value })}
-            onBlur={() => setTouched(true)}
+            onBlur={() => setTouched({ ...touched, email: true })}
           />
         </label>
-        {touched && errors.email !== undefined && (
+        {touched.email && errors.email !== undefined && (
           <p className="shop-error">{errors.email}</p>
         )}
         <button className="shop-button" type="submit">
