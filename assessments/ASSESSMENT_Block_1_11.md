@@ -45,32 +45,18 @@ function Search() {
 **2.**
 
 ```tsx
-function Promo() {
-  const [code, setCode] = useState('');
-  const [applied, setApplied] = useState('нет');
-  function handleSubmit() {
-    setApplied(code);
-  }
+function Coupon() {
+  const [coupon] = useState('SALE10');
   return (
-    <>
-      <form onSubmit={handleSubmit}>
-        <label>
-          Промокод
-          <input
-            type="text"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-          />
-        </label>
-        <button type="submit">Применить</button>
-      </form>
-      <p>Применён: {applied}</p>
-    </>
+    <label>
+      Промокод
+      <input type="text" value={coupon} />
+    </label>
   );
 }
 ```
 
-Ввели SALE10, нажали «Применить». Что в строке «Применён:» после клика?
+Поставили курсор в конец поля и напечатали «5». Что в поле?
 
 Ответ:
 
@@ -342,22 +328,23 @@ function CallbackForm() {
 **11.**
 
 ```tsx
-function Pieces() {
-  const [pieces, setPieces] = useState(1);
+function Nickname() {
+  const [nickname, setNickname] = useState<string>();
   return (
     <label>
-      Штук
+      Ник
       <input
-        type="number"
-        value={pieces}
-        onChange={(e) => setPieces(Number(e.target.value))}
+        type="text"
+        value={nickname}
+        onChange={(e) => setNickname(e.target.value)}
       />
     </label>
   );
 }
 ```
 
-В поле «1». Курсор поставили после единицы и нажали Backspace. Что в поле?
+Напечатали в поле букву. О чём React предупредит в консоли? Своими
+словами, одной фразой.
 
 Ответ:
 
