@@ -313,7 +313,7 @@ frontend-react-nextjs-roadmap/
 
 ### Блок 1.11. Формы и валидация (1 неделя) `[~]`
 - [x] Controlled vs uncontrolled компоненты — `01_controlled_forms.demo.tsx`, `02_controlled_forms.task.tsx`
-- [~] Базовая клиентская валидация — `03_validation_basics.demo.tsx`, `04_validation_basics.task.tsx`
+- [x] Базовая клиентская валидация — `03_validation_basics.demo.tsx`, `04_validation_basics.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md` (создать при прохождении блока), порог ≥80%
 
 ### Блок 1.12. Работа с REST API (2 недели) `[ ]`
