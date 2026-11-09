@@ -94,6 +94,7 @@ function Quantity() {
           type="number"
           value={quantity}
           // ← одна строка
+          onChange={(e) => setQuantity(Number(e.target.value))}
         />
       </label>
       <p>Итого: {2000 * quantity} ₽</p>
@@ -104,7 +105,7 @@ function Quantity() {
 
 Допиши одну строку: в поле можно печатать, а в `quantity` попадает число.
 
-Ответ:
+Ответ: onChange={(e) => setQuantity(Number(e.target.value))}
 
 **5.**
 
