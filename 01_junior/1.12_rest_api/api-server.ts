@@ -128,6 +128,13 @@ async function handleShop(req: IncomingMessage, res: ServerResponse) {
     return;
   }
 
+  // demo 01, п. 1: сервер «думает» 2 секунды — в Timing это Waiting
+  if (path === '/slow-products' && method === 'GET') {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    sendJson(res, 200, products, cors);
+    return;
+  }
+
   const productMatch = /^\/products\/(\d+)$/.exec(path);
   if (productMatch && method === 'GET') {
     const product = products.find((p) => p.id === Number(productMatch[1]));
