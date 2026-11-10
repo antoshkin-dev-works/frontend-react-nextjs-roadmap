@@ -99,10 +99,68 @@ const preflight: Headers = {
   'Access-Control-Max-Age': '0',
 };
 
+// Заголовки, которые задание написало за сервер (check-http.tsx,
+// checkCors): JSON-объект «имя → значение» из адреса запроса. Строка —
+// сообщение об ошибке, если объект не такой
+function readMockHeaders(param: string | null): Headers | string {
+  if (param === null || param === '') return {};
+  const data = parseJson(param);
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+    return 'Заголовки — объект { "Имя": "значение" }';
+  }
+  const headers: Headers = {};
+  for (const [name, value] of Object.entries(data)) {
+    if (!/^[A-Za-z0-9-]+$/.test(name)) {
+      return `Недопустимое имя заголовка: «${name}»`;
+    }
+    if (typeof value !== 'string' || !/^[\x20-\x7E]*$/.test(value)) {
+      return `Значение заголовка ${name} — строка латиницей`;
+    }
+    headers[name] = value;
+  }
+  return headers;
+}
+
+function mockBody(path: string, body: string): unknown {
+  if (path === '/mock/products') return products;
+  if (path === '/mock/orders') return [{ id: 1, title: 'Тостер' }];
+  const cartMatch = /^\/mock\/cart\/(\d+)$/.exec(path);
+  if (cartMatch) {
+    return { id: Number(cartMatch[1]), qty: readQty(parseJson(body)) };
+  }
+  return { ok: true };
+}
+
+// Задания «вы — бэкендер»: сервер отвечает ровно с заголовками из адреса
+// (h — для ответа, p — для ответа на preflight) и ничего не добавляет от
+// себя. Только ошибка в самих заголовках идёт с разрешением CORS, чтобы
+// её текст дошёл до страницы
+async function handleMock(req: IncomingMessage, res: ServerResponse, url: URL) {
+  const response = readMockHeaders(url.searchParams.get('h'));
+  const preflightHeaders = readMockHeaders(url.searchParams.get('p'));
+  if (typeof response === 'string' || typeof preflightHeaders === 'string') {
+    const error = typeof response === 'string' ? response : preflightHeaders;
+    sendJson(res, 400, { error }, cors);
+    return;
+  }
+  if (req.method === 'OPTIONS') {
+    sendEmpty(res, 204, preflightHeaders);
+    return;
+  }
+  const body = await readBody(req);
+  sendJson(res, 200, mockBody(url.pathname, body), response);
+}
+
 async function handleShop(req: IncomingMessage, res: ServerResponse) {
-  const path = new URL(req.url ?? '/', `http://localhost:${SHOP_PORT}`)
-    .pathname;
+  const url = new URL(req.url ?? '/', `http://localhost:${SHOP_PORT}`);
+  const path = url.pathname;
   const method = req.method ?? 'GET';
+
+  // Раньше общего ответа на OPTIONS: у /mock свой ответ на preflight
+  if (path.startsWith('/mock/')) {
+    await handleMock(req, res, url);
+    return;
+  }
 
   // demo 01, п. 5 «Проблема»: ответ без Access-Control-Allow-Origin
   if (path === '/no-cors/products' && method === 'GET') {
@@ -166,7 +224,18 @@ async function handleShop(req: IncomingMessage, res: ServerResponse) {
 
   const cartMatch = /^\/cart\/(\d+)$/.exec(path);
   if (cartMatch && method === 'PUT') {
-    const qty = readQty(parseJson(await readBody(req)));
+    const type = req.headers['content-type'] ?? '';
+    const body = await readBody(req);
+    if (!type.startsWith('application/json')) {
+      sendJson(
+        res,
+        415,
+        { error: 'Ждём JSON: Content-Type: application/json' },
+        cors,
+      );
+      return;
+    }
+    const qty = readQty(parseJson(body));
     if (qty === null) {
       sendJson(res, 400, { error: 'Ждём { "qty": число }' }, cors);
       return;
@@ -224,7 +293,10 @@ export function startShopServer() {
     res.on('finish', () => {
       console.log(`[API :5174] ${req.method} ${req.url} → ${res.statusCode}`);
     });
-    handleShop(req, res).catch(() => sendJson(res, 500, { error: 'Сбой' }));
+    // Сбой — тоже с разрешением CORS: иначе он выглядел бы ошибкой CORS
+    handleShop(req, res).catch(() => {
+      if (!res.headersSent) sendJson(res, 500, { error: 'Сбой' }, cors);
+    });
   });
   let attempts = 0;
   server.on('error', (error: NodeJS.ErrnoException) => {

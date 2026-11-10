@@ -25,13 +25,20 @@ export interface HttpRequest {
   body?: string;
 }
 
-type Result =
-  | { kind: 'idle' }
-  | { kind: 'pending' }
-  | { kind: 'response'; status: string; type: string; body: string }
+// Итог отправки: ответ, который получил JS, или отказ (fetch упал)
+export type Exchange =
+  | {
+      kind: 'response';
+      code: number;
+      status: string;
+      type: string;
+      body: string;
+    }
   | { kind: 'failed'; message: string };
 
-async function send(request: HttpRequest): Promise<Result> {
+type Result = { kind: 'idle' } | { kind: 'pending' } | Exchange;
+
+export async function send(request: HttpRequest): Promise<Exchange> {
   try {
     const response = await fetch(request.url, {
       method: request.method,
@@ -40,6 +47,7 @@ async function send(request: HttpRequest): Promise<Result> {
     });
     return {
       kind: 'response',
+      code: response.status,
       status: `${response.status} ${response.statusText}`,
       type: response.headers.get('Content-Type') ?? '',
       body: await response.text(),
@@ -50,7 +58,7 @@ async function send(request: HttpRequest): Promise<Result> {
 }
 
 // Запрос текстом: строка запроса, Host, заголовки, пустая строка, тело
-function requestText(request: HttpRequest): string {
+export function requestText(request: HttpRequest): string {
   const url = new URL(request.url, location.origin);
   const lines = [`${request.method} ${url.pathname} HTTP/1.1`];
   lines.push(`Host: ${url.host}`);
