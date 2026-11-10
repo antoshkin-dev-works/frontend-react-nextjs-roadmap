@@ -226,7 +226,7 @@ function Recipient() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           aria-invalid={error !== ''}
-          // ← одна строка
+          aria-describedby={error !== '' ? "recipient-error" : undefined}// ← одна строка
         />
       </label>
       {error !== '' && <p id="recipient-error">{error}</p>}
@@ -239,7 +239,7 @@ function Recipient() {
 Допиши одну строку — атрибут поля: скринридер на поле читает текст ошибки.
 Пока ошибки нет, этого атрибута у поля нет.
 
-Ответ:
+Ответ: aria-describedby={error !== '' ? "recipient-error" : undefined}
 
 **9.**
 
