@@ -124,11 +124,19 @@ function ReviewText() {
     <>
       <label className="shop-field">
         Отзыв
-        <textarea className="shop-field__input" />
+        <textarea
+          className="shop-field__input"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
       </label>
       <p className="shop-row">
-        Осталось символов: {/* сколько осталось из 200 */}
-        <button className="shop-button" type="button">
+        Осталось символов: {200 - text.length}
+        <button
+          className="shop-button"
+          type="button"
+          onClick={() => setText('')}
+        >
           Очистить
         </button>
       </p>
