@@ -285,14 +285,14 @@ function ReviewForm() {
   );
   const [published, setPublished] = useState('нет');
   const errors: ReviewErrors = validateReview(review);
-  const showNameError = touched.name && errors.name !== undefined;
-  const showTextError = touched.text && errors.text !== undefined;
+  const showNameError = Boolean(touched.name && errors.name !== undefined);
+  const showTextError = Boolean(touched.text && errors.text !== undefined);
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setTouched({ name: true, text: true });
     if (Object.keys(errors).length > 0) return;
-    setPublished(`Опубликован отзыв: ${review.name}`);
+    setPublished(review.name);
     setReview(emptyReview);
     setTouched({});
   }
