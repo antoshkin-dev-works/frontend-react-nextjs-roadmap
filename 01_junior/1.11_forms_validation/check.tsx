@@ -44,7 +44,9 @@
   браузер перезагрузил бы страницу. Как и браузер, перед отправкой
   проверка смотрит required и type="email" (тема 03): не прошли, а у формы
   нет noValidate — форма не отправляется, onSubmit не вызывается.
-  Здесь HTML снимает браузер (innerHTML): <input> записан без /. Положение
+  Здесь HTML снимает браузер (innerHTML): <input> записан без /. Порядок
+  атрибутов внутри тега не важен: React ставит их не в порядке JSX, поэтому
+  перед сравнением они сортируются по имени. Положение
   флажка и выбранный пункт в HTML сами не меняются, поэтому перед снимком
   проверка переносит их в атрибуты checked и selected: в снимке видно, что
   поле показывает на самом деле.
@@ -384,6 +386,23 @@ function run(node: ReactNode, actions: Action[]): Run {
   }
 }
 
+// Порядок атрибутов в innerHTML — порядок, в котором React их поставил:
+// атрибут, появившийся после первой отрисовки, дописывается в конец, а
+// type и value у <input> React ставит последними. От JSX это не зависит,
+// поэтому перед сравнением атрибуты каждого тега сортируются по имени.
+function sortAttributes(html: string): string {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  template.content.querySelectorAll('*').forEach((element) => {
+    const attributes = Array.from(element.attributes)
+      .map((attribute): [string, string] => [attribute.name, attribute.value])
+      .sort(([a], [b]) => (a < b ? -1 : 1));
+    for (const [name] of attributes) element.removeAttribute(name);
+    for (const [name, value] of attributes) element.setAttribute(name, value);
+  });
+  return template.innerHTML;
+}
+
 function findRunProblem(
   first: Run,
   second: Run,
@@ -409,12 +428,14 @@ function findRunProblem(
       ],
     };
   }
-  if (first.after !== expected) {
+  const expectedSorted = sortAttributes(expected);
+  const afterSorted = sortAttributes(first.after);
+  if (afterSorted !== expectedSorted) {
     return {
       reason: 'Разметка после действий не совпала.',
       rows: [
-        ['ожидается', expected],
-        ['сейчас', first.after || '(пусто)'],
+        ['ожидается', expectedSorted],
+        ['сейчас', afterSorted || '(пусто)'],
       ],
     };
   }
