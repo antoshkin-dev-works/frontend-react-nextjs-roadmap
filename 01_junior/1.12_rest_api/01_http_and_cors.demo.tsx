@@ -8,9 +8,10 @@
 
   Как читать: запрос пункта здесь, на странице — он же текстом и кнопка
   «отправить». Ответ появляется под кнопкой. Держите открытыми F12 →
-  Network (фильтр Fetch/XHR, Блок 1.7) и Console: половина этой темы видна
+  Network (фильтр All, Блок 1.7) и Console: половина этой темы видна
   только там. Сервер — учебный API из api-server.ts, его запускает сам
-  npm run dev; каждый его ответ — строкой в терминале.
+  npm run dev; каждый его ответ — строкой [API :5174] в терминале, где
+  запущен npm run dev.
   Отправку делает пульт (lab.tsx), потому что fetch — следующая тема (03).
   Здесь важно, что уходит по сети и что приходит в ответ.
   Слова темы:
@@ -73,7 +74,7 @@ const setCartQty: HttpRequest = {
 //   PUT /cart/1   — «у товара 1 в корзине ровно 2»: сколько раз ни
 //                   повтори, будет 2. Такой метод называют идемпотентным
 //                   (GET, PUT, DELETE), POST — нет.
-//   В Network перед PUT — строка OPTIONS: это preflight, п. 6.
+//   В терминале перед каждым PUT — строка OPTIONS: это preflight, п. 6.
 // Запомнить: повтор POST создаёт новую запись, повтор GET, PUT, DELETE
 // даёт тот же итог.
 
@@ -167,8 +168,9 @@ const products: HttpRequest = { method: 'GET', url: `${SHOP}/products` };
 //     не отдаётся, пока сервер не разрешит заголовком
 //     Access-Control-Allow-Origin. Так браузер защищает пользователя:
 //     чужой сайт не прочитает его данные с сайта, где он вошёл;
-//   запрос при этом ушёл и выполнился: CORS запрещает только прочитать
-//     ответ. В Network строка красная — CORS error;
+//   запрос при этом ушёл и выполнился (это простой запрос; у остальных —
+//     п. 6): CORS запрещает только прочитать ответ. В Network строка
+//     красная — CORS error;
 //   Postman и curl — не браузер, правила CORS у них нет: «в Postman
 //     работает» ничего не говорит о CORS.
 // Чинится на сервере: на фронтенде этот заголовок не добавить.
@@ -201,7 +203,7 @@ const cartNoPreflight: HttpRequest = {
 //   Access-Control-Allow-Methods: GET, POST, PUT, DELETE
 //   Access-Control-Allow-Headers: Content-Type, Authorization
 // Тот же запрос на маршрут, где сервер это умеет, — setCartQty из п. 2:
-// в Network две строки — OPTIONS → 204, потом PUT → 200.
+// в терминале две строки — OPTIONS → 204, потом PUT → 200.
 // Разбор:
 //   «простой» запрос браузер отправляет сразу: метод GET, HEAD или POST,
 //     без своих заголовков, Content-Type — только text/plain или формат
@@ -337,7 +339,7 @@ export default function HttpAndCorsDemo() {
         <h2 className="lesson__heading">6. Preflight</h2>
         <p className="lesson__text">
           Сверху — «Проблема»: сервер не отвечает на OPTIONS. Снизу — «Решение»:
-          в Network перед PUT строка OPTIONS → 204.
+          в терминале перед PUT строка OPTIONS → 204.
         </p>
         <div className="lesson__example">
           <Try label="Без ответа на OPTIONS" request={cartNoPreflight} />
