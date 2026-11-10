@@ -381,7 +381,8 @@ const step5d = checkActions(
 function SubscribeForm() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState('нет');
-  function handleSubmit() {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
     setSubscribed(email);
     setEmail('');
   }
@@ -392,7 +393,8 @@ function SubscribeForm() {
           Почта
           <input
             className="shop-field__input"
-            type="text"
+            required
+            type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
