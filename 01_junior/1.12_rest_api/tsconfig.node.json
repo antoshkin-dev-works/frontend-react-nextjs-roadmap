@@ -9,6 +9,8 @@
     "moduleResolution": "bundler",
     "types": ["node"],
     "noEmit": true,
+    // Vite загружает конфиг как есть, поэтому импорт — с расширением .ts
+    "allowImportingTsExtensions": true,
 
     "moduleDetection": "force",
     "verbatimModuleSyntax": true,
