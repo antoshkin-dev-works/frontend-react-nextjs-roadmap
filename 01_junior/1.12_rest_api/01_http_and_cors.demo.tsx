@@ -178,6 +178,8 @@ const products: HttpRequest = { method: 'GET', url: `${SHOP}/products` };
 //     не отдаётся, пока сервер не разрешит заголовком
 //     Access-Control-Allow-Origin. Так браузер защищает пользователя:
 //     чужой сайт не прочитает его данные с сайта, где он вошёл;
+//   значение — origin точь-в-точь как в заголовке Origin: без пути и без
+//     «/» в конце. http://localhost:5173/ уже не совпадёт;
 //   запрос при этом ушёл и выполнился (это простой запрос; у остальных —
 //     п. 6): CORS запрещает только прочитать ответ. В Network строка
 //     красная — CORS error;
@@ -221,10 +223,13 @@ const cartNoPreflight: HttpRequest = {
 //   остальные — PUT, PATCH, DELETE, Content-Type: application/json,
 //     заголовок Authorization — сначала идут запросом OPTIONS (preflight):
 //     «можно с origin 5173 метод PUT с заголовком Content-Type?»;
-//   ответ preflight без разрешения — основной запрос не уходит вовсе.
+//   ответ preflight без разрешения — основной запрос не уходит вовсе;
+//   preflight прошёл — уходит основной запрос, и его ответ тоже должен
+//     нести Access-Control-Allow-Origin, как в п. 5. Нет его — PUT на
+//     сервере выполнится, а JS ответа не получит.
 // Запомнить: PUT/DELETE, JSON или Authorization на чужой origin — сначала
 // OPTIONS; сервер отвечает на него Allow-Origin, Allow-Methods и
-// Allow-Headers.
+// Allow-Headers, а на сам запрос — снова Allow-Origin.
 
 // ------------------------------------------------------------
 // 7. Кука или токен: как сказать серверу «это я»
