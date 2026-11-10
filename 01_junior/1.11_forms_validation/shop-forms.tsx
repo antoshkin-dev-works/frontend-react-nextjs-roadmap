@@ -224,7 +224,12 @@ const emptyReview: Review = { name: '', text: '' };
 
 // YOUR CODE HERE — тело validateReview
 function validateReview(review: Review): ReviewErrors {
-  return {};
+  const errors: ReviewErrors = {};
+
+  if (review.name.trim() === '') errors.name = 'Введите имя';
+  if (review.text.trim().length < 10) errors.text = 'Отзыв — от 10 символов';
+
+  return errors;
 }
 
 // Отзывы для проверки шага 4 (не меняйте)
