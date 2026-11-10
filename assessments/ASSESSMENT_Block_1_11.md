@@ -306,7 +306,7 @@ function CallbackForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            // ← одна строка
+            onBlur={() => setError(true)}// ← одна строка
           />
         </label>
         {touched && error !== '' && <p>{error}</p>}
@@ -322,7 +322,7 @@ function CallbackForm() {
 строку — атрибут поля: ошибка появляется и когда ушли с пустого поля, не
 нажимая кнопку.
 
-Ответ:
+Ответ: onBlur={() => setError(true)}
 
 ## Сложнее (в гейт не входит)
 
