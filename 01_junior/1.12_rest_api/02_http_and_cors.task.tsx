@@ -1,0 +1,225 @@
+/*
+  Блок 1.12 · Тема 1: HTTP и браузер, CORS — практика
+
+  Как решать: пишите на местах // YOUR CODE HERE и YOUR ANSWER HERE.
+  Задание решено, когда на странице у него ✓ И npm run typecheck и
+  npm run lint не показывают в этом задании ни ошибок, ни предупреждений.
+  any не использовать.
+
+  КАК ЗАПУСТИТЬ:  в папке 01_junior/1.12_rest_api: npm run dev → в списке
+                  слева «02_http_and_cors.task». Страница — строго
+                  http://localhost:5173
+  КАК ПРОВЕРИТЬ:  npm run typecheck и npm run lint (там же)
+  Всё решается материалом 01_http_and_cors.demo.tsx.
+  Карта (задание ← пункт demo): з.1 ← п. 1; з.2 ← п. 2 и 4; з.3 ← п. 3, 4
+  и 7; з.4 ← п. 7; з.5 ← п. 5; з.6 ← п. 6; з.7 ← п. 6; з.8 ← п. 6 и 7;
+  з.9 ← п. 5.
+  Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
+  9 — (ревью-вопрос).
+
+  Запрос пишется так же, как в demo: объект HttpRequest — method, url,
+  headers, body (тип и адрес сервера SHOP — из lab.tsx).
+  Проверки — из check-http.tsx: запрос уходит на учебный API один раз на
+  загрузку страницы, ответ сравнивается с ожидаемым. Правка задания —
+  запрос уходит заново, повторить тот же — F5. В заданиях 5, 6 и 8 вы
+  пишете заголовки за сервер: проверка передаёт их учебному серверу, и
+  тот отвечает ровно с ними. Прочитает ли JS ответ, решает браузер — ✗
+  там пишет ошибку CORS в консоль, это и есть подсказка.
+*/
+import { SHOP } from './lab';
+import type { HttpRequest } from './lab';
+import { checkAnswers, checkCors, checkRequest } from './check-http';
+import type { ServerHeaders } from './check-http';
+
+// ============================================================
+// ЗАДАНИЕ 1 (Timing, п. 1): Три медленных запроса, у каждого — вкладка
+// Timing. Для каждого впишите, кого чинить:
+//   а) Waiting for server response — 1,9 с, остальные строки —
+//      единицы миллисекунд;
+//   б) DNS Lookup — 1,1 с, Initial connection — 0,9 с, Waiting for
+//      server response — 40 мс;
+//   в) Content Download — 3 с, ответ весит 20 МБ; Waiting for server
+//      response — 50 мс.
+// Проверка не показывает верные ответы — только сколько совпало.
+// ============================================================
+type Culprit = 'сервер' | 'сеть' | 'тяжёлый ответ';
+
+const answer1: Culprit[] = [
+  // YOUR CODE HERE — три ответа по порядку: а, б, в
+];
+const task1 = checkAnswers('Задание 1', answer1, [
+  'сервер',
+  'сеть',
+  'тяжёлый ответ',
+]);
+
+// ============================================================
+// ЗАДАНИЕ 2 (методы и заголовки, п. 2 и 4): Напишите запрос, который
+// ставит в корзину 3 свечи: у свечи id 2, адрес — как у тостера в п. 2,
+// только с её id. Сервер принимает тело только в JSON. В ответе —
+// {"id":2,"qty":3}.
+// ============================================================
+const setCandles: HttpRequest | null = null; // YOUR CODE HERE
+const task2 = checkRequest('Задание 2', setCandles, {
+  status: 200,
+  body: '{"id":2,"qty":3}',
+});
+
+// ============================================================
+// ЗАДАНИЕ 3 (коды ответов, п. 3, 4 и 7): Не отправляя запросы, впишите
+// код ответа для каждого — числом, по порядку (а, б, в, г). Сервер
+// магазина не принимает пустой отзыв: текст из одних пробелов — пустой.
+// Проверка не показывает верные ответы — только сколько совпало.
+// ============================================================
+// а) товара 7 в магазине нет:
+const getProduct7: HttpRequest = { method: 'GET', url: `${SHOP}/products/7` };
+// б) токен с опечаткой:
+const ordersWrongToken: HttpRequest = {
+  method: 'GET',
+  url: `${SHOP}/orders`,
+  headers: { Authorization: 'Bearer demo-tokem' },
+};
+// в) отзыв из пробелов:
+const emptyReview: HttpRequest = {
+  method: 'POST',
+  url: `${SHOP}/reviews`,
+  headers: { 'Content-Type': 'application/json' },
+  body: '{"text":"   "}',
+};
+// г) отзыв с заголовком text/plain:
+const reviewAsText: HttpRequest = {
+  method: 'POST',
+  url: `${SHOP}/reviews`,
+  headers: { 'Content-Type': 'text/plain' },
+  body: '{"text":"Свеча пахнет ванилью"}',
+};
+const answer3: number[] = [
+  // YOUR CODE HERE — четыре кода по порядку: а, б, в, г
+];
+// Запросы проверка только показывает текстом — они никуда не уходят
+const task3 = checkAnswers(
+  'Задание 3',
+  answer3,
+  [404, 401, 400, 415],
+  [getProduct7, ordersWrongToken, emptyReview, reviewAsText],
+);
+
+// ============================================================
+// ЗАДАНИЕ 4 (токен, п. 7): Напишите запрос, который получает заказы с
+// сервера магазина. Сервер выдаёт их только с токеном — тем, что
+// возвращает вход по токену в п. 7. В ответе — [{"id":1,"title":"Тостер"}].
+// ============================================================
+const myOrders: HttpRequest | null = null; // YOUR CODE HERE
+const task4 = checkRequest('Задание 4', myOrders, {
+  status: 200,
+  body: '[{"id":1,"title":"Тостер"}]',
+});
+
+// ============================================================
+// ЗАДАНИЕ 5 (CORS, п. 5): Вы — бэкендер сервера магазина. Страница с
+// http://localhost:5173 запрашивает GET /products, а JS ответа не
+// получает. Впишите заголовки, которые сервер добавит к ответу, чтобы
+// JS прочитал список товаров. Формат — объект { 'Имя': 'значение' }.
+// ============================================================
+const productsHeaders: ServerHeaders | null = null; // YOUR CODE HERE
+const task5 = checkCors(
+  'Задание 5',
+  { method: 'GET', path: '/products' },
+  { response: productsHeaders },
+  200,
+);
+
+// ============================================================
+// ЗАДАНИЕ 6 (preflight, п. 6): Тот же сервер. Страница отправляет PUT
+// /cart/1 с JSON-телом. Впишите заголовки двух ответов сервера: на
+// preflight (OPTIONS) и на сам PUT, чтобы JS получил ответ.
+// ============================================================
+const cartPreflight: ServerHeaders | null = null; // YOUR CODE HERE
+const cartResponse: ServerHeaders | null = null; // YOUR CODE HERE
+const task6 = checkCors(
+  'Задание 6',
+  {
+    method: 'PUT',
+    path: '/cart/1',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"qty":2}',
+  },
+  { response: cartResponse, preflight: cartPreflight },
+  200,
+);
+
+// ============================================================
+// ЗАДАНИЕ 7 (будет ли preflight, п. 6): Страница с http://localhost:5173
+// отправляет запросы на http://localhost:5174. Для каждого впишите true,
+// если перед ним уйдёт preflight (OPTIONS), и false, если нет:
+//   а) GET /products;
+//   б) POST /reviews с Content-Type: text/plain;
+//   в) POST /reviews с Content-Type: application/json;
+//   г) DELETE /cart/1;
+//   д) GET /orders с заголовком Authorization.
+// Проверка не показывает верные ответы — только сколько совпало.
+// ============================================================
+const answer7: boolean[] = [
+  // YOUR CODE HERE — пять ответов по порядку: а, б, в, г, д
+];
+const task7 = checkAnswers('Задание 7', answer7, [
+  false,
+  false,
+  true,
+  true,
+  true,
+]);
+
+// ============================================================
+// ЗАДАНИЕ 8 (сложнее; токен и preflight — п. 6 и 7): Тот же сервер.
+// Страница запрашивает GET /orders с токеном в заголовке Authorization.
+// Метод GET, тела нет — а JS ответа не получает. Впишите заголовки
+// ответа на preflight и на сам GET.
+// ============================================================
+const ordersPreflight: ServerHeaders | null = null; // YOUR CODE HERE
+const ordersResponse: ServerHeaders | null = null; // YOUR CODE HERE
+const task8 = checkCors(
+  'Задание 8',
+  {
+    method: 'GET',
+    path: '/orders',
+    headers: { Authorization: 'Bearer demo-token' },
+  },
+  { response: ordersResponse, preflight: ordersPreflight },
+  200,
+);
+
+// ============================================================
+// ЗАДАНИЕ 9 (ревью-вопрос, без кода): В PR пришло: «Список товаров
+// падает с ошибкой CORS. Бэкендер говорит, что в Postman всё работает,
+// значит, баг на фронте. Добавил повтор запроса три раза при ошибке».
+// Одной-двумя фразами: почему повтор не поможет и что попросить у
+// бэкендера?
+// ============================================================
+/*
+  YOUR ANSWER HERE (почему повтор не поможет и что попросить у бэкендера):
+*/
+
+// ------------------------------------------------------------
+// Страница: проверки всех заданий
+// ------------------------------------------------------------
+export default function HttpAndCorsTask() {
+  return (
+    <article className="lesson">
+      <h1 className="lesson__title">02 · HTTP и CORS — задания</h1>
+      <p className="lesson__lead">
+        ✓ — ответ совпал, ✗ — под заданием видно, чем он отличается. Задание 9 —
+        письменное, в файле. Держите открытой консоль: в заданиях 5, 6 и 8
+        причина ✗ — там.
+      </p>
+      {task1}
+      {task2}
+      {task3}
+      {task4}
+      {task5}
+      {task6}
+      {task7}
+      {task8}
+    </article>
+  );
+}
