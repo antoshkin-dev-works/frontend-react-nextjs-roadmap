@@ -280,32 +280,60 @@ const step4 = check(
 // YOUR CODE HERE — ReviewForm
 function ReviewForm() {
   const [review, setReview] = useState<Review>(emptyReview);
+  const [touched, setTouched] = useState<{ name?: boolean; text?: boolean }>(
+    {},
+  );
   const [published, setPublished] = useState('нет');
+  const errors: ReviewErrors = validateReview(review);
+  const showNameError = touched.name && errors.name !== undefined;
+  const showTextError = touched.text && errors.text !== undefined;
+
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    setTouched({ name: true, text: true });
+    if (Object.keys(errors).length > 0) return;
+    setPublished(`Опубликован отзыв: ${review.name}`);
+    setReview(emptyReview);
+    setTouched({});
   }
   return (
     <>
-      <form className="shop-form" onSubmit={handleSubmit}>
+      <form className="shop-form" noValidate onSubmit={handleSubmit}>
         <label className="shop-field">
           Имя
           <input
             className="shop-field__input"
-            type="text"
             required
+            aria-invalid={showNameError}
+            type="text"
             value={review.name}
             onChange={(e) => setReview({ ...review, name: e.target.value })}
+            onBlur={() => setTouched({ ...touched, name: true })}
+            aria-describedby={showNameError ? 'review-name-error' : undefined}
           />
         </label>
+        {showNameError && (
+          <p className="shop-error" id="review-name-error">
+            {errors.name}
+          </p>
+        )}
         <label className="shop-field">
           Отзыв
           <textarea
             className="shop-field__input"
             required
+            aria-invalid={showTextError}
             value={review.text}
             onChange={(e) => setReview({ ...review, text: e.target.value })}
+            onBlur={() => setTouched({ ...touched, text: true })}
+            aria-describedby={showTextError ? 'review-text-error' : undefined}
           />
         </label>
+        {showTextError && (
+          <p className="shop-error" id="review-text-error">
+            {errors.text}
+          </p>
+        )}
         <button className="shop-button" type="submit">
           Опубликовать
         </button>
