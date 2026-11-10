@@ -317,8 +317,8 @@ frontend-react-nextjs-roadmap/
 - [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md`, практика — `shop-forms.tsx`,
       порог ≥80%
 
-### Блок 1.12. Работа с REST API (2 недели) `[ ]`
-- [ ] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
+### Блок 1.12. Работа с REST API (2 недели) `[~]`
+- [~] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
       DOM/CSSOM → layout/paint), методы и коды ответов, заголовки, CORS и preflight, куки vs
       токен в заголовке — `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
 - [ ] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
