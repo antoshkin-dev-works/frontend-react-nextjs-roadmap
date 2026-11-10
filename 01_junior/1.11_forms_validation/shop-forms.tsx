@@ -25,7 +25,7 @@
 */
 // Остальные импорты из react допишите сами, когда понадобятся, — как в
 // demo.
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import type { SubmitEvent } from 'react';
 import './01_controlled_forms.demo.css';
 import './03_validation_basics.demo.css';
@@ -167,16 +167,23 @@ const step2b = checkActions(
 // ============================================================
 // YOUR CODE HERE — неуправляемое поле и чтение его текста при отправке
 function PromoField() {
+  const promoRef = useRef<HTMLInputElement>(null);
   const [applied, setApplied] = useState('нет');
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    setApplied(promoRef.current?.value ?? '');
   }
   return (
     <>
       <form className="shop-form" onSubmit={handleSubmit}>
         <label className="shop-field">
           Промокод
-          <input className="shop-field__input" type="text" />
+          <input
+            className="shop-field__input"
+            type="text"
+            ref={promoRef}
+            defaultValue="SPRING"
+          />
         </label>
         <button className="shop-button" type="submit">
           Применить
