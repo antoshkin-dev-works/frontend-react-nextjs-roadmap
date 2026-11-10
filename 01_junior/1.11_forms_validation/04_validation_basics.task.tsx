@@ -51,7 +51,7 @@ function StockAlert() {
       <form className="shop-form" onSubmit={handleSubmit}>
         <label className="shop-field">
           Почта
-          {/* YOUR CODE HERE — атрибуты проверки браузера */}
+          {/* атрибуты проверки браузера */}
           <input
             className="shop-field__input"
             type="email"
@@ -98,11 +98,17 @@ const task1c = checkActions(
 function DeliveryCity() {
   const [city, setCity] = useState('');
   const [saved, setSaved] = useState('нет');
-  // YOUR CODE HERE — state ошибки, проверка до сохранения, абзац с ошибкой
+  // state ошибки, проверка до сохранения, абзац с ошибкой
+  const [error, setError] = useState('');
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (city.trim() === '') {
+      setError('Введите город');
+      return;
+    }
     setSaved(city);
     setCity('');
+    setError('');
   }
   return (
     <>
@@ -117,6 +123,7 @@ function DeliveryCity() {
             onChange={(e) => setCity(e.target.value)}
           />
         </label>
+        {error !== '' && <p className="shop-error">{error}</p>}
         <button className="shop-button" type="submit">
           Сохранить
         </button>
@@ -164,8 +171,8 @@ function PromoCode() {
   }
   return (
     <>
-      {/* YOUR CODE HERE — один атрибут формы */}
-      <form className="shop-form" onSubmit={handleSubmit}>
+      {/* один атрибут формы */}
+      <form className="shop-form" noValidate onSubmit={handleSubmit}>
         <label className="shop-field">
           Промокод
           <input
@@ -217,16 +224,22 @@ function Recipient() {
       <form className="shop-form" noValidate onSubmit={handleSubmit}>
         <label className="shop-field">
           Получатель
-          {/* YOUR CODE HERE — aria-атрибуты поля и id у абзаца */}
+          {/* aria-атрибуты поля и id у абзаца */}
           <input
             className="shop-field__input"
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
+            aria-invalid={error !== ''}
+            aria-describedby={error !== '' ? 'recipient-error' : undefined}
           />
         </label>
-        {error !== '' && <p className="shop-error">{error}</p>}
+        {error !== '' && (
+          <p className="shop-error" id="recipient-error">
+            {error}
+          </p>
+        )}
         <button className="shop-button" type="submit">
           Сохранить
         </button>
@@ -261,18 +274,18 @@ const task4b = checkActions(
 // ============================================================
 function CityOrder() {
   const [city, setCity] = useState('');
-  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const [ordered, setOrdered] = useState('нет');
-  // YOUR CODE HERE — ошибка из city и флаг submitted вместо error в state
+  // ошибка из city и флаг submitted вместо error в state
+  const error = city.trim() === '' ? 'Введите город' : '';
+  const showError = submitted && error !== '';
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (city.trim() === '') {
-      setError('Введите город');
-      return;
-    }
-    setError('');
+    setSubmitted(true);
+    if (error !== '') return;
     setOrdered(city);
     setCity('');
+    setSubmitted(false);
   }
   return (
     <>
@@ -287,7 +300,7 @@ function CityOrder() {
             onChange={(e) => setCity(e.target.value)}
           />
         </label>
-        {error !== '' && <p className="shop-error">{error}</p>}
+        {showError && <p className="shop-error">{error}</p>}
         <button className="shop-button" type="submit">
           Заказать
         </button>
@@ -321,18 +334,18 @@ const task5b = checkActions(
 // ============================================================
 function CallbackForm() {
   const [phone, setPhone] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [touched, setTouched] = useState(false);
   const [saved, setSaved] = useState('нет');
   const error = phone.trim() === '' ? 'Введите телефон' : '';
-  const showError = submitted && error !== '';
-  // YOUR CODE HERE — флаг touched и обработчик ухода с поля
+  const showError = touched && error !== '';
+  // флаг touched и обработчик ухода с поля
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    setTouched(true);
     if (error !== '') return;
     setSaved(phone);
     setPhone('');
-    setSubmitted(false);
+    setTouched(false);
   }
   return (
     <>
@@ -345,6 +358,7 @@ function CallbackForm() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            onBlur={() => setTouched(true)}
           />
         </label>
         {showError && <p className="shop-error">{error}</p>}
@@ -392,7 +406,8 @@ const emptyGift: GiftOrder = { name: '', quantity: 1 };
 function validateGift(order: GiftOrder): GiftErrors {
   const errors: GiftErrors = {};
   if (order.name.trim() === '') errors.name = 'Введите получателя';
-  // YOUR CODE HERE — правило для количества
+  // правило для количества
+  if (order.quantity < 1) errors.quantity = 'Минимум 1 шт.';
   return errors;
 }
 
@@ -404,8 +419,8 @@ function GiftForm() {
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitted(true);
-    // YOUR CODE HERE — проверка, пустой ли объект ошибок
-    if (errors.name !== undefined) return;
+    // проверка, пустой ли объект ошибок
+    if (Object.keys(errors).length > 0) return;
     setOrdered(`${order.name}, ${order.quantity} шт.`);
     setOrder(emptyGift);
     setSubmitted(false);
@@ -479,8 +494,12 @@ const task7b = checkActions(
 //      поле.
 // ============================================================
 /*
-  YOUR ANSWER HERE (а, б, в, г):
-
+  Ответ (а, б, в, г):
+  а) required + type="email" (нативная валидация, без novalidate)
+  б) if (name.trim() === ''), альтернативный способ с помощью регулярки (pattern="\S.*")
+  в) form novalidate + свои <p class="shop-error"> и aria-describedby
+  г) touched (флаг «был blur/отправка») — ошибку показывать только после
+     onBlur/ submit, а не на каждый ввод
 */
 
 // ============================================================
@@ -494,6 +513,7 @@ const task7b = checkActions(
 // ============================================================
 type Contact = { name: string; email: string };
 type ContactErrors = { name?: string; email?: string };
+type Touched = { name?: boolean; email?: boolean };
 const emptyContact: Contact = { name: '', email: '' };
 
 function validateContact(contact: Contact): ContactErrors {
@@ -505,17 +525,17 @@ function validateContact(contact: Contact): ContactErrors {
 
 function ContactForm() {
   const [contact, setContact] = useState<Contact>(emptyContact);
-  // YOUR CODE HERE — touched для каждого поля
-  const [touched, setTouched] = useState(false);
+  // touched для каждого поля
+  const [touched, setTouched] = useState<Touched>({});
   const [sent, setSent] = useState('нет');
   const errors = validateContact(contact);
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setTouched(true);
+    setTouched({ name: true, email: true });
     if (Object.keys(errors).length > 0) return;
     setSent(`${contact.name}, ${contact.email}`);
     setContact(emptyContact);
-    setTouched(false);
+    setTouched({});
   }
   return (
     <>
@@ -527,10 +547,10 @@ function ContactForm() {
             type="text"
             value={contact.name}
             onChange={(e) => setContact({ ...contact, name: e.target.value })}
-            onBlur={() => setTouched(true)}
+            onBlur={() => setTouched({ ...touched, name: true })}
           />
         </label>
-        {touched && errors.name !== undefined && (
+        {touched.name && errors.name !== undefined && (
           <p className="shop-error">{errors.name}</p>
         )}
         <label className="shop-field">
@@ -540,10 +560,10 @@ function ContactForm() {
             type="email"
             value={contact.email}
             onChange={(e) => setContact({ ...contact, email: e.target.value })}
-            onBlur={() => setTouched(true)}
+            onBlur={() => setTouched({ ...touched, email: true })}
           />
         </label>
-        {touched && errors.email !== undefined && (
+        {touched.email && errors.email !== undefined && (
           <p className="shop-error">{errors.email}</p>
         )}
         <button className="shop-button" type="submit">
@@ -577,8 +597,9 @@ const task9b = checkActions(
 // двумя фразами: что вы ответите и что попросите поменять?
 // ============================================================
 /*
-  YOUR ANSWER HERE (что ответить и что поменять):
+  Ответ (что ответить и что поменять):
 
+  Ошибка при вводе пропадает — тут всё верно, спор не про поведение, а про подход: error — производное от city, и хранить его в state не нужно. useEffect + setError гоняет лишнюю отрисовку на каждую букву (две вместо одной) и вдобавок на монтировании сразу ставит «Введите город» — ошибка видна до ухода с поля. Уберите useEffect/setError: считайте const error = city.trim() === '' ? 'Введите город' : '' прямо в рендере, а показ привяжите к touched.city (или к флагу отправки).
 */
 
 // ------------------------------------------------------------
