@@ -25,4 +25,8 @@ function shopApi(): Plugin {
 
 export default defineConfig({
   plugins: [react(), shopApi()],
+  // Страница — строго на 5173: сервер магазина разрешает чтение только
+  // этому origin. Порт занят — Vite остановится с ошибкой, а не уйдёт
+  // молча на другой порт, где все примеры CORS сломаются
+  server: { port: 5173, strictPort: true },
 });
