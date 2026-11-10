@@ -54,11 +54,22 @@ function ReviewDraft() {
     <>
       <label className="shop-field">
         Имя
-        <input className="shop-field__input" type="text" />
+        <input
+          className="shop-field__input"
+          type="text"
+          value={draft.name}
+          onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+        />
       </label>
       <label className="shop-field">
         Оценка
-        <select className="shop-field__input">
+        <select
+          className="shop-field__input"
+          value={draft.rating}
+          onChange={(e) =>
+            setDraft({ ...draft, rating: Number(e.target.value) })
+          }
+        >
           <option value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -67,7 +78,11 @@ function ReviewDraft() {
         </select>
       </label>
       <label className="shop-check">
-        <input type="checkbox" />
+        <input
+          type="checkbox"
+          checked={draft.recommend}
+          onChange={(e) => setDraft({ ...draft, recommend: e.target.checked })}
+        />
         Рекомендую
       </label>
       <p className="shop-row">
