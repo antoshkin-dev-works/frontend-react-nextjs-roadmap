@@ -45,7 +45,10 @@ import type { ServerHeaders } from './check-http';
 type Culprit = 'сервер' | 'сеть' | 'тяжёлый ответ';
 
 const answer1: Culprit[] = [
-  // YOUR CODE HERE — три ответа по порядку: а, б, в
+  // три ответа по порядку: а, б, в
+  'сервер',
+  'сеть',
+  'тяжёлый ответ',
 ];
 const task1 = checkAnswers('Задание 1', answer1, [
   'сервер',
