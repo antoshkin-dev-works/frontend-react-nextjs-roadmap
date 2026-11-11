@@ -319,8 +319,9 @@ frontend-react-nextjs-roadmap/
 
 ### Блок 1.12. Работа с REST API (2 недели) `[~]`
 - [~] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
-      DOM/CSSOM → layout/paint), методы и коды ответов, заголовки, CORS и preflight, куки vs
-      токен в заголовке — `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
+      DOM/CSSOM → layout/paint), REST: адрес — ресурс, метод — действие; методы и коды
+      ответов, заголовки, CORS и preflight, куки vs токен в заголовке —
+      `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
 - [ ] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
       фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
 - [ ] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
