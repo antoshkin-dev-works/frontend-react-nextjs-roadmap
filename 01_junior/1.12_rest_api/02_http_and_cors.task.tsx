@@ -120,10 +120,10 @@ const task3 = checkAnswers('Задание 3', answer3, [
 // ✓ — когда сервер ответит [{"id":1,"title":"Тостер"}].
 // ============================================================
 const myOrders: HttpRequest = {
-  // YOUR CODE HERE — по одному исправлению в каждой строке ниже
-  method: 'PUT', // какой метод «прочитать»? (таблица п. 2)
-  url: `${SHOP}/products`, // какой адрес у заказов? (REST, п. 2)
-  headers: { Authorization: 'demo-token' }, // что пишется перед токеном? (п. 7)
+  // по одному исправлению в каждой строке ниже
+  method: 'GET', // какой метод «прочитать»? (таблица п. 2)
+  url: `${SHOP}/orders`, // какой адрес у заказов? (REST, п. 2)
+  headers: { Authorization: 'Bearer demo-token' }, // тип перед токеном (п. 7)
 };
 const task4 = checkRequest('Задание 4', myOrders, {
   status: 200,
