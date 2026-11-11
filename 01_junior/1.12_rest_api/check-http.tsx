@@ -16,7 +16,7 @@
       причина в консоли (F12 → Console). null вместо заголовков — «не
       решено», запрос не уходит.
 
-  checkAnswers('Задание 1', ответы, верные, запросы)
+  checkAnswers('Задание 1', ответы, запросы)
     — для заданий «предскажите»: верные ответы не показывает, только
       сколько совпало. Запросы из условия (необязательно) — только
       текстом на странице, они не отправляются.
@@ -250,13 +250,31 @@ export function checkCors(
 
 // ---------- checkAnswers ----------
 
+// Верные ответы заданий «предскажите» — закодированы (base64 от JSON),
+// чтобы не попадаться на глаза при решении
+const ANSWERS = new Map<string, string>([
+  [
+    'Задание 1',
+    'WyJcdTA0NDFcdTA0MzVcdTA0NDBcdTA0MzJcdTA0MzVcdTA0NDAiLCJcdTA0NDFcdTA0MzVcdTA0NDJcdTA0NGMiLCJcdTA0NDJcdTA0NGZcdTA0MzZcdTA0NTFcdTA0M2JcdTA0NGJcdTA0MzkgXHUwNDNlXHUwNDQyXHUwNDMyXHUwNDM1XHUwNDQyIl0=',
+  ],
+  ['Задание 3', 'WzQwNCw0MDEsNDAwLDQxNV0='],
+  ['Задание 7', 'W2ZhbHNlLGZhbHNlLHRydWUsdHJ1ZSx0cnVlXQ=='],
+]);
+
+function expectedAnswers(title: string): unknown[] {
+  const code = ANSWERS.get(title);
+  if (code === undefined) return [];
+  const data: unknown = JSON.parse(atob(code));
+  return Array.isArray(data) ? data : [];
+}
+
 // shown — запросы из условия: только текстом на странице, не отправляются
-export function checkAnswers<T>(
+export function checkAnswers(
   title: string,
-  answers: T[],
-  expected: T[],
+  answers: unknown[],
   shown: HttpRequest[] = [],
 ) {
+  const expected = expectedAnswers(title);
   let verdict: Verdict;
   if (answers.length === 0) {
     verdict = unsolved('впишите ответы');

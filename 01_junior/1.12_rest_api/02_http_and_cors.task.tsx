@@ -50,11 +50,7 @@ const answer1: Culprit[] = [
   'сеть',
   'тяжёлый ответ',
 ];
-const task1 = checkAnswers('Задание 1', answer1, [
-  'сервер',
-  'сеть',
-  'тяжёлый ответ',
-]);
+const task1 = checkAnswers('Задание 1', answer1);
 
 // ============================================================
 // ЗАДАНИЕ 2 (методы и заголовки, п. 2 и 4): В корзине должно стать ровно
@@ -108,12 +104,12 @@ const answer3: number[] = [
   404, 401, 400, 415,
 ];
 // Запросы проверка только показывает текстом — они никуда не уходят
-const task3 = checkAnswers(
-  'Задание 3',
-  answer3,
-  [404, 401, 400, 415],
-  [getProduct7, ordersWrongToken, emptyReview, reviewAsText],
-);
+const task3 = checkAnswers('Задание 3', answer3, [
+  getProduct7,
+  ordersWrongToken,
+  emptyReview,
+  reviewAsText,
+]);
 
 // ============================================================
 // ЗАДАНИЕ 4 (адрес и токен, п. 2 и 7): Нужно получить заказы с сервера
@@ -181,13 +177,7 @@ const task6 = checkCors(
 const answer7: boolean[] = [
   // YOUR CODE HERE — пять ответов по порядку: а, б, в, г, д
 ];
-const task7 = checkAnswers('Задание 7', answer7, [
-  false,
-  false,
-  true,
-  true,
-  true,
-]);
+const task7 = checkAnswers('Задание 7', answer7);
 
 // ============================================================
 // ЗАДАНИЕ 8 (сложнее; токен и preflight — п. 6 и 7): Тот же сервер.
