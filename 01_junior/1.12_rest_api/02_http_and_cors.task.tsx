@@ -12,7 +12,7 @@
   КАК ПРОВЕРИТЬ:  npm run typecheck и npm run lint (там же)
   Всё решается материалом 01_http_and_cors.demo.tsx.
   Карта (задание ← пункт demo): з.1 ← п. 1; з.2 ← п. 2 и 4; з.3 ← п. 3, 4
-  и 7; з.4 ← п. 2 и 7; з.5 ← п. 5; з.6 ← п. 6; з.7 ← п. 6; з.8 ← п. 6 и 7;
+  и 7; з.4 ← п. 2 и 7; з.5 ← п. 5; з.6 ← п. 5 и 6; з.7 ← п. 6; з.8 ← п. 6 и 7;
   з.9 ← п. 5.
   Ярусы: задания 1–7 — база; 8 — (сложнее), необязательное;
   9 — (ревью-вопрос).
@@ -22,7 +22,7 @@
   Проверки — из check-http.tsx: запрос уходит на учебный API один раз на
   загрузку страницы, ответ сравнивается с ожидаемым. Правка задания —
   запрос уходит заново, повторить тот же — F5. В заданиях 5, 6 и 8 вы
-  пишете заголовки за сервер: проверка передаёт их учебному серверу, и
+  правите заголовки за сервер: проверка передаёт их учебному серверу, и
   тот отвечает ровно с ними. Прочитает ли JS ответ, решает браузер — ✗
   там пишет ошибку CORS в консоль, это и есть подсказка.
 */
@@ -133,10 +133,16 @@ const task4 = checkRequest('Задание 4', myOrders, {
 // ============================================================
 // ЗАДАНИЕ 5 (CORS, п. 5): Вы — бэкендер сервера магазина. Страница с
 // http://localhost:5173 запрашивает GET /products, а JS ответа не
-// получает. Впишите заголовки, которые сервер добавит к ответу, чтобы
-// JS прочитал список товаров. Формат — объект { 'Имя': 'значение' }.
+// получает. Заголовок ответа уже написан, но значение в нём неверное.
+// Исправьте в самом коде значение 'http://localhost:5174'. Комментарии —
+// подсказки, их не трогайте. ✓ — когда JS получит ответ; при ✗ причина —
+// в консоли.
 // ============================================================
-const productsHeaders: ServerHeaders | null = null; // YOUR CODE HERE
+const productsHeaders: ServerHeaders = {
+  // YOUR CODE HERE — исправьте значение ниже
+  // чей origin пускаем: страницы или сервера магазина? (п. 5)
+  'Access-Control-Allow-Origin': 'http://localhost:5174',
+};
 const task5 = checkCors(
   'Задание 5',
   { method: 'GET', path: '/products' },
@@ -145,12 +151,28 @@ const task5 = checkCors(
 );
 
 // ============================================================
-// ЗАДАНИЕ 6 (preflight, п. 6): Тот же сервер. Страница отправляет PUT
-// /cart/1 с JSON-телом. Впишите заголовки двух ответов сервера: на
-// preflight (OPTIONS) и на сам PUT, чтобы JS получил ответ.
+// ЗАДАНИЕ 6 (preflight, п. 5 и 6): Тот же сервер. Страница отправляет PUT
+// /cart/1 с JSON-телом. Заголовки двух ответов сервера — на preflight
+// (OPTIONS) и на сам PUT — уже написаны, но три значения в них неверные.
+// Исправьте в самом коде значения 'GET, POST', 'Authorization' и
+// 'http://localhost:5173/'. Комментарии — подсказки, их не трогайте.
+// ✓ — когда JS получит ответ; при ✗ причина — в консоли.
 // ============================================================
-const cartPreflight: ServerHeaders | null = null; // YOUR CODE HERE
-const cartResponse: ServerHeaders | null = null; // YOUR CODE HERE
+// Ответ на preflight: «можно ли PUT с заголовком Content-Type?»
+const cartPreflight: ServerHeaders = {
+  // YOUR CODE HERE — исправьте два значения ниже
+  'Access-Control-Allow-Origin': 'http://localhost:5173',
+  // каким методам можно? Страница шлёт PUT
+  'Access-Control-Allow-Methods': 'GET, POST',
+  // какой заголовок запроса разрешить? Тело — JSON (п. 4)
+  'Access-Control-Allow-Headers': 'Authorization',
+};
+// Ответ на сам PUT
+const cartResponse: ServerHeaders = {
+  // YOUR CODE HERE — исправьте значение ниже
+  // origin — точь-в-точь как в заголовке Origin (п. 5)
+  'Access-Control-Allow-Origin': 'http://localhost:5173/',
+};
 const task6 = checkCors(
   'Задание 6',
   {
@@ -182,11 +204,26 @@ const task7 = checkAnswers('Задание 7', answer7);
 // ============================================================
 // ЗАДАНИЕ 8 (сложнее; токен и preflight — п. 6 и 7): Тот же сервер.
 // Страница запрашивает GET /orders с токеном в заголовке Authorization.
-// Метод GET, тела нет — а JS ответа не получает. Впишите заголовки
-// ответа на preflight и на сам GET.
+// Метод GET, тела нет — а JS ответа не получает. Заголовки ответа на
+// preflight и на сам GET уже написаны, но два значения неверные.
+// Исправьте в самом коде значения 'Content-Type' и
+// 'http://localhost:5174'. Комментарии — подсказки, их не трогайте.
+// ✓ — когда JS получит ответ; при ✗ причина — в консоли.
 // ============================================================
-const ordersPreflight: ServerHeaders | null = null; // YOUR CODE HERE
-const ordersResponse: ServerHeaders | null = null; // YOUR CODE HERE
+// Ответ на preflight
+const ordersPreflight: ServerHeaders = {
+  // YOUR CODE HERE — исправьте значение ниже
+  'Access-Control-Allow-Origin': 'http://localhost:5173',
+  'Access-Control-Allow-Methods': 'GET',
+  // из-за какого заголовка запроса вообще идёт preflight? (п. 6)
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+// Ответ на сам GET
+const ordersResponse: ServerHeaders = {
+  // YOUR CODE HERE — исправьте значение ниже
+  // кому можно прочитать ответ? (п. 6, Разбор)
+  'Access-Control-Allow-Origin': 'http://localhost:5174',
+};
 const task8 = checkCors(
   'Задание 8',
   {
