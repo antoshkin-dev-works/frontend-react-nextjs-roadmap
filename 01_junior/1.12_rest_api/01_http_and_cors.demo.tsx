@@ -15,9 +15,15 @@
   Отправку делает пульт (lab.tsx), потому что fetch — следующая тема (03).
   Здесь важно, что уходит по сети и что приходит в ответ.
   Слова темы:
+    HTTP              — правила обмена «запрос → ответ» между браузером и
+                        сервером (HyperText Transfer Protocol); HTTPS —
+                        то же, но зашифровано;
+    API               — адреса сервера для программ: отдают данные
+                        (JSON), а не страницы;
     запрос (request)  — метод + адрес + заголовки + тело (не всегда);
-    ответ (response)  — статус + заголовки + тело;
-    origin            — схема + хост + порт: http://localhost:5173.
+    ответ (response)  — код (п. 3) + заголовки + тело;
+    origin            — схема + хост + порт: http://localhost:5173 —
+                        схема http, хост localhost, порт 5173.
 */
 import { SHOP, Try } from './lab';
 import type { HttpRequest } from './lab';
@@ -35,25 +41,34 @@ const slowProducts: HttpRequest = {
 // Решение: Network → щёлкнуть строку slow-products → вкладка Timing. Там
 // время запроса по этапам: почти все 2 секунды — в строке «Waiting for
 // server response». Значит, долго думал сервер, а сеть ни при чём.
-// Разбор — строки Timing по порядку:
-//   DNS Lookup            — имя (shop.ru) → IP-адрес сервера;     сеть
-//   Initial connection,
-//   SSL                   — соединение с сервером и шифрование
-//                           для https (SSL — это TLS);             сеть
-//   Request sent          — запрос ушёл;
+// Разбор — строки Timing по порядку (имена — как в Chrome), справа — кого
+// чинить, если строка долгая:
+//   DNS Lookup          — поиск сервера по имени. DNS (Domain Name
+//                         System) — «телефонная книга» интернета:
+//                         shop.ru → IP-адрес, номер сервера в сети;  сеть
+//   Initial connection  — браузер подключается к серверу;          сеть
+//   SSL                 — договор о шифровании, только для https.
+//                         SSL — старое имя, сейчас это TLS
+//                         (Transport Layer Security);              сеть
+//   Request sent        — запрос ушёл;
 //   Waiting for server
-//   response              — сервер готовит ответ;                  сервер
-//   Content Download      — ответ скачивается: долго, если ответ
-//                           большой или сеть медленная.            сеть
+//   response            — сервер готовит ответ;                    сервер
+//   Content Download    — ответ скачивается: долго,
+//                         если ответ большой;             тяжёлый ответ
 // У нас всё на localhost по http, поэтому DNS и SSL — около нуля. На
 // любом https-сайте они уже видны.
 // Так идёт любой запрос, в том числе за самой страницей. Когда вводят
 // адрес, браузер после ответа ещё строит страницу из HTML:
 //   адрес → DNS → соединение и TLS → HTTP-запрос и ответ (HTML)
 //         → DOM и CSSOM → раскладка (layout) → рисование (paint).
-// Первые этапы видно в Timing, последние три — работа браузера, их в
-// Timing нет. Раскладку вы уже встречали: reflow из Блока 1.6 — это её
-// повтор после изменения DOM.
+// Первые этапы видно в Timing. Последние три — работа браузера, их в
+// Timing нет:
+//   DOM     — дерево элементов из HTML (Блок 1.6);
+//   CSSOM   — такое же дерево для CSS: какие стили к какому элементу
+//             (CSS Object Model);
+//   layout  — расчёт размеров и мест всех элементов; reflow из Блока 1.6 —
+//             это его повтор после изменения DOM;
+//   paint   — закрашивание пикселей на экране.
 // Для любопытных: этапы браузера по шагам показывает вкладка Performance.
 // Запомнить: «медленно» — смотреть Timing: долгий Waiting — сервер, долгие
 // DNS и соединение — сеть, долгий Content Download — тяжёлый ответ.
@@ -101,12 +116,15 @@ const getToaster: HttpRequest = { method: 'GET', url: `${SHOP}/products/1` };
 const getMissing: HttpRequest = { method: 'GET', url: `${SHOP}/products/99` };
 const getOrders: HttpRequest = { method: 'GET', url: `${SHOP}/orders` };
 const getBroken: HttpRequest = { method: 'GET', url: `${SHOP}/broken` };
-// Решение: первая цифра кода — группа:
-//   2xx — успех:          200 OK, 201 Created (создано),
+// Решение: код — три цифры, первая — группа (2xx — любой код на 2):
+//   2xx — успех:          200 OK (готово), 201 Created (создано),
 //                         204 No Content (успех, тела нет);
 //   3xx — перенаправление: 301 «адрес переехал», 304 «бери из кэша»;
-//   4xx — ошибка запроса: 400 неверные данные, 401 не вошли,
-//                         403 вошли, но нельзя, 404 нет такого;
+//   4xx — ошибка запроса: 400 неверные данные;
+//                         401 сервер не знает, кто вы: не вошли
+//                             или токен неверный;
+//                         403 вошли, но нельзя; 404 нет такого;
+//                         405 этот метод здесь не принимают;
 //   5xx — ошибка сервера: 500 сервер упал, 503 сервер недоступен.
 // Разбор:
 //   /products/1   → 200 — товар есть;
@@ -120,7 +138,8 @@ const getBroken: HttpRequest = { method: 'GET', url: `${SHOP}/broken` };
 // ------------------------------------------------------------
 // 4. Заголовки: что сказано о запросе
 // ------------------------------------------------------------
-// Проблема: тело — JSON, а сервер отвечает 415 Unsupported Media Type:
+// Проблема: тело — JSON, а сервер отвечает 415 Unsupported Media Type —
+// «такой формат тела не принимаю»:
 const reviewAsText: HttpRequest = {
   method: 'POST',
   url: `${SHOP}/reviews`,
@@ -146,7 +165,8 @@ const reviewAsJson: HttpRequest = {
 //   Cache-Control    — можно ли хранить ответ в кэше;
 //   Origin,
 //   Access-Control-* — CORS (п. 5–6).
-// Часть заголовков браузер добавляет сам — Origin, Cookie, User-Agent: их
+// Часть заголовков браузер добавляет сам — Origin, Cookie, User-Agent
+// (какой браузер): их
 // нет в запросе на странице, но они видны в Network → Headers.
 // Запомнить: тело JSON — вместе с Content-Type: application/json.
 
@@ -158,17 +178,19 @@ const productsNoCors: HttpRequest = {
   method: 'GET',
   url: `${SHOP}/no-cors/products`,
 };
-// На странице — «JS ответа не получил: TypeError: Failed to fetch». В
-// терминале npm run dev — «GET /no-cors/products → 200»: сервер запрос
-// получил и ответил. В консоли — почему ответ не отдали странице:
+// На странице — «JS ответа не получил: TypeError: Failed to fetch»
+// («загрузить не удалось»: причину браузер JS не говорит). В терминале
+// npm run dev — «GET /no-cors/products → 200»: сервер запрос получил и
+// ответил. В консоли — почему ответ не отдали странице:
 //   Access to fetch at 'http://localhost:5174/no-cors/products' from origin
 //   'http://localhost:5173' has been blocked by CORS policy: No
 //   'Access-Control-Allow-Origin' header is present on the requested
 //   resource.
 // Ответ сервера (api-server.ts, /no-cors/products):
-//   HTTP/1.1 200 OK
-//   Content-Type: application/json; charset=utf-8
-// Решение: сервер добавляет в ответ заголовок-разрешение:
+//   HTTP/1.1 200 OK                                ← версия HTTP и код
+//   Content-Type: application/json; charset=utf-8  ← заголовки
+// Решение: сервер добавляет в ответ заголовок-разрешение. Это и есть CORS
+// (Cross-Origin Resource Sharing — «доступ с чужого origin»):
 //   HTTP/1.1 200 OK
 //   Content-Type: application/json; charset=utf-8
 //   Access-Control-Allow-Origin: http://localhost:5173
@@ -178,7 +200,8 @@ const products: HttpRequest = { method: 'GET', url: `${SHOP}/products` };
 //     http://localhost:5174 — разные origin: порт другой;
 //   браузер сам кладёт в запрос заголовок Origin: http://localhost:5173 —
 //     откуда пришла страница;
-//   правило браузера (same-origin policy): ответ с чужого origin странице
+//   правило браузера (same-origin policy — «правило одного origin»):
+//     ответ с чужого origin странице
 //     не отдаётся, пока сервер не разрешит заголовком
 //     Access-Control-Allow-Origin. Так браузер защищает пользователя:
 //     чужой сайт не прочитает его данные с сайта, где он вошёл;
@@ -187,7 +210,8 @@ const products: HttpRequest = { method: 'GET', url: `${SHOP}/products` };
 //   запрос при этом ушёл и выполнился (это простой запрос; у остальных —
 //     п. 6): CORS запрещает только прочитать ответ. В Network строка
 //     красная — CORS error;
-//   Postman и curl — не браузер, правила CORS у них нет: «в Postman
+//   Postman (программа для ручной отправки запросов) и curl (то же в
+//     терминале) — не браузер, правила CORS у них нет: «в Postman
 //     работает» ничего не говорит о CORS.
 // Чинится на сервере: на фронтенде этот заголовок не добавить.
 // Для любопытных: в разработке выручает прокси Vite (server.proxy) —
@@ -206,8 +230,9 @@ const cartNoPreflight: HttpRequest = {
   body: '{"qty":2}',
 };
 // На странице — «JS ответа не получил». В терминале — только
-// «OPTIONS /no-preflight/cart/1 → 405»: сам PUT на сервер не пришёл. В
-// консоли:
+// «OPTIONS /no-preflight/cart/1 → 405» (метод не принимают, п. 3): сам
+// PUT на сервер не пришёл. OPTIONS браузер отправил сам — это метод
+// «что можно?». В консоли:
 //   Access to fetch at 'http://localhost:5174/no-preflight/cart/1' from
 //   origin 'http://localhost:5173' has been blocked by CORS policy:
 //   Response to preflight request doesn't pass access control check: No
@@ -218,15 +243,20 @@ const cartNoPreflight: HttpRequest = {
 //   Access-Control-Allow-Origin: http://localhost:5173
 //   Access-Control-Allow-Methods: GET, POST, PUT, DELETE
 //   Access-Control-Allow-Headers: Content-Type, Authorization
+// Три строки отвечают: с какого origin, какими методами и с какими
+// заголовками можно.
 // Тот же запрос на маршрут, где сервер это умеет, — setCartQty из п. 2:
 // в терминале две строки — OPTIONS → 204, потом PUT → 200.
 // Разбор:
-//   «простой» запрос браузер отправляет сразу: метод GET, HEAD или POST,
-//     без своих заголовков, Content-Type — только text/plain или формат
-//     HTML-формы. Так ушли запросы п. 3 и reviewAsText из п. 4;
+//   «простой» запрос браузер отправляет сразу: метод GET или POST (ещё
+//     редкий HEAD — GET без тела ответа), код не добавлял заголовков
+//     вроде Authorization, Content-Type — только text/plain или формат
+//     обычной <form> (Блок 1.1). Так ушли запросы п. 3 и reviewAsText
+//     из п. 4;
 //   остальные — PUT, PATCH, DELETE, Content-Type: application/json,
-//     заголовок Authorization — сначала идут запросом OPTIONS (preflight):
-//     «можно с origin 5173 метод PUT с заголовком Content-Type?»;
+//     заголовок Authorization — сначала идут запросом OPTIONS. Это и есть
+//     preflight («предполётная проверка»): «можно с origin 5173 метод PUT
+//     с заголовком Content-Type?»;
 //   ответ preflight без разрешения — основной запрос не уходит вовсе;
 //   preflight прошёл — уходит основной запрос, и его ответ тоже должен
 //     нести Access-Control-Allow-Origin, как в п. 5. Нет его — PUT на
@@ -249,6 +279,11 @@ const meAfter: HttpRequest = { method: 'GET', url: '/api/me' };
 const logoutCookie: HttpRequest = { method: 'POST', url: '/api/logout' };
 // Ответ на вход — с заголовком
 //   Set-Cookie: session=anna; HttpOnly; SameSite=Lax; Path=/
+//     session=anna — сама кука: имя и значение;
+//     HttpOnly     — JS её не прочитает: document.cookie пустой (Блок 1.6);
+//     SameSite=Lax — запросам с чужих сайтов браузер её почти не даёт
+//                    (защита, Блок 1.15);
+//     Path=/       — приносить на все адреса этого сервера.
 // Теперь /api/me → 200, хотя запрос тот же, что meBefore: заголовок
 // Cookie: session=anna браузер добавил сам (Network → Headers → Request
 // Headers).
@@ -260,19 +295,21 @@ const ordersWithToken: HttpRequest = {
   url: `${SHOP}/orders`,
   headers: { Authorization: 'Bearer demo-token' },
 };
+// Bearer («предъявитель») — тип токена, пишется перед самим токеном.
 // Разбор:
 //                   кука                         токен
 //   кто приносит    браузер — сам, в каждый      ваш код — в каждый запрос,
 //                   запрос на этот сервер        Authorization: Bearer …
-//   виден ли JS     с HttpOnly — нет:            да: код его хранит
-//                   document.cookie пустой       и подставляет
-//                   (Блок 1.6)
+//   виден ли JS     с HttpOnly — нет             да: код его хранит
+//                                                и подставляет
 //   чужой origin    нужна отдельная настройка    Authorization →
 //                   (для любопытных)             preflight (п. 6)
-// Где хранить токен и чем опасны оба способа (XSS, CSRF) — Блок 1.15.
+// Где хранить токен и чем опасны оба способа — атаки XSS (чужой скрипт на
+// вашей странице) и CSRF (запрос от вашего имени с чужого сайта) — Блок
+// 1.15.
 // Для любопытных: на чужой origin куку браузер отправит, только если код
-// попросит (credentials) и сервер ответит
-// Access-Control-Allow-Credentials: true.
+// попросит (настройка credentials — «с учётными данными», тема 03) и
+// сервер ответит Access-Control-Allow-Credentials: true.
 // Запомнить: куку в запрос кладёт браузер, токен — ваш код в заголовке
 // Authorization.
 
