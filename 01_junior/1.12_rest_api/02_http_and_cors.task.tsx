@@ -104,7 +104,8 @@ const reviewAsText: HttpRequest = {
   body: '{"text":"Свеча пахнет ванилью"}',
 };
 const answer3: number[] = [
-  // YOUR CODE HERE — четыре кода по порядку: а, б, в, г
+  // четыре кода по порядку: а, б, в, г
+  404, 401, 400, 415,
 ];
 // Запросы проверка только показывает текстом — они никуда не уходят
 const task3 = checkAnswers(
