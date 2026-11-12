@@ -139,9 +139,8 @@ const task4 = checkRequest('Задание 4', myOrders, {
 // в консоли.
 // ============================================================
 const productsHeaders: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
   // чей origin пускаем: страницы или сервера магазина? (п. 5)
-  'Access-Control-Allow-Origin': 'http://localhost:5174',
+  'Access-Control-Allow-Origin': 'http://localhost:5173',
 };
 const task5 = checkCors(
   'Задание 5',
