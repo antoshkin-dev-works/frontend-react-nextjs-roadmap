@@ -194,7 +194,11 @@ const task6 = checkCors(
 // Проверка не показывает верные ответы — только сколько совпало.
 // ============================================================
 const answer7: boolean[] = [
-  // YOUR CODE HERE — пять ответов по порядку: а, б, в, г, д
+  false, // а) GET
+  false, // б) POST + text/plain
+  true, // в) POST + application/json
+  true, // г) DELETE
+  true, // д) GET + Authorization
 ];
 const task7 = checkAnswers('Задание 7', answer7);
 
