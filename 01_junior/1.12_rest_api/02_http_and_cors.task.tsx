@@ -213,17 +213,13 @@ const task7 = checkAnswers('Задание 7', answer7);
 // ============================================================
 // Ответ на preflight
 const ordersPreflight: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
   'Access-Control-Allow-Origin': 'http://localhost:5173',
   'Access-Control-Allow-Methods': 'GET',
-  // из-за какого заголовка запроса вообще идёт preflight? (п. 6)
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Authorization', // Исправлено
 };
 // Ответ на сам GET
 const ordersResponse: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
-  // кому можно прочитать ответ? (п. 6, Разбор)
-  'Access-Control-Allow-Origin': 'http://localhost:5174',
+  'Access-Control-Allow-Origin': 'http://localhost:5173', // Исправлено
 };
 const task8 = checkCors(
   'Задание 8',
