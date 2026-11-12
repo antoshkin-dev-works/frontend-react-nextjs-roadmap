@@ -159,7 +159,6 @@ const task5 = checkCors(
 // ============================================================
 // Ответ на preflight: «можно ли PUT с заголовком Content-Type?»
 const cartPreflight: ServerHeaders = {
-  // YOUR CODE HERE — исправьте два значения ниже
   'Access-Control-Allow-Origin': 'http://localhost:5173',
   // каким методам можно? Страница шлёт PUT
   'Access-Control-Allow-Methods': 'GET, POST, PUT',
@@ -168,7 +167,6 @@ const cartPreflight: ServerHeaders = {
 };
 // Ответ на сам PUT
 const cartResponse: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
   // origin — точь-в-точь как в заголовке Origin (п. 5)
   'Access-Control-Allow-Origin': 'http://localhost:5173',
 };
