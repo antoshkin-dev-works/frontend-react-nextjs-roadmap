@@ -40,6 +40,11 @@ const DECKS = [
     name: 'React: хуки',
     file: '1.10_react_hooks.cards.md',
   },
+  {
+    id: '1.12',
+    name: 'Работа с REST API',
+    file: '1.12_rest_api.cards.md',
+  },
 ];
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;
