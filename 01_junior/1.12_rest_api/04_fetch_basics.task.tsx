@@ -60,8 +60,14 @@ const task1 = checkFetch('Задание 1', loadTitles, 'Тостер, Свеч
 // ✓ — когда проверка получит ошибку с текстом «HTTP 404».
 // ============================================================
 async function loadMissingTitle(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/products/99`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const product = (await response.json()) as Product;
+
+  return product.title;
 }
 const task2 = checkFetchError('Задание 2', loadMissingTitle, 'HTTP 404', {
   path: '/products/99',
