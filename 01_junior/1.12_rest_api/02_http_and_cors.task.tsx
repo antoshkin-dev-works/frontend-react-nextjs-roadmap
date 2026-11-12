@@ -162,15 +162,15 @@ const cartPreflight: ServerHeaders = {
   // YOUR CODE HERE — исправьте два значения ниже
   'Access-Control-Allow-Origin': 'http://localhost:5173',
   // каким методам можно? Страница шлёт PUT
-  'Access-Control-Allow-Methods': 'GET, POST',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT',
   // какой заголовок запроса разрешить? Тело — JSON (п. 4)
-  'Access-Control-Allow-Headers': 'Authorization',
+  'Access-Control-Allow-Headers': 'Content-Type',
 };
 // Ответ на сам PUT
 const cartResponse: ServerHeaders = {
   // YOUR CODE HERE — исправьте значение ниже
   // origin — точь-в-точь как в заголовке Origin (п. 5)
-  'Access-Control-Allow-Origin': 'http://localhost:5173/',
+  'Access-Control-Allow-Origin': 'http://localhost:5173',
 };
 const task6 = checkCors(
   'Задание 6',
