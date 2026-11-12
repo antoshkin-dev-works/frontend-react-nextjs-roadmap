@@ -143,10 +143,10 @@ async function loadOrderTitle(): Promise<string> {
 
   const orders = await response.json();
 
-  if (response.ok) {
-    return orders[0].title;
+  if (!response.ok) {
+    return '';
   }
-  return '';
+  return orders[0].title;
 }
 const task7 = checkFetch('Задание 7', loadOrderTitle, 'Тостер', {
   path: '/orders',
