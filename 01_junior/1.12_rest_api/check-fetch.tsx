@@ -35,7 +35,7 @@ export interface ExpectedRequest {
 
 type Outcome =
   | { kind: 'pending' }
-  | { kind: 'resolved'; value: string; requests: FetchRequestInfo[] }
+  | { kind: 'resolved'; value: unknown; requests: FetchRequestInfo[] }
   | { kind: 'rejected'; message: string; requests: FetchRequestInfo[] };
 
 type Problem = { reason: string; rows: [string, string][] };
@@ -142,6 +142,18 @@ function requestsText(requests: FetchRequestInfo[]): string {
     .join('\n\n');
 }
 
+// Функция должна вернуть строку, но в нерешённом задании может вернуться
+// что угодно (массив, объект). Тогда React не сможет нарисовать значение —
+// переводим в текст, чтобы показать, что именно вернулось.
+function toText(value: unknown): string {
+  if (typeof value === 'string') return value;
+  try {
+    return JSON.stringify(value) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
+
 function findProblem(
   outcome: Outcome,
   expected: string,
@@ -153,7 +165,7 @@ function findProblem(
   if (expectError) {
     if (outcome.kind === 'resolved') {
       return {
-        reason: `Ожидалась ошибка «${expected}», функция вернула «${outcome.value}».`,
+        reason: `Ожидалась ошибка «${expected}», функция вернула «${toText(outcome.value)}».`,
         rows: [],
       };
     }
@@ -170,15 +182,16 @@ function findProblem(
     if (outcome.kind === 'rejected') {
       return { reason: `Функция упала: ${outcome.message}`, rows: [] };
     }
-    if (outcome.value === '') {
+    const value = toText(outcome.value);
+    if (value === '') {
       return { reason: 'Не решено: функция вернула пустую строку.', rows: [] };
     }
-    if (outcome.value !== expected) {
+    if (value !== expected) {
       return {
         reason: 'Ответ не совпал.',
         rows: [
           ['ожидается', expected],
-          ['сейчас', outcome.value],
+          ['сейчас', value],
         ],
       };
     }
