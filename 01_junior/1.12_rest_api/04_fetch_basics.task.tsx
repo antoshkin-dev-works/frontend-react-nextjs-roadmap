@@ -30,14 +30,23 @@ import { checkFetch, checkFetchError } from './check-fetch';
 // Адрес сервера — из .env.development, как в demo 03, п. 4
 const API_URL: string = import.meta.env.VITE_API_URL;
 
+interface Product {
+  id: number;
+  title: string;
+  price: number;
+}
+
 // ============================================================
 // ЗАДАНИЕ 1 (GET + json, п. 1): Получите товары и верните их названия
 // одной строкой через запятую: «Тостер, Свеча».
 // ✓ — когда ответ совпал и запрос ушёл на /products.
 // ============================================================
 async function loadTitles(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/products`);
+  const products = (await response.json()) as Product[];
+
+  const titles = products.map((p) => p.title);
+  return titles.join(', ');
 }
 const task1 = checkFetch('Задание 1', loadTitles, 'Тостер, Свеча', {
   path: '/products',
@@ -140,11 +149,13 @@ const task7 = checkFetch('Задание 7', loadOrderTitle, 'Тостер', {
 export default function FetchBasicsTask() {
   return (
     <article className="lesson">
-      <h1 className="lesson__title">04 · fetch и переменные окружения — задания</h1>
+      <h1 className="lesson__title">
+        04 · fetch и переменные окружения — задания
+      </h1>
       <p className="lesson__lead">
         ✓ — ответ и запрос совпали, ✗ — под заданием видно, чем отличается.
-        Задания 6 и 8 — письменные, в файле. Держите открытыми F12 → Network
-        и Console.
+        Задания 6 и 8 — письменные, в файле. Держите открытыми F12 → Network и
+        Console.
       </p>
       {task1}
       {task2}
