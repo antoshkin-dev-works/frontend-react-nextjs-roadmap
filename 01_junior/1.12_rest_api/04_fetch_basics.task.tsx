@@ -137,7 +137,15 @@ const task5 = checkAnswers('Задание 5', answer5);
 // ✓ — когда ответ «Тостер» и запрос ушёл с Bearer demo-token.
 // ============================================================
 async function loadOrderTitle(): Promise<string> {
-  // YOUR CODE HERE
+  const response = await fetch(`${API_URL}/orders`, {
+    headers: { Authorization: 'Bearer demo-token' },
+  });
+
+  const orders = await response.json();
+
+  if (response.ok) {
+    return orders[0].title;
+  }
   return '';
 }
 const task7 = checkFetch('Задание 7', loadOrderTitle, 'Тостер', {
