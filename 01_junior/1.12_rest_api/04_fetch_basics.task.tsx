@@ -101,7 +101,10 @@ const task3 = checkFetch('Задание 3', createReview, '201', {
 // Проверка не показывает верные ответы — только сколько совпало.
 // ============================================================
 const answer4: boolean[] = [
-  // YOUR CODE HERE — четыре ответа по порядку: а, б, в, г
+  true,
+  false,
+  true,
+  false,
 ];
 const task4 = checkAnswers('Задание 4', answer4);
 
