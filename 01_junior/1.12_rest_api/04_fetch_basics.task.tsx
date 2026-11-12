@@ -100,12 +100,7 @@ const task3 = checkFetch('Задание 3', createReview, '201', {
 //   а) VITE_API_URL; б) API_URL; в) VITE_MODE; г) DB_PASSWORD.
 // Проверка не показывает верные ответы — только сколько совпало.
 // ============================================================
-const answer4: boolean[] = [
-  true,
-  false,
-  true,
-  false,
-];
+const answer4: boolean[] = [true, false, true, false];
 const task4 = checkAnswers('Задание 4', answer4);
 
 // ============================================================
