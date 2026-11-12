@@ -112,7 +112,9 @@ const task4 = checkAnswers('Задание 4', answer4);
 // Проверка не показывает верные ответы — только сколько совпало.
 // ============================================================
 const answer5: (boolean | number)[] = [
-  // YOUR CODE HERE — три ответа по порядку: а, б, в
+  false, // а) response.ok для 404
+  415, // б) код ошибки без Content-Type
+  false, // в) 404 не попадает в catch
 ];
 const task5 = checkAnswers('Задание 5', answer5);
 
