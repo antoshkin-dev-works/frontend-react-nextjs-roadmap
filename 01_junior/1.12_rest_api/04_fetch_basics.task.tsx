@@ -80,8 +80,12 @@ const task2 = checkFetchError('Задание 2', loadMissingTitle, 'HTTP 404', 
 // ✓ — когда ответ 201, а запрос ушёл с Content-Type: application/json.
 // ============================================================
 async function createReview(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: 'Свеча пахнет ванилью' }),
+  });
+  return `${response.status}`;
 }
 const task3 = checkFetch('Задание 3', createReview, '201', {
   path: '/reviews',
