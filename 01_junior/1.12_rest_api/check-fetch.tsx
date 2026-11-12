@@ -200,7 +200,8 @@ function findProblem(
   const { requests } = outcome;
   if (!requests.some((actual) => requestMatches(actual, request))) {
     return {
-      reason: 'Ответ есть, а нужный запрос не ушёл (или ушёл не с теми данными).',
+      reason:
+        'Ответ есть, а нужный запрос не ушёл (или ушёл не с теми данными).',
       rows: [
         ['ожидается', expectedText(request)],
         ['сейчас', requestsText(requests)],

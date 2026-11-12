@@ -206,7 +206,13 @@ type Result =
   | { kind: 'pending' }
   | { kind: 'done'; text: string; failed: boolean };
 
-function Example({ label, run }: { label: string; run: () => Promise<string> }) {
+function Example({
+  label,
+  run,
+}: {
+  label: string;
+  run: () => Promise<string>;
+}) {
   const [result, setResult] = useState<Result>({ kind: 'idle' });
 
   async function handleClick() {
@@ -247,9 +253,9 @@ export default function FetchBasicsDemo() {
     <article className="lesson">
       <h1 className="lesson__title">03 · fetch и переменные окружения</h1>
       <p className="lesson__lead">
-        Код и разбор пунктов — в файле 03_fetch_basics.demo.tsx. Здесь —
-        кнопки: запрос отправляет код страницы, а не пульт. Держите
-        открытыми F12 → Network и Console.
+        Код и разбор пунктов — в файле 03_fetch_basics.demo.tsx. Здесь — кнопки:
+        запрос отправляет код страницы, а не пульт. Держите открытыми F12 →
+        Network и Console.
       </p>
 
       <section className="lesson__point">
@@ -268,8 +274,8 @@ export default function FetchBasicsDemo() {
       <section className="lesson__point">
         <h2 className="lesson__heading">2. HTTP-ошибка — не исключение</h2>
         <p className="lesson__text">
-          Сверху — без проверки response.ok: ошибки нет, данные пустые.
-          Снизу — с проверкой: catch получает нашу ошибку.
+          Сверху — без проверки response.ok: ошибки нет, данные пустые. Снизу —
+          с проверкой: catch получает нашу ошибку.
         </p>
         <div className="lesson__example">
           <Example label="404 без проверки" run={runNotFoundNoCheck} />
@@ -282,8 +288,8 @@ export default function FetchBasicsDemo() {
       <section className="lesson__point">
         <h2 className="lesson__heading">3. POST с JSON</h2>
         <p className="lesson__text">
-          Тело одинаковое. Сверху — без заголовка Content-Type (415), снизу
-          — с ним (201).
+          Тело одинаковое. Сверху — без заголовка Content-Type (415), снизу — с
+          ним (201).
         </p>
         <div className="lesson__example">
           <Example label="POST без Content-Type" run={runPostWithoutType} />
@@ -296,8 +302,8 @@ export default function FetchBasicsDemo() {
       <section className="lesson__point">
         <h2 className="lesson__heading">4. Переменные окружения Vite</h2>
         <p className="lesson__text">
-          Значения из .env.development. Поменяйте VITE_API_URL и
-          перезапустите npm run dev — адрес в коде возьмётся новый.
+          Значения из .env.development. Поменяйте VITE_API_URL и перезапустите
+          npm run dev — адрес в коде возьмётся новый.
         </p>
         <div className="lesson__example">
           <pre className="lab__message">
@@ -314,8 +320,8 @@ export default function FetchBasicsDemo() {
       <section className="lesson__point">
         <h2 className="lesson__heading">5. Ключ во фронтенде виден всем</h2>
         <p className="lesson__text">
-          Значение ниже — обычная строка из бандла. Откройте F12 → Sources
-          и найдите его поиском (Ctrl+F) — оно там есть.
+          Значение ниже — обычная строка из бандла. Откройте F12 → Sources и
+          найдите его поиском (Ctrl+F) — оно там есть.
         </p>
         <div className="lesson__example">
           <pre className="lab__message">
