@@ -139,9 +139,8 @@ const task4 = checkRequest('Задание 4', myOrders, {
 // в консоли.
 // ============================================================
 const productsHeaders: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
   // чей origin пускаем: страницы или сервера магазина? (п. 5)
-  'Access-Control-Allow-Origin': 'http://localhost:5174',
+  'Access-Control-Allow-Origin': 'http://localhost:5173',
 };
 const task5 = checkCors(
   'Задание 5',
@@ -160,18 +159,16 @@ const task5 = checkCors(
 // ============================================================
 // Ответ на preflight: «можно ли PUT с заголовком Content-Type?»
 const cartPreflight: ServerHeaders = {
-  // YOUR CODE HERE — исправьте два значения ниже
   'Access-Control-Allow-Origin': 'http://localhost:5173',
   // каким методам можно? Страница шлёт PUT
-  'Access-Control-Allow-Methods': 'GET, POST',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT',
   // какой заголовок запроса разрешить? Тело — JSON (п. 4)
-  'Access-Control-Allow-Headers': 'Authorization',
+  'Access-Control-Allow-Headers': 'Content-Type',
 };
 // Ответ на сам PUT
 const cartResponse: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
   // origin — точь-в-точь как в заголовке Origin (п. 5)
-  'Access-Control-Allow-Origin': 'http://localhost:5173/',
+  'Access-Control-Allow-Origin': 'http://localhost:5173',
 };
 const task6 = checkCors(
   'Задание 6',
@@ -197,7 +194,11 @@ const task6 = checkCors(
 // Проверка не показывает верные ответы — только сколько совпало.
 // ============================================================
 const answer7: boolean[] = [
-  // YOUR CODE HERE — пять ответов по порядку: а, б, в, г, д
+  false, // а) GET
+  false, // б) POST + text/plain
+  true, // в) POST + application/json
+  true, // г) DELETE
+  true, // д) GET + Authorization
 ];
 const task7 = checkAnswers('Задание 7', answer7);
 
@@ -212,17 +213,13 @@ const task7 = checkAnswers('Задание 7', answer7);
 // ============================================================
 // Ответ на preflight
 const ordersPreflight: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
   'Access-Control-Allow-Origin': 'http://localhost:5173',
   'Access-Control-Allow-Methods': 'GET',
-  // из-за какого заголовка запроса вообще идёт preflight? (п. 6)
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Authorization', // Исправлено
 };
 // Ответ на сам GET
 const ordersResponse: ServerHeaders = {
-  // YOUR CODE HERE — исправьте значение ниже
-  // кому можно прочитать ответ? (п. 6, Разбор)
-  'Access-Control-Allow-Origin': 'http://localhost:5174',
+  'Access-Control-Allow-Origin': 'http://localhost:5173', // Исправлено
 };
 const task8 = checkCors(
   'Задание 8',
@@ -243,7 +240,9 @@ const task8 = checkCors(
 // бэкендера?
 // ============================================================
 /*
-  YOUR ANSWER HERE (почему повтор не поможет и что попросить у бэкендера):
+  Ответ (почему повтор не поможет и что попросить у бэкендера):
+
+  Повтор не поможет, так как CORS — это блокировка браузера из-за отсутствия заголовка разрешения (в Postman его нет, поэтому работает). Попросите бэкендера добавить заголовок Access-Control-Allow-Origin для адреса фронта, а если есть preflight — настроить ответ на OPTIONS.
 */
 
 // ------------------------------------------------------------
