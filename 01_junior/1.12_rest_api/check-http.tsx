@@ -262,6 +262,8 @@ const ANSWERS = new Map<string, string>([
   // Блок 1.12, тема 03 (04_fetch_basics.task.tsx)
   ['Задание 4', 'W3RydWUsZmFsc2UsdHJ1ZSxmYWxzZV0='],
   ['Задание 5', 'W2ZhbHNlLDQxNSxmYWxzZV0='],
+  // Блок 1.12, тема 05 (06_loading_error_states.task.tsx)
+  ['Задание 6', 'WzQsMV0='],
 ]);
 
 function expectedAnswers(title: string): unknown[] {
