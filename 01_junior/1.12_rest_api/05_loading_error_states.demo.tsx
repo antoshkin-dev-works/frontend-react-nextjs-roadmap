@@ -47,9 +47,8 @@ type ProductsState =
 function ProductsInBody() {
   const [clicks, setClicks] = useState(0);
   // Запрос уходит прямо во время отрисовки — столько раз, сколько React
-  // рисовал компонент. Результат нигде не хранится: он и не нужен, чтобы
-  // увидеть проблему.
-  void fetch(`${API_URL}/products`);
+  // рисовал компонент. Ответ здесь не нужен: проблему видно в Network.
+  fetch(`${API_URL}/products`);
   return (
     <div className="lab">
       <button
@@ -72,7 +71,7 @@ function ProductsInEffect() {
     // 2. Пустой массив: эффект запустится один раз — при появлении
     //    компонента. (В разработке StrictMode запускает его дважды —
     //    это проверка, а не баг: Блок 1.10, demo 01, п. 4.)
-    void fetch(`${API_URL}/products`);
+    fetch(`${API_URL}/products`);
   }, []);
   return (
     <div className="lab">
@@ -98,11 +97,13 @@ function ProductsInEffect() {
 function ProductsNaive() {
   const [products, setProducts] = useState<Product[]>([]);
   useEffect(() => {
-    void (async () => {
+    // Асинхронная функция внутри эффекта: сам эффект async быть не может
+    async function load() {
       const response = await fetch(`${API_URL}/slow-products`);
       const data = (await response.json()) as Product[];
       setProducts(data);
-    })();
+    }
+    load();
   }, []);
   if (products.length === 0) {
     return <p className="lab__message">Товаров нет</p>;
@@ -120,14 +121,15 @@ function ProductsWithScreen() {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void (async () => {
+    async function load() {
       // 1. Пока ответа нет — экран «Загружаем…».
       setScreen({ status: 'loading' });
       const response = await fetch(`${API_URL}/slow-products`);
       const products = (await response.json()) as Product[];
       // 2. Ответ пришёл — положение меняется на «данные».
       setScreen({ status: 'success', products });
-    })();
+    }
+    load();
   }, [attempt]);
 
   if (screen.status === 'loading') {
@@ -171,11 +173,12 @@ function ProductsWithScreen() {
 function DeadServerWithoutCatch() {
   const [screen, setScreen] = useState<ProductsState>({ status: 'loading' });
   useEffect(() => {
-    void (async () => {
+    async function load() {
       const response = await fetch(DEAD_URL);
       const products = (await response.json()) as Product[];
       setScreen({ status: 'success', products });
-    })();
+    }
+    load();
   }, []);
   if (screen.status === 'loading') {
     return <p className="lab__message">Загружаем… (и будет грузить вечно)</p>;
@@ -206,7 +209,7 @@ async function loadProducts(
 function ErrorSourcesPanel() {
   const [screen, setScreen] = useState<ProductsState>({ status: 'loading' });
   useEffect(() => {
-    void loadProducts(DEAD_URL, setScreen);
+    loadProducts(DEAD_URL, setScreen);
   }, []);
   if (screen.status === 'error') {
     return (
@@ -233,11 +236,12 @@ function SlowProductsNoCleanup({
   onLoaded: (text: string) => void;
 }) {
   useEffect(() => {
-    void (async () => {
+    async function load() {
       const response = await fetch(`${API_URL}/slow-products`);
       const products = (await response.json()) as Product[];
       onLoaded(`без cleanup: ответ пришёл (${titles(products)})`);
-    })();
+    }
+    load();
   }, [onLoaded]);
   return <p className="lab__message">Грузим 2 с… нажмите «Снять»</p>;
 }
@@ -251,12 +255,13 @@ function SlowProductsWithCleanup({
   useEffect(() => {
     // 1. Флаг «компонент ещё на странице».
     let cancelled = false;
-    void (async () => {
+    async function load() {
       const response = await fetch(`${API_URL}/slow-products`);
       const products = (await response.json()) as Product[];
       // 2. Ответ пришёл — обновляем экран, только если нас не сняли.
       if (!cancelled) onLoaded(`с cleanup: ответ пришёл (${titles(products)})`);
-    })();
+    }
+    load();
     // 3. Cleanup выполняется при снятии компонента: флаг переключается
     //    до того, как придёт ответ.
     return () => {
