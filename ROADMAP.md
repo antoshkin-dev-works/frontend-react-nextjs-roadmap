@@ -318,13 +318,13 @@ frontend-react-nextjs-roadmap/
       порог ≥80%
 
 ### Блок 1.12. Работа с REST API (2 недели) `[~]`
-- [~] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
+- [x] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
       DOM/CSSOM → layout/paint), REST: адрес — ресурс, метод — действие; методы и коды
       ответов, заголовки, CORS и preflight, куки vs токен в заголовке —
       `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
-- [~] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
+- [x] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
       фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
-- [ ] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
+- [~] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
 - [ ] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md` (создать при прохождении блока), порог ≥80%
