@@ -324,7 +324,7 @@ frontend-react-nextjs-roadmap/
       `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
 - [x] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
       фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
-- [ ] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
+- [~] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
 - [ ] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md` (создать при прохождении блока), порог ≥80%
