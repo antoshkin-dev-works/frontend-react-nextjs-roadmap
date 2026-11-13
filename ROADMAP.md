@@ -322,7 +322,7 @@ frontend-react-nextjs-roadmap/
       DOM/CSSOM → layout/paint), REST: адрес — ресурс, метод — действие; методы и коды
       ответов, заголовки, CORS и preflight, куки vs токен в заголовке —
       `01_http_and_cors.demo.tsx`, `02_http_and_cors.task.tsx`
-- [x] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
+- [~] `fetch`/`axios`; переменные окружения Vite (`import.meta.env`) и почему API-ключ во
       фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
 - [ ] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
