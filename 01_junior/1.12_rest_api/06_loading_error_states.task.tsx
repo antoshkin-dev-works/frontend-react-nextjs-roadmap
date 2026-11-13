@@ -61,8 +61,18 @@ type ProductsState =
 // ✓ — когда все три состояния нарисованы так, как описано.
 // ============================================================
 function ProductScreen({ screen }: { screen: ProductsState }) {
-  // YOUR CODE HERE
-  return null;
+  if (screen.status === 'loading') {
+    return <p className="lab__message">Загружаем…</p>;
+  }
+
+  if (screen.status === 'error') {
+    return (
+      <p className="lab__message lab__message--failed">{screen.message}</p>
+    );
+  }
+  const titles = screen.products.map((p) => p.title).join(', ');
+
+  return <p className="lab__message">{titles}</p>;
 }
 const task1 = check(
   'Задание 1',
