@@ -100,8 +100,14 @@ const task1 = check(
 // ✓ — когда ответ совпал и запрос ушёл на /products.
 // ============================================================
 async function loadTitles(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/products`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const products = (await response.json()) as Product[];
+  return products.map((p) => p.title).join(', ');
 }
 const task2 = checkFetch('Задание 2', loadTitles, 'Тостер, Свеча', {
   path: '/products',
