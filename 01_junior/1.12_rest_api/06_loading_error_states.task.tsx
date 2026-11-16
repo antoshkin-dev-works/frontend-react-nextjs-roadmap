@@ -122,8 +122,12 @@ const task2 = checkFetch('Задание 2', loadTitles, 'Тостер, Свеч
 // ✓ — когда ответ «Ошибка: 500» и запрос ушёл на /broken.
 // ============================================================
 async function loadError(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/broken`);
+
+  if (!response.ok) {
+    return `Ошибка: ${response.status}`;
+  }
+  return 'ок';
 }
 const task3 = checkFetch('Задание 3', loadError, 'Ошибка: 500', {
   path: '/broken',
