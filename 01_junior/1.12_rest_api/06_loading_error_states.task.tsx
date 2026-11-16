@@ -165,8 +165,20 @@ function PricePanel() {
 // ✓ — когда после клика «Сломать цену» остаётся только текст страховки.
 // ============================================================
 class CardBoundary extends Component<{ children: ReactNode }> {
-  // YOUR CODE HERE
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
   render() {
+    if (this.state.error) {
+      return (
+        <p className="lab__message lab__message--failed">
+          Страховка: {this.state.error.message}
+        </p>
+      );
+    }
     return this.props.children;
   }
 }
