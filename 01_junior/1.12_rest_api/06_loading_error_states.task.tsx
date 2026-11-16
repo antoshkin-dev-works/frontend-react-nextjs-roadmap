@@ -209,8 +209,8 @@ function HandlerPanel() {
   function handleBreak() {
     try {
       price(-1);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
       setError(message);
     }
   }
