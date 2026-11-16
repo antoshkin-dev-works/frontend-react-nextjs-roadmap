@@ -100,8 +100,14 @@ const task1 = check(
 // ✓ — когда ответ совпал и запрос ушёл на /products.
 // ============================================================
 async function loadTitles(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/products`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const products = (await response.json()) as Product[];
+  return products.map((p) => p.title).join(', ');
 }
 const task2 = checkFetch('Задание 2', loadTitles, 'Тостер, Свеча', {
   path: '/products',
@@ -116,8 +122,12 @@ const task2 = checkFetch('Задание 2', loadTitles, 'Тостер, Свеч
 // ✓ — когда ответ «Ошибка: 500» и запрос ушёл на /broken.
 // ============================================================
 async function loadError(): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/broken`);
+
+  if (!response.ok) {
+    return `Ошибка: ${response.status}`;
+  }
+  return 'ок';
 }
 const task3 = checkFetch('Задание 3', loadError, 'Ошибка: 500', {
   path: '/broken',
@@ -155,8 +165,20 @@ function PricePanel() {
 // ✓ — когда после клика «Сломать цену» остаётся только текст страховки.
 // ============================================================
 class CardBoundary extends Component<{ children: ReactNode }> {
-  // YOUR CODE HERE
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
   render() {
+    if (this.state.error) {
+      return (
+        <p className="lab__message lab__message--failed">
+          Страховка: {this.state.error.message}
+        </p>
+      );
+    }
     return this.props.children;
   }
 }
@@ -185,8 +207,12 @@ function price(value: number): number {
 function HandlerPanel() {
   const [error, setError] = useState('');
   function handleBreak() {
-    // YOUR CODE HERE
-    price(-1);
+    try {
+      price(-1);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      setError(message);
+    }
   }
   return (
     <div className="lab">
@@ -215,7 +241,7 @@ const task5 = checkActions(
 // Впишите два числа по порядку.
 // Проверка не показывает верные ответы — только сколько совпало.
 // ============================================================
-const answer6: number[] = [];
+const answer6: number[] = [4, 1];
 const task6 = checkAnswers('Задание 6', answer6);
 
 // ============================================================
@@ -226,7 +252,14 @@ const task6 = checkAnswers('Задание 6', answer6);
 // ============================================================
 /*
   Ответ (почему без cleanup две строки и что случится после снятия):
-  YOUR ANSWER HERE
+
+  Без cleanup StrictMode монтирует компонент, снимает и монтирует снова —
+  уходят два запроса, и оба ответа дописывают строку в журнал: ответ
+  первой загрузки приходит уже после её снятия, но обработчик всё равно
+  зовётся. С cleanup флаг cancelled первой загрузки переключился при
+  снятии, и её ответ в журнал не попадает — строка одна. С настоящим
+  компонентом без cleanup то же самое: ответ приходит после ухода со
+  страницы, пишет «в никуда» и может перетереть данные новой загрузки.
 */
 
 // ============================================================
@@ -237,7 +270,12 @@ const task6 = checkAnswers('Задание 6', answer6);
 // ============================================================
 /*
   Ответ (что ловит граница и как закрыть остальные два случая):
-  YOUR ANSWER HERE
+
+  Граница ловит только ошибки во время рендера/жизненного цикла дочерних
+  компонентов. Ошибки в onClick и в асинхронных запросах она не видит —
+  они происходят вне рендера. Закрыть оба случая одним способом — 
+  try/catch: в обработчике и в загрузке; пойманную ошибку записать в
+  state и показать экран ошибки.
 */
 
 // ------------------------------------------------------------
