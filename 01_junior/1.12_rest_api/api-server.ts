@@ -201,6 +201,20 @@ async function handleShop(req: IncomingMessage, res: ServerResponse) {
     return;
   }
 
+  // demo 07: тот же товар, но ответ приходит через ms миллисекунд —
+  // на нём видна гонка ответов и отмена запроса
+  const slowProductMatch = /^\/products\/(\d+)\/slow$/.exec(path);
+  if (slowProductMatch && method === 'GET') {
+    const ms = Number(url.searchParams.get('ms') ?? 300);
+    await new Promise((resolve) =>
+      setTimeout(resolve, Number.isFinite(ms) && ms > 0 ? ms : 300),
+    );
+    const product = products.find((p) => p.id === Number(slowProductMatch[1]));
+    if (product) sendJson(res, 200, product, cors);
+    else sendJson(res, 404, { error: 'Товар не найден' }, cors);
+    return;
+  }
+
   if (path === '/orders' && method === 'POST') {
     lastOrderId += 1;
     sendJson(res, 201, { id: lastOrderId }, cors);
