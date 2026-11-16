@@ -207,8 +207,12 @@ function price(value: number): number {
 function HandlerPanel() {
   const [error, setError] = useState('');
   function handleBreak() {
-    // YOUR CODE HERE
-    price(-1);
+    try {
+      price(-1);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setError(message);
+    }
   }
   return (
     <div className="lab">
