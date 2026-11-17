@@ -98,8 +98,12 @@ function ProductSwitch() {
 
   useEffect(() => {
     log(`запрос ${id}`);
-    // YOUR CODE HERE
-  }, []);
+    async function load() {
+      const product: Product = await loadProduct(id);
+      setShown(product.title);
+    }
+    load();
+  }, [id]);
 
   return (
     <div className="lab">
