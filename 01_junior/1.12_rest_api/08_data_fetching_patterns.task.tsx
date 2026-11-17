@@ -147,7 +147,19 @@ function GuardedSwitch() {
 
   useEffect(() => {
     log(`запрос ${id}`);
-    // YOUR CODE HERE
+    let cancelled = false;
+
+    async function load() {
+      const data = await loadProduct(id);
+
+      if (!cancelled) setShown(data.title);
+    }
+    load();
+
+    return () => {
+      log(`отказ ${id}`);
+      cancelled = true;
+    };
   }, [id]);
 
   return (
