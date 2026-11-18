@@ -140,19 +140,19 @@ console.log('\n--- B. Код ---');
 const field1 = 'title';
 const post1 = {
   author: 'Аня',
-  // YOUR CODE HERE — свойство с именем из field1 и значением 'Сетки'
+  [field1]: 'Сетки',
 };
 console.log('[B1]', post1.title); // ожидается: 'Сетки'
 
 // ---------- B2. Скобочная нотация для ключа с дефисом
 const headers2 = { 'content-type': 'application/json', accept: '*/*' };
-const contentType2 = null; // YOUR CODE HERE
+const contentType2 = headers2['content-type'];
 console.log('[B2]', contentType2); // ожидается: 'application/json'
 
 // ---------- B3. Наличие свойства
 // true только если свойство существует — даже когда значение undefined.
 function hasOwnProperty3(obj, key) {
-  // YOUR CODE HERE
+  return Object.hasOwn(obj, key);
 }
 console.log(
   '[B3]',
@@ -162,74 +162,80 @@ console.log(
 
 // ---------- B4. Сумма значений объекта
 const scores4 = { аня: 90, борис: 75, вера: 88 };
-const total4 = null; // YOUR CODE HERE
+const total4 = Object.values(scores4).reduce((sum, score) => sum + score, 0);
 console.log('[B4]', total4); // ожидается: 253
 
 // ---------- B5. Объект → массив строк (entries + map)
 const prices5 = { кофе: 250, чай: 150 };
-const menu5 = null; // YOUR CODE HERE
+const menu5 = Object.entries(prices5).map(
+  ([key, value]) => `${key} — ${value} ₽`,
+);
 console.log('[B5]', menu5); // ожидается: ['кофе — 250 ₽', 'чай — 150 ₽']
 
 // ---------- B6. Переименование + дефолт
 // Достаньте serverPort как port, а host — по умолчанию 'localhost'.
 const server6 = { serverPort: 8080 };
-let port6; // YOUR CODE HERE — замените эти две строки
-let host6; //   одной деструктуризацией server6
+const { serverPort: port6, host: host6 = 'localhost' } = server6;
 console.log('[B6]', port6, host6); // ожидается: 8080 'localhost'
 
 // ---------- B7. Вложенная деструктуризация
 // Только authorName, без промежуточных meta и author.
 const article7 = { meta: { author: { name: 'Аня' } } };
-const authorName7 = null; // YOUR CODE HERE
+const {
+  meta: {
+    author: { name: authorName7 },
+  },
+} = article7;
 console.log('[B7]', authorName7); // ожидается: 'Аня'
 
 // ---------- B8. Убрать поле через rest (без delete)
 const account8 = { id: 1, login: 'anya', password: 'secret' };
-const safe8 = null; // YOUR CODE HERE
+const { password, ...safe8 } = account8;
 console.log('[B8]', safe8); // ожидается: { id: 1, login: 'anya' }
+console.log(password);
 
 // ---------- B9. Деструктуризация в параметрах
 // name по умолчанию 'гость', city — 'Москва'; вызов без аргумента не падает.
 // greet9({ name: 'Аня' }) → 'Аня (Москва)'
 // greet9()               → 'гость (Москва)'
-function greet9(/* YOUR CODE HERE */) {
-  // YOUR CODE HERE — верните строку
+function greet9({ name = 'гость', city = 'Москва' } = {}) {
+  return `${name} (${city})`;
 }
 console.log('[B9]', greet9({ name: 'Аня' }), '|', greet9()); // 'Аня (Москва) | гость (Москва)'
 
 // ---------- B10. Обновление вложенного поля без мутации
 const settings10 = { theme: 'light', user: { name: 'Аня', role: 'admin' } };
-const next10 = { ...settings10 }; // YOUR CODE HERE — доделайте: user.name → 'Борис'
+const next10 = { ...settings10, user: { ...settings10.user, name: 'Борис' } };
 console.log('[B10]', settings10.user.name, next10.user.name); // 'Аня' 'Борис'
 
 // ---------- B11. Обмен значениями
 let left11 = 'первый';
 let right11 = 'второй';
-// YOUR CODE HERE — поменяйте местами одной строкой
+[left11, right11] = [right11, left11];
 console.log('[B11]', left11, right11); // ожидается: 'второй' 'первый'
 
 // ---------- B12. Слияние настроек
 // prefs12 перекрывают defaults12, оригиналы не меняются.
 const defaults12 = { theme: 'light', lang: 'ru', size: 14 };
 const prefs12 = { theme: 'dark', size: 16 };
-const merged12 = null; // YOUR CODE HERE
+const merged12 = { ...defaults12, ...prefs12 };
 console.log('[B12]', merged12, defaults12.theme); // { theme: 'dark', lang: 'ru', size: 16 } 'light'
 
 // ---------- B13. Глубокая копия
 const snapshot13 = { user: { name: 'Аня' } };
-const clone13 = snapshot13; // YOUR CODE HERE — замените правую часть
+const clone13 = structuredClone(snapshot13);
 clone13.user.name = 'Борис';
 console.log('[B13]', snapshot13.user.name, clone13.user.name); // 'Аня' 'Борис'
 
 // ---------- B14. Map: ключ — сам объект
 const cache14 = new Map();
 const userKey14 = { id: 1 };
-// YOUR CODE HERE — положите 'данные Ани' по ключу userKey14
+cache14.set(userKey14, 'данные Ани');
 console.log('[B14]', cache14.get(userKey14), cache14.get({ id: 1 })); // 'данные Ани' undefined
 
 // ---------- B15. Set: только уникальные
 const raw15 = ['js', 'css', 'js', 'html', 'css'];
-const unique15 = null; // YOUR CODE HERE
+const unique15 = [...new Set(raw15)];
 console.log('[B15]', unique15); // ожидается: ['js', 'css', 'html']
 
 // ============================================================
