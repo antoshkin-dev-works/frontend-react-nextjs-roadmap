@@ -31,54 +31,54 @@ console.log('\n--- A. Предсказание ---');
 
 // ---------- A1. Точечная и скобочная нотация
 const user1 = { name: 'Аня', 'likes-count': 5 };
-console.log('[A1]', user1.name, user1['likes-count']); // ПРЕДСКАЗ:
+console.log('[A1]', user1.name, user1['likes-count']); // ПРЕДСКАЗ: 'Аня', 5
 
 // ---------- A2. Вычисляемое имя свойства
 const key2 = 'city';
 const user2 = { [key2]: 'Казань' };
-console.log('[A2]', user2.city, user2[key2]); // ПРЕДСКАЗ:
+console.log('[A2]', user2.city, user2[key2]); // ПРЕДСКАЗ: 'Казань', 'Казань'
 
 // ---------- A3. «Свойства нет» против «значение undefined»
 const box3 = { x: undefined };
-console.log('[A3]', 'x' in box3, box3.x === undefined); // ПРЕДСКАЗ:
+console.log('[A3]', 'x' in box3, box3.x === undefined); // ПРЕДСКАЗ: true, true
 
 // ---------- A4. Object.hasOwn на том же объекте
 console.log(
   '[A4]',
   Object.hasOwn({ x: undefined }, 'x'),
   Object.hasOwn({}, 'x'),
-); // ПРЕДСКАЗ:
+); // ПРЕДСКАЗ: true, false
 
 // ---------- A5. delete на копии
 const original5 = { a: 1, b: 2 };
 const copy5 = { ...original5 };
 delete copy5.a;
-console.log('[A5]', 'a' in original5, 'a' in copy5); // ПРЕДСКАЗ:
+console.log('[A5]', 'a' in original5, 'a' in copy5); // ПРЕДСКАЗ: true, false
 
 // ---------- A6. Порядок ключей
 const mixed6 = { 10: 'a', 2: 'b', name: 'c' };
-console.log('[A6]', Object.keys(mixed6)); // ПРЕДСКАЗ:
+console.log('[A6]', Object.keys(mixed6)); // ПРЕДСКАЗ: ['2', '10', 'name'];
 
 // ---------- A7. Object.values + reduce
 const scores7 = { аня: 1, борис: 2, вера: 3 };
 console.log(
   '[A7]',
   Object.values(scores7).reduce((sum, n) => sum + n, 0),
-); // ПРЕДСКАЗ:
+); // ПРЕДСКАЗ: 6
 
 // ---------- A8. entries → map → fromEntries
 const doubled8 = Object.fromEntries(
   Object.entries({ a: 1, b: 2 }).map(([key, value]) => [key, value * 2]),
 );
-console.log('[A8]', doubled8); // ПРЕДСКАЗ:
+console.log('[A8]', doubled8); // ПРЕДСКАЗ: { a: 2, b: 4 }
 
 // ---------- A9. Дефолт при отсутствии ключа
 const { role: role9 = 'guest' } = { name: 'Аня' };
-console.log('[A9]', role9); // ПРЕДСКАЗ:
+console.log('[A9]', role9); // ПРЕДСКАЗ: 'guest';
 
 // ---------- A10. Дефолт при null
 const { role: role10 = 'guest' } = { role: null };
-console.log('[A10]', role10); // ПРЕДСКАЗ:
+console.log('[A10]', role10); // ПРЕДСКАЗ: null
 
 // ---------- A11. Вложенная деструктуризация
 const {
@@ -86,48 +86,48 @@ const {
     author: { name: name11 },
   },
 } = { data: { author: { name: 'Аня' } } };
-console.log('[A11]', name11); // ПРЕДСКАЗ:
+console.log('[A11]', name11); // ПРЕДСКАЗ: 'Аня';
 
 // ---------- A12. Пропуск позиции в массиве
 const [, , third12] = [10, 20, 30];
-console.log('[A12]', third12); // ПРЕДСКАЗ:
+console.log('[A12]', third12); // ПРЕДСКАЗ: 30
 
 // ---------- A13. Первый и остальные
 const [head13, ...tail13] = [1, 2, 3];
-console.log('[A13]', head13, tail13); // ПРЕДСКАЗ:
+console.log('[A13]', head13, tail13); // ПРЕДСКАЗ: 1, [2, 3]
 
 // ---------- A14. Rest в объекте
 const { status: status14, ...rest14 } = { status: 200, ok: true };
-console.log('[A14]', status14, Object.keys(rest14)); // ПРЕДСКАЗ:
+console.log('[A14]', status14, Object.keys(rest14)); // ПРЕДСКАЗ: 200, ['ok'];
 
 // ---------- A15. Порядок в слиянии
-console.log('[A15]', { ...{ theme: 'light', lang: 'ru' }, theme: 'dark' }); // ПРЕДСКАЗ:
+console.log('[A15]', { ...{ theme: 'light', lang: 'ru' }, theme: 'dark' }); // ПРЕДСКАЗ: { theme: 'dark', lang: 'ru' }
 
 // ---------- A16. Поверхностность spread
 const base16 = { user: { name: 'Аня' } };
 const next16 = { ...base16 };
-console.log('[A16]', next16.user === base16.user); // ПРЕДСКАЗ:
+console.log('[A16]', next16.user === base16.user); // ПРЕДСКАЗ: true
 
 // ---------- A17. Сравнение объектов
 const obj17a = { id: 1 };
 const obj17b = { id: 1 };
-console.log('[A17]', obj17a === obj17b, base16 === base16); // ПРЕДСКАЗ:
+console.log('[A17]', obj17a === obj17b, base16 === base16); // ПРЕДСКАЗ: false, true;
 
 // ---------- A18. Map с объектом-ключом
 const key18 = { id: 1 };
 const cache18 = new Map();
 cache18.set(key18, 'ok');
-console.log('[A18]', cache18.get(key18), cache18.get({ id: 1 })); // ПРЕДСКАЗ:
+console.log('[A18]', cache18.get(key18), cache18.get({ id: 1 })); // ПРЕДСКАЗ: 'ok', undefined
 
 // ---------- A19. Set выбрасывает повторы
 const tags19 = new Set(['js', 'css', 'js']);
-console.log('[A19]', [...tags19], tags19.size); // ПРЕДСКАЗ:
+console.log('[A19]', [...tags19], tags19.size); // ПРЕДСКАЗ: ['js', 'css'], 2;
 
 // ---------- A20. Дефолты в параметрах функции
 function likes20({ likes = 0 } = {}) {
   return likes;
 }
-console.log('[A20]', likes20(), likes20({ likes: 5 })); // ПРЕДСКАЗ:
+console.log('[A20]', likes20(), likes20({ likes: 5 })); // ПРЕДСКАЗ: 0, 5
 
 // ============================================================
 // ЧАСТЬ B — КОД (15 штук)
