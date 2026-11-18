@@ -64,6 +64,14 @@ export default [
       'no-unassigned-vars': 'warn',
     },
   },
+  // То же для TS-тренажёров: заготовки используют параметры только после
+  // решения, поэтому до него — warn, а не error.
+  {
+    files: ['**/*.drill.ts'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+    },
+  },
   {
     files: ['**/*.task.ts'],
     rules: {
