@@ -251,20 +251,30 @@ const responseC1 = {
   status: 200,
   data: { id: 42, title: 'Сетки', author: { name: 'Аня' } },
 };
-const normalizedC1 = null; // YOUR CODE HERE
+const { data } = responseC1;
+const normalizedC1 = {
+  id: data.id,
+  title: data.title,
+  authorName: data.author.name,
+  ok: responseC1.status < 400,
+};
 console.log('[C1]', normalizedC1);
 // ожидается: { id: 42, title: 'Сетки', authorName: 'Аня', ok: true }
 
 // ---------- C2. Подсчёт частот
 const votesC2 = ['js', 'css', 'js', 'html', 'js', 'css'];
-const countsC2 = null; // YOUR CODE HERE
+const countsC2 = votesC2.reduce((acc, vote) => {
+  acc[vote] = (acc[vote] ?? 0) + 1;
+  return acc;
+}, {});
 console.log('[C2]', countsC2); // ожидается: { js: 3, css: 2, html: 1 }
 
 // ---------- C3. Найдите и исправьте мутацию
 // Функция должна вернуть НОВЫЙ объект с count + 1, не меняя исходный.
 function incrementC3(state) {
-  state.count += 1;
-  return state;
+  const newState = { ...state };
+  newState.count += 1;
+  return newState;
 }
 const beforeC3 = { count: 1 };
 const afterC3 = incrementC3(beforeC3);
@@ -277,4 +287,9 @@ console.log('[C3]', beforeC3.count, afterC3.count, beforeC3 === afterC3); // о�
 
   Ответ:
 
+  'key' in obj проверяет НАЛИЧИЕ ключа в объекте (включая унаследованные
+  свойства прототипа), а obj.key === undefined проверяет, что значение
+  отсутствует или равно undefined. Разница видна на объекте
+  { key: undefined }: 'key' in obj → true, а obj.key === undefined → true,
+  но ключ-то есть. Лучше использовать Object.hasOwn(obj, 'key').
 */
