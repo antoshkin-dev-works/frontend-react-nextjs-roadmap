@@ -108,27 +108,41 @@ check('1.6', lines1, ['theme=dark', 'lang=ru']);
 
 // 2.1 Сколько раз встречается каждое значение.
 const votes2 = ['js', 'css', 'js', 'html', 'js'];
-const counts2 = null; // YOUR CODE HERE
+const counts2 = votes2.reduce<Record<string, number>>((acc, vote) => {
+  acc[vote] = (acc[vote] ?? 0) + 1;
+  return acc;
+}, {});
+
 check('2.1', counts2, { js: 3, css: 1, html: 1 });
 
 // 2.2 Частота символов в строке.
 const word2 = 'banana';
-const letters2 = null; // YOUR CODE HERE
+const letters2 = [...word2].reduce<Record<string, number>>((acc, letter) => {
+  acc[letter] = (acc[letter] ?? 0) + 1;
+  return acc;
+}, {});
 check('2.2', letters2, { b: 1, a: 3, n: 2 });
 
 // 2.3 Частота слов в предложении (разделитель — пробел).
 const sentence2 = 'кот и пёс и кот';
-const words2 = null; // YOUR CODE HERE
+const words2 = sentence2
+  .split(' ')
+  .reduce<Record<string, number>>((acc, word) => {
+    acc[word] = (acc[word] ?? 0) + 1;
+    return acc;
+  }, {});
 check('2.3', words2, { кот: 2, и: 2, пёс: 1 });
 
 // 2.4 Сумма значений.
 const basket2 = { apples: 3, pears: 2, plums: 5 };
-const total2 = null; // YOUR CODE HERE
+const total2 = Object.values(basket2).reduce((acc, num) => acc + num, 0);
 check('2.4', total2, 10);
 
 // 2.5 Ключ с максимальным значением.
 const scores2 = { anna: 90, boris: 75, vera: 88 };
-const best2 = null; // YOUR CODE HERE
+const best2 = Object.entries(scores2).filter(([key, value]) =>
+  Math.max(value) ? key : null,
+); // YOUR CODE HERE
 check('2.5', best2, 'anna');
 
 // 2.6 Сколько уникальных значений (объект как множество ключей).
