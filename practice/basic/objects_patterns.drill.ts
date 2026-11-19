@@ -59,24 +59,26 @@ function check(label: string, actual: unknown, expected: unknown): void {
 
 // 1.1 Вычисляемое имя свойства из переменной.
 const field1 = 'price';
-const item1 = null; // YOUR CODE HERE
+const item1 = {
+  [field1]: 100,
+};
 check('1.1', item1, { price: 100 });
 
 // 1.2 Ключ с дефисом — только скобочная нотация.
 const headers1 = { 'content-type': 'application/json' };
-const contentType1 = null; // YOUR CODE HERE
+const contentType1 = headers1['content-type'];
 check('1.2', contentType1, 'application/json');
 
 // 1.3 «Свойство есть» против «значение есть».
 const box1 = { x: undefined };
-const hasKey1 = null; // YOUR CODE HERE
-const hasValue1 = null; // YOUR CODE HERE
+const hasKey1 = 'x' in box1;
+const hasValue1 = box1.x !== undefined;
 check('1.3', [hasKey1, hasValue1], [true, false]);
 
 // 1.4 Ключи и значения.
 const scores1 = { anna: 90, boris: 75 };
-const keys1 = null; // YOUR CODE HERE
-const values1 = null; // YOUR CODE HERE
+const keys1 = Object.keys(scores1);
+const values1 = Object.values(scores1);
 check(
   '1.4',
   [keys1, values1],
@@ -88,12 +90,16 @@ check(
 
 // 1.5 Удвоить все значения, вернуть объект.
 const prices1 = { tea: 100, coffee: 200 };
-const doubled1 = null; // YOUR CODE HERE
+const doubled1 = Object.fromEntries(
+  Object.entries(prices1).map(([k, v]) => [k, v * 2]),
+);
 check('1.5', doubled1, { tea: 200, coffee: 400 });
 
 // 1.6 Объект → массив строк 'ключ=значение'.
 const settings1 = { theme: 'dark', lang: 'ru' };
-const lines1 = null; // YOUR CODE HERE
+const lines1 = Object.entries(settings1).map(
+  ([key, value]) => `${key}=${value}`,
+);
 check('1.6', lines1, ['theme=dark', 'lang=ru']);
 
 // ============================================================
