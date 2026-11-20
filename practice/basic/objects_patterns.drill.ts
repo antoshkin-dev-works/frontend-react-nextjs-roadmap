@@ -255,7 +255,13 @@ const users4 = [
   { id: 1, name: 'Аня' },
   { id: 2, name: 'Борис' },
 ];
-const byId4 = null; // YOUR CODE HERE
+const byId4 = users4.reduce<Record<number, { id: number; name: string }>>(
+  (acc, { id, name }) => {
+    acc[id] = { id, name };
+    return acc;
+  },
+  {},
+);
 check('4.1', byId4, {
   1: { id: 1, name: 'Аня' },
   2: { id: 2, name: 'Борис' },
@@ -264,12 +270,14 @@ check('4.1', byId4, {
 // 4.2 Достать значения по списку ключей.
 const byIdLookup4: Record<string, string> = { 1: 'Аня', 2: 'Борис' };
 const ids4 = [2, 1];
-const names4 = null; // YOUR CODE HERE
+const names4 = ids4.map((id) => byIdLookup4[id]);
 check('4.2', names4, ['Борис', 'Аня']);
 
 // 4.3 Перевернуть объект «ключ → значение» в «значение → ключ».
 const codes4 = { ru: 'Россия', kz: 'Казахстан' };
-const inverted4 = null; // YOUR CODE HERE
+const inverted4 = Object.fromEntries(
+  Object.entries(codes4).map(([key, value]) => [value, key]),
+);
 check('4.3', inverted4, { Россия: 'ru', Казахстан: 'kz' });
 
 // 4.4 Массив пар → объект.
@@ -277,12 +285,14 @@ const pairs4: Array<[string, number]> = [
   ['a', 1],
   ['b', 2],
 ];
-const fromPairs4 = null; // YOUR CODE HERE
+const fromPairs4 = Object.fromEntries(pairs4);
 check('4.4', fromPairs4, { a: 1, b: 2 });
 
 // 4.5 Отфильтровать объект по значению: оставить только значения < 8.
 const stock4 = { apples: 10, pears: 3, plums: 7 };
-const fewLeft4 = null; // YOUR CODE HERE
+const fewLeft4 = Object.fromEntries(
+  Object.entries(stock4).filter(([, value]) => value < 8),
+);
 check('4.5', fewLeft4, { pears: 3, plums: 7 });
 
 // ============================================================
