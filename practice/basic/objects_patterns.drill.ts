@@ -157,8 +157,26 @@ check('2.6', uniqueCount2, 3);
 
 // 3.1 Сгруппировать слова по первой букве.
 const words3 = ['apple', 'avocado', 'banana', 'blueberry', 'cherry'];
-const byLetter3 = null; // YOUR CODE HERE
+const byLetter3 = words3.reduce<Record<string, string[]>>((acc, word) => {
+  const key = word[0];
+
+  if (!acc[key]) acc[key] = [];
+  acc[key].push(word);
+  return acc;
+}, {});
+
+const byLetter4 = words3.reduce<Record<string, string[]>>((acc, word) => {
+  const key = word[0]; // первая буква
+  (acc[key] ??= []).push(word); // создаём массив, если ключа нет, и пушим
+  return acc;
+}, {});
 check('3.1', byLetter3, {
+  a: ['apple', 'avocado'],
+  b: ['banana', 'blueberry'],
+  c: ['cherry'],
+});
+
+check('3.1a', byLetter4, {
   a: ['apple', 'avocado'],
   b: ['banana', 'blueberry'],
   c: ['cherry'],
@@ -170,7 +188,16 @@ const products3 = [
   { name: 'Монитор', category: 'экраны' },
   { name: 'Клавиатура', category: 'периферия' },
 ];
-const byCategory3 = null; // YOUR CODE HERE
+const byCategory3 = products3.reduce<Record<string, string[]>>(
+  (acc, product) => {
+    const category = product.category;
+
+    if (!acc[category]) acc[category] = [];
+    acc[category].push(product.name);
+    return acc;
+  },
+  {},
+);
 check('3.2', byCategory3, {
   периферия: ['Мышь', 'Клавиатура'],
   экраны: ['Монитор'],
@@ -178,12 +205,24 @@ check('3.2', byCategory3, {
 
 // 3.3 Сгруппировать числа по чётности: ключи 'odd' и 'even'.
 const numbers3 = [1, 2, 3, 4, 5, 6];
-const byParity3 = null; // YOUR CODE HERE
+const byParity3 = numbers3.reduce<Record<string, number[]>>((acc, number) => {
+  const key = number % 2 === 0 ? 'even' : 'odd';
+
+  if (!acc[key]) acc[key] = [];
+  acc[key].push(number);
+  return acc;
+}, {});
 check('3.3', byParity3, { odd: [1, 3, 5], even: [2, 4, 6] });
 
 // 3.4 Универсальная группировка по ключу из колбэка.
 function groupBy3(items: string[], getKey: (item: string) => string) {
-  // YOUR CODE HERE
+  return items.reduce<Record<number, string[]>>((acc, word) => {
+    const length = Number(getKey(word));
+
+    if (!acc[length]) acc[length] = [];
+    acc[length].push(word);
+    return acc;
+  }, {});
 }
 check(
   '3.4',
@@ -195,7 +234,16 @@ check(
 );
 
 // 3.5 Группировка с подсчётом: категория → количество товаров.
-const countByCategory3 = null; // YOUR CODE HERE — используйте products3
+const countByCategory3 = products3.reduce<Record<string, number>>(
+  (acc, product) => {
+    const category = product.category;
+
+    if (!acc[category]) acc[category] = 0;
+    acc[category] = acc[category] + 1;
+    return acc;
+  },
+  {},
+); // используйте products3
 check('3.5', countByCategory3, { периферия: 2, экраны: 1 });
 
 // ============================================================
