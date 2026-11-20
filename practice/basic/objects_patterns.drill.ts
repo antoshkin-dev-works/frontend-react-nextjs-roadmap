@@ -216,8 +216,8 @@ check('3.3', byParity3, { odd: [1, 3, 5], even: [2, 4, 6] });
 
 // 3.4 Универсальная группировка по ключу из колбэка.
 function groupBy3(items: string[], getKey: (item: string) => string) {
-  return items.reduce<Record<number, string[]>>((acc, word) => {
-    const length = Number(getKey(word));
+  return items.reduce<Record<string, string[]>>((acc, word) => {
+    const length = getKey(word);
 
     if (!acc[length]) acc[length] = [];
     acc[length].push(word);
