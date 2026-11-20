@@ -140,14 +140,15 @@ check('2.4', total2, 10);
 
 // 2.5 Ключ с максимальным значением.
 const scores2 = { anna: 90, boris: 75, vera: 88 };
-const best2 = Object.entries(scores2).filter(([key, value]) =>
-  Math.max(value) ? key : null,
-); // YOUR CODE HERE
+const best2 = Object.entries(scores2).reduce(
+  (best, [key, value]) => (value > best.value ? { key, value } : best),
+  { key: '', value: -Infinity },
+).key;
 check('2.5', best2, 'anna');
 
 // 2.6 Сколько уникальных значений (объект как множество ключей).
 const tags2 = ['js', 'css', 'js', 'html', 'css'];
-const uniqueCount2 = null; // YOUR CODE HERE
+const uniqueCount2 = [...new Set(tags2)].length;
 check('2.6', uniqueCount2, 3);
 
 // ============================================================
