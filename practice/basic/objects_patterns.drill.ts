@@ -302,12 +302,12 @@ check('4.5', fewLeft4, { pears: 3, plums: 7 });
 // 5.1 Пользовательские настройки перекрывают базовые.
 const defaults5 = { theme: 'light', lang: 'ru', size: 14 };
 const prefs5 = { theme: 'dark', size: 16 };
-const settings5 = null; // YOUR CODE HERE
+const settings5 = { ...defaults5, ...prefs5 };
 check('5.1', settings5, { theme: 'dark', lang: 'ru', size: 16 });
 
 // 5.2 Новый объект с balance + 50, исходный не менять.
 const account5 = { name: 'Аня', balance: 100 };
-const updated5 = null; // YOUR CODE HERE
+const updated5 = { ...account5, balance: account5.balance + 50 };
 check(
   '5.2',
   [updated5, account5],
@@ -319,7 +319,7 @@ check(
 
 // 5.3 Обновить вложенное поле, не мутируя исходный объект.
 const state5 = { user: { name: 'Аня', role: 'admin' }, count: 1 };
-const next5 = null; // YOUR CODE HERE
+const next5 = { ...state5, user: { ...state5.user, name: 'Борис' } };
 check(
   '5.3',
   [next5, state5],
@@ -331,12 +331,12 @@ check(
 
 // 5.4 Убрать поле через rest, не мутируя исходный объект.
 const profile5 = { id: 1, login: 'anya', password: 'secret' };
-const safe5 = null; // YOUR CODE HERE
+const { password, ...safe5 } = profile5;
 check('5.4', safe5, { id: 1, login: 'anya' });
 
 // 5.5 Оставить только перечисленные поля.
-const record5 = { id: 7, name: 'Аня', email: 'a@b.ru', password: 'secret' };
-const public5 = null; // YOUR CODE HERE — только id и name
+const record5 = { id: 7, name: 'Аня', email: 'a@b.ru', password1: 'secret' };
+const { email, password1, ...public5 } = record5; // только id и name
 check('5.5', public5, { id: 7, name: 'Аня' });
 
 // ============================================================
