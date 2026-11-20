@@ -98,8 +98,12 @@ function ProductSwitch() {
 
   useEffect(() => {
     log(`запрос ${id}`);
-    // YOUR CODE HERE
-  }, []);
+    async function load() {
+      const product: Product = await loadProduct(id);
+      setShown(product.title);
+    }
+    load();
+  }, [id]);
 
   return (
     <div className="lab">
@@ -127,7 +131,7 @@ const task1 = checkLog(
 // «Тостер» (id = 1). Сколько GET уйдёт всего? StrictMode не учитываем.
 // Впишите одно число.
 // ============================================================
-const answer2: number[] = [];
+const answer2: number[] = [3];
 const task2 = checkAnswers('Задание 2', answer2);
 
 // ============================================================
@@ -143,7 +147,19 @@ function GuardedSwitch() {
 
   useEffect(() => {
     log(`запрос ${id}`);
-    // YOUR CODE HERE
+    let cancelled = false;
+
+    async function load() {
+      const data = await loadProduct(id);
+
+      if (!cancelled) setShown(data.title);
+    }
+    load();
+
+    return () => {
+      log(`отказ ${id}`);
+      cancelled = true;
+    };
   }, [id]);
 
   return (

@@ -54,6 +54,24 @@ export default [
       'no-unused-vars': 'warn',
     },
   },
+  // Тренажёры (practice/**/*.drill.js): исходные данные заготовлены под
+  // решение менти, поэтому до решения они «не используются», а let-заготовки
+  // ещё не присвоены. Та же логика, что у task-файлов: warn, не error.
+  {
+    files: ['**/*.drill.js'],
+    rules: {
+      'no-unused-vars': 'warn',
+      'no-unassigned-vars': 'warn',
+    },
+  },
+  // То же для TS-тренажёров: заготовки используют параметры только после
+  // решения, поэтому до него — warn, а не error.
+  {
+    files: ['**/*.drill.ts'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+    },
+  },
   {
     files: ['**/*.task.ts'],
     rules: {
