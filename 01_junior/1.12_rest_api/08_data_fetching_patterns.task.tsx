@@ -206,9 +206,7 @@ async function loadAbortable(id: number, signal: AbortSignal): Promise<string> {
     throw new Error(`HTTP ${response.status}`);
   }
 
-  const data = await response.json();
-
-  return data.name ?? data.title ?? data.product.name ?? '';
+  return ((await response.json()) as Product).title;
 }
 const task4 = checkFetch(
   'Задание 4',
@@ -234,8 +232,29 @@ const task4 = checkFetch(
 // ✓ — когда проверка получила «отмена» и запрос ушёл на /products/2/slow.
 // ============================================================
 async function loadOrCancel(id: number, signal: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  try {
+    const response = await fetch(
+      // `{API_URL}/products/${id}/slow?ms=${DELAY_MS}`,
+      `${API_URL}/products/${id}/slow`,
+      {
+        method: 'GET',
+        signal,
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const title = ((await response.json()) as Product).title;
+    return title;
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      return 'отмена';
+    }
+
+    throw err;
+  }
 }
 const task5 = checkFetch(
   'Задание 5',
