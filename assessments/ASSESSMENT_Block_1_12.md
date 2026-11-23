@@ -57,7 +57,11 @@ fetch(`${API_URL}/cart/1`, {
 
 Сколько запросов уйдёт по сети и какой из них первый?
 
-Ответ:
+Ответ: Уйдёт два запроса: Сначала preflight — OPTIONS на тот же URL.
+
+Только если сервер разрешит CORS (ответит нужными Access-Control-Allow-*), уйдёт основной PUT с Content-Type: application/json.
+
+Причина: PUT и Content-Type: application/json не относятся к «простым» запросам, поэтому браузер обязан сначала спросить разрешение через preflight. Если preflight не пройдёт, PUT вообще не отправится.
 
 ## Тема 2 — `fetch` и ответ (demo 03)
 
