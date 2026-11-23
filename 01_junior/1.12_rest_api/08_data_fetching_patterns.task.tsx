@@ -194,8 +194,19 @@ const task3 = checkLog(
 // /products/2/slow.
 // ============================================================
 async function loadAbortable(id: number, signal: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(
+    `${API_URL}/products/${id}/slow?ms=${DELAY_MS}`,
+    {
+      method: 'GET',
+      signal,
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  return ((await response.json()) as Product).title;
 }
 const task4 = checkFetch(
   'Задание 4',
@@ -221,8 +232,29 @@ const task4 = checkFetch(
 // ✓ — когда проверка получила «отмена» и запрос ушёл на /products/2/slow.
 // ============================================================
 async function loadOrCancel(id: number, signal: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  try {
+    const response = await fetch(
+      // `{API_URL}/products/${id}/slow?ms=${DELAY_MS}`,
+      `${API_URL}/products/${id}/slow`,
+      {
+        method: 'GET',
+        signal,
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const title = ((await response.json()) as Product).title;
+    return title;
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      return 'отмена';
+    }
+
+    throw err;
+  }
 }
 const task5 = checkFetch(
   'Задание 5',
@@ -244,11 +276,24 @@ const task5 = checkFetch(
 // ============================================================
 function ReloadByClick() {
   const [reload, setReload] = useState(0);
+  const [shown, setShown] = useState('ждём ответ…');
 
   useEffect(() => {
     log(`запрос ${reload}`);
-    // YOUR CODE HERE
-  }, []);
+    let cancelled = false;
+    async function load() {
+      const data = await loadProduct(1);
+      if (!cancelled) {
+        // здесь можно сохранить data в state, если он нужен для отображения
+        setShown(data.title);
+      }
+    }
+    load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reload]);
 
   return (
     <div className="lab">
@@ -256,12 +301,13 @@ function ReloadByClick() {
         className="lab__button"
         type="button"
         onClick={() => {
-          // YOUR CODE HERE
+          setReload((r) => r + 1);
         }}
       >
         Обновить
       </button>
       <p className="lab__message">Нажатий: {reload}</p>
+      <p className="lab__message">{shown}</p>
     </div>
   );
 }
@@ -286,8 +332,24 @@ const task6 = checkLog(
 // /products/2/slow (проверка ищет хотя бы один — на /products/2/slow).
 // ============================================================
 async function loadTitles(ids: number[], signal: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const titles = await Promise.all(
+    ids.map(async (productId) => {
+      const response = await fetch(
+        `${API_URL}/products/${productId}/slow?ms=${DELAY_MS}`,
+        {
+          method: 'GET',
+          signal,
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      return ((await response.json()) as Product).title;
+    }),
+  );
+  return titles.join(', ');
 }
 const task7 = checkFetch(
   'Задание 7',
@@ -302,7 +364,7 @@ const task7 = checkFetch(
 // «Свеча» (0,3 секунды). Через 2,5 секунды на экране id какого товара?
 // Впишите одно число — 1 или 2.
 // ============================================================
-const answer8: number[] = [];
+const answer8: number[] = [1];
 const task8 = checkAnswers('Задание 8', answer8);
 
 // ============================================================
@@ -312,7 +374,7 @@ const task8 = checkAnswers('Задание 8', answer8);
 // ============================================================
 /*
   Ответ (флаг и abort — разница и когда хватает флага):
-  YOUR ANSWER HERE
+  Флаг cancelled только прячет результат: запрос всё равно летит, сеть и сервер заняты, в Network виден обычный ответ 200 — просто if (!cancelled) не даёт применить его к состоянию. AbortController.abort() обрывает сам запрос: fetch отклоняется с AbortError, ответа не будет вовсе, строка в Network становится (canceled). Флага достаточно, когда запрос дешёвый/короткий и важно лишь не обновлять UI после размонтирования или смены параметров; abort нужен, когда важно сэкономить сеть/ресурсы и реально прекратить работу (долгие запросы, частые переключения, уход со страницы)
 */
 
 // ============================================================
@@ -322,7 +384,9 @@ const task8 = checkAnswers('Задание 8', answer8);
 // ============================================================
 /*
   Ответ (что не так с setReload(0) и как поправить):
-  YOUR ANSWER HERE
+  Что не так. setReload(0) не меняет состояние, если reload уже равен 0, — React видит то же значение и пропускает ре-рендер. А эффект с зависимостью [reload] не запустится, потому что зависимость не изменилась. То есть первый клик (и все последующие, пока счётчик не сброшен) ничего не делает: запроса нет. Даже если бы ре-рендер случился, значение зависимости осталось бы прежним — эффект всё равно не перезапустился бы. Сброс в ноль — это не «повод для новой загрузки», а «ничего не поменялось
+  Как поправить. Нужно каждый клик давать новое значение зависимости, например увеличивать счётчик: 
+  onClick={() => setReload((r) => r + 1)}
 */
 
 // ------------------------------------------------------------

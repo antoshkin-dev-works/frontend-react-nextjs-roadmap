@@ -29,6 +29,14 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': 'warn',
     },
   },
+  // Практика ассессмента — тот же бэклог: параметры заглушек ждут решения
+  // шага.
+  {
+    files: ['catalog-fetch.tsx'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+    },
+  },
   // Учебный API и конфиг Vite работают в Node, а не в браузере
   {
     files: ['vite.config.ts', 'api-server.ts'],
