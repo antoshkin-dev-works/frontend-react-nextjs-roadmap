@@ -194,8 +194,21 @@ const task3 = checkLog(
 // /products/2/slow.
 // ============================================================
 async function loadAbortable(id: number, signal: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(
+    `${API_URL}/products/${id}/slow?ms=${DELAY_MS}`,
+    {
+      method: 'GET',
+      signal,
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data.name ?? data.title ?? data.product.name ?? '';
 }
 const task4 = checkFetch(
   'Задание 4',
