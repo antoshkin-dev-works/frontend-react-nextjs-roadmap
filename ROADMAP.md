@@ -326,8 +326,8 @@ frontend-react-nextjs-roadmap/
       фронтенде виден всем — `03_fetch_basics.demo.tsx`, `04_fetch_basics.task.tsx`
 - [x] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
-- [~] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md` (создать при прохождении блока), порог ≥80%
+- [x] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
+- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md`, порог ≥80%
 
 > HTTP/CORS идёт **первой** темой блока, до `fetch`: запрос, который не проходит из-за
 > preflight или отсутствующего `Access-Control-Allow-Origin`, — самая частая причина
