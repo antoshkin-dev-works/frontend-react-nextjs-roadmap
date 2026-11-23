@@ -79,7 +79,20 @@ try {
 Сервер на `/products/99` отвечает 404. Попадает ли управление в `catch`?
 Что нужно проверить, чтобы узнать об ошибке?
 
-Ответ:
+Ответ: Нет, в catch управление не попадёт.
+
+fetch отклоняется только при сетевой ошибке: нет соединения, DNS, CORS-блокировка, обрыв, отмена через AbortController и т.п. HTTP-статус 404 — это успешно полученный ответ сервера, просто с кодом ошибки. Для fetch это не исключение, поэтому catch не срабатывает.
+
+Чтобы узнать об ошибке, нужно проверить сам ответ:
+const response = await fetch(`${API_URL}/products/99`);
+
+if (!response.ok) {
+  // response.status === 404
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const data = await response.json();
+То есть проверять надо response.ok (истинно для 200–299) или response.status. Дополнительно catch может поймать ошибку уже при чтении тела, например если response.json() не сможет распарсить ответ, — но это другая ошибка, не сам 404.
 
 **5.**
 
@@ -89,6 +102,7 @@ try {
 const response = await fetch(`${API_URL}/reviews`, {
   method: 'POST',
   body: JSON.stringify({ text }),
+  headers: { 'Content-Type': 'application/json'}
   // ← одна строка
 });
 ```
