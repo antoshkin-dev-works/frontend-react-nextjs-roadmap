@@ -107,7 +107,7 @@ const response = await fetch(`${API_URL}/reviews`, {
 });
 ```
 
-Ответ:
+Ответ: headers: { 'Content-Type': 'application/json'} сервер поймёт, что тело — JSON, и ответит 201, а не 415
 
 ## Тема 3 — запросы в эффекте и состояние экрана (demo 05)
 
