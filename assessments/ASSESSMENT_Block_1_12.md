@@ -41,7 +41,7 @@ TypeError: Failed to fetch
 
 Чего не хватает в ответе сервера?
 
-Ответ:
+Ответ: В ответе сервера не хватает Access-Control-Allow-Origin разрешение читать с чужого origin
 
 **3.**
 
