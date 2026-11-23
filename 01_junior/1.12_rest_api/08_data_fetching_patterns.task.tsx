@@ -280,7 +280,20 @@ function ReloadByClick() {
   useEffect(() => {
     log(`запрос ${reload}`);
     // YOUR CODE HERE
-  }, []);
+    let cancelled = false;
+    async function load() {
+      const data = await loadProduct(1);
+      if (!cancelled) {
+        // здесь можно сохранить data в state, если он нужен для отображения
+      }
+
+      load();
+
+      return () => {
+        cancelled = true;
+      };
+    }
+  }, [reload]);
 
   return (
     <div className="lab">
@@ -289,6 +302,7 @@ function ReloadByClick() {
         type="button"
         onClick={() => {
           // YOUR CODE HERE
+          setReload((r) => r + 1);
         }}
       >
         Обновить
