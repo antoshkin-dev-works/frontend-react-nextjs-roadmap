@@ -276,23 +276,23 @@ const task5 = checkFetch(
 // ============================================================
 function ReloadByClick() {
   const [reload, setReload] = useState(0);
+  const [shown, setShown] = useState('ждём ответ…');
 
   useEffect(() => {
     log(`запрос ${reload}`);
-    // YOUR CODE HERE
     let cancelled = false;
     async function load() {
       const data = await loadProduct(1);
       if (!cancelled) {
         // здесь можно сохранить data в state, если он нужен для отображения
+        setShown(data.title);
       }
-
-      load();
-
-      return () => {
-        cancelled = true;
-      };
     }
+    load();
+
+    return () => {
+      cancelled = true;
+    };
   }, [reload]);
 
   return (
@@ -301,13 +301,13 @@ function ReloadByClick() {
         className="lab__button"
         type="button"
         onClick={() => {
-          // YOUR CODE HERE
           setReload((r) => r + 1);
         }}
       >
         Обновить
       </button>
       <p className="lab__message">Нажатий: {reload}</p>
+      <p className="lab__message">{shown}</p>
     </div>
   );
 }
