@@ -332,8 +332,24 @@ const task6 = checkLog(
 // /products/2/slow (проверка ищет хотя бы один — на /products/2/slow).
 // ============================================================
 async function loadTitles(ids: number[], signal: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const titles = await Promise.all(
+    ids.map(async (productId) => {
+      const response = await fetch(
+        `${API_URL}/products/${productId}/slow?ms=${DELAY_MS}`,
+        {
+          method: 'GET',
+          signal,
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      return ((await response.json()) as Product).title;
+    }),
+  );
+  return titles.join(', ');
 }
 const task7 = checkFetch(
   'Задание 7',
