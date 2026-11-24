@@ -317,7 +317,7 @@ frontend-react-nextjs-roadmap/
 - [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_11.md`, практика — `shop-forms.tsx`,
       порог ≥80%
 
-### Блок 1.12. Работа с REST API (2 недели) `[~]`
+### Блок 1.12. Работа с REST API (2 недели) `[x]`
 - [x] HTTP и браузер: что происходит от ввода URL до отрисовки страницы (DNS → TLS → HTTP →
       DOM/CSSOM → layout/paint), REST: адрес — ресурс, метод — действие; методы и коды
       ответов, заголовки, CORS и preflight, куки vs токен в заголовке —
@@ -327,7 +327,7 @@ frontend-react-nextjs-roadmap/
 - [x] `useEffect` + запросы, loading/error states, Error Boundary как страховка от падения
       рендера — `05_loading_error_states.demo.tsx`, `06_loading_error_states.task.tsx`
 - [x] Отмена запросов, паттерны data fetching — `07_data_fetching_patterns.demo.tsx`, `08_data_fetching_patterns.task.tsx`
-- [~] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md`, порог ≥80%
+- [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_12.md`, порог ≥80%
 
 > HTTP/CORS идёт **первой** темой блока, до `fetch`: запрос, который не проходит из-за
 > preflight или отсутствующего `Access-Control-Allow-Origin`, — самая частая причина
