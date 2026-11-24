@@ -175,7 +175,26 @@ function CatalogLoad() {
   const [screen, setScreen] = useState<CatalogScreen>({ status: 'loading' });
 
   useEffect(() => {
-    // YOUR CODE HERE
+    log('загрузка');
+    let cancelled = false;
+    async function load() {
+      setScreen({ status: 'loading' });
+      const text = await loadCatalog();
+
+      if (!cancelled) {
+        setScreen({
+          status: 'success',
+          text,
+        });
+      }
+    }
+
+    load();
+
+    return () => {
+      cancelled = true;
+      log('отмена');
+    };
   }, []);
 
   return <CatalogView screen={screen} />;
