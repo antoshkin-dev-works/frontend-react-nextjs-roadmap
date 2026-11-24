@@ -29,6 +29,7 @@ export default [
       '01_junior/1.10_react_hooks/',
       '01_junior/1.11_forms_validation/',
       '01_junior/1.12_rest_api/',
+      '01_junior/1.13_routing/',
     ],
   },
   js.configs.recommended,
