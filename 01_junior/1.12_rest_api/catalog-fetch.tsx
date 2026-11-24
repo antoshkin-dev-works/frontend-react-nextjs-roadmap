@@ -100,8 +100,17 @@ const step2 = checkFetch(
 // опечатка даёт ошибку 3б.
 // ============================================================
 async function loadOrders(token: string): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/orders`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const orders = await response.json();
+  return orders.map((o: { id: number; title: string }) => o.title).join(', ');
 }
 const step3a = checkFetch('Шаг 3а', () => loadOrders('demo-token'), 'Тостер', {
   path: '/orders',
