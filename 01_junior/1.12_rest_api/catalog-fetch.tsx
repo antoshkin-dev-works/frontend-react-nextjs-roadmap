@@ -50,8 +50,13 @@ type CatalogScreen =
 // товаров через «, »: «Тостер, Свеча».
 // ============================================================
 async function loadCatalog(signal?: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/products`, { signal });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const products = (await response.json()) as Product[];
+  return products.map((p) => p.title).join(', ');
 }
 const step1 = checkFetch('Шаг 1', () => loadCatalog(), 'Тостер, Свеча', {
   path: '/products',
@@ -64,8 +69,16 @@ const step1 = checkFetch('Шаг 1', () => loadCatalog(), 'Тостер, Све�
 // если так сказано в Content-Type. Верните из ответа text.
 // ============================================================
 async function sendReview(text: string, signal?: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+    signal,
+  });
+
+  const sentence = await response.json();
+
+  return sentence.text;
 }
 const step2 = checkFetch(
   'Шаг 2',
@@ -87,8 +100,17 @@ const step2 = checkFetch(
 // опечатка даёт ошибку 3б.
 // ============================================================
 async function loadOrders(token: string): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/orders`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const orders = await response.json();
+  return orders.map((o: { id: number; title: string }) => o.title).join(', ');
 }
 const step3a = checkFetch('Шаг 3а', () => loadOrders('demo-token'), 'Тостер', {
   path: '/orders',
@@ -115,8 +137,16 @@ const step3b = checkFetchError(
 // Разметку снимайте точь-в-точь: при ✗ под шагом видно, чем отличается.
 // ============================================================
 function CatalogView({ screen }: { screen: CatalogScreen }): ReactNode {
-  // YOUR CODE HERE
-  return null;
+  if (screen.status === 'loading') {
+    return <p className="lab__message">Загружаем…</p>;
+  }
+
+  if (screen.status === 'error') {
+    return (
+      <p className="lab__message lab__message--failed">{screen.message}</p>
+    );
+  }
+  return <p className="lab__message">{screen.text}</p>;
 }
 const step4a = check(
   'Шаг 4а (loading)',
@@ -145,7 +175,26 @@ function CatalogLoad() {
   const [screen, setScreen] = useState<CatalogScreen>({ status: 'loading' });
 
   useEffect(() => {
-    // YOUR CODE HERE
+    log('загрузка');
+    let cancelled = false;
+    async function load() {
+      setScreen({ status: 'loading' });
+      const text = await loadCatalog();
+
+      if (!cancelled) {
+        setScreen({
+          status: 'success',
+          text,
+        });
+      }
+    }
+
+    load();
+
+    return () => {
+      cancelled = true;
+      log('отмена');
+    };
   }, []);
 
   return <CatalogView screen={screen} />;
@@ -171,7 +220,34 @@ function CatalogReload() {
   const [screen, setScreen] = useState<CatalogScreen>({ status: 'loading' });
 
   useEffect(() => {
-    // YOUR CODE HERE
+    log(`загрузка ${reload}`);
+
+    const controller = new AbortController();
+
+    async function load() {
+      setScreen({ status: 'loading' });
+      try {
+        const text = await loadCatalog(controller.signal);
+
+        setScreen({ status: 'success', text });
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+
+        setScreen({
+          status: 'error',
+          message: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
+    load();
+
+    return () => {
+      log(`отмена ${reload}`);
+      controller.abort();
+    };
   }, [reload]);
 
   return (
@@ -180,7 +256,7 @@ function CatalogReload() {
         className="lab__button"
         type="button"
         onClick={() => {
-          // YOUR CODE HERE
+          setReload((r) => r + 1);
         }}
       >
         Обновить
@@ -218,7 +294,32 @@ function CatalogPick() {
   const [screen, setScreen] = useState<CatalogScreen>({ status: 'loading' });
 
   useEffect(() => {
-    // YOUR CODE HERE
+    log(`загрузка ${id}`);
+
+    const controller = new AbortController();
+
+    async function load() {
+      try {
+        setScreen({ status: 'loading' });
+        const response = await fetch(`${API_URL}/products/${id}/slow?ms=300`, {
+          signal: controller.signal,
+        });
+
+        const product = (await response.json()) as Product;
+        setScreen({ status: 'success', text: product.title });
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    load();
+
+    return () => {
+      log(`отмена ${id}`);
+      controller.abort();
+    };
   }, [id]);
 
   return (
