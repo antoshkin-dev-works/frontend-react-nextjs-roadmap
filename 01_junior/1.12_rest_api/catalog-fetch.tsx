@@ -220,7 +220,34 @@ function CatalogReload() {
   const [screen, setScreen] = useState<CatalogScreen>({ status: 'loading' });
 
   useEffect(() => {
-    // YOUR CODE HERE
+    log(`загрузка ${reload}`);
+
+    const controller = new AbortController();
+
+    async function load() {
+      setScreen({ status: 'loading' });
+      try {
+        const text = await loadCatalog(controller.signal);
+
+        setScreen({ status: 'success', text });
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+
+        setScreen({
+          status: 'error',
+          message: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
+    load();
+
+    return () => {
+      log(`отмена ${reload}`);
+      controller.abort();
+    };
   }, [reload]);
 
   return (
@@ -229,7 +256,7 @@ function CatalogReload() {
         className="lab__button"
         type="button"
         onClick={() => {
-          // YOUR CODE HERE
+          setReload((r) => r + 1);
         }}
       >
         Обновить
