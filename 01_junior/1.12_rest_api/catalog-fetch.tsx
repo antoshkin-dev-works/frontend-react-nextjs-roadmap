@@ -137,8 +137,16 @@ const step3b = checkFetchError(
 // Разметку снимайте точь-в-точь: при ✗ под шагом видно, чем отличается.
 // ============================================================
 function CatalogView({ screen }: { screen: CatalogScreen }): ReactNode {
-  // YOUR CODE HERE
-  return null;
+  if (screen.status === 'loading') {
+    return <p className="lab__message">Загружаем…</p>;
+  }
+
+  if (screen.status === 'error') {
+    return (
+      <p className="lab__message lab__message--failed">{screen.message}</p>
+    );
+  }
+  return <p className="lab__message">{screen.text}</p>;
 }
 const step4a = check(
   'Шаг 4а (loading)',
