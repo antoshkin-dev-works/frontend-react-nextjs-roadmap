@@ -69,8 +69,16 @@ const step1 = checkFetch('Шаг 1', () => loadCatalog(), 'Тостер, Све�
 // если так сказано в Content-Type. Верните из ответа text.
 // ============================================================
 async function sendReview(text: string, signal?: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+    signal,
+  });
+
+  const sentence = await response.json();
+
+  return sentence.text;
 }
 const step2 = checkFetch(
   'Шаг 2',
