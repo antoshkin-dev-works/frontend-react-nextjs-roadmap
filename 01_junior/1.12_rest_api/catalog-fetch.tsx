@@ -50,8 +50,13 @@ type CatalogScreen =
 // товаров через «, »: «Тостер, Свеча».
 // ============================================================
 async function loadCatalog(signal?: AbortSignal): Promise<string> {
-  // YOUR CODE HERE
-  return '';
+  const response = await fetch(`${API_URL}/products`, { signal });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const products = (await response.json()) as Product[];
+  return products.map((p) => p.title).join(', ');
 }
 const step1 = checkFetch('Шаг 1', () => loadCatalog(), 'Тостер, Свеча', {
   path: '/products',
