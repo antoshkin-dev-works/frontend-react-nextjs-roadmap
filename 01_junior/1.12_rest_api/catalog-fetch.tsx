@@ -294,7 +294,32 @@ function CatalogPick() {
   const [screen, setScreen] = useState<CatalogScreen>({ status: 'loading' });
 
   useEffect(() => {
-    // YOUR CODE HERE
+    log(`загрузка ${id}`);
+
+    const controller = new AbortController();
+
+    async function load() {
+      try {
+        setScreen({ status: 'loading' });
+        const response = await fetch(`${API_URL}/products/${id}/slow?ms=300`, {
+          signal: controller.signal,
+        });
+
+        const product = (await response.json()) as Product;
+        setScreen({ status: 'success', text: product.title });
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    load();
+
+    return () => {
+      log(`отмена ${id}`);
+      controller.abort();
+    };
   }, [id]);
 
   return (
