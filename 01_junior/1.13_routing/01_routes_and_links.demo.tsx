@@ -28,7 +28,9 @@ import {
   NavLink,
   Outlet,
   Route,
+  RouterProvider,
   Routes,
+  createMemoryRouter,
   useLocation,
 } from 'react-router';
 import './lab.css';
@@ -123,8 +125,8 @@ function RoutesDemo() {
 //   адрес главной — «/»: открыли приложение — уже главная, без нажатий.
 // Запомнить: экран следует из адреса; адрес → <Route path>, экран →
 // element; переход — <Link to>.
-// Для любопытных: есть ещё режим с конфигом-массивом createBrowserRouter;
-// в курсе — компонентный: проще читать.
+// Это declarative mode — самый простой режим роутера. Есть и data mode,
+// где те же роуты задаются объектом; разбор — в п. 6.
 
 // ------------------------------------------------------------
 // 3. `<Link>` вместо `<a>`
@@ -266,6 +268,79 @@ function NestedDemo() {
 }
 
 // ------------------------------------------------------------
+// 6. Режимы роутера: declarative и data
+// ------------------------------------------------------------
+// Проблема: в документации React Router v8 маршруты часто показаны
+// массивом объектов и <RouterProvider> — не как в п. 2. Возникает
+// вопрос: <BrowserRouter> устарел? Документация v8 отвечает: нет. У
+// роутера три режима —
+//   declarative — <BrowserRouter> + <Routes> (п. 1–5 этого файла);
+//   data        — конфиг-объект + <RouterProvider>;
+//   framework   — data с плагином Vite, ближе к Next.js.
+// Declarative назван самым простым: его берут, когда нужны только
+// адреса и ссылки. Data добавляет то, чего в declarative нет: загрузку
+// данных до отрисовки экрана (loader), обработку ошибок на уровне роута
+// (errorElement), состояние ожидания (useNavigation). Для приложения с
+// загрузкой данных документация рекомендует data mode.
+// Важное: Link, NavLink, Outlet, useParams работают в обоих режимах
+// одинаково — меняется только место, где описан список роутов.
+
+// Решение: те же path и element, что у <Route>, только объектом:
+//   const router = createBrowserRouter([
+//     { path: '/', element: homePage },
+//     { path: '/catalog', element: catalogPage },
+//   ]);
+//   createRoot(container).render(<RouterProvider router={router} />);
+
+// Каркас — как ShopLayout, но с PathBar: видно, что путь тоже живёт в
+// data mode.
+function DataModeLayout() {
+  return (
+    <div className="lab">
+      <NavLinks />
+      <Outlet />
+      <PathBar />
+    </div>
+  );
+}
+
+// На стенде вместо createBrowserRouter — createMemoryRouter: путь живёт
+// в памяти и не переписывает адрес просмотрщика. Массив роутов тот же.
+const dataRouter = createMemoryRouter(
+  [
+    {
+      element: <DataModeLayout />,
+      children: [
+        { path: '/', element: homePage },
+        { path: '/catalog', element: catalogPage },
+        {
+          path: '/cart',
+          element: <p className="lab__page">Корзина: 1 товар</p>,
+        },
+      ],
+    },
+  ],
+  { initialEntries: ['/catalog'] },
+);
+
+// Разбор:
+//   роутер создаётся один раз, вне React: он держит историю и подписки,
+//     пересоздавать его на каждой отрисовке нельзя;
+//   <RouterProvider router> заменяет <BrowserRouter> + <Routes>: список
+//     роутов уже внутри роутера, отдельного <Routes> нет;
+//   element в объекте — тот же JSX, что в <Route element>; в документации
+//     встретите Component: Root — это то же самое, компонент вместо
+//     готового элемента;
+//   вложенность — children: у каркаса по-прежнему нет path;
+//   loader/errorElement — темы следующих блоков (загрузка данных), здесь
+//     только названы как причина выбрать data mode.
+// Запомнить: <BrowserRouter> не устарел — это declarative mode; data
+// mode — тот же роутер, но конфиг-объект и <RouterProvider>.
+function DataModeDemo() {
+  return <RouterProvider router={dataRouter} />;
+}
+
+// ------------------------------------------------------------
 // Страница: пункты и живой магазин
 // ------------------------------------------------------------
 export default function RoutesAndLinksDemo() {
@@ -323,6 +398,19 @@ export default function RoutesAndLinksDemo() {
         </p>
         <div className="lesson__example">
           <NestedDemo />
+        </div>
+      </section>
+
+      <section className="lesson__point">
+        <h2 className="lesson__heading">
+          6. Режимы роутера: declarative и data
+        </h2>
+        <p className="lesson__text">
+          Те же экраны, но роуты заданы массивом объектов, а рисует их
+          RouterProvider. Ссылки и «Текущий путь» работают как в п. 2–5.
+        </p>
+        <div className="lesson__example">
+          <DataModeDemo />
         </div>
       </section>
     </article>
