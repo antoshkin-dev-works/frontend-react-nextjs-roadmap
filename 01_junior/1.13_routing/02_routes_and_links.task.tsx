@@ -241,10 +241,36 @@ const task5 = checkRoutes('Задание 5', <Task5App />, ['Каталог'], 
 // ✓ — на /cart: «Корзина: 1 товар», активна «Корзина», меню одно; после
 // клика «Главная»: путь /, «Главная: добро пожаловать», активна «Главная».
 // ============================================================
+function Layout() {
+  return (
+    <div className="app">
+      <nav className="navigation">
+        <NavLink to="/" end>
+          Главная
+        </NavLink>
+        <NavLink to="/catalog">Каталог</NavLink>
+        <NavLink to="/cart">Корзина</NavLink>
+      </nav>
+
+      <main>
+        <Outlet />
+      </main>
+
+      <PathBar />
+    </div>
+  );
+}
+
 function Task6App() {
   return (
     <MemoryRouter initialEntries={['/cart']}>
-      {/* YOUR CODE HERE */}
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={homePage} />
+          <Route path="catalog" element={catalogPage} />
+          <Route path="cart" element={cartPage} />
+        </Route>
+      </Routes>
     </MemoryRouter>
   );
 }
