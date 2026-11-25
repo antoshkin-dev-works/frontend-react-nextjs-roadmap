@@ -62,7 +62,10 @@ function Task1App() {
           Корзина
         </Link>
       </nav>
-      {/* YOUR CODE HERE: <Routes> с двумя <Route path element> */}
+      <Routes>
+        <Route path="/" element={homePage} />
+        <Route path="/cart" element={cartPage} />
+      </Routes>
       <PathBar />
     </MemoryRouter>
   );
