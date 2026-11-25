@@ -109,7 +109,7 @@ function Task2App() {
   return (
     <MemoryRouter initialEntries={['/catalog/1']}>
       <Routes>
-        <Route path="/catalog/:productId" element={<ProductPage />} />
+        <Route path="/catalog/:id" element={<ProductPage />} />
       </Routes>
       <AddressBar />
     </MemoryRouter>
