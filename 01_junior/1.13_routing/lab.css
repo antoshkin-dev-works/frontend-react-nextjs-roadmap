@@ -83,8 +83,3 @@
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
-
-.lab__message--failed {
-  border-left: 4px solid var(--error);
-  color: var(--error);
-}
