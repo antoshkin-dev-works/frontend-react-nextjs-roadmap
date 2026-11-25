@@ -145,15 +145,30 @@ function Task4App() {
   return (
     <MemoryRouter initialEntries={['/']}>
       <nav className="lab__nav" aria-label="Задание 4">
-        <Link className="lab__link" to="/">
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? 'lab__link lab__link--active' : 'lab__link'
+          }
+          to="/"
+        >
           Главная
-        </Link>
-        <Link className="lab__link" to="/catalog">
+        </NavLink>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? 'lab__link lab__link--active' : 'lab__link'
+          }
+          to="/catalog"
+        >
           Каталог
-        </Link>
-        <Link className="lab__link" to="/cart">
+        </NavLink>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? 'lab__link lab__link--active' : 'lab__link'
+          }
+          to="/cart"
+        >
           Корзина
-        </Link>
+        </NavLink>
       </nav>
       <Routes>
         <Route path="/" element={homePage} />
