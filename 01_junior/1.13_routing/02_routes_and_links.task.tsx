@@ -192,6 +192,16 @@ const task4 = checkRoutes('Задание 4', <Task4App />, ['Каталог'], 
 // ✓ — после клика «Каталог»: путь /catalog, «Каталог: Тостер, Свеча» и
 // одно меню на странице.
 // ============================================================
+function ShopLayout() {
+  return (
+    <div className="lab">
+      <ShopMenu />
+
+      <Outlet />
+    </div>
+  );
+}
+
 function ShopMenu() {
   return (
     <nav className="lab__nav" aria-label="Задание 5">
@@ -209,16 +219,10 @@ function Task5App() {
   return (
     <MemoryRouter initialEntries={['/']}>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <ShopMenu />
-              {homePage}
-            </>
-          }
-        />
-        <Route path="/catalog" element={catalogPage} />
+        <Route element={<ShopLayout />}>
+          <Route path="/" element={homePage} />
+          <Route path="/catalog" element={catalogPage} />
+        </Route>
       </Routes>
       <PathBar />
     </MemoryRouter>
