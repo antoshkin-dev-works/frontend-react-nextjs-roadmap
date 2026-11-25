@@ -87,7 +87,7 @@ function Task2App() {
         <Link className="lab__link" to="/">
           Главная
         </Link>
-        <Link className="lab__link" to="/carts">
+        <Link className="lab__link" to="/cart">
           Корзина
         </Link>
       </nav>
