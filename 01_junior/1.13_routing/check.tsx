@@ -2,9 +2,10 @@
   Проверка заданий — инструмент, а не материал курса.
 
   checkRoutes('Задание 1', <Компонент />, ['Корзина'], { path: '/cart', text: 'Корзина: 1 товар' })
-  рисует компонент в блоке вне страницы, кликает по ссылкам с такими
-  подписями и после каждого действия снимает:
-    path   — путь из строки «Текущий путь: …» (PathBar компонента);
+  рисует компонент в блоке вне страницы, кликает по ссылкам и кнопкам с
+  такими подписями и после каждого действия снимает:
+    path   — путь из строки «Текущий путь: …» / «Текущий адрес: …»;
+    query  — часть адреса после «?» в той же строке («?category=decor»);
     text   — подпись экрана (<p class="lab__page">);
     active — пункты меню с aria-current="page" (NavLink ставит сам);
     navs   — сколько в компоненте <nav>: меню нарисовано один раз?
@@ -13,14 +14,14 @@
 
   Переход роутера применяется не в момент клика: React Router ставит его
   переходом React (transition), и новый экран появляется следующим кадром.
-  Поэтому проверка после клика ждёт, пока строка «Текущий путь» изменится
-  (не дольше 400 мс), и только потом снимает шаг.
+  Поэтому проверка после клика ждёт, пока строка адреса изменится (не
+  дольше 400 мс), и только потом снимает шаг — путь и query в нём.
 
   Клик по обычной <a href> — отдельный ✗: браузер перезагрузил бы
   страницу. Проверка отменяет такой переход, чтобы он не увёл стенд, и
   пишет, что внутри приложения нужен <Link>. У <Link> React Router сам
   отменяет переход и меняет путь — поэтому по event.defaultPrevented
-  видно, кто обработал клик.
+  видно, кто обработал клик. Кнопки кликаются как есть.
 
   Сценарий прогоняется дважды, каждый раз с нуля: если шаги разошлись,
   компонент или обработчик меняет данные снаружи.
@@ -32,17 +33,24 @@ import { createRoot } from 'react-dom/client';
 
 export type Expect = {
   path?: string;
+  query?: string;
   text?: string;
   active?: string;
   navs?: number;
 };
 
-type Step = { path: string; text: string; active: string; navs: number };
+type Step = {
+  path: string;
+  query: string;
+  text: string;
+  active: string;
+  navs: number;
+};
 
 type Run = { steps: Step[]; error: string | null };
 
-const PATH_LINE = /Текущий путь: (\S*)/;
-const NO_PATH = '(нет строки «Текущий путь»)';
+const ADDRESS_LINE = /Текущий (?:путь|адрес): (\S*)/;
+const NO_ADDRESS = '(нет строки «Текущий путь» или «Текущий адрес»)';
 const NO_PAGE = '(нет экрана)';
 
 // Ожидание кадра: по столько миллисекунд проверка спит между снимками,
@@ -53,13 +61,21 @@ const STEP_TIMEOUT = 400;
 const pause = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+// Адрес из строки компонента целиком: путь и query вместе
+function addressOf(container: HTMLElement): string {
+  return ADDRESS_LINE.exec(container.textContent ?? '')?.[1] ?? NO_ADDRESS;
+}
+
 function stepOf(container: HTMLElement): Step {
   const page = container.querySelector('.lab__page');
   const active = Array.from(container.querySelectorAll('[aria-current="page"]'))
     .map((item) => (item.textContent ?? '').trim())
     .join(', ');
+  const address = addressOf(container);
+  const [path, rawQuery] = address.split('?');
   return {
-    path: PATH_LINE.exec(container.textContent ?? '')?.[1] ?? NO_PATH,
+    path,
+    query: rawQuery === undefined ? '' : `?${rawQuery}`,
     text: page?.textContent?.trim() ?? NO_PAGE,
     active: active || '(нет)',
     navs: container.querySelectorAll('nav').length,
@@ -68,7 +84,7 @@ function stepOf(container: HTMLElement): Step {
 
 // Ждём, пока чтение вернёт не то же значение, что было (was), и не
 // дольше STEP_TIMEOUT. У data mode (RouterProvider) первый экран тоже
-// появляется следующим кадром — там ждём появления строки пути.
+// появляется следующим кадром — там ждём появления строки адреса.
 async function waitFor(read: () => string, was: string) {
   for (let waited = 0; waited < STEP_TIMEOUT; waited += TICK) {
     await pause(TICK);
@@ -76,28 +92,31 @@ async function waitFor(read: () => string, was: string) {
   }
 }
 
-function findLink(container: HTMLElement, name: string) {
-  return Array.from(container.querySelectorAll('a')).find(
-    (link) => (link.textContent ?? '').trim() === name,
+// Ссылка или кнопка с такой подписью: фильтры бывают и теми, и другими
+function findClickable(container: HTMLElement, name: string) {
+  return Array.from(container.querySelectorAll<HTMLElement>('a, button')).find(
+    (item) => (item.textContent ?? '').trim() === name,
   );
 }
 
-// Клик по ссылке из компонента проверки. Обычная <a> ушла бы в браузер и
-// перезагрузила страницу: такой переход отменяем и возвращаем причину ✗.
-// Слушатель вешается после отрисовки, поэтому видит preventDefault
-// React Router (Link его делает, обычная <a> — нет).
-function clickLink(container: HTMLElement, name: string): string | null {
-  const link = findLink(container, name);
-  if (!link) return `Нет ссылки «${name}».`;
+// Клик по ссылке или кнопке из компонента проверки. Обычная <a> ушла бы в
+// браузер и перезагрузила страницу: такой переход отменяем и возвращаем
+// причину ✗. Слушатель вешается после отрисовки, поэтому видит
+// preventDefault React Router (Link его делает, обычная <a> — нет).
+function clickIn(container: HTMLElement, name: string): string | null {
+  const clickable = findClickable(container, name);
+  if (!clickable) return `Нет ссылки или кнопки «${name}».`;
   let plainAnchor = false;
   const guard = (event: MouseEvent) => {
     if (event.defaultPrevented) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest('a')) return;
     event.preventDefault();
     plainAnchor = true;
   };
   container.addEventListener('click', guard);
   try {
-    flushSync(() => link.click());
+    flushSync(() => clickable.click());
   } finally {
     container.removeEventListener('click', guard);
   }
@@ -127,15 +146,14 @@ async function runRoute(node: ReactNode, clicks: string[]): Promise<Run> {
     flushSync(() => root.render(<StrictMode>{node}</StrictMode>));
     const failed = renderError();
     if (failed) return fail(`Ошибка при отрисовке: ${failed}`);
-    await waitFor(() => stepOf(container).path, NO_PATH);
+    await waitFor(() => addressOf(container), NO_ADDRESS);
     steps.push(stepOf(container));
     for (const name of clicks) {
-      const notLink = clickLink(container, name);
-      if (notLink) return fail(notLink);
-      await waitFor(
-        () => stepOf(container).path,
-        steps[steps.length - 1]?.path ?? NO_PATH,
-      );
+      // Адрес до клика: после него ждём, пока он изменится
+      const before = addressOf(container);
+      const notClickable = clickIn(container, name);
+      if (notClickable) return fail(notClickable);
+      await waitFor(() => addressOf(container), before);
       const failedAfter = renderError();
       if (failedAfter) {
         return fail(`Ошибка после клика «${name}»: ${failedAfter}`);
@@ -152,6 +170,7 @@ async function runRoute(node: ReactNode, clicks: string[]): Promise<Run> {
 
 const FIELDS: [keyof Step, string][] = [
   ['path', 'путь'],
+  ['query', 'query'],
   ['text', 'экран'],
   ['active', 'активный пункт'],
   ['navs', 'меню (nav)'],
@@ -262,7 +281,8 @@ function CheckRoutes({ title, node, clicks, expected }: Props) {
       {!first.error && last && (
         <div className="check__result">
           <p className="check__steps">
-            Путь: {last.path}; экран: {last.text}
+            Адрес: {last.path}
+            {last.query}; экран: {last.text}
           </p>
           {node}
         </div>
