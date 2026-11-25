@@ -321,7 +321,13 @@ function DataLayout() {
 }
 
 const task7Routes: RouteObject[] = [
-  // YOUR CODE HERE: каркас { element: <DataLayout />, children: [...] }
+  {
+    element: <DataLayout />,
+    children: [
+      { path: '/', element: homePage },
+      { path: '/catalog', element: catalogPage },
+    ],
+  },
 ];
 
 function Task7App() {
