@@ -133,7 +133,7 @@ function Task3LinkList() {
         <Link
           key={product.id}
           className="lab__link"
-          to={`/catalog/${product.title}`}
+          to={`/catalog/${product.id}`}
         >
           {product.title}
         </Link>
