@@ -116,9 +116,9 @@ function Task3App() {
         <Link className="lab__link" to="/">
           Главная
         </Link>
-        <a className="lab__link" href="/catalog">
+        <Link className="lab__link" to="/catalog">
           Каталог
-        </a>
+        </Link>
       </nav>
       <Routes>
         <Route path="/" element={homePage} />
