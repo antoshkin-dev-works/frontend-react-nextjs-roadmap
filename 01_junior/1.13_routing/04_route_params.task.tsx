@@ -20,7 +20,6 @@
   на стенде: строку «Текущий адрес» (путь и query), подпись экрана,
   активный пункт меню. ✗ пишет, что ожидалось и что получилось.
 */
-import { useState } from 'react';
 import {
   Link,
   MemoryRouter,
@@ -171,8 +170,8 @@ const task3 = checkRoutes('Задание 3', <Task3App />, ['Свеча'], {
 // Свеча, Плед».
 // ============================================================
 function Task4Catalog() {
-  // YOUR CODE HERE: замените state на query (demo 03, п. 3)
-  const [category, setCategory] = useState('all');
+  const [params, setParams] = useSearchParams();
+  const category = params.get('category') ?? 'all';
   const visible = products.filter(
     (product) => category === 'all' || product.category === category,
   );
@@ -185,7 +184,9 @@ function Task4Catalog() {
             key={item.value}
             type="button"
             className="lab__button"
-            onClick={() => setCategory(item.value)}
+            onClick={() =>
+              setParams(item.value === 'all' ? {} : { category: item.value })
+            }
           >
             {item.title}
           </button>
