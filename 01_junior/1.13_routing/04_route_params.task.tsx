@@ -88,7 +88,7 @@ function Task1App() {
   return (
     <MemoryRouter initialEntries={['/catalog/2']}>
       <Routes>
-        <Route path="/catalog" element={<ProductPage />} />
+        <Route path="/catalog/:id" element={<ProductPage />} />
       </Routes>
       <AddressBar />
     </MemoryRouter>
