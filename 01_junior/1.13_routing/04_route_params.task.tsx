@@ -225,7 +225,6 @@ const task4 = checkRoutes('Задание 4', <Task4App />, ['Декор'], {
 function Task5Catalog() {
   const [params, setParams] = useSearchParams();
   const category = params.get('category') ?? 'Все';
-  console.log(category);
   const visible = products.filter(
     (product) => category === 'all' || product.category === category,
   );
@@ -276,17 +275,69 @@ const task5 = checkRoutes(
 );
 
 // ============================================================
-// ЗАДАНИЕ 6 (сложнее; п. 2 и 3): Соберите каталог: категории — ссылки с
-// query (у «Все» — просто /catalog), товары — ссылки с id, страница
-// товара — роут /catalog/:id. ProductPage, products и AddressBar уже
-// готовы. Приложение открыто на /catalog?category=decor.
+// ЗАДАНИЕ 6 (сложнее; п. 2 и 3): Готовы только products, ProductPage и
+// AddressBar — каталог и общий каркас пишете вы. Каркас — <Route> без
+// path с <Outlet />: в нём меню категорий-ссылок (у «Все» — просто
+// /catalog) и место, куда выходит экран. Экран каталога — как в demo 03,
+// п. 3: отфильтрованные товары ссылками на /catalog/:id и подпись тем же
+// <p className="lab__page">Товары: …</p>, что в demo (не свой <div>).
+// Страница товара — роут /catalog/:id. Приложение открыто на
+// /catalog?category=decor.
 // ✓ — на /catalog?category=decor: «Товары: Свеча, Плед»; после клика
 // «Свеча»: путь /catalog/2 и «Свеча — 300 ₽».
 // ============================================================
+function Layout() {
+  return (
+    <div className="layout">
+      <nav>
+        {categories.map((c) => (
+          <Link
+            key={c.value}
+            to={c.value === 'all' ? '/catalog' : `/catalog?category=${c.value}`}
+          >
+            {c.title}
+          </Link>
+        ))}
+      </nav>
+
+      <Outlet />
+    </div>
+  );
+}
+function CatalogPage() {
+  const [searchParams] = useSearchParams();
+  // Нет категории в адресе или «all» — не фильтровать: это не категория
+  const category = searchParams.get('category');
+  const filtered =
+    !category || category === 'all'
+      ? products
+      : products.filter((p) => p.category === category);
+
+  return (
+    <div>
+      <ul>
+        {filtered.map((p) => (
+          <li key={p.id}>
+            <Link to={`/catalog/${p.id}`}>{p.title}</Link>
+          </li>
+        ))}
+      </ul>
+      <p className="lab__page">
+        Товары: {filtered.map((p) => p.title).join(', ') || '—'}
+      </p>
+    </div>
+  );
+}
+
 function Task6App() {
   return (
     <MemoryRouter initialEntries={['/catalog?category=decor']}>
-      {/* YOUR CODE HERE: <Routes> с /catalog и /catalog/:id */}
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/catalog/:id" element={<ProductPage />} />
+        </Route>
+      </Routes>
       <AddressBar />
     </MemoryRouter>
   );
