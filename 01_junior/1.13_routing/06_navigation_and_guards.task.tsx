@@ -74,7 +74,7 @@ function Task1Cart() {
         type="button"
         className="lab__button"
         onClick={() => {
-          // YOUR CODE HERE: уйдите из обработчика на /checkout
+          navigate('/checkout');
         }}
       >
         Оформить заказ
