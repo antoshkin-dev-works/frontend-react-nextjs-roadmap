@@ -151,7 +151,7 @@ function Task3Product() {
   const { id } = useParams();
   const product = products.find((item) => item.id === Number(id));
   if (!product) {
-    return <p className="lab__page">Товар не найден</p>;
+    return <Navigate to={'/catalog'} replace />;
   }
   return (
     <p className="lab__page">
@@ -218,6 +218,7 @@ function Task4App() {
           />
           <Route path="/cart" element={<p className="lab__page">Корзина</p>} />
           {/* YOUR CODE HERE: роут-ловушка внутри каркаса */}
+          <Route path="*" element={<Task4NotFound />} />
         </Route>
       </Routes>
       <AddressBar />
