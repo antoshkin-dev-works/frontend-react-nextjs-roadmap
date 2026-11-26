@@ -336,9 +336,9 @@ frontend-react-nextjs-roadmap/
 
 ### Блок 1.13. Роутинг SPA (React Router) (1 неделя) `[~]`
 - [x] Роуты, `Link`/`NavLink`, `Outlet` и вложенные маршруты — `01_routes_and_links.demo.tsx`, `02_routes_and_links.task.tsx`
-- [~] Динамические параметры (`useParams`) и query-строка (`useSearchParams`) как источник
+- [x] Динамические параметры (`useParams`) и query-строка (`useSearchParams`) как источник
       состояния фильтров — `03_route_params.demo.tsx`, `04_route_params.task.tsx`
-- [ ] Программная навигация (`useNavigate`), редиректы, 404-роут, защищённые маршруты —
+- [~] Программная навигация (`useNavigate`), редиректы, 404-роут, защищённые маршруты —
       `05_navigation_and_guards.demo.tsx`, `06_navigation_and_guards.task.tsx`
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_13.md` (создать при прохождении блока), порог ≥80%
 

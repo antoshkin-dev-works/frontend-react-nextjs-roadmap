@@ -92,6 +92,33 @@ async function waitFor(read: () => string, was: string) {
   }
 }
 
+// Ждём, пока адрес «успокоится»: редирект в отрисовке (<Navigate>) — тоже
+// переход, и он приходит следующим кадром после первого. Без этого снимок
+// брался до редиректа, и два прогона расходились: один успевал, второй нет.
+// Адрес считается устойчивым, если SETTLE мс подряд не менялся.
+const SETTLE = 50;
+
+async function settle(read: () => string) {
+  // Сначала — появление строки адреса: у первого шага её ещё нет
+  for (let waited = 0; waited < STEP_TIMEOUT; waited += TICK) {
+    await pause(TICK);
+    if (read() !== NO_ADDRESS) break;
+  }
+  let last = read();
+  let stable = 0;
+  for (let waited = 0; waited < STEP_TIMEOUT; waited += TICK) {
+    await pause(TICK);
+    const now = read();
+    if (now === last) {
+      stable += TICK;
+      if (stable >= SETTLE) return;
+    } else {
+      stable = 0;
+      last = now;
+    }
+  }
+}
+
 // Ссылка или кнопка с такой подписью: фильтры бывают и теми, и другими
 function findClickable(container: HTMLElement, name: string) {
   return Array.from(container.querySelectorAll<HTMLElement>('a, button')).find(
@@ -146,7 +173,7 @@ async function runRoute(node: ReactNode, clicks: string[]): Promise<Run> {
     flushSync(() => root.render(<StrictMode>{node}</StrictMode>));
     const failed = renderError();
     if (failed) return fail(`Ошибка при отрисовке: ${failed}`);
-    await waitFor(() => addressOf(container), NO_ADDRESS);
+    await settle(() => addressOf(container));
     steps.push(stepOf(container));
     for (const name of clicks) {
       // Адрес до клика: после него ждём, пока он изменится
@@ -154,6 +181,12 @@ async function runRoute(node: ReactNode, clicks: string[]): Promise<Run> {
       const notClickable = clickIn(container, name);
       if (notClickable) return fail(notClickable);
       await waitFor(() => addressOf(container), before);
+      // Клик не сдвинул адрес — переход не случился; без этого ✗ говорил бы
+      // про следующий клик, а не про этот обработчик
+      if (addressOf(container) === before) {
+        return fail(`Клик «${name}» не изменил адрес: остался ${before}.`);
+      }
+      await settle(() => addressOf(container));
       const failedAfter = renderError();
       if (failedAfter) {
         return fail(`Ошибка после клика «${name}»: ${failedAfter}`);
