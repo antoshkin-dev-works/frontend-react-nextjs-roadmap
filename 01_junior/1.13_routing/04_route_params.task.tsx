@@ -224,7 +224,8 @@ const task4 = checkRoutes('Задание 4', <Task4App />, ['Декор'], {
 // ============================================================
 function Task5Catalog() {
   const [params, setParams] = useSearchParams();
-  const category = params.get('category');
+  const category = params.get('category') ?? 'Все';
+  console.log(category);
   const visible = products.filter(
     (product) => category === 'all' || product.category === category,
   );
@@ -246,7 +247,9 @@ function Task5Catalog() {
         ))}
       </div>
       <p className="lab__page">
-        Товары: {visible.map((product) => product.title).join(', ') || '—'}
+        Товары:{' '}
+        {visible.map((product) => product.title).join(', ') ||
+          products.map((product) => product.title).join(', ')}
       </p>
     </div>
   );
