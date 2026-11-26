@@ -361,7 +361,8 @@ const task6 = checkRoutes(
 // ============================================================
 function Task7Catalog() {
   const [params, setParams] = useSearchParams();
-  const category = params.get('category') ?? 'all';
+  const raw = params.get('category') ?? 'all';
+  const category = categoryValues.includes(raw) ? raw : 'all';
   const visible = products.filter(
     (product) => category === 'all' || product.category === category,
   );
