@@ -292,8 +292,12 @@ function Task6Protected({
   loggedIn: boolean;
   children: ReactNode;
 }) {
-  // YOUR CODE HERE: отправка на /login уже есть — добавьте, куда шли
-  return loggedIn ? children : <Navigate to="/login" replace />;
+  const location = useLocation();
+  return loggedIn ? (
+    children
+  ) : (
+    <Navigate to="/login" state={{ from: location.pathname }} replace />
+  );
 }
 
 function Task6Orders() {
@@ -304,9 +308,12 @@ function Task6Login({ onLogin }: { onLogin: () => void }) {
   const navigate = useNavigate();
   // YOUR CODE HERE: возьмите адрес из state перехода; если его нет —
   // '/catalog'
+  const location = useLocation();
+  const from = (location.state as { from?: string } | null)?.from ?? '/catalog';
+
   function handleLogin() {
     onLogin();
-    navigate('/catalog', { replace: true });
+    navigate(from, { replace: true });
   }
 
   return (
