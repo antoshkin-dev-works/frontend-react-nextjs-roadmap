@@ -405,8 +405,7 @@ function Task7Product() {
   const { id } = useParams();
   const product = products.find((item) => item.id === Number(id));
   if (!product) {
-    // YOUR CODE HERE: неизвестный id — в каталог, а не «не найден»
-    return <p className="lab__page">Товар не найден</p>;
+    return <Navigate to="/catalog" replace />;
   }
   return (
     <p className="lab__page">
@@ -423,7 +422,13 @@ function Task7NotFound() {
 function Task7App() {
   return (
     <MemoryRouter initialEntries={['/catalog']}>
-      {/* YOUR CODE HERE: <Routes> — каркас, /catalog, /catalog/:id, ловушка */}
+      <Routes>
+        <Route element={<Task7Layout />}>
+          <Route path="/catalog" element={<Task7Catalog />} />
+          <Route path="/catalog/:id" element={<Task7Product />} />
+          <Route path="*" element={<Task7NotFound />} />
+        </Route>
+      </Routes>
     </MemoryRouter>
   );
 }
