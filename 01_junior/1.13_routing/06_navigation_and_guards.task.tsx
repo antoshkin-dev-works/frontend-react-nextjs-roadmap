@@ -244,7 +244,7 @@ function Task5Protected({
   children: ReactNode;
 }) {
   // YOUR CODE HERE: вошли — рисуем children; не вошли — отправляем на /login
-  return children;
+  return loggedIn ? children : <Navigate to={'/login'} replace />;
 }
 
 function Task5Orders() {
