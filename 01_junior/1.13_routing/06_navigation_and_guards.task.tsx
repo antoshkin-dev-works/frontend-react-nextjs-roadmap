@@ -116,7 +116,7 @@ function Task2Cart() {
         type="button"
         className="lab__button"
         onClick={() => {
-          // YOUR CODE HERE: шаг назад
+          navigate(-1);
         }}
       >
         Назад
