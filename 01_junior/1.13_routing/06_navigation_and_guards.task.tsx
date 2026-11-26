@@ -217,7 +217,6 @@ function Task4App() {
             element={<p className="lab__page">Каталог</p>}
           />
           <Route path="/cart" element={<p className="lab__page">Корзина</p>} />
-          {/* YOUR CODE HERE: роут-ловушка внутри каркаса */}
           <Route path="*" element={<Task4NotFound />} />
         </Route>
       </Routes>
