@@ -340,7 +340,7 @@ frontend-react-nextjs-roadmap/
       состояния фильтров — `03_route_params.demo.tsx`, `04_route_params.task.tsx`
 - [x] Программная навигация (`useNavigate`), редиректы, 404-роут, защищённые маршруты —
       `05_navigation_and_guards.demo.tsx`, `06_navigation_and_guards.task.tsx`
-- [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_13.md` (создать при прохождении блока), порог ≥80%
+- [~] Ассессмент блока — `assessments/ASSESSMENT_Block_1_13.md` (создать при прохождении блока), порог ≥80%
 
 > Блок добавлен аудитом 2026-09-08. До этого роутинг существовал в ROADMAP только строкой
 > в pet-проекте №4 — при том что продуктовое SPA без адресуемых страниц не бывает, а
