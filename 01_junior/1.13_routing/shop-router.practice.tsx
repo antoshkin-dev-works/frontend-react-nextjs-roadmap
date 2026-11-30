@@ -212,18 +212,26 @@ function Protected({
   loggedIn: boolean;
   children: ReactNode;
 }) {
-  // YOUR CODE HERE (шаг 6): не вошли — <Navigate> на /login с адресом
-  // возврата в state; вошли — children
-  return children;
+  const location = useLocation();
+  if (loggedIn) return children;
+  return <Navigate to={'/login'} state={{ from: location.pathname }} replace />;
 }
 
 function LoginPage({ onLogin }: { onLogin: () => void }) {
-  // YOUR CODE HERE (шаг 6): from из state перехода, по умолчанию '/catalog';
-  // после onLogin — переход туда с replace
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as { from: string } | null)?.from ?? '/catalog';
   return (
     <div className="lab">
       <p className="lab__page">Вход</p>
-      <button type="button" className="lab__button" onClick={onLogin}>
+      <button
+        type="button"
+        className="lab__button"
+        onClick={() => {
+          onLogin();
+          navigate(from, { replace: true });
+        }}
+      >
         Войти
       </button>
     </div>
