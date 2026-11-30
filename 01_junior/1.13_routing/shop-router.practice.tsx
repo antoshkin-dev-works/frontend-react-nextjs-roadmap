@@ -189,7 +189,8 @@ function ProductPage() {
 // ✓ — /nope показывает «Страница не найдена: /nope» и меню.
 // ============================================================
 function NotFoundPage() {
-  return <p className="lab__page">Страница не найдена</p>;
+  const { pathname } = useLocation();
+  return <p className="lab__page">Страница не найдена: {pathname}</p>;
 }
 
 // ============================================================
@@ -251,7 +252,7 @@ function ShopApp({ entry }: { entry: string }) {
             path="/login"
             element={<LoginPage onLogin={() => setLoggedIn(true)} />}
           />
-          {/* YOUR CODE HERE (шаг 5): роут «*» со страницей NotFoundPage */}
+          <Route path={'*'} element={<NotFoundPage />} />
         </Route>
       </Routes>
     </MemoryRouter>
