@@ -77,7 +77,7 @@ const params = useParams();
 Кнопка «Все» вызывает `setParams({})`, текущий адрес — `/catalog?category=decor`.
 Как изменится адрес?
 
-Ответ:
+Ответ: Адрес станет /catalog — setParams({}) очистит query-строку и уберёт category=decor.
 
 **7.**
 
