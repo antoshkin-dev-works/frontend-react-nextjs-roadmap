@@ -80,9 +80,24 @@ function ShopLayout() {
   return (
     <div className="lab">
       <nav className="lab__nav" aria-label="Разделы">
-        {/* YOUR CODE HERE: NavLink «Каталог» на /catalog и «Корзина» на /cart */}
+        <NavLink
+          to={'/catalog'}
+          className={({ isActive }) =>
+            isActive ? 'lab__link lab__link--active' : 'lab__link'
+          }
+        >
+          Каталог
+        </NavLink>
+        <NavLink
+          to={'/cart'}
+          className={({ isActive }) =>
+            isActive ? 'lab__link lab__link--active' : 'lab__link'
+          }
+        >
+          Корзина
+        </NavLink>
       </nav>
-      {/* YOUR CODE HERE: место дочернего экрана */}
+      <Outlet />
       <AddressBar />
     </div>
   );
