@@ -45,6 +45,11 @@ const DECKS = [
     name: 'Работа с REST API',
     file: '1.12_rest_api.cards.md',
   },
+  {
+    id: '1.13',
+    name: 'Роутинг SPA (React Router)',
+    file: '1.13_routing.cards.md',
+  },
 ];
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;

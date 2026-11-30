@@ -242,7 +242,7 @@ function Task5Protected({
   loggedIn: boolean;
   children: ReactNode;
 }) {
-  // YOUR CODE HERE: вошли — рисуем children; не вошли — отправляем на /login
+  // Вошли — рисуем children; не вошли — отправляем на /login
   return loggedIn ? children : <Navigate to={'/login'} replace />;
 }
 
@@ -306,8 +306,7 @@ function Task6Orders() {
 
 function Task6Login({ onLogin }: { onLogin: () => void }) {
   const navigate = useNavigate();
-  // YOUR CODE HERE: возьмите адрес из state перехода; если его нет —
-  // '/catalog'
+  // Возьмите адрес из state перехода; если его нет — '/catalog'
   const location = useLocation();
   const from = (location.state as { from?: string } | null)?.from ?? '/catalog';
 
@@ -451,6 +450,8 @@ const task7 = checkRoutes(
 // ============================================================
 function Task8Checkout() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as { from: string } | null)?.from ?? '/cart';
 
   return (
     <div className="lab">
@@ -458,7 +459,8 @@ function Task8Checkout() {
         type="button"
         className="lab__button"
         onClick={() => {
-          // YOUR CODE HERE: уйдите в /cart так, чтобы «назад» вела в каталог
+          // Уйдите в /cart так, чтобы «назад» вела в каталог
+          navigate(from, { replace: true });
         }}
       >
         Оформить заказ
@@ -477,7 +479,8 @@ function Task8Cart() {
         type="button"
         className="lab__button"
         onClick={() => {
-          // YOUR CODE HERE: шаг назад — туда, откуда пришли
+          // Шаг назад — туда, откуда пришли
+          navigate(-1);
         }}
       >
         Назад
@@ -527,7 +530,7 @@ const task8 = checkRoutes(
 /*
   Ответ (что увидит пользователь и почему не эффект):
 
-  YOUR ANSWER HERE
+  Пользователь без входа увидит пустоту/мигание пустой страницы, а редирект произойдёт только после отрисовки — в useEffect. Поэтому проверку делают в рендере через <Navigate>: редирект срабатывает сразу, без мигания и без риска показать защищённый контент.
 */
 
 // ------------------------------------------------------------
