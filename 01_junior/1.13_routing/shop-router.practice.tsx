@@ -342,20 +342,29 @@ const step6 = checkRoutes(
 // ✓ — /checkout → «Оформить заказ» → /cart; «Назад» → /catalog.
 // ============================================================
 function CheckoutPage() {
-  // YOUR CODE HERE (шаг 7): кнопка уводит в /cart с replace
+  const navigate = useNavigate();
+
   return (
-    <button type="button" className="lab__button">
+    <button
+      type="button"
+      className="lab__button"
+      onClick={() => navigate('/cart', { replace: true })}
+    >
       Оформить заказ
     </button>
   );
 }
 
 function CheckoutCartPage() {
-  // YOUR CODE HERE (шаг 7): «Назад» — шаг назад по истории
+  const navigate = useNavigate();
   return (
     <div className="lab">
       <p className="lab__page">Корзина: 1 товар</p>
-      <button type="button" className="lab__button">
+      <button
+        type="button"
+        className="lab__button"
+        onClick={() => navigate(-1)}
+      >
         Назад
       </button>
     </div>
