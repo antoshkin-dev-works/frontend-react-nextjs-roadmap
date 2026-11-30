@@ -143,8 +143,8 @@ function CatalogPage() {
       </div>
       <div className="lab__row">
         {visible.map((product) => (
-          <Link to={`/catalog/${product.id}`}>
-            <span key={product.id}>{product.title}</span>
+          <Link to={`/catalog/${product.id}`} key={product.id}>
+            <span>{product.title}</span>
           </Link>
         ))}
       </div>
@@ -167,8 +167,9 @@ function ProductPage() {
 // ============================================================
 // ШАГ 3 (demo 03, п. 3): фильтр категории — в query.
 // Категория читается из адреса (?category=tech), а не из state:
-// по умолчанию 'all' — все товары. Ссылки категорий: «Все» — на
-// /catalog, остальные — на /catalog?category=<value>.
+// по умолчанию 'all' — все товары. Категория меняет адрес: «Все» —
+// /catalog, остальные — /catalog?category=<value> (ссылки или кнопки
+// с setSearchParams — оба варианта есть в demo 03, п. 3).
 // ✓ — /catalog?category=decor показывает «Товары: Свеча, Плед»;
 // клик «Техника» меняет query на ?category=tech и экран на «Тостер».
 // ============================================================
