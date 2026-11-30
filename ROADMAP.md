@@ -334,13 +334,13 @@ frontend-react-nextjs-roadmap/
 > «ничего не работает» у джуна на реальном бэкенде, и отлаживается она во вкладке
 > Network (Блок 1.7), а не в коде компонента.
 
-### Блок 1.13. Роутинг SPA (React Router) (1 неделя) `[~]`
+### Блок 1.13. Роутинг SPA (React Router) (1 неделя) `[x]`
 - [x] Роуты, `Link`/`NavLink`, `Outlet` и вложенные маршруты — `01_routes_and_links.demo.tsx`, `02_routes_and_links.task.tsx`
 - [x] Динамические параметры (`useParams`) и query-строка (`useSearchParams`) как источник
       состояния фильтров — `03_route_params.demo.tsx`, `04_route_params.task.tsx`
 - [x] Программная навигация (`useNavigate`), редиректы, 404-роут, защищённые маршруты —
       `05_navigation_and_guards.demo.tsx`, `06_navigation_and_guards.task.tsx`
-- [~] Ассессмент блока — `assessments/ASSESSMENT_Block_1_13.md` (создать при прохождении блока), порог ≥80%
+- [x] Ассессмент блока — `assessments/ASSESSMENT_Block_1_13.md`, порог ≥80%
 
 > Блок добавлен аудитом 2026-09-08. До этого роутинг существовал в ROADMAP только строкой
 > в pet-проекте №4 — при том что продуктовое SPA без адресуемых страниц не бывает, а
