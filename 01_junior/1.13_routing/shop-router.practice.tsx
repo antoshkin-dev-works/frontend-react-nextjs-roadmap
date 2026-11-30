@@ -118,11 +118,11 @@ function CartPage() {
 // ============================================================
 function CatalogPage() {
   const [params, setParams] = useSearchParams();
-  const category = params.get('category') ?? 'all';
+  const raw = params.get('category') ?? 'all';
+  const category = categoryValues.includes(raw) ? raw : 'all';
   const visible = products.filter(
     (product) => category === 'all' || product.category === category,
   );
-  // YOUR CODE HERE (шаг 4): значение не из categoryValues — 'all'
   return (
     <div className="lab">
       <div className="lab__row">
