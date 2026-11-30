@@ -117,27 +117,39 @@ function CartPage() {
 // с экраном «Свеча — 300 ₽».
 // ============================================================
 function CatalogPage() {
-  // YOUR CODE HERE (шаг 3): category из useSearchParams; значения нет — 'all'
+  const [params, setParams] = useSearchParams();
+  const category = params.get('category') ?? 'all';
+  const visible = products.filter(
+    (product) => category === 'all' || product.category === category,
+  );
   // YOUR CODE HERE (шаг 4): значение не из categoryValues — 'all'
   return (
     <div className="lab">
       <div className="lab__row">
-        {/* YOUR CODE HERE (шаг 3): ссылки категорий из categories —
-            «Все» на /catalog, остальные на /catalog?category=<value> */}
+        {categories.map((category) => (
+          <button
+            key={category.value}
+            type="button"
+            className="lab__button"
+            onClick={() =>
+              setParams(
+                category.value === 'all' ? {} : { category: category.value },
+              )
+            }
+          >
+            {category.title}
+          </button>
+        ))}
       </div>
       <div className="lab__row">
-        {/* YOUR CODE HERE (шаг 3): — видимые товары: подходящие категории
-            ('all'). Не забудьте key у элементов из map */}
-        {products.map((product) => (
+        {visible.map((product) => (
           <Link to={`/catalog/${product.id}`}>
             <span key={product.id}>{product.title}</span>
           </Link>
         ))}
       </div>
-      {/* YOUR CODE HERE (шаг 3): «Товары: …» из видимых названий через
-          «, »; ни одного — «—» */}
       <p className="lab__page">
-        Товары: {products.map((product) => product.title).join(', ')}
+        Товары: {visible.map((product) => product.title).join(', ')}
       </p>
     </div>
   );
