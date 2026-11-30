@@ -451,6 +451,8 @@ const task7 = checkRoutes(
 // ============================================================
 function Task8Checkout() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as { from: string } | null)?.from ?? '/cart';
 
   return (
     <div className="lab">
@@ -458,7 +460,8 @@ function Task8Checkout() {
         type="button"
         className="lab__button"
         onClick={() => {
-          // YOUR CODE HERE: уйдите в /cart так, чтобы «назад» вела в каталог
+          // Уйдите в /cart так, чтобы «назад» вела в каталог
+          navigate(from, { replace: true });
         }}
       >
         Оформить заказ
@@ -477,7 +480,8 @@ function Task8Cart() {
         type="button"
         className="lab__button"
         onClick={() => {
-          // YOUR CODE HERE: шаг назад — туда, откуда пришли
+          // Шаг назад — туда, откуда пришли
+          navigate(-1);
         }}
       >
         Назад
