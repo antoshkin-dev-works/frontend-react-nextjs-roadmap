@@ -69,7 +69,8 @@ const params = useParams();
 Фильтр категории хранят в адресе `/catalog?category=decor`. Какой хук
 прочитает значение `decor`?
 
-Ответ:
+Ответ: const [searchParams] = useSearchParams(); const category = searchParams.get('category'); // "decor"
+
 
 **6.**
 
