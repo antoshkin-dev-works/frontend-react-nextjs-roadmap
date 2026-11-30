@@ -129,9 +129,9 @@ function CatalogPage() {
         {/* YOUR CODE HERE (шаг 3): — видимые товары: подходящие категории
             ('all'). Не забудьте key у элементов из map */}
         {products.map((product) => (
-          // YOUR CODE HERE (шаг 2): <Link> на /catalog/${product.id} —
-          // подпись product.title
-          <span key={product.id}>{product.title}</span>
+          <Link to={`/catalog/${product.id}`}>
+            <span key={product.id}>{product.title}</span>
+          </Link>
         ))}
       </div>
       {/* YOUR CODE HERE (шаг 3): «Товары: …» из видимых названий через
@@ -144,9 +144,12 @@ function CatalogPage() {
 }
 
 function ProductPage() {
-  // YOUR CODE HERE (шаг 2): id из адреса (useParams), товар из products
-  // по Number(id); покажите «Название — цена ₽», товара нет — «Товар не найден»
-  return <p className="lab__page">Товар не найден</p>;
+  const { id } = useParams();
+  const product = products.find((item) => item.id === Number(id));
+  if (!product) {
+    return <p className="lab__page">Товар не найден</p>;
+  }
+  return <p className="lab__page">{`${product.title} — ${product.price} ₽`}</p>;
 }
 
 // ============================================================
