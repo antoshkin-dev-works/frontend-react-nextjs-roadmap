@@ -10,8 +10,17 @@
   тестировать, а что нет
 
 ## Файлы (план)
-Имена тестовых файлов (`*.test.ts(x)`) и запуск фиксируются в CLAUDE.md при старте
-блока — по три темы, demo + task на каждую, как в блоках 1.9–1.13.
+- `01_vitest_basics.demo.ts` + `01_vitest_basics.demo.test.ts` — код под
+  тестами и теория в тестах
+- `02_vitest_basics.task.ts` + `02_vitest_basics.task.test.ts`
+- `03_rtl_basics.demo.tsx` + `03_rtl_basics.demo.test.tsx`
+- `04_rtl_basics.task.tsx` + `04_rtl_basics.task.test.tsx`
+- `05_async_tests.demo.tsx` + `05_async_tests.demo.test.tsx`
+- `06_async_tests.task.tsx` + `06_async_tests.task.test.tsx`
+
+Запуск: `npm test` (следит за файлами) / `npm test -- --run` (один прогон).
+Просмотрщика у блока нет — интерфейс один: тесты. Имена файлов и запуск
+закреплены в `CLAUDE.md`.
 
 > Блок добавлен по решению менти 2026-10-26: базово писать тесты нужно на работе уже
 > сейчас. Стоит в конце уровня, без перенумерации 1.11–1.13: в тесты сразу входят формы

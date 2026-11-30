@@ -30,6 +30,7 @@ export default [
       '01_junior/1.11_forms_validation/',
       '01_junior/1.12_rest_api/',
       '01_junior/1.13_routing/',
+      '01_junior/1.14_testing_basics/',
     ],
   },
   js.configs.recommended,
