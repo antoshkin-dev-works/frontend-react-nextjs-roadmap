@@ -50,6 +50,11 @@ const DECKS = [
     name: 'Роутинг SPA (React Router)',
     file: '1.13_routing.cards.md',
   },
+  {
+    id: '1.14',
+    name: 'Тестирование: основы',
+    file: '1.14_testing_basics.cards.md',
+  },
 ];
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;
