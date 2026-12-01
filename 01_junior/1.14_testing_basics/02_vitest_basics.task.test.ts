@@ -70,7 +70,15 @@ describe('cartReducer', () => {
   // исходный массив. Снимите копию корзины до вызова (slice) и сравните
   // исходный массив с копией после вызова. Тест упадёт — исправьте
   // cartReducer().
-  it.todo('add не меняет исходный массив');
+  it('add не меняет исходный массив', () => {
+    const cart = [toaster];
+    const before = cart.slice();
+
+    const result = cartReducer(cart, { type: 'add', product: candle });
+
+    expect(cart).toEqual(before);
+    expect(result).not.toBe(cart);
+  });
 });
 
 /*

@@ -27,8 +27,7 @@ export type CartAction =
 export function cartReducer(state: Product[], action: CartAction): Product[] {
   switch (action.type) {
     case 'add':
-      state.push(action.product);
-      return state;
+      return [...state, action.product];
     case 'remove':
       return state.filter((product) => product.id !== action.id);
   }
