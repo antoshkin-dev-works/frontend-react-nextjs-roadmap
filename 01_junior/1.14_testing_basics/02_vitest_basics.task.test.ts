@@ -29,7 +29,13 @@ describe('applyDiscount', () => {
 
   // ЗАДАНИЕ 2 (demo 01, п. 2): таблицей it.each — 0%, 100% и 25% от 800:
   // 800, 0 и 600.
-  it.todo('таблица скидок: 0%, 100%, 25% от 800');
+  it.each([
+    [0, 800, 800],
+    [100, 800, 0],
+    [25, 800, 600],
+  ])('таблица скидок: 0%, 100%, 25% от 800', (percent, price, expected) => {
+    expect(applyDiscount(price, percent)).toBe(expected);
+  });
 
   // ЗАДАНИЕ 3 (demo 01, п. 3): скидка 101% — RangeError.
   it.todo('скидка больше 100% — RangeError');
