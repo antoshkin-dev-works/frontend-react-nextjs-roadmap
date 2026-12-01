@@ -348,7 +348,7 @@ frontend-react-nextjs-roadmap/
 > защищённые маршруты и загрузка данных по параметру роута опираются на Блок 1.12.
 
 ### Блок 1.14. Тестирование: основы (1 неделя) `[~]`
-- [~] Vitest: `describe`/`it`/`expect`, тест чистой функции и reducer, запуск тестов —
+- [x] Vitest: `describe`/`it`/`expect`, тест чистой функции и reducer, запуск тестов —
       `01_vitest_basics.demo.ts` + `01_vitest_basics.demo.test.ts`
 - [ ] React Testing Library: `render`, поиск по роли (`getByRole`), `user-event` — клик и
       ввод в поле; проверять то, что видит пользователь, а не state компонента
