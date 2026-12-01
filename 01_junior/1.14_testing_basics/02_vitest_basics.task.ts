@@ -36,5 +36,5 @@ export function cartReducer(state: Product[], action: CartAction): Product[] {
 
 // Итог корзины в рублях
 export function total(items: Product[]): number {
-  return items.reduce((sum, product) => sum + product.price, 0) / 100;
+  return items.reduce((sum, product) => sum + product.price, 0);
 }
