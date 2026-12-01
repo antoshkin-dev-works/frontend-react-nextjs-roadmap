@@ -46,7 +46,11 @@ describe('applyDiscount', () => {
 describe('cartReducer', () => {
   // ЗАДАНИЕ 4 (demo 01, п. 4): add двух товаров в пустую корзину —
   // новое состояние сравните toEqual.
-  it.todo('add двух товаров');
+  it('add двух товаров', () => {
+    const first = cartReducer([], { type: 'add', product: toaster });
+    const second = cartReducer(first, { type: 'add', product: candle });
+    expect(second).toEqual([toaster, candle]);
+  });
 
   // ЗАДАНИЕ 5 (demo 01, п. 5): remove по id убирает один товар, второй
   // остаётся.
