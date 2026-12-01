@@ -38,7 +38,9 @@ describe('applyDiscount', () => {
   });
 
   // ЗАДАНИЕ 3 (demo 01, п. 3): скидка 101% — RangeError.
-  it.todo('скидка больше 100% — RangeError');
+  it('скидка больше 100% — RangeError', () => {
+    expect(() => applyDiscount(2000, 101)).toThrow(RangeError);
+  });
 });
 
 describe('cartReducer', () => {
