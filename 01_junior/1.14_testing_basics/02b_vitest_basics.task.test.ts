@@ -121,7 +121,11 @@ describe('filterByMaxPrice', () => {
   // 1200» — тостер за 2000 отсекается, а плед ровно за 1200 остаётся.
   // Ожидание: [candle, blanket]. Тест упадёт — найдите баг в
   // filterByMaxPrice() и исправьте функцию.
-  it.todo('не дороже 1200 — тостер и плед');
+  it('не дороже 1200 — свеча и плед', () => {
+    const items: Product[] = [toaster, candle, blanket];
+
+    expect(filterByMaxPrice(items, 1200)).toEqual([candle, blanket]);
+  });
 
   // ЗАДАНИЕ 9 (сложнее; demo 01, п. 4): filterByMaxPrice не меняет
   // исходный массив. Снимите копию до вызова (slice — как в задании 7

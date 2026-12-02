@@ -78,5 +78,5 @@ export function filterByMaxPrice(
   items: Product[],
   maxPrice: number,
 ): Product[] {
-  return items.filter((product) => product.price < maxPrice);
+  return items.filter((product) => product.price <= maxPrice);
 }
