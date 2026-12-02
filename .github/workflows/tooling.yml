@@ -123,3 +123,22 @@ jobs:
       - run: npm ci
       # Только линт — как у Блока 1.9
       - run: npm run lint
+
+  block-1-14:
+    name: Block 1.14 — eslint + tsc + tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_junior/1.14_testing_basics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 01_junior/1.14_testing_basics/package-lock.json
+      - run: npm ci
+      # Здесь тесты — тема блока, поэтому CI гоняет их, а не только линт
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --run

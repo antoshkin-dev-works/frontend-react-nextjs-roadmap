@@ -1,0 +1,24 @@
+{
+  // Проверка типов тестов и материала: tsc ничего не выпускает.
+  // Запуск: npm run typecheck
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    // JSX → вызовы функций из react/jsx-runtime, import React не нужен
+    "jsx": "react-jsx",
+    "noEmit": true,
+
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["*.ts", "*.tsx"],
+  // Конфиг Vite проверяет tsconfig.node.json
+  "exclude": ["vite.config.ts"]
+}
