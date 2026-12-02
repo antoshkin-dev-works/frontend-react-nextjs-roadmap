@@ -130,7 +130,15 @@ describe('filterByMaxPrice', () => {
   // ЗАДАНИЕ 9 (сложнее; demo 01, п. 4): filterByMaxPrice не меняет
   // исходный массив. Снимите копию до вызова (slice — как в задании 7
   // файла 02) и сравните исходный массив с копией после вызова.
-  it.todo('фильтр не меняет исходный массив');
+  it('фильтр не меняет исходный массив', () => {
+    const items: Product[] = [toaster, candle, blanket];
+    const before = items.slice();
+
+    const filtered = filterByMaxPrice(items, 400);
+
+    expect(items).toEqual(before);
+    expect(items).not.toBe(filtered);
+  });
 });
 
 /*
