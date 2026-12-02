@@ -3,6 +3,7 @@
 **Длительность:** 1 неделя
 
 ## Темы
+
 - Vitest: `describe`/`it`/`expect`, тест чистой функции и reducer, запуск тестов
 - React Testing Library: `render`, поиск по роли (`getByRole`), `user-event` — клик и
   ввод в поле; проверять то, что видит пользователь, а не state компонента
@@ -10,9 +11,12 @@
   тестировать, а что нет
 
 ## Файлы (план)
+
 - `01_vitest_basics.demo.ts` + `01_vitest_basics.demo.test.ts` — код под
   тестами и теория в тестах
 - `02_vitest_basics.task.ts` + `02_vitest_basics.task.test.ts`
+- `02b_vitest_basics.task.ts` + `02b_vitest_basics.task.test.ts` —
+  дополнительная практика (10 заданий, 2026-12-02)
 - `03_rtl_basics.demo.tsx` + `03_rtl_basics.demo.test.tsx`
 - `04_rtl_basics.task.tsx` + `04_rtl_basics.task.test.tsx`
 - `05_async_tests.demo.tsx` + `05_async_tests.demo.test.tsx`
@@ -27,7 +31,9 @@
 > (1.11) и запросы (1.12). Продолжение — Блок 2.9 и 3.11.
 
 ## Ассессмент
+
 См. `assessments/ASSESSMENT_Block_1_14.md` (создать при прохождении блока), порог ≥80%.
 
 ## Статус
+
 Актуальный статус — только в [ROADMAP.md](../../ROADMAP.md#часть-2-уровень-junior-0--junior-ориентир-57-месяцев) (чек-бокс блока) и [PROGRESS.md](../../PROGRESS.md). Этот файл не дублирует статус.
