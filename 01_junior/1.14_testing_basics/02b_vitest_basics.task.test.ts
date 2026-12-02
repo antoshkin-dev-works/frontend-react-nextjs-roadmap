@@ -45,8 +45,17 @@ describe('isCartEmpty', () => {
   // ЗАДАНИЕ 2 (demo 01, п. 1 и 8): два теста — для пустой корзины
   // isCartEmpty() возвращает true, для корзины с тостером — false.
   // False проверьте через .not перед матчером.
-  it.todo('пустая корзина — true');
-  it.todo('корзина с тостером — не пустая');
+  it('пустая корзина — true', () => {
+    const emptyCart: Product[] = [];
+
+    expect(isCartEmpty(emptyCart)).toBe(true);
+  });
+
+  it('корзина с тостером — не пустая', () => {
+    const cart = [toaster];
+
+    expect(isCartEmpty(cart)).not.toBe(true);
+  });
 });
 
 describe('averagePrice', () => {
