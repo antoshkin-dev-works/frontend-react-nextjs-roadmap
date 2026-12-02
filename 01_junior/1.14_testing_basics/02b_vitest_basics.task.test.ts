@@ -106,7 +106,14 @@ describe('корзина с товарами', () => {
   // ЗАДАНИЕ 7 (demo 01, п. 8): после remove свечи её в корзине нет, а
   // тостер остался. Проверьте тремя строками: toHaveLength(1),
   // toContain('Тостер'), .not.toContain('Свеча').
-  it.todo('после remove свечи в корзине нет');
+  it('после remove свечи в корзине нет', () => {
+    const result = cartReducer(cart, { type: 'remove', id: 2 });
+    const titles = result.map((item) => item.title);
+
+    expect(result).toHaveLength(1);
+    expect(titles).toContain('Тостер');
+    expect(titles).not.toContain('Свеча');
+  });
 });
 
 describe('filterByMaxPrice', () => {
