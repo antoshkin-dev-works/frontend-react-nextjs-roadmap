@@ -60,10 +60,18 @@ describe('isCartEmpty', () => {
 
 describe('averagePrice', () => {
   // ЗАДАНИЕ 3 (demo 01, п. 1): средняя цена тостера и свечи — 1150.
-  it.todo('среднее двух товаров — 1150');
+  it('среднее двух товаров — 1150', () => {
+    const items = [toaster, candle];
+
+    expect(averagePrice(items)).toBe(1150);
+  });
 
   // ЗАДАНИЕ 4 (demo 01, п. 3): пустая корзина — RangeError.
-  it.todo('пустая корзина — RangeError');
+  it('пустая корзина — RangeError', () => {
+    const emptyCart: Product[] = [];
+
+    expect(() => averagePrice(emptyCart)).toThrow(RangeError);
+  });
 });
 
 describe('positionWord', () => {
