@@ -17,7 +17,7 @@
   Счёт: шаг решён, когда тест написан по требованию, проходит и проверяет
   одно требование. Каждый шаг — отдельный коммит.
 */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import {
   averagePrice,
   cartReducer,
@@ -93,7 +93,15 @@ describe('positionWord', () => {
 // который перед каждым тестом собирает корзину заново — тостер и свеча.
 describe('корзина с товарами', () => {
   // ЗАДАНИЕ 6 (demo 01, п. 4): действие clear очищает корзину.
-  it.todo('clear — пустая корзина');
+  let cart: Product[];
+
+  beforeEach(() => {
+    cart = [toaster, candle];
+  });
+
+  it('clear — пустая корзина', () => {
+    expect(cartReducer(cart, { type: 'clear' })).toEqual([]);
+  });
 
   // ЗАДАНИЕ 7 (demo 01, п. 8): после remove свечи её в корзине нет, а
   // тостер остался. Проверьте тремя строками: toHaveLength(1),
