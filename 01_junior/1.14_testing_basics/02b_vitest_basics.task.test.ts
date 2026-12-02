@@ -17,7 +17,7 @@
   Счёт: шаг решён, когда тест написан по требованию, проходит и проверяет
   одно требование. Каждый шаг — отдельный коммит.
 */
-import { describe, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   averagePrice,
   cartReducer,
@@ -34,7 +34,11 @@ const blanket: Product = { id: 3, title: 'Плед', price: 1200 };
 
 describe('countItems', () => {
   // ЗАДАНИЕ 1 (demo 01, п. 1): в корзине из тостера и свечи — 2 позиции.
-  it.todo('в корзине из двух товаров — 2 позиции');
+  it('в корзине из двух товаров — 2 позиции', () => {
+    const items = [toaster, candle];
+
+    expect(countItems(items)).toBe(2);
+  });
 });
 
 describe('isCartEmpty', () => {
