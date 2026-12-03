@@ -39,7 +39,16 @@ describe('SearchPanel', () => {
 
   // ЗАДАНИЕ 2 (demo 03, п. 3): в пустое поле «Поиск товара» введите
   // «све» — на экране «Найдено: 1».
-  it.todo('поиск «све» — найдено 1');
+  it('поиск «све» — найдено 1', async () => {
+    const user = userEvent.setup();
+    render(<SearchPanel />);
+    const input = screen.getByRole('textbox', { name: 'Поиск товара' });
+
+    await user.clear(input);
+    await user.type(input, 'све');
+
+    expect(screen.getByText('Найдено: 1')).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 3 (demo 03, п. 3): введите в поле «чайник» — на экране
   // «Найдено: 0».
