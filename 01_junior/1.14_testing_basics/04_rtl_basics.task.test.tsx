@@ -81,7 +81,17 @@ describe('SearchPanel', () => {
 describe('WishButton', () => {
   // ЗАДАНИЕ 5 (demo 03, п. 2): клик по кнопке «В избранное» — на экране
   // кнопка с именем «В избранном».
-  it.todo('клик «В избранное» — кнопка «В избранном»');
+  it('клик «В избранное» — кнопка «В избранном»', async () => {
+    const user = userEvent.setup();
+    render(<WishButton />);
+    const favoriteBtn = screen.getByRole('button', { name: 'В избранное' });
+
+    await user.click(favoriteBtn);
+
+    expect(
+      screen.getByRole('button', { name: 'В избранном' }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe('QuantityField', () => {
