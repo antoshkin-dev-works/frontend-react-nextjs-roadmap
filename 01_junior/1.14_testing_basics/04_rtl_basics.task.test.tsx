@@ -65,7 +65,17 @@ describe('SearchPanel', () => {
   // ЗАДАНИЕ 4 (сложнее; demo 03, п. 3, потом п. 2): введите «све»,
   // затем нажмите «Сбросить» — на экране снова «Найдено: 3». Два
   // действия подряд: каждое — await.
-  it.todo('сброс после поиска — найдено 3');
+  it('сброс после поиска — найдено 3', async () => {
+    const user = userEvent.setup();
+    render(<SearchPanel />);
+    const input = screen.getByRole('textbox', { name: 'Поиск товара' });
+    const button = screen.getByRole('button', { name: 'Сбросить' });
+
+    await user.type(input, 'све');
+    await user.click(button);
+
+    expect(screen.getByText('Найдено: 3')).toBeInTheDocument();
+  });
 });
 
 describe('WishButton', () => {
