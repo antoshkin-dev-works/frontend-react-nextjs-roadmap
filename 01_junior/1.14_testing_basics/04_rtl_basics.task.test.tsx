@@ -97,7 +97,16 @@ describe('WishButton', () => {
 describe('QuantityField', () => {
   // ЗАДАНИЕ 6 (demo 03, п. 3): очистите поле «Количество» и напечатайте
   // «3» — на экране «Тостеров: 3, итого: 6000 ₽».
-  it.todo('количество 3 — итого 6000 ₽');
+  it('количество 3 — итого 6000 ₽', async () => {
+    const user = userEvent.setup();
+    render(<QuantityField />);
+    const input = screen.getByRole('spinbutton', { name: 'Количество' });
+
+    await user.clear(input);
+    await user.type(input, '3');
+
+    expect(screen.getByText('Тостеров: 3, итого: 6000 ₽')).toBeInTheDocument();
+  });
 });
 
 describe('ShoppingList', () => {
