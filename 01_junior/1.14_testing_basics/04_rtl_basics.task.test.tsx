@@ -143,4 +143,6 @@ describe('ShoppingList', () => {
 */
 /*
   Ответ:
+
+  getByRole не возвращает null, а бросает исключение, если элемент не найден, — поэтому тест падает на самом вызове, не дойдя до toBeNull(). Нужно заменить на queryByRole (expect(screen.queryByRole('button', { name: 'Оформить' })).toBeNull()) либо оставить getByRole и проверять expect(...).not.toBeInTheDocument(), но тогда для отсутствия элемента правильнее всё равно queryByRole.
 */
