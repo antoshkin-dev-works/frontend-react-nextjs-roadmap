@@ -123,7 +123,14 @@ describe('ShoppingList', () => {
 
   // ЗАДАНИЕ 8 (demo 03, п. 4): после клика «Убрать Свеча» на экране нет
   // текста «Свеча» — проверка отсутствия, а не обязательного элемента.
-  it.todo('после удаления свечи её нет на экране');
+  it('после удаления свечи её нет на экране', async () => {
+    const user = userEvent.setup();
+    render(<ShoppingList />);
+
+    await user.click(screen.getByRole('button', { name: 'Убрать Свеча' }));
+
+    expect(screen.queryByText('Свеча')).toBeNull();
+  });
 });
 
 /*
