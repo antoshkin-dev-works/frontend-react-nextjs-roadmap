@@ -112,7 +112,14 @@ describe('QuantityField', () => {
 describe('ShoppingList', () => {
   // ЗАДАНИЕ 7 (demo 03, п. 2): клик «Убрать Свеча» — на экране
   // «Осталось: 1».
-  it.todo('удаление свечи — осталось 1');
+  it('удаление свечи — осталось 1', async () => {
+    const user = userEvent.setup();
+    render(<ShoppingList />);
+
+    await user.click(screen.getByRole('button', { name: 'Убрать Свеча' }));
+
+    expect(screen.getByText('Осталось: 1')).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 8 (demo 03, п. 4): после клика «Убрать Свеча» на экране нет
   // текста «Свеча» — проверка отсутствия, а не обязательного элемента.
