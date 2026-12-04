@@ -350,11 +350,12 @@ frontend-react-nextjs-roadmap/
 ### Блок 1.14. Тестирование: основы (1 неделя) `[~]`
 - [x] Vitest: `describe`/`it`/`expect`, тест чистой функции и reducer, запуск тестов —
       `01_vitest_basics.demo.ts` + `01_vitest_basics.demo.test.ts`
-- [~] React Testing Library: `render`, поиск по роли (`getByRole`), `user-event` — клик и
+- [x] React Testing Library: `render`, поиск по роли (`getByRole`), `user-event` — клик и
       ввод в поле; проверять то, что видит пользователь, а не state компонента —
       `03_rtl_basics.demo.tsx` + `03_rtl_basics.demo.test.tsx`
-- [ ] Асинхронный тест: `findBy…`, подменённый `fetch` (`vi.fn`) — загрузка и ошибка; что
-      тестировать, а что нет
+- [~] Асинхронный тест: `findBy…`, подменённый `fetch` (`vi.fn`) — загрузка и ошибка; что
+      тестировать, а что нет — `05_async_tests.demo.tsx` + `05_async_tests.demo.test.tsx`;
+      task 06 выдан
 - [ ] Ассессмент блока — `assessments/ASSESSMENT_Block_1_14.md` (создать при прохождении блока), порог ≥80%
 
 > Блок добавлен по решению менти 2026-10-26: базово писать тесты нужно на работе уже
