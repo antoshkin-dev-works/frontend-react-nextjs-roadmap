@@ -77,7 +77,15 @@ describe('CatalogList', () => {
 
   // ЗАДАНИЕ 5 (demo 05, п. 3): после ответа 500 списка товаров на
   // экране нет — проверка отсутствия.
-  it.todo('после ошибки списка нет');
+  it('после ошибки списка нет', async () => {
+    mockFetch(catalog, 500);
+    render(<CatalogList />);
+
+    expect(
+      await screen.findByText('Каталог не загрузился'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('listitem')).toBeNull();
+  });
 
   // ЗАДАНИЕ 6 (demo 05, п. 4): на монтировании уходит ровно один
   // запрос.
