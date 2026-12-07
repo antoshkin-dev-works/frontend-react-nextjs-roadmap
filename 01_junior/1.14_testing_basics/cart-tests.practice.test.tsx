@@ -1,0 +1,73 @@
+/*
+  Блок 1.14 · Ассессмент, Часть 2: ваши тесты для корзины и хита.
+
+  Как решать: под каждым шагом стоит it.todo('…') — требование в
+  названии. Замените it.todo на it с телом: данные → действие → expect.
+  Пустой it без expect ничего не проверяет — шаг не решён.
+  После каждого шага: npm test -- --run (в папке блока).
+  Проверка типов и линта: npm run typecheck и npm run lint.
+
+  Подставной fetch ниже уже написан — как в demo 05, п. 2. Передавайте
+  ему тело ответа и статус: mockFetch(body, status).
+
+  any не использовать. Каждый шаг — отдельный коммит.
+*/
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  BestSeller,
+  CartPanel,
+  cartReducer,
+  totalPrice,
+  toaster,
+} from './cart-tests.practice';
+
+function mockFetch(body: unknown, status = 200) {
+  const fetchMock = vi.fn(
+    async () => new Response(JSON.stringify(body), { status }),
+  );
+
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('totalPrice', () => {
+  // ШАГ 1 (demo 01, п. 0.2): сумма двух товаров — Тостер 2000 и
+  // Чайник 1500 — 3500.
+  it.todo('сумма двух товаров — 3500');
+});
+
+describe('cartReducer', () => {
+  // ШАГ 2 (demo 01, п. 5): «add» возвращает новый массив с добавленным
+  // товаром; исходный массив остаётся из одного товара.
+  it.todo('add — новый массив, исходный не изменился');
+});
+
+describe('CartPanel', () => {
+  // ШАГ 3 (demo 03, п. 1): на экране заголовок «Корзина» — найти по
+  // роли, не по тексту.
+  it.todo('заголовок с именем «Корзина»');
+
+  // ШАГ 4 (demo 03, п. 2): клик по кнопке «Добавить чайник» — на экране
+  // «Чайник».
+  it.todo('клик — на экране «Чайник»');
+});
+
+describe('BestSeller', () => {
+  // ШАГ 5 (demo 05, п. 1): после ответа 200 с телом { title: 'Чайник' }
+  // на экране «Хит: Чайник».
+  it.todo('после загрузки — «Хит: Чайник»');
+
+  // ШАГ 6 (demo 05, п. 3): ответ 500 — на экране «Хит не найден», и
+  // текста «Хит:» нет.
+  it.todo('ошибка 500 — «Хит не найден»');
+
+  // ШАГ 7 (сложнее; demo 05, п. 2 и 4): на монтировании ровно один
+  // запрос, и адрес — /api/best-seller.
+  it.todo('ровно один запрос на /api/best-seller');
+});
