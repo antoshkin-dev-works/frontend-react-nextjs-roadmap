@@ -57,7 +57,12 @@ describe('CatalogList', () => {
 
   // ЗАДАНИЕ 3 (demo 05, п. 2): компонент запрашивает /api/catalog —
   // проверка контракта с сервером.
-  it.todo('запрос уходит на /api/catalog');
+  it('запрос уходит на /api/catalog', async () => {
+    const fetchMock = mockFetch(catalog);
+    render(<CatalogList />);
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/catalog');
+  });
 
   // ЗАДАНИЕ 4 (demo 05, п. 3): ответ 500 — на экране «Каталог не
   // загрузился».
