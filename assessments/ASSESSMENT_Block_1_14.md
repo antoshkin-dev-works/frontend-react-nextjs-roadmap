@@ -48,7 +48,7 @@ expect(items).toHaveLength(2);
 `applyDiscount(price, percent)` — цена первая, процент второй. Строка
 таблицы: `[100, 800, 0]`. Какое требование она записывает?
 
-Ответ:
+Ответ: [100, 800, 0],  percent = 100,  price = 800,  expected = 0
 
 ## Тема 2 — React Testing Library (demo 03)
 
