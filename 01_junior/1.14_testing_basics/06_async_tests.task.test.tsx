@@ -89,7 +89,14 @@ describe('CatalogList', () => {
 
   // ЗАДАНИЕ 6 (demo 05, п. 4): на монтировании уходит ровно один
   // запрос.
-  it.todo('ровно один запрос на монтировании');
+  it('ровно один запрос на монтировании', async () => {
+    const fetchMock = mockFetch(catalog, 200);
+    render(<CatalogList />);
+
+    await screen.findByText('Чайник');
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('DeliveryQuote', () => {
