@@ -51,7 +51,20 @@ describe('totalPrice', () => {
 describe('cartReducer', () => {
   // ШАГ 2 (demo 01, п. 5): «add» возвращает новый массив с добавленным
   // товаром; исходный массив остаётся из одного товара.
-  it.todo('add — новый массив, исходный не изменился');
+  it('add — новый массив, исходный не изменился', () => {
+    const items = [toaster];
+    const before = items.slice();
+    const added = cartReducer(items, {
+      type: 'add',
+      item: { title: 'Чайник', price: 750 },
+    });
+
+    expect(added).toHaveLength(2);
+    expect(added).toContainEqual({ title: 'Чайник', price: 750 });
+
+    expect(items).toEqual(before);
+    expect(items).not.toBe(added);
+  });
 });
 
 describe('CartPanel', () => {
