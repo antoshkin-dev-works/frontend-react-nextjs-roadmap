@@ -48,34 +48,86 @@ describe('CatalogList', () => {
   });
 
   // ЗАДАНИЕ 2 (demo 05, п. 1): после ответа 200 на экране «Чайник».
-  it.todo('после загрузки на экране «Чайник»');
+  it('после загрузки на экране «Чайник»', async () => {
+    mockFetch(catalog);
+    render(<CatalogList />);
+
+    expect(await screen.findByText('Чайник')).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 3 (demo 05, п. 2): компонент запрашивает /api/catalog —
   // проверка контракта с сервером.
-  it.todo('запрос уходит на /api/catalog');
+  it('запрос уходит на /api/catalog', async () => {
+    const fetchMock = mockFetch(catalog);
+    render(<CatalogList />);
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/catalog');
+  });
 
   // ЗАДАНИЕ 4 (demo 05, п. 3): ответ 500 — на экране «Каталог не
   // загрузился».
-  it.todo('ошибка 500 — «Каталог не загрузился»');
+  it('ошибка 500 — «Каталог не загрузился»', async () => {
+    mockFetch(catalog, 500);
+    render(<CatalogList />);
+
+    expect(
+      await screen.findByText('Каталог не загрузился'),
+    ).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 5 (demo 05, п. 3): после ответа 500 списка товаров на
   // экране нет — проверка отсутствия.
-  it.todo('после ошибки списка нет');
+  it('после ошибки списка нет', async () => {
+    mockFetch(catalog, 500);
+    render(<CatalogList />);
+
+    expect(
+      await screen.findByText('Каталог не загрузился'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('listitem')).toBeNull();
+  });
 
   // ЗАДАНИЕ 6 (demo 05, п. 4): на монтировании уходит ровно один
   // запрос.
-  it.todo('ровно один запрос на монтировании');
+  it('ровно один запрос на монтировании', async () => {
+    const fetchMock = mockFetch(catalog, 200);
+    render(<CatalogList />);
+
+    await screen.findByText('Чайник');
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('DeliveryQuote', () => {
   // ЗАДАНИЕ 7 (demo 03, п. 2 + demo 05, п. 1): клик по кнопке
   // «Рассчитать доставку» — на экране «Доставка: 300 ₽». Запрос уходит
   // по клику, поэтому ждать ответа нужно так же, как в п. 1: findBy….
-  it.todo('клик — «Доставка: 300 ₽»');
+  it('клик — «Доставка: 300 ₽»', async () => {
+    mockFetch({ price: 300 }, 200);
+    const user = userEvent.setup();
+    render(<DeliveryQuote />);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Рассчитать доставку' }),
+    );
+
+    expect(await screen.findByText('Доставка: 300 ₽')).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 8 (сложнее; demo 05, п. 3): клик по кнопке при ответе 500
   // — на экране «Доставка недоступна».
-  it.todo('ошибка после клика — «Доставка недоступна»');
+  it('ошибка после клика — «Доставка недоступна»', async () => {
+    mockFetch({}, 500);
+    const user = userEvent.setup();
+    render(<DeliveryQuote />);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Рассчитать доставку' }),
+    );
+
+    expect(await screen.findByText('Доставка недоступна')).toBeInTheDocument();
+  });
 });
 
 /*
@@ -88,5 +140,5 @@ describe('DeliveryQuote', () => {
   подряд? Какая проверка из demo 05 поймает такое? 1–2 фразы.
 */
 /*
-  Ответ:
+  Ответ: toHaveBeenCalledWith проходит, если хотя бы один вызов совпал, поэтому лишний второй запрос останется незамеченным. Ловит это expect(fetchMock).toHaveBeenCalledTimes(1) — проверка «ровно один запрос на монтировании
 */
