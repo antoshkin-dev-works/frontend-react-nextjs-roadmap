@@ -48,7 +48,12 @@ describe('CatalogList', () => {
   });
 
   // ЗАДАНИЕ 2 (demo 05, п. 1): после ответа 200 на экране «Чайник».
-  it.todo('после загрузки на экране «Чайник»');
+  it('после загрузки на экране «Чайник»', async () => {
+    mockFetch(catalog);
+    render(<CatalogList />);
+
+    expect(await screen.findByText('Чайник')).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 3 (demo 05, п. 2): компонент запрашивает /api/catalog —
   // проверка контракта с сервером.
