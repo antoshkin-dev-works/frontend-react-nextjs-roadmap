@@ -80,7 +80,14 @@ describe('CartPanel', () => {
 
   // ШАГ 4 (demo 03, п. 2): клик по кнопке «Добавить чайник» — на экране
   // «Чайник».
-  it.todo('клик — на экране «Чайник»');
+  it('клик — на экране «Чайник»', async () => {
+    const user = userEvent.setup();
+    render(<CartPanel />);
+
+    await user.click(screen.getByRole('button', { name: 'Добавить чайник' }));
+
+    expect(await screen.findByText('Чайник')).toBeInTheDocument();
+  });
 });
 
 describe('BestSeller', () => {
