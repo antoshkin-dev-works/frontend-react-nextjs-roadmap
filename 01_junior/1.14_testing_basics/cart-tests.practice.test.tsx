@@ -39,7 +39,13 @@ afterEach(() => {
 describe('totalPrice', () => {
   // ШАГ 1 (demo 01, п. 0.2): сумма двух товаров — Тостер 2000 и
   // Чайник 1500 — 3500.
-  it.todo('сумма двух товаров — 3500');
+  it('сумма двух товаров — 3500', () => {
+    const kettle = { title: 'Чайник', price: 1500 };
+    const items = [toaster, kettle];
+    const result = totalPrice(items);
+
+    expect(result).toBe(3500);
+  });
 });
 
 describe('cartReducer', () => {
