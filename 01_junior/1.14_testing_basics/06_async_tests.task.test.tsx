@@ -103,7 +103,17 @@ describe('DeliveryQuote', () => {
   // ЗАДАНИЕ 7 (demo 03, п. 2 + demo 05, п. 1): клик по кнопке
   // «Рассчитать доставку» — на экране «Доставка: 300 ₽». Запрос уходит
   // по клику, поэтому ждать ответа нужно так же, как в п. 1: findBy….
-  it.todo('клик — «Доставка: 300 ₽»');
+  it('клик — «Доставка: 300 ₽»', async () => {
+    mockFetch({ price: 300 }, 200);
+    const user = userEvent.setup();
+    render(<DeliveryQuote />);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Рассчитать доставку' }),
+    );
+
+    expect(await screen.findByText('Доставка: 300 ₽')).toBeInTheDocument();
+  });
 
   // ЗАДАНИЕ 8 (сложнее; demo 05, п. 3): клик по кнопке при ответе 500
   // — на экране «Доставка недоступна».
