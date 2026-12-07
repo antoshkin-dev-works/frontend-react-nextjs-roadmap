@@ -96,7 +96,7 @@ getByText вместо findByText — после клика рендер обн�
 `screen.getByText('Свеча')`. Что использовать вместо `getByText` и
 почему?
 
-Ответ:
+Ответ: await screen.findByText('Свеча') — потому что данные приходят асинхронно (запрос в useEffect), и сразу после render текста в DOM ещё нет; findByText ждёт его появления (с таймаутом), а getByText проверяет DOM немедленно и упадёт.
 
 **8.**
 
