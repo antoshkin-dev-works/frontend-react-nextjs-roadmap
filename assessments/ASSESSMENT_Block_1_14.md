@@ -122,7 +122,7 @@ expect(fetchMock).toHaveBeenCalledWith('/api/products');
 Компонент сходил по этому адресу дважды. Какая проверка поймает лишний
 запрос?
 
-Ответ:
+Ответ: expect(fetchMock).toHaveBeenCalledTimes(1) — toHaveBeenCalledWith проходит при хотя бы одном совпавшем вызове, а toHaveBeenCalledTimes фиксирует точное число вызовов и упадёт при двух.
 
 ## Сложнее (в гейт не входит)
 
