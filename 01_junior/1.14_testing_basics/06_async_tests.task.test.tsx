@@ -117,7 +117,17 @@ describe('DeliveryQuote', () => {
 
   // ЗАДАНИЕ 8 (сложнее; demo 05, п. 3): клик по кнопке при ответе 500
   // — на экране «Доставка недоступна».
-  it.todo('ошибка после клика — «Доставка недоступна»');
+  it('ошибка после клика — «Доставка недоступна»', async () => {
+    mockFetch({}, 500);
+    const user = userEvent.setup();
+    render(<DeliveryQuote />);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Рассчитать доставку' }),
+    );
+
+    expect(await screen.findByText('Доставка недоступна')).toBeInTheDocument();
+  });
 });
 
 /*
