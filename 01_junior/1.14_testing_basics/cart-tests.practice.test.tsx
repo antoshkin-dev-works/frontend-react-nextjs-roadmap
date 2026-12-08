@@ -102,7 +102,13 @@ describe('BestSeller', () => {
 
   // ШАГ 6 (demo 05, п. 3): ответ 500 — на экране «Хит не найден», и
   // текста «Хит:» нет.
-  it.todo('ошибка 500 — «Хит не найден»');
+  it('ошибка 500 — «Хит не найден»', async () => {
+    mockFetch({}, 500);
+    render(<BestSeller />);
+
+    expect(await screen.findByText('Хит не найден')).toBeInTheDocument();
+    expect(screen.queryByText('Хит:')).toBeNull();
+  });
 
   // ШАГ 7 (сложнее; demo 05, п. 2 и 4): на монтировании ровно один
   // запрос, и адрес — /api/best-seller.
