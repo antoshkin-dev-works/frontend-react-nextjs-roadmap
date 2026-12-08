@@ -112,5 +112,13 @@ describe('BestSeller', () => {
 
   // ШАГ 7 (сложнее; demo 05, п. 2 и 4): на монтировании ровно один
   // запрос, и адрес — /api/best-seller.
-  it.todo('ровно один запрос на /api/best-seller');
+  it('ровно один запрос на /api/best-seller', async () => {
+    const fetchMock = mockFetch({ title: 'Чайник' }, 200);
+    render(<BestSeller />);
+
+    await screen.findByText(/Хит:/);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith('/api/best-seller');
+  });
 });
