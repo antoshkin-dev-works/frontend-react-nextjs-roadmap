@@ -93,7 +93,12 @@ describe('CartPanel', () => {
 describe('BestSeller', () => {
   // ШАГ 5 (demo 05, п. 1): после ответа 200 с телом { title: 'Чайник' }
   // на экране «Хит: Чайник».
-  it.todo('после загрузки — «Хит: Чайник»');
+  it('после загрузки — «Хит: Чайник»', async () => {
+    mockFetch({ title: 'Чайник' }, 200);
+    render(<BestSeller />);
+
+    expect(await screen.findByText('Хит: Чайник')).toBeInTheDocument();
+  });
 
   // ШАГ 6 (demo 05, п. 3): ответ 500 — на экране «Хит не найден», и
   // текста «Хит:» нет.
