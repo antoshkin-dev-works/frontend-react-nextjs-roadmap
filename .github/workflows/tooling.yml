@@ -142,3 +142,21 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --run
+
+  block-1-15:
+    name: Block 1.15 — eslint + tsc
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_junior/1.15_web_security_basics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 01_junior/1.15_web_security_basics/package-lock.json
+      - run: npm ci
+      # Тестов в блоке нет: проверка заданий — в браузере (check.tsx)
+      - run: npm run lint
+      - run: npm run typecheck
