@@ -93,13 +93,32 @@ describe('CartPanel', () => {
 describe('BestSeller', () => {
   // ШАГ 5 (demo 05, п. 1): после ответа 200 с телом { title: 'Чайник' }
   // на экране «Хит: Чайник».
-  it.todo('после загрузки — «Хит: Чайник»');
+  it('после загрузки — «Хит: Чайник»', async () => {
+    mockFetch({ title: 'Чайник' }, 200);
+    render(<BestSeller />);
+
+    expect(await screen.findByText('Хит: Чайник')).toBeInTheDocument();
+  });
 
   // ШАГ 6 (demo 05, п. 3): ответ 500 — на экране «Хит не найден», и
   // текста «Хит:» нет.
-  it.todo('ошибка 500 — «Хит не найден»');
+  it('ошибка 500 — «Хит не найден»', async () => {
+    mockFetch({}, 500);
+    render(<BestSeller />);
+
+    expect(await screen.findByText('Хит не найден')).toBeInTheDocument();
+    expect(screen.queryByText('Хит:')).toBeNull();
+  });
 
   // ШАГ 7 (сложнее; demo 05, п. 2 и 4): на монтировании ровно один
   // запрос, и адрес — /api/best-seller.
-  it.todo('ровно один запрос на /api/best-seller');
+  it('ровно один запрос на /api/best-seller', async () => {
+    const fetchMock = mockFetch({ title: 'Чайник' }, 200);
+    render(<BestSeller />);
+
+    await screen.findByText(/Хит:/);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith('/api/best-seller');
+  });
 });
