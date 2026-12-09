@@ -207,10 +207,7 @@ const task6 = checkRender(
 // ✓ — в разметке нет ни <img>, ни <b>, а текст с тегами виден.
 // ============================================================
 function SafeWidget({ html }: { html: string }) {
-  // YOUR CODE HERE
-  return (
-    <div className="lab__page" dangerouslySetInnerHTML={{ __html: html }} />
-  );
+  return <div className="lab__page">{html}</div>;
 }
 const task7 = checkRender(
   'Задание 7',
