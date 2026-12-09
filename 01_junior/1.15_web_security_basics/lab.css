@@ -83,3 +83,23 @@
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
+
+/* Сравнительная таблица: где хранить токен (demo 03, п. 2) */
+.lab__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.lab__table th,
+.lab__table td {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--line);
+}
+
+.lab__table th {
+  background: var(--bg);
+  font-weight: 600;
+}
