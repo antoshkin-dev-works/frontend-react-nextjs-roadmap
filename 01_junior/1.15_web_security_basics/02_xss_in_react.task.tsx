@@ -174,14 +174,13 @@ function OfferCard({
   description: string;
   review: string;
 }) {
-  // YOUR CODE HERE
   return (
     <div className="lab">
       <div
         className="lab__page"
         dangerouslySetInnerHTML={{ __html: description }}
       />
-      <div className="lab__page" dangerouslySetInnerHTML={{ __html: review }} />
+      <p className="lab__page">{review}</p>
     </div>
   );
 }
