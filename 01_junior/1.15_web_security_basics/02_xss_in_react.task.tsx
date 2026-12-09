@@ -64,8 +64,12 @@ const task1 = checkRender(
 // ✓ — в разметке есть <b> с текстом «Скидка 20%» и перенос <br>.
 // ============================================================
 function PromoBanner() {
-  // YOUR CODE HERE
-  return <div className="lab__page">{cmsDescription}</div>;
+  return (
+    <div
+      className="lab__page"
+      dangerouslySetInnerHTML={{ __html: cmsDescription }}
+    />
+  );
 }
 const task2 = checkRender('Задание 2', <PromoBanner />, (root) => {
   const bold = root.querySelector('b');
