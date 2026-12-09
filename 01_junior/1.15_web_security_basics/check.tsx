@@ -14,6 +14,16 @@
     — вызывает функцию на каждом аргументе и сверяет результат; строки
       таблицей под заданием: аргумент, ожидается, сейчас.
 
+  checkRun('Задание 5', <Компонент />, steps)
+    — рисует компонент и выполняет действия по порядку; после каждого
+      действия вызывает его проверку: null — ✓, строка — причина ✗.
+      Действия:
+        { click: 'текст кнопки' } — клик по кнопке;
+        { reload: true }          — компонент убирают и рисуют заново,
+                                    localStorage остаётся.
+      localStorage на время прогона пустой, а после него в нём снова
+      прежние записи: записи задания не попадают на стенд.
+
   Компонент рисуется дважды — в проверке и в отчёте на странице: то, что
   видит проверка, должно быть видно и менти.
 */
@@ -21,6 +31,7 @@ import { StrictMode } from 'react';
 import type { ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
+import type { Root } from 'react-dom/client';
 
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
@@ -124,6 +135,100 @@ export function checkCalls(
           </div>
         ))}
       </dl>
+    </Report>
+  );
+}
+
+export type CheckAction = { click: string } | { reload: true };
+
+export type CheckStep = {
+  action: CheckAction;
+  verify: (root: HTMLElement) => string | null;
+};
+
+// Кнопка с такой надписью: сравнение по видимому тексту
+function findButton(
+  root: HTMLElement,
+  label: string,
+): HTMLButtonElement | null {
+  return (
+    Array.from(root.querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === label,
+    ) ?? null
+  );
+}
+
+// localStorage на время прогона пустой: проверка не видит чужих записей,
+// а записи задания не попадают на стенд. После прогона — прежние.
+function takeStorage(): [string, string][] {
+  const saved = Object.keys(localStorage).map((key): [string, string] => [
+    key,
+    localStorage.getItem(key) ?? '',
+  ]);
+  localStorage.clear();
+  return saved;
+}
+
+function restoreStorage(saved: [string, string][]) {
+  localStorage.clear();
+  for (const [key, value] of saved) localStorage.setItem(key, value);
+}
+
+function runSteps(node: ReactNode, steps: CheckStep[]): string | null {
+  const container = document.createElement('div');
+  const errors: unknown[] = [];
+  const saved = takeStorage();
+  const createRun = () =>
+    createRoot(container, {
+      onUncaughtError: (error) => errors.push(error),
+    });
+  const draw = (target: Root) =>
+    flushSync(() => target.render(<StrictMode>{node}</StrictMode>));
+  let root = createRun();
+
+  try {
+    draw(root);
+    if (errors.length > 0) {
+      return `Ошибка при отрисовке: ${messageOf(errors[0])}`;
+    }
+    for (const step of steps) {
+      if ('click' in step.action) {
+        const button = findButton(container, step.action.click);
+        if (button === null) {
+          return `Нет кнопки «${step.action.click}».`;
+        }
+        flushSync(() => button.click());
+      } else {
+        // Как перезагрузка страницы: state пропадает, localStorage — нет
+        root.unmount();
+        root = createRun();
+        draw(root);
+      }
+      if (errors.length > 0) {
+        return `Ошибка при отрисовке: ${messageOf(errors[0])}`;
+      }
+      const problem = step.verify(container);
+      if (problem !== null) return problem;
+    }
+    return null;
+  } catch (error) {
+    return `Ошибка при прогоне: ${messageOf(error)}`;
+  } finally {
+    root.unmount();
+    restoreStorage(saved);
+  }
+}
+
+export function checkRun(
+  title: string,
+  node: ReactNode,
+  steps: CheckStep[],
+): ReactNode {
+  const problem = runSteps(node, steps);
+
+  return (
+    <Report title={title} problem={problem}>
+      <div className="check__result">{node}</div>
     </Report>
   );
 }
