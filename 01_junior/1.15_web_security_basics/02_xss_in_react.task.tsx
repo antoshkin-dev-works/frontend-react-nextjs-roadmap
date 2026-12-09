@@ -114,11 +114,15 @@ const task3 = checkCalls('Задание 3', safeHref, [
 // текст «Ссылка недоступна».
 // ============================================================
 function ProfileLink({ link }: { link: string }) {
-  // YOUR CODE HERE
-  return (
-    <a className="lab__link" href={link}>
-      Профиль
+  const safe = safeHref(link);
+  return safe ? (
+    <a className="lab__link" href={safe}>
+      {safe}
     </a>
+  ) : (
+    <p className="lab__message" key={safe}>
+      Ссылка недоступна
+    </p>
   );
 }
 const task4 = checkRender(
