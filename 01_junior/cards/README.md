@@ -21,6 +21,7 @@ GitHub ответ свёрнут.
 - [1.12 — работа с REST API](1.12_rest_api.cards.md)
 - [1.13 — роутинг SPA (React Router)](1.13_routing.cards.md)
 - [1.14 — тестирование: основы](1.14_testing_basics.cards.md)
+- [1.15 — веб-безопасность: основы](1.15_web_security.cards.md)
 
 Блоки 1.1, 1.2 и 1.7 — без колод: HTML, CSS и инструменты — не
 программирование.

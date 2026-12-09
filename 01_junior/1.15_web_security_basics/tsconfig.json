@@ -1,0 +1,26 @@
+{
+  // Только проверка типов: собирает и показывает файлы Vite (npm run dev),
+  // tsc ничего не выпускает. Запуск: npm run typecheck
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    // Типы Vite: импорт .css и import.meta.glob в просмотрщике
+    "types": ["vite/client"],
+    // JSX → вызовы функций из react/jsx-runtime, import React не нужен
+    "jsx": "react-jsx",
+    "noEmit": true,
+
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["*.ts", "*.tsx"],
+  // Файлы Node проверяет tsconfig.node.json
+  "exclude": ["vite.config.ts", "api-server.ts"]
+}

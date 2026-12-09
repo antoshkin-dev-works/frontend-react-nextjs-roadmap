@@ -55,6 +55,11 @@ const DECKS = [
     name: 'Тестирование: основы',
     file: '1.14_testing_basics.cards.md',
   },
+  {
+    id: '1.15',
+    name: 'Веб-безопасность: основы',
+    file: '1.15_web_security.cards.md',
+  },
 ];
 const STORE_KEY = 'fe-cards:v1';
 const MAX_WEIGHT = 8;
