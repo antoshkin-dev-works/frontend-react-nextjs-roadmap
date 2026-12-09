@@ -89,8 +89,9 @@ const task2 = checkRender('Задание 2', <PromoBanner />, (root) => {
 // ✓ — все четыре строки таблицы совпали.
 // ============================================================
 function safeHref(raw: string): string | null {
-  // YOUR CODE HERE
-  return null;
+  const value = raw.trim().toLowerCase();
+  const isHttp = value.startsWith('http://') || value.startsWith('https://');
+  return isHttp ? raw.trim() : null;
 }
 const task3 = checkCalls('Задание 3', safeHref, [
   {
