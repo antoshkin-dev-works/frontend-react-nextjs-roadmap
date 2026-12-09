@@ -41,13 +41,7 @@ const cmsDescription = '<b>Скидка 20%</b><br>только сегодня �
 // ✓ — в разметке нет ни <b>, ни <img>, а теги видны словами.
 // ============================================================
 function ReviewItem({ review }: { review: Review }) {
-  // YOUR CODE HERE
-  return (
-    <p
-      className="lab__page"
-      dangerouslySetInnerHTML={{ __html: review.text }}
-    />
-  );
+  return <p className="lab__page">{review.text}</p>;
 }
 const task1 = checkRender(
   'Задание 1',
