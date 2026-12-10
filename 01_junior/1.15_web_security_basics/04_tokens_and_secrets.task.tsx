@@ -223,7 +223,9 @@ function RequireAuth({
   user: string | null;
   children: ReactNode;
 }) {
-  // YOUR CODE HERE
+  if (!user) {
+    return <>Войдите</>;
+  }
   return <>{children}</>;
 }
 const task6 = checkRender(
