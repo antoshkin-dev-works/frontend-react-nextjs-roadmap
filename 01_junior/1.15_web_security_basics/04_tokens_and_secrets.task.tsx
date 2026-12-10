@@ -35,14 +35,26 @@ const TOKEN = 'demo-token-anna';
 // ============================================================
 function Session() {
   const [token, setToken] = useState<string | null>(null);
-  // YOUR CODE HERE
+
+  function login() {
+    localStorage.setItem(TOKEN_KEY, TOKEN);
+    setToken(localStorage.getItem(TOKEN_KEY));
+    console.log('login');
+  }
+
+  function logout() {
+    localStorage.removeItem(TOKEN_KEY);
+    setToken(null);
+    console.log('logout');
+  }
+
   return (
     <div className="lab">
       <div className="lab__row">
-        <button className="lab__button" type="button">
+        <button className="lab__button" type="button" onClick={login}>
           Войти
         </button>
-        <button className="lab__button" type="button">
+        <button className="lab__button" type="button" onClick={logout}>
           Выйти
         </button>
       </div>
