@@ -264,11 +264,14 @@ const task6 = checkRender(
 // ============================================================
 function MemorySession() {
   const [token, setToken] = useState<string | null>(null);
-  // YOUR CODE HERE
   return (
     <div className="lab">
       <div className="lab__row">
-        <button className="lab__button" type="button">
+        <button
+          className="lab__button"
+          type="button"
+          onClick={() => setToken('demo-token-anna')}
+        >
           Войти
         </button>
       </div>
