@@ -108,8 +108,7 @@ const task2 = checkCalls('Задание 2', stealUrl, [
 // бандл: Vite отдаёт в клиент только имена с префиксом VITE_.
 // ============================================================
 function goesToClient(name: string): boolean {
-  // YOUR CODE HERE
-  return false;
+  return name.startsWith('VITE_') === true;
 }
 // Проверка печатает true/false строками
 const task3 = checkCalls('Задание 3', (input) => String(goesToClient(input)), [
