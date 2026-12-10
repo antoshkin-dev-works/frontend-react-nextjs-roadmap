@@ -170,8 +170,15 @@ function ordersApi(token: string | null): ServerAnswer {
 
 function OrdersPanel({ token }: { token: string | null }) {
   const answer = ordersApi(token);
-  // YOUR CODE HERE
-  return <p className="lab__page" />;
+  if (answer.status === 401) {
+    return <p className="lab__page">{'Войдите'}</p>;
+  }
+
+  if (answer.status === 403) {
+    return <p className="lab__page">{'Нет доступа'}</p>;
+  }
+
+  return <p className="lab__page">{answer.body}</p>;
 }
 const task5 = checkRender(
   'Задание 5',
