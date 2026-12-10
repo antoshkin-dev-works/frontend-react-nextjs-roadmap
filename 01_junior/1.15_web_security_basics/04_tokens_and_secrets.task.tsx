@@ -131,8 +131,15 @@ const envNames = [
 ];
 
 function PublicSettings() {
-  // YOUR CODE HERE
-  return <ul className="lab__page" />;
+  return (
+    <ul className="lab__page">
+      {envNames.map((name) => {
+        const nameToPass = name.startsWith('VITE_');
+
+        return nameToPass && <li key={name}>{name}</li>;
+      })}
+    </ul>
+  );
 }
 const task4 = checkRender('Задание 4', <PublicSettings />, (root) => {
   const items = Array.from(root.querySelectorAll('li'), (item) =>
