@@ -270,7 +270,7 @@ function MemorySession() {
         <button
           className="lab__button"
           type="button"
-          onClick={() => setToken('demo-token-anna')}
+          onClick={() => setToken(TOKEN)}
         >
           Войти
         </button>
