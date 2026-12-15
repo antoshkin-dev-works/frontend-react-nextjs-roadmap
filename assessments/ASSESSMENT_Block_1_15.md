@@ -94,7 +94,14 @@ const safeHref = (raw: string) => {
 
 Что читает `npm audit` и что показывает для каждой находки?
 
-Ответ:
+Ответ: npm audit читает package-lock.json (или npm-shrinkwrap.json), строит полное разрешённое дерево зависимостей — включая транзитивные — и отправляет в audit-endpoint npm registry список имён и версий установленных пакетов; там они сверяются с GitHub Advisory Database. Для каждой находки отчёт показывает:
+
+  1.Severity — critical, high, moderate или low;
+  2.Description — краткое описание уязвимости;
+  3.Package — имя и версия уязвимого пакета;
+  4.Patched in — диапазон версий, в которых есть исправление;
+  5.Dependency of / Path — от какой зависимости пришёл уязвимый пакет и путь до него;
+  6.More info — ссылка на security advisory
 
 **9.**
 
