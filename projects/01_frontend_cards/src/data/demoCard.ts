@@ -1,15 +1,19 @@
 export type DemoCardData = {
   id: string;
   tag: string;
-  answer: string;
-  example_code: string;
+  question: string;
+  code: string;
+  answerTitle: string;
+  headline: string;
+  output: string;
+  scheme: string;
   summary: string;
-  heading_answer: string;
-  chema: string;
   remember: string;
+  resultAgain: string;
+  resultKnow: string;
 };
 
-export const demoCard = {
+export const demoCard: DemoCardData = {
   id: '1.5-1',
   tag: 'концепция · event loop',
   question:

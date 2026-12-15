@@ -1,10 +1,12 @@
 const pluralRules = new Intl.PluralRules('ru');
 
 const CARD_FORMS: Record<Intl.LDMLPluralRule, string> = {
+  zero: 'карточек',
   one: 'карточка',
+  two: 'карточки',
   few: 'карточки',
   many: 'карточек',
-  other: 'карточки',
+  other: 'карточек',
 };
 
 export function formatCards(n: number): string {
