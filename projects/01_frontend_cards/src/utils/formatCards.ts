@@ -13,7 +13,7 @@ const DECKS_FORMS: Record<Intl.LDMLPluralRule, string> = {
   zero: 'колод',
   one: 'колода',
   two: 'колоды',
-  few: 'колод',
+  few: 'колоды',
   many: 'колод',
   other: 'колоды',
 };
