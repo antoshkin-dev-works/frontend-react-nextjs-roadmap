@@ -73,10 +73,13 @@ export const decks: Deck[] = [
       'XSS в React, хранение токена, секреты в бандле, ответ по статусу, транзитивные зависимости',
     cardCount: 4,
   },
-  {
-    id: 'all',
-    name: 'Все колоды вперемешку',
-    topics: 'Карточки из всех колод в одной тренировке',
-    cardCount: 59,
-  },
 ];
+
+export const totalCards = decks.reduce((sum, deck) => sum + deck.cardCount, 0);
+
+export const allDecks: Deck = {
+  id: 'all',
+  name: 'Все колоды вперемешку',
+  topics: 'Карточки из всех колод в одной тренировке',
+  cardCount: 59,
+};
