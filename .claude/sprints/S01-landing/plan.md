@@ -112,3 +112,6 @@ React + TypeScript (strict) по прототипу: все секции, ада
 - 2026-12-15 — S01-T02 → Done: Vitest + jsdom + RTL + jest-dom + user-event,
   `npm run test:run` (1 smoke-тест `App.test.tsx` зелёный), шаг тестов в
   CI-джобе `project-01-frontend-cards`, README обновлён.
+- 2026-12-15 — в карточки junior'а (T03–T06, T10) добавлены скриншоты
+  ожидаемого результата из прототипа (`images/T04*`, `T05*`, `T06*`, `T10*`);
+  ссылки в карточках проверены `markdown-link-check`.
