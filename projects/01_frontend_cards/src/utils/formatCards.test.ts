@@ -1,4 +1,3 @@
-// src/utils/formatCards.test.ts
 import { describe, expect, it } from 'vitest';
 import { formatCards, formatDecks } from './formatCards';
 
@@ -19,6 +18,12 @@ describe('formatCards', () => {
     expect(formatCards(11)).toBe('11 карточек');
     expect(formatCards(12)).toBe('12 карточек');
     expect(formatCards(20)).toBe('20 карточек');
+  });
+
+  it('other: дробные числа', () => {
+    expect(formatCards(1.5)).toBe('1.5 карточки');
+    expect(formatCards(0.5)).toBe('0.5 карточки');
+    expect(formatCards(2.7)).toBe('2.7 карточки');
   });
 
   it('one для чисел, оканчивающихся на 1, кроме 11', () => {
@@ -65,6 +70,12 @@ describe('formatDecks', () => {
     expect(formatDecks(13)).toBe('13 колод');
     expect(formatDecks(14)).toBe('14 колод');
     expect(formatDecks(20)).toBe('20 колод');
+  });
+
+  it('other: дробные числа', () => {
+    expect(formatDecks(1.5)).toBe('1.5 колоды');
+    expect(formatDecks(0.5)).toBe('0.5 колоды');
+    expect(formatDecks(2.7)).toBe('2.7 колоды');
   });
 
   it('фактическое значение из данных: 11 колод', () => {
