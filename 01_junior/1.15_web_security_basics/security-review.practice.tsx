@@ -171,8 +171,7 @@ const step4 = checkRun('Шаг 4', <SessionPanel />, [
 const SECRET = 'sk_live_demo_53cr3t';
 
 function secretInBundle(bundle: string): boolean {
-  // YOUR CODE HERE
-  return false;
+  return bundle.includes(SECRET) ? true : false;
 }
 const step5 = checkCalls('Шаг 5', (input) => String(secretInBundle(input)), [
   { input: 'const key = "sk_live_demo_53cr3t";', expected: 'true' },
