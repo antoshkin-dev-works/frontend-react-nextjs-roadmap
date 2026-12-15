@@ -160,3 +160,21 @@ jobs:
       # Тестов в блоке нет: проверка заданий — в браузере (check.tsx)
       - run: npm run lint
       - run: npm run typecheck
+
+  project-01-frontend-cards:
+    name: Project 01 — eslint + tsc + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/01_frontend_cards
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: projects/01_frontend_cards/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

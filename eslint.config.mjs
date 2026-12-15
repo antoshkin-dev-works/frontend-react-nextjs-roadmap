@@ -32,6 +32,8 @@ export default [
       '01_junior/1.13_routing/',
       '01_junior/1.14_testing_basics/',
       '01_junior/1.15_web_security_basics/',
+      // Pet-проекты со своим конфигом и своим npm run lint
+      'projects/',
     ],
   },
   js.configs.recommended,
