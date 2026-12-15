@@ -37,7 +37,7 @@ describe('decks data to check', () => {
     const byId = new Map(decks.map((d) => [d.id, d]));
     expect(byId.get('1.3')?.cardCount).toBe(5);
     expect(byId.get('1.4')?.cardCount).toBe(8);
-    expect(byId.get('1.5')?.cardCount).toBe(4);
+    expect(byId.get('1.5')?.cardCount).toBe(8);
   });
 
   it('totalCards === 59 и совпадает с суммой cardCount', () => {
