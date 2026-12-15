@@ -88,8 +88,10 @@ const step2 = checkRender('Шаг 2', <CmsDescription />, (root) => {
 // ✓ — https и HTTPS проходят, javascript: и ftp:// дают null.
 // ============================================================
 function safeProfileLink(raw: string): string | null {
-  // YOUR CODE HERE
-  return null;
+  const value = raw.trim().toLowerCase();
+  const isHttp = value.startsWith('http://') || value.startsWith('https://');
+
+  return isHttp ? raw.trim() : null;
 }
 const step3 = checkCalls('Шаг 3', safeProfileLink, [
   {
