@@ -115,14 +115,21 @@ const step3 = checkCalls('Шаг 3', safeProfileLink, [
 // ============================================================
 function SessionPanel() {
   const [token, setToken] = useState<string | null>(null);
-  // YOUR CODE HERE
+  function login() {
+    setToken(TOKEN);
+  }
+
+  function logout() {
+    setToken(null);
+  }
+
   return (
     <div className="lab">
       <div className="lab__row">
-        <button className="lab__button" type="button">
+        <button className="lab__button" type="button" onClick={login}>
           Войти
         </button>
-        <button className="lab__button" type="button">
+        <button className="lab__button" type="button" onClick={logout}>
           Выйти
         </button>
       </div>
