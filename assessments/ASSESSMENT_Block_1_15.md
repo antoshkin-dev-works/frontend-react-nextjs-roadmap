@@ -79,7 +79,7 @@ const safeHref = (raw: string) => {
 В `.env` лежат `VITE_API_URL`, `VITE_SHOP_NAME`, `API_SECRET`,
 `DATABASE_URL`. Какие значения попадут в клиентский бандл?
 
-Ответ:
+Ответ: В клиентский бандл попадут только переменные с префиксом VITE_: VITE_API_URL и VITE_SHOP_NAME. API_SECRET и DATABASE_URL в бандл не попадут — Vite экспонирует клиенту только VITE_*. Секреты в VITE_* класть нельзя: они видны любому пользователю.
 
 **7.**
 
