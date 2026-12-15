@@ -6,7 +6,7 @@ const CARD_FORMS: Record<Intl.LDMLPluralRule, string> = {
   two: 'карточки',
   few: 'карточки',
   many: 'карточек',
-  other: 'карточек',
+  other: 'карточки',
 };
 
 const DECKS_FORMS: Record<Intl.LDMLPluralRule, string> = {
@@ -14,8 +14,8 @@ const DECKS_FORMS: Record<Intl.LDMLPluralRule, string> = {
   one: 'колода',
   two: 'колоды',
   few: 'колод»',
-  many: 'колод»',
-  other: 'колод»',
+  many: 'колод',
+  other: 'колоды',
 };
 
 export function formatCards(n: number): string {
