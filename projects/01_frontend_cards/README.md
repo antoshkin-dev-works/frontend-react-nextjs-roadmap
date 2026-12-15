@@ -89,7 +89,7 @@ npm run preview  # посмотреть собранную версию лока
 
 | Команда (в папке проекта) | Что делает |
 |---|---|
-| `npm run dev` | dev-сервер Vite на http://localhost:5173 |
+| `npm run dev` | dev-сервер Vite на `http://localhost:5173` |
 | `npm run build` | production-сборка в `dist/` |
 | `npm run preview` | локальный просмотр сборки из `dist/` |
 | `npm run lint` | ESLint по проекту |
