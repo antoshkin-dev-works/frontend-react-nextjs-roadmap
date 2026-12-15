@@ -125,7 +125,7 @@ const safeHref = (raw: string) => {
 блокирует. Тот же адрес строкой в `dangerouslySetInnerHTML` работает.
 Почему разница?
 
-Ответ:
+Ответ: React проверяет href в JSX-пропе и блокирует javascript:, а dangerouslySetInnerHTML вставляет строку в innerHTML без проверок React, поэтому браузер выполняет такой адрес.
 
 ## Часть 2 — практика: страница отзывов
 
