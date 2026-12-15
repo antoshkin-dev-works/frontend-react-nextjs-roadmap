@@ -41,7 +41,7 @@ const REVIEWS = [
 
 function Reviews() {
   // YOUR CODE HERE
-  return <div className="lab__page" />;
+  return <div className="lab__page">{REVIEWS}</div>;
 }
 const step1 = checkRender('Шаг 1', <Reviews />, (root) => {
   if (root.querySelector('b') !== null || root.querySelector('img') !== null) {
