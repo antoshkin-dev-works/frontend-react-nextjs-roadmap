@@ -40,8 +40,7 @@ const REVIEWS = [
 ];
 
 function Reviews() {
-  // YOUR CODE HERE
-  return <div className="lab__page" />;
+  return <div className="lab__page">{REVIEWS}</div>;
 }
 const step1 = checkRender('Шаг 1', <Reviews />, (root) => {
   if (root.querySelector('b') !== null || root.querySelector('img') !== null) {
@@ -63,8 +62,9 @@ const step1 = checkRender('Шаг 1', <Reviews />, (root) => {
 const CMS_HTML = '<b>Скидка 20%</b><br>только сегодня';
 
 function CmsDescription() {
-  // YOUR CODE HERE
-  return <div className="lab__page" />;
+  return (
+    <div className="lab__page" dangerouslySetInnerHTML={{ __html: CMS_HTML }} />
+  );
 }
 const step2 = checkRender('Шаг 2', <CmsDescription />, (root) => {
   if (root.querySelector('b') === null) {
@@ -88,8 +88,10 @@ const step2 = checkRender('Шаг 2', <CmsDescription />, (root) => {
 // ✓ — https и HTTPS проходят, javascript: и ftp:// дают null.
 // ============================================================
 function safeProfileLink(raw: string): string | null {
-  // YOUR CODE HERE
-  return null;
+  const value = raw.trim().toLowerCase();
+  const isHttp = value.startsWith('http://') || value.startsWith('https://');
+
+  return isHttp ? raw.trim() : null;
 }
 const step3 = checkCalls('Шаг 3', safeProfileLink, [
   {
@@ -113,14 +115,21 @@ const step3 = checkCalls('Шаг 3', safeProfileLink, [
 // ============================================================
 function SessionPanel() {
   const [token, setToken] = useState<string | null>(null);
-  // YOUR CODE HERE
+  function login() {
+    setToken(TOKEN);
+  }
+
+  function logout() {
+    setToken(null);
+  }
+
   return (
     <div className="lab">
       <div className="lab__row">
-        <button className="lab__button" type="button">
+        <button className="lab__button" type="button" onClick={login}>
           Войти
         </button>
-        <button className="lab__button" type="button">
+        <button className="lab__button" type="button" onClick={logout}>
           Выйти
         </button>
       </div>
@@ -162,8 +171,7 @@ const step4 = checkRun('Шаг 4', <SessionPanel />, [
 const SECRET = 'sk_live_demo_53cr3t';
 
 function secretInBundle(bundle: string): boolean {
-  // YOUR CODE HERE
-  return false;
+  return bundle.includes(SECRET);
 }
 const step5 = checkCalls('Шаг 5', (input) => String(secretInBundle(input)), [
   { input: 'const key = "sk_live_demo_53cr3t";', expected: 'true' },
@@ -183,7 +191,7 @@ function ReviewsGate({
   user: string | null;
   children: ReactNode;
 }) {
-  // YOUR CODE HERE
+  if (!user) return 'Войдите';
   return <>{children}</>;
 }
 const step6 = checkRender(
@@ -218,7 +226,9 @@ const step6 = checkRender(
 // прочитает из localStorage. Почему это всё равно не полная защита?
 // Одной-двумя фразами.
 // ============================================================
-// YOUR ANSWER HERE
+// Ответ (почему хранение токена в памяти — не полная защита?):
+
+// XSS выполняется в том же JS-контексте и с теми же правами, что и приложение: он может перехватить fetch/XMLHttpRequest, зацепиться за состояние компонента или просто делать запросы от имени пользователя, пока токен жив. Поэтому хранение в памяти сужает вектор (токен не утащат строкой из localStorage), но не спасает от XSS как такового — нужны экранирование, CSP и HttpOnly-cookie.
 
 // ------------------------------------------------------------
 // Страница: проверки всех шагов
