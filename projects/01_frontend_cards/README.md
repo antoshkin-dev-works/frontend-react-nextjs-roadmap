@@ -59,8 +59,11 @@ projects/01_frontend_cards/
 - **Prettier** — в корне репозитория (`.prettierrc.json`), проект проверяется
   корневой командой `npm run format:check`.
 - **npm** — зависимости ставятся по `package-lock.json`.
+- **Vitest + Testing Library** (jsdom, `@testing-library/react`, `jest-dom`,
+  `user-event`) — unit- и компонентные тесты.
 - **GitHub Actions** — джоба `project-01-frontend-cards` в
-  `.github/workflows/tooling.yml`: `npm ci`, `lint`, `typecheck`, `build`.
+  `.github/workflows/tooling.yml`: `npm ci`, `lint`, `typecheck`, `test:run`,
+  `build`.
 
 Стилизация — нативный CSS (без Tailwind): CSS3 (Блок 1.2), дальше —
 CSS Modules при необходимости.
@@ -91,6 +94,8 @@ npm run preview  # посмотреть собранную версию лока
 | `npm run preview` | локальный просмотр сборки из `dist/` |
 | `npm run lint` | ESLint по проекту |
 | `npm run typecheck` | `tsc` для `src/` и `tsconfig.node.json` |
+| `npm run test:run` | один прогон тестов Vitest |
+| `npm test` | тесты Vitest в watch-режиме |
 
 Корневые команды (из корня репозитория):
 

@@ -17,7 +17,7 @@ React + TypeScript (strict) по прототипу: все секции, ада
 | ID | Задача | SP | Исполнитель | Зависит от | Статус |
 | --- | --- | --- | --- | --- | --- |
 | S01-T01 | Фундамент стилей и шрифтов | 3 | Лид | — | Done |
-| S01-T02 | Тестовая инфраструктура (Vitest + RTL + CI) | 2 | Лид | — | To do |
+| S01-T02 | Тестовая инфраструктура (Vitest + RTL + CI) | 2 | Лид | — | Done |
 | S01-T03 | Данные колод, демо-карточки и склонение + unit-тесты | 3 | Junior | T02 | To do |
 | S01-T04 | Header, skip-link, footer | 2 | Junior | T01 | To do |
 | S01-T05 | Hero | 2 | Junior | T01, T03 | To do |
@@ -109,3 +109,6 @@ React + TypeScript (strict) по прототипу: все секции, ада
   `src/styles/` (`tokens.css`, `base.css`, `utilities.css`), шрифты и meta — в
   `index.html`, временный `src/index.css` удалён. Проверки: lint, typecheck,
   build, format:check — зелёные.
+- 2026-12-15 — S01-T02 → Done: Vitest + jsdom + RTL + jest-dom + user-event,
+  `npm run test:run` (1 smoke-тест `App.test.tsx` зелёный), шаг тестов в
+  CI-джобе `project-01-frontend-cards`, README обновлён.

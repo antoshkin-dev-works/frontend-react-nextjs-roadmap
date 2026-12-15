@@ -162,7 +162,7 @@ jobs:
       - run: npm run typecheck
 
   project-01-frontend-cards:
-    name: Project 01 — eslint + tsc + build
+    name: Project 01 — eslint + tsc + tests + build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -177,4 +177,5 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run test:run
       - run: npm run build
