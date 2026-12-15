@@ -1,0 +1,40 @@
+/*
+  Основа страницы: сброс, типографика, фон и видимый фокус.
+  Перенесено из 01_junior/cards/index.css (прототип лендинга).
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Как в обёртке артефакта: hidden сильнее display у блока */
+[hidden] {
+  display: none !important;
+}
+
+/* Якоря не прячутся под липкой шапкой */
+html {
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

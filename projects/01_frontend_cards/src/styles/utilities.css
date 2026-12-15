@@ -1,0 +1,228 @@
+/*
+  Общие утилитарные классы лендинга: контейнер, скрытый текст, кнопки-ссылки,
+  клавиши, секции и «богатый текст» карточек. Перенесено из
+  01_junior/cards/index.css без изменения классов и значений.
+*/
+
+/* ---------- Утилиты ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+/* Сброс браузерных стилей кнопки; оформление — у элемента-владельца */
+.button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Линейная иконка в цвет текста; размер — у элемента-владельца */
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- skip-link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 8px 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
+/* ---------- cta ---------- */
+/* Ссылка-кнопка: все переходы в тренажёр — ссылки, а не кнопки */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.cta--small {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+  border-radius: 10px;
+}
+
+/* На жёлтой полосе — тёмная кнопка с жёлтым текстом */
+.cta--ink {
+  color: var(--accent);
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.cta--ink:hover {
+  background: var(--accent-ink-hover);
+  border-color: var(--accent-ink-hover);
+}
+
+/* ---------- key ---------- */
+/* Клавиша — как в подсказках тренажёра */
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2em;
+  padding: 1px 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+}
+
+.key--large {
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 8px 14px;
+  font-size: 1rem;
+  border-bottom-width: 4px;
+  border-radius: 10px;
+}
+
+/* ---------- section ---------- */
+
+.section {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+
+.section__header {
+  max-width: 40rem;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.section__lead {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* ---------- markdown ---------- */
+/*
+  Фрагменты карточек — тот же «богатый текст», что генерирует marked в
+  тренажёре, поэтому и стили те же: блок задаёт их тегам внутри себя.
+*/
+
+.markdown {
+  min-width: 0;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p {
+  margin: 0 0 12px;
+}
+
+.markdown strong {
+  font-weight: 600;
+}
+
+/* Без лигатур: «=>» не должен склеиваться в «⇒» — в учебном коде видно
+   каждый символ, который надо набрать */
+.markdown code {
+  padding: 0 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-variant-ligatures: none;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.markdown pre {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.markdown pre code {
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre;
+  background: none;
+  border: 0;
+}
