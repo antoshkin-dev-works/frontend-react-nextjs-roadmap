@@ -40,7 +40,6 @@ const REVIEWS = [
 ];
 
 function Reviews() {
-  // YOUR CODE HERE
   return <div className="lab__page">{REVIEWS}</div>;
 }
 const step1 = checkRender('Шаг 1', <Reviews />, (root) => {
@@ -63,8 +62,9 @@ const step1 = checkRender('Шаг 1', <Reviews />, (root) => {
 const CMS_HTML = '<b>Скидка 20%</b><br>только сегодня';
 
 function CmsDescription() {
-  // YOUR CODE HERE
-  return <div className="lab__page" />;
+  return (
+    <div className="lab__page" dangerouslySetInnerHTML={{ __html: CMS_HTML }} />
+  );
 }
 const step2 = checkRender('Шаг 2', <CmsDescription />, (root) => {
   if (root.querySelector('b') === null) {
