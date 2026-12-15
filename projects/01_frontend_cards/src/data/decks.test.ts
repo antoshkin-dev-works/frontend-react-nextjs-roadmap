@@ -24,4 +24,30 @@ describe('decks data to check', () => {
 
     expect(ids).toEqual(uniqIds);
   });
+
+  it.each(decks)('колода $id заполнена корректно', (deck) => {
+    expect(deck.cardCount).toBeGreaterThan(0);
+    expect(typeof deck.name).toBe('string');
+    expect(deck.name.trim().length).toBeGreaterThan(0);
+    expect(typeof deck.topics).toBe('string');
+    expect(deck.topics.trim().length).toBeGreaterThan(0);
+  });
+
+  it('числа из md зафиксированы выборочно', () => {
+    const byId = new Map(decks.map((d) => [d.id, d]));
+    expect(byId.get('1.3')?.cardCount).toBe(5);
+    expect(byId.get('1.4')?.cardCount).toBe(8);
+    expect(byId.get('1.5')?.cardCount).toBe(4);
+  });
+
+  it('totalCards === 59 и совпадает с суммой cardCount', () => {
+    expect(totalCards).toBe(59);
+    expect(totalCards).toBe(decks.reduce((sum, d) => sum + d.cardCount, 0));
+  });
+
+  it('агрегат «Все колоды вперемешку» согласован', () => {
+    expect(allDecks.id).toBe('all');
+    expect(allDecks.cardCount).toBe(totalCards);
+    expect(allDecks.name).toBe('Все колоды вперемешку');
+  });
 });
