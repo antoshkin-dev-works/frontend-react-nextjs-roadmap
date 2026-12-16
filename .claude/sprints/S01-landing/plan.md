@@ -19,7 +19,7 @@ React + TypeScript (strict) по прототипу: все секции, ада
 | S01-T01 | Фундамент стилей и шрифтов | 3 | Лид | — | Done |
 | S01-T02 | Тестовая инфраструктура (Vitest + RTL + CI) | 2 | Лид | — | Done |
 | S01-T03 | Данные колод, демо-карточки и склонение + unit-тесты | 3 | Junior | T02 | Done |
-| S01-T04 | Header, skip-link, footer | 2 | Junior | T01 | To do |
+| S01-T04 | Header, skip-link, footer | 2 | Junior | T01 | Done |
 | S01-T05 | Hero | 2 | Junior | T01, T03 | To do |
 | S01-T06 | Интерактивная демо-карточка + RTL-тесты | 5 | Junior | T03, T05 | To do |
 | S01-T07 | Секция «Как проходит тренировка» | 2 | Лид | T01 | To do |
@@ -120,3 +120,9 @@ React + TypeScript (strict) по прототипу: все секции, ада
   3 файла / 31 тест; lint, typecheck, build, format:check зелёные. Контент
   `demoCard` и дробные тесты дописаны в финале с помощью лида по просьбе
   junior'а (устал).
+- 2026-12-16 — S01-T04 → Done: `SkipLink`, `Header`, `Footer` (папка на
+  компонент, CSS 1:1 из прототипа), ссылки CTA → `#demo`; на ревью
+  исправлены `trainer.html` в ссылках и пропавший пробел после «Карточки из
+  курса:». Коммиты 25000df, 210dd4d. lint, typecheck, test:run (31),
+  build, format:check зелёные; визуальная приёмка — на собранной странице
+  (T11/T12).
