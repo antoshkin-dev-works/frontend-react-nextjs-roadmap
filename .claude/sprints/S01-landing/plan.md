@@ -20,7 +20,7 @@ React + TypeScript (strict) по прототипу: все секции, ада
 | S01-T02 | Тестовая инфраструктура (Vitest + RTL + CI) | 2 | Лид | — | Done |
 | S01-T03 | Данные колод, демо-карточки и склонение + unit-тесты | 3 | Junior | T02 | Done |
 | S01-T04 | Header, skip-link, footer | 2 | Junior | T01 | Done |
-| S01-T05 | Hero | 2 | Junior | T01, T03 | To do |
+| S01-T05 | Hero | 2 | Junior | T01, T03 | Done |
 | S01-T06 | Интерактивная демо-карточка + RTL-тесты | 5 | Junior | T03, T05 | To do |
 | S01-T07 | Секция «Как проходит тренировка» | 2 | Лид | T01 | To do |
 | S01-T08 | Секция «Из чего состоит разбор» | 3 | Лид | T01 | To do |
@@ -126,3 +126,8 @@ React + TypeScript (strict) по прототипу: все секции, ада
   курса:». Коммиты 25000df, 210dd4d. lint, typecheck, test:run (31),
   build, format:check зелёные; визуальная приёмка — на собранной странице
   (T11/T12).
+- 2026-12-16 — S01-T05 → Done: `Hero` с `children`-слотом под демо-карточку,
+  CSS 1:1 из прототипа, сноска из данных T03 (`formatCards`/`formatDecks`);
+  на ревью исправлено удвоение «карточек · карточек». Коммит 10eff06; lint,
+  typecheck, test:run (31), build, format:check зелёные; визуальная приёмка —
+  на собранной странице (T11/T12).
