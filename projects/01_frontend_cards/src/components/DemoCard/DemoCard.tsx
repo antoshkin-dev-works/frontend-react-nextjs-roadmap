@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { demoCard } from '../../data/demoCard';
 import './DemoCard.css';
 
@@ -7,6 +7,27 @@ function DemoCard() {
     'question',
   );
   const [grade, setGrade] = useState<'again' | 'know' | null>(null);
+  const answerRef = useRef<HTMLElement>(null);
+  const resultAgainRef = useRef<HTMLParagraphElement>(null);
+  const resultKnowRef = useRef<HTMLParagraphElement>(null);
+  const revealRef = useRef<HTMLElement>(null);
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    if (stage === 'answer') {
+      answerRef.current?.focus({ preventScroll: true });
+    } else if (stage === 'result') {
+      const target = grade === 'again' ? resultAgainRef : resultKnowRef;
+      target.current?.focus({ preventScroll: true });
+    } else {
+      revealRef.current?.focus({ preventScroll: true });
+    }
+  }, [stage, grade]);
 
   return (
     <section
@@ -39,6 +60,7 @@ function DemoCard() {
           >
             <summary
               className="demo__reveal"
+              ref={revealRef}
               onClick={(e) => {
                 e.preventDefault();
                 setStage(stage === 'question' ? 'answer' : 'question');
@@ -48,6 +70,7 @@ function DemoCard() {
             </summary>
             <section
               className="demo__answer"
+              ref={answerRef}
               id="demo-answer"
               tabIndex={-1}
               aria-labelledby="demo-answer-title"
@@ -130,6 +153,7 @@ function DemoCard() {
                 {grade === 'again' && (
                   <p
                     className="demo__result-text"
+                    ref={resultAgainRef}
                     data-result="again"
                     tabIndex={-1}
                   >
@@ -140,6 +164,7 @@ function DemoCard() {
                 {grade === 'know' && (
                   <p
                     className="demo__result-text"
+                    ref={resultKnowRef}
                     data-result="know"
                     tabIndex={-1}
                   >
