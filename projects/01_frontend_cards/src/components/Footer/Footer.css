@@ -1,0 +1,32 @@
+/* ---------- footer ---------- */
+
+.footer__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 28px 36px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.footer__source {
+  margin: 0;
+}
+
+.footer__path {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+.footer__link {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
