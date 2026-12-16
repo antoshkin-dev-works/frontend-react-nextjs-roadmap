@@ -22,11 +22,7 @@ function DemoCard() {
               <strong>Вопрос.</strong> {demoCard.question}
             </p>
             <pre>
-              <code>
-                console.log('A'); setTimeout(() =&gt; console.log('B'), 0);
-                Promise.resolve() .then(() =&gt; console.log('C')) .then(()
-                =&gt; console.log('D')); console.log('E');
-              </code>
+              <code>{demoCard.code}</code>
             </pre>
           </div>
 
@@ -44,27 +40,16 @@ function DemoCard() {
               <p className="demo__headline">{demoCard.headline}</p>
               <div className="markdown">
                 <p>
-                  <strong>Вывод:</strong> <code>A E C D B</code>
+                  <strong>Вывод:</strong> <code>{demoCard.output}</code>
                 </p>
                 <pre>
-                  <code>
-                    стек: A → E весь синхронный код микрозадачи: C → D
-                    выгребаются ВСЕ, даже добавленные по ходу макрозадачи: B
-                    одна, только после микрозадач
-                  </code>
+                  <code>{demoCard.scheme}</code>
                 </pre>
                 <p>
-                  <strong>Суть.</strong> Сначала выполняется весь синхронный
-                  код, затем очередь микрозадач до конца:
-                  <code>D</code> встаёт в неё, пока выполняется
-                  <code>C</code>, и всё равно успевает до таймера. Только потом
-                  — одна макрозадача.
-                  <code>setTimeout(fn, 0)</code> значит «не раньше, чем всё это
-                  закончится», а не «сейчас».
+                  <strong>Суть.</strong> {demoCard.summary}
                 </p>
                 <p className="demo__remember">
-                  <strong>Запомнить:</strong> синхронный код → все микрозадачи →
-                  одна макрозадача.
+                  <strong>Запомнить:</strong> {demoCard.remember}
                 </p>
               </div>
             </section>
@@ -119,12 +104,10 @@ function DemoCard() {
                 data-result="again"
                 tabIndex={-1}
               >
-                После «Повторить» тренажёр будет показывать эту карточку чаще,
-                пока она не уложится.
+                {demoCard.resultAgain}
               </p>
-              <p className="demo__result-text" data-result="know">
-                После «Знаю» карточка будет попадаться реже, но из колоды не
-                пропадёт.
+              <p className="demo__result-text" data-result="know" tabIndex={-1}>
+                {demoCard.resultKnow}
               </p>
               <div className="demo__result-actions">
                 <a className="cta" href="#decks">
