@@ -19,10 +19,10 @@ React + TypeScript (strict) по прототипу: все секции, ада
 | S01-T01 | Фундамент стилей и шрифтов | 3 | Лид | — | Done |
 | S01-T02 | Тестовая инфраструктура (Vitest + RTL + CI) | 2 | Лид | — | Done |
 | S01-T03 | Данные колод, демо-карточки и склонение + unit-тесты | 3 | Junior | T02 | Done |
-| S01-T04 | Header, skip-link, footer | 2 | Junior | T01 | To do |
-| S01-T05 | Hero | 2 | Junior | T01, T03 | To do |
-| S01-T06 | Интерактивная демо-карточка + RTL-тесты | 5 | Junior | T03, T05 | To do |
-| S01-T07 | Секция «Как проходит тренировка» | 2 | Лид | T01 | To do |
+| S01-T04 | Header, skip-link, footer | 2 | Junior | T01 | Done |
+| S01-T05 | Hero | 2 | Junior | T01, T03 | Done |
+| S01-T06 | Интерактивная демо-карточка + RTL-тесты | 5 | Junior | T03, T05 | Done |
+| S01-T07 | Секция «Как проходит тренировка» | 2 | Лид | T01 | Done |
 | S01-T08 | Секция «Из чего состоит разбор» | 3 | Лид | T01 | To do |
 | S01-T09 | Секции «Комфорт» и FAQ | 3 | Лид | T01 | To do |
 | S01-T10 | Секция «Колоды» (11 колод + «все») + тест списка | 3 | Junior | T03 | To do |
@@ -120,3 +120,23 @@ React + TypeScript (strict) по прототипу: все секции, ада
   3 файла / 31 тест; lint, typecheck, build, format:check зелёные. Контент
   `demoCard` и дробные тесты дописаны в финале с помощью лида по просьбе
   junior'а (устал).
+- 2026-12-16 — S01-T04 → Done: `SkipLink`, `Header`, `Footer` (папка на
+  компонент, CSS 1:1 из прототипа), ссылки CTA → `#demo`; на ревью
+  исправлены `trainer.html` в ссылках и пропавший пробел после «Карточки из
+  курса:». Коммиты 25000df, 210dd4d. lint, typecheck, test:run (31),
+  build, format:check зелёные; визуальная приёмка — на собранной странице
+  (T11/T12).
+- 2026-12-16 — S01-T05 → Done: `Hero` с `children`-слотом под демо-карточку,
+  CSS 1:1 из прототипа, сноска из данных T03 (`formatCards`/`formatDecks`);
+  на ревью исправлено удвоение «карточек · карточек». Коммит 10eff06; lint,
+  typecheck, test:run (31), build, format:check зелёные; визуальная приёмка —
+  на собранной странице (T11/T12).
+- 2026-12-16 — S01-T06 → Done: `DemoCard` с состояниями
+  `question`/`answer`/`result`, тексты из `demoCard`, перенос фокуса,
+  5 RTL-тестов; всего 36 passed. Junior застрял — лид дал пошаговые
+  инструкции и скелеты кода/тестов по просьбе junior'а, junior писал сам.
+  Коммиты da20496, 30e346c, 37b4d73, 3be634c, e19c6a2; lint, typecheck,
+  test:run, build, format:check зелёные; визуальная приёмка — в T11/T12.
+- 2026-12-16 — S01-T07 → Done: `Steps` (`#how`, 3 шага, подсказки клавиш),
+  CSS 1:1 из прототипа; коммит 54fc61d; lint, typecheck, test:run (36),
+  build, format:check зелёные; визуальная приёмка — в T11/T12.
