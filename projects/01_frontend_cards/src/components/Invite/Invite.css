@@ -1,0 +1,30 @@
+/* ---------- invite ---------- */
+
+.invite {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.invite__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.invite__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.invite__text {
+  margin: 10px 0 0;
+  font-size: 1.0625rem;
+}
