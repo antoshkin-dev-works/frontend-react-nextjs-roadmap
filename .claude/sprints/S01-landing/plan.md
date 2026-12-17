@@ -26,7 +26,7 @@ React + TypeScript (strict) по прототипу: все секции, ада
 | S01-T08 | Секция «Из чего состоит разбор» | 3 | Лид | T01 | Done |
 | S01-T09 | Секции «Комфорт» и FAQ | 3 | Лид | T01 | Done |
 | S01-T10 | Секция «Колоды» (11 колод + «все») + тест списка | 3 | Junior | T03 | Done |
-| S01-T11 | Призыв и сборка `LandingPage` | 2 | Лид | T04–T10 | To do |
+| S01-T11 | Призыв и сборка `LandingPage` | 2 | Лид | T04–T10 | Done |
 | S01-T12 | Интеграция и приёмка | 2 | Лид | T11 | To do |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с
@@ -162,3 +162,9 @@ React + TypeScript (strict) по прототипу: все секции, ада
   правки внёс лид по просьбе junior'а. Коммиты 5edd8a4, 627de94; lint,
   typecheck, test:run (41), build, format:check зелёные; визуальная приёмка —
   в T11/T12.
+- 2026-12-17 — S01-T11 → Done: `Invite` (число колод через
+  `formatDecks(decks.length)`, CTA → `#demo`), `src/pages/LandingPage.tsx`
+  собрал все секции в порядке прототипа, `App` рендерит `LandingPage`;
+  `Header` получил `id="top"` для якоря логотипа; `App.test.tsx` проверяет
+  заголовок, существование всех якорей и `Invite` (43 теста). Коммит eec612a;
+  lint, typecheck, test:run (43), build, format:check зелёные.
