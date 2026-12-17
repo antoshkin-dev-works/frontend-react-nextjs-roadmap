@@ -1,0 +1,51 @@
+/* ---------- faq ---------- */
+
+.faq__list {
+  max-width: 48rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+
+/* Плюс поворачивается в крестик — «закрыть» */
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq__icon {
+    transition: transform 160ms ease-out;
+  }
+}
+
+.faq__answer {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0 4px 20px;
+}
