@@ -25,10 +25,6 @@
   border-radius: 12px;
 }
 
-.decks__link:hover {
-  background: var(--surface);
-}
-
 .decks__id {
   grid-area: id;
   justify-self: start;
