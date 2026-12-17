@@ -25,7 +25,7 @@ React + TypeScript (strict) по прототипу: все секции, ада
 | S01-T07 | Секция «Как проходит тренировка» | 2 | Лид | T01 | Done |
 | S01-T08 | Секция «Из чего состоит разбор» | 3 | Лид | T01 | Done |
 | S01-T09 | Секции «Комфорт» и FAQ | 3 | Лид | T01 | Done |
-| S01-T10 | Секция «Колоды» (11 колод + «все») + тест списка | 3 | Junior | T03 | In progress |
+| S01-T10 | Секция «Колоды» (11 колод + «все») + тест списка | 3 | Junior | T03 | Done |
 | S01-T11 | Призыв и сборка `LandingPage` | 2 | Лид | T04–T10 | To do |
 | S01-T12 | Интеграция и приёмка | 2 | Лид | T11 | To do |
 
@@ -154,3 +154,11 @@ React + TypeScript (strict) по прототипу: все секции, ада
   `trainer.html` ещё на месте) — следующий шаг: данные из `decks`/`allDecks`,
   `.map` с `key`, числа через `formatCards`, убрать ссылки `trainer.html`,
   тест `Decks.test.tsx`.
+- 2026-12-17 — S01-T10 → Done: `Decks` строится из `decks`/`allDecks` через
+  `.map` с `key`, числа через `formatCards`, пункты без ссылок
+  (`div.decks__link`, hover убран), бейдж «все» с `decks__id--all`;
+  `Decks.test.tsx` (5 тестов, всего 41). Junior прислал решение; на ревью
+  исправлены бейдж «все», `data-deck-file`, ссылки и добавлен тест на бейдж —
+  правки внёс лид по просьбе junior'а. Коммиты 5edd8a4, 627de94; lint,
+  typecheck, test:run (41), build, format:check зелёные; визуальная приёмка —
+  в T11/T12.
