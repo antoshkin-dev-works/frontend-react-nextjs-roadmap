@@ -14,7 +14,7 @@
 
 | ID | Задача | SP | Исполнитель | Зависит от | Статус |
 | --- | --- | --- | --- | --- | --- |
-| S02-T01 | Роутинг, каркас маршрутов и страница 404 | 3 | Лид | — | To do |
+| S02-T01 | Роутинг, каркас маршрутов и страница 404 | 3 | Лид | — | Done |
 | S02-T02 | Данные: парсер md-колод и unit-тесты | 3 | Junior | T01 | To do |
 | S02-T03 | Компонент Markdown для вопроса и ответа | 2 | Лид | T01 | To do |
 | S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | To do |
@@ -108,3 +108,7 @@
   `project/junior-frontend-cards-s02` ответвлена от `main`. Заказчик утвердил
   скоуп S02 — ядро тренажёра (форма и REST API — вне MVP, S03); план S02
   утверждён, старт S02-T01.
+- 2026-12-21 — S02-T01 → Done: `react-router@^8.5.5`, `BrowserRouter` в
+  `main.tsx`, маршруты `/`, `/trainer` → `/trainer/all`, `/trainer/:deckId`
+  (заглушка `TrainerPage`), `*` → `NotFoundPage`; тесты маршрутов в
+  `App.test.tsx` (46 passed); lint, typecheck, build, format:check зелёные.
