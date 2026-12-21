@@ -15,7 +15,7 @@
 | ID | Задача | SP | Исполнитель | Зависит от | Статус |
 | --- | --- | --- | --- | --- | --- |
 | S02-T01 | Роутинг, каркас маршрутов и страница 404 | 3 | Лид | — | Done |
-| S02-T02 | Данные: парсер md-колод и unit-тесты | 3 | Junior | T01 | To do |
+| S02-T02 | Данные: парсер md-колод и unit-тесты | 3 | Junior | T01 | Done |
 | S02-T03 | Компонент Markdown для вопроса и ответа | 2 | Лид | T01 | To do |
 | S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | To do |
 | S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | To do |
@@ -112,3 +112,10 @@
   `main.tsx`, маршруты `/`, `/trainer` → `/trainer/all`, `/trainer/:deckId`
   (заглушка `TrainerPage`), `*` → `NotFoundPage`; тесты маршрутов в
   `App.test.tsx` (46 passed); lint, typecheck, build, format:check зелёные.
+- 2026-12-21 — S02-T02 → Done (junior): `src/data/cards/` — `parseDeck` +
+  `import.meta.glob` с `?raw` по 11 md-колодам, `cards: Card[]` (59 штук);
+  unit-тесты `parseDeck.test.ts` (5) и `cards.test.ts` (5), всего 56 passed;
+  lint, typecheck, build, format:check зелёные. Ревью в 3 раунда: глубина
+  пути glob (ошибка была и в карточке — исправлена), `deck.id` в тесте,
+  опечатка в шаблоне glob, CRLF → LF (формат и комментарий поправил лид по
+  просьбе junior'а).
