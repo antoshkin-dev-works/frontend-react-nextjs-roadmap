@@ -1,0 +1,79 @@
+/* ---------- decks ---------- */
+
+.decks__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.decks__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.decks__link {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'id name count'
+    'id topics count';
+  align-items: center;
+  gap: 2px 20px;
+  padding: 18px 14px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.decks__id {
+  grid-area: id;
+  justify-self: start;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.decks__id--all {
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+}
+
+.decks__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.decks__topics {
+  grid-area: topics;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.decks__count {
+  grid-area: count;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .decks__link {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'id name'
+      'id topics'
+      'id count';
+    align-items: start;
+    gap: 2px 14px;
+    padding: 16px 4px;
+  }
+}

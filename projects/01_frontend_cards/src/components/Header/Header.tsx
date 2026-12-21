@@ -2,7 +2,7 @@ import './Header.css';
 
 function Header() {
   return (
-    <header className="header">
+    <header className="header" id="top">
       <div className="header__wrapper container">
         <a className="header__logo" href="#top">
           Фронтенд-карточки

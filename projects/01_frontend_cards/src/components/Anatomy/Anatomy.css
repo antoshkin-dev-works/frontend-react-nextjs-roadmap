@@ -1,0 +1,49 @@
+/* ---------- anatomy ---------- */
+/* Разбор одной карточки по частям: слева — что это за часть, справа — она сама */
+
+.anatomy__card {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.anatomy__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px 40px;
+  padding: 22px 24px;
+}
+
+.anatomy__part + .anatomy__part {
+  border-top: 1px dashed var(--line);
+}
+
+@media (min-width: 760px) {
+  .anatomy__part {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .anatomy__part {
+    padding: 18px 16px;
+  }
+}
+
+.anatomy__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.anatomy__note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

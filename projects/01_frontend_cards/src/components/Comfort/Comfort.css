@@ -1,0 +1,68 @@
+/* ---------- comfort ---------- */
+
+.comfort__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 48px 64px;
+}
+
+.comfort__keys {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.comfort__term {
+  justify-self: start;
+}
+
+.comfort__action {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.comfort__hint {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.comfort__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Квадратный маркер — как в легенде прогресса в тренажёре */
+.comfort__item {
+  position: relative;
+  padding-left: 24px;
+}
+
+.comfort__item::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Код в обычном тексте вне фрагментов карточек */
+.comfort__code,
+.faq__code {
+  padding: 0 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-variant-ligatures: none;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
