@@ -1,10 +1,19 @@
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import App from './App';
 
+function renderAt(path = '/') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
 describe('App', () => {
   it('рендерит лендинг с главным заголовком', () => {
-    render(<App />);
+    renderAt('/');
 
     expect(
       screen.getByRole('heading', {
@@ -15,7 +24,7 @@ describe('App', () => {
   });
 
   it('все якорные ссылки ведут на существующие id', () => {
-    const { container } = render(<App />);
+    const { container } = renderAt('/');
     const links = [...container.querySelectorAll('a[href^="#"]')];
     expect(links.length).toBeGreaterThan(0);
 
@@ -27,7 +36,7 @@ describe('App', () => {
   });
 
   it('призыв показывает число колод из данных и ведёт на #demo', () => {
-    render(<App />);
+    renderAt('/');
 
     const invite = screen.getByRole('region', {
       name: 'Открой первую карточку',
@@ -40,5 +49,36 @@ describe('App', () => {
     expect(
       within(invite).getByRole('link', { name: 'Начать тренировку' }),
     ).toHaveAttribute('href', '#demo');
+  });
+
+  it('открывает заглушку тренажёра на /trainer/all и /trainer/:deckId', () => {
+    renderAt('/trainer/all');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Тренажёр' }),
+    ).toBeInTheDocument();
+
+    renderAt('/trainer/1.8');
+    expect(
+      screen.getAllByRole('heading', { level: 1, name: 'Тренажёр' }),
+    ).toHaveLength(2);
+  });
+
+  it('редиректит /trainer на /trainer/all', () => {
+    renderAt('/trainer');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Тренажёр' }),
+    ).toBeInTheDocument();
+  });
+
+  it('показывает 404 со ссылкой на главную для неизвестного пути', () => {
+    renderAt('/nope');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Страница не найдена' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'На главную' })).toHaveAttribute(
+      'href',
+      '/',
+    );
   });
 });
