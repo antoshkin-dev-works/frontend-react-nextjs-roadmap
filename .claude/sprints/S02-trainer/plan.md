@@ -17,7 +17,7 @@
 | S02-T01 | Роутинг, каркас маршрутов и страница 404 | 3 | Лид | — | Done |
 | S02-T02 | Данные: парсер md-колод и unit-тесты | 3 | Junior | T01 | Done |
 | S02-T03 | Компонент Markdown для вопроса и ответа | 2 | Лид | T01 | Done |
-| S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | To do |
+| S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | Done |
 | S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | To do |
 | S02-T06 | Экран тренажёра: колоды, прогресс, карточка, управление, клавиатура | 5 | Лид | T01, T03, T04, T05 | To do |
 | S02-T07 | Компонентные RTL-тесты тренажёра | 3 | Junior | T06 | To do |
@@ -123,3 +123,11 @@
   `Markdown` (`block`/`inline`, класс `markdown` + `className`, без
   `dangerouslySetInnerHTML`/`rehype-raw`), 4 теста (GFM, XSS, inline,
   className), всего 60 passed; lint, typecheck, build, format:check зелёные.
+- 2026-12-22 — S02-T04 → Done (junior): `src/trainer/types.ts` (`Grade`,
+  `Status`, `Weights`), `weights.ts` (`weightOf`, `statusOf`, `gradeWeight`,
+  `deckCards`, `countKnown`, `isLearned`, `pool`, `pickNext` с параметром
+  `random`, `nextDeck`), `history.ts` (`applyGrade`, `undoGrade`, лимит 20);
+  тесты `weights.test.ts` (16) и `history.test.ts` (8), всего 84 passed;
+  lint, typecheck, build, format:check зелёные. Ревью в 3 раунда: хелпер
+  `card` клал в `id` колоду, затем константу `'a'`; не было
+  `history.test.ts`; CRLF → LF во всех файлах `src/trainer/`.
