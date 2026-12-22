@@ -16,6 +16,42 @@
 
 ---
 
+## 2026-12-22 — Pet-проект «Фронтенд-карточки»: T04 закрыт, T05 в работе
+
+- Что сделано:
+  - Разминка: 1.14-3 нет, 1.14-5 нет, 1.15-3 да (ответы разобраны).
+  - S02-T04 Done (junior, `42493aa`, `d54f47e`, `2eac403`, `0881c74`,
+    `93fd87f`): `src/trainer/types.ts`, `weights.ts` (`weightOf`, `statusOf`,
+    `gradeWeight`, `deckCards`, `countKnown`, `isLearned`, `pool`, `pickNext`
+    с параметром `random`, `nextDeck`), `history.ts` (`applyGrade`,
+    `undoGrade`, лимит 20); тесты `weights.test.ts` (16) и `history.test.ts`
+    (8), всего 84 passed; lint, typecheck, build, format:check зелёные. Ревью
+    в 3 раунда: хелпер `card` клал в `id` колоду, затем константу `'a'`; не
+    было `history.test.ts`; CRLF → LF во всех файлах `src/trainer/`.
+  - S02-T05 в работе (`962e86c`, `bb963fe`): `src/storage/progress.ts` —
+    `PROGRESS_KEY = 'fe-cards:v1'`, `loadProgress` (проверка `raw`, разбор
+    `unknown` через `isPlainObject`, поля отдельно с дефолтами, `weights`
+    только конечные числа `> 0`), `saveProgress`, `clearProgress` в
+    `try/catch`. Тесты `progress.test.ts` ещё не написаны.
+- Проблемы/вопросы:
+  - `localStorage.setItemItem` прошёл `tsc` молча: в `lib.dom.d.ts` у
+    `Storage` есть индексная сигнатура `[name: string]: any`, так что опечатку
+    в имени метода ловят только тесты/запуск.
+  - Файлы junior'а снова сохранялись с CRLF — `format:check` красный на
+    `progress.ts`; перевести в LF (настройка EOL в редакторе).
+  - CI красный: у приватного репозитория исчерпаны 2000 бесплатных минут
+    GitHub Actions, spending limit не увеличен. Варианты: сделать репозиторий
+    публичным (Actions бесплатны для public), урезать workflows (PR-only +
+    `cancel-in-progress` + объединить job'ы) или локальный гейт; решение не
+    принято.
+  - Junior отметил, что задачи сложные и пока решает не без подсказок, — взят
+    паузу до завтра.
+- Следующий шаг: junior — дописать `progress.test.ts` (шаг 2 S02-T05), затем
+  T05 закрыть; лид — S02-T08 (переходы с лендинга) и T06 (экран тренажёра)
+  после T05. Срок S02 — до 28 декабря.
+
+---
+
 ## 2026-12-21 — Pet-проект «Фронтенд-карточки»: старт S02, T01–T03 закрыты
 
 - Что сделано:
