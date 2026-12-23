@@ -19,7 +19,7 @@
 | S02-T03 | Компонент Markdown для вопроса и ответа | 2 | Лид | T01 | Done |
 | S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | Done |
 | S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | Done |
-| S02-T06 | Экран тренажёра: колоды, прогресс, карточка, управление, клавиатура | 5 | Лид | T01, T03, T04, T05 | To do |
+| S02-T06 | Экран тренажёра: колоды, прогресс, карточка, управление, клавиатура | 5 | Лид | T01, T03, T04, T05 | Done |
 | S02-T07 | Компонентные RTL-тесты тренажёра | 3 | Junior | T06 | To do |
 | S02-T08 | Переходы с лендинга в тренажёр и ссылки | 2 | Лид | T01, T02 | To do |
 | S02-T09 | Интеграция, README, приёмка и PR S02 | 2 | Лид | T06–T08 | To do |
@@ -137,3 +137,14 @@
   99 passed; lint, typecheck, build, format:check зелёные. Ревью в 1 раунд:
   замечаний по коду тестов нет; CRLF → LF в `progress.ts` и
   `progress.test.ts` — поправил лид.
+- 2026-12-23 — S02-T06 → Done (лид): `TrainerPage` + компоненты
+  `src/components/Trainer/` (`TrainerHeader`, `TrainerDecks`,
+  `TrainerProgress`, `TrainerCard`, `TrainerControls`, `TrainerFooter`),
+  стили из `trainer.css` с префиксом `trainer-`, токены `--track` и
+  `--again-bg` в `tokens.css`; smoke-тесты `TrainerPage.test.tsx` (5) и
+  обновлённые тесты маршрутов, всего 105 passed; lint, typecheck, build,
+  format:check зелёные. В браузере (Playwright) сверены рендер и стили с
+  прототипом; найдено и исправлено: порядок импорта стилей в `main.tsx`
+  давал `.button` из utilities перебить кнопки и чипы тренажёра. Сборка
+  предупреждает о чанке >500 kB (карточки и react-markdown в главном
+  бандле) — кандидат в T09.
