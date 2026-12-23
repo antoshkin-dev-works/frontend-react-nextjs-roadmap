@@ -26,32 +26,32 @@ describe('TrainerPage', () => {
     vi.restoreAllMocks();
   });
 
-  it('показывает карточку колоды и кнопки ответа', () => {
-    renderAt('/trainer/1.8');
+  it('показывает вопрос, окно кода и кнопки', () => {
+    const { container } = renderAt('/trainer/1.8');
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Карточка 1.8-1' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByText(/Карточка 1 из 8/)).toBeInTheDocument();
+    expect(container.querySelector('.trainer-code__file')).toHaveTextContent(
+      /\.(ts|js)$/,
+    );
     expect(
       screen.getByRole('button', { name: 'Показать ответ' }),
     ).toBeEnabled();
-    expect(screen.getByRole('button', { name: /Назад/ })).toBeDisabled();
-    expect(
-      screen.getByRole('checkbox', { name: 'Только «Повторить»' }),
-    ).not.toBeChecked();
+    expect(screen.getByRole('button', { name: /назад/i })).toBeDisabled();
   });
 
-  it('раскрывает ответ и переводит фокус на «Знаю»', async () => {
+  it('раскрывает разбор и переводит фокус на «Знаю»', async () => {
     const user = userEvent.setup();
     renderAt('/trainer/1.8');
 
     await user.click(screen.getByRole('button', { name: 'Показать ответ' }));
 
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Ответ' }),
+      screen.getByRole('complementary', { name: 'Разбор карточки' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Знаю/ })).toHaveFocus();
     expect(screen.getByRole('button', { name: /Повторить/ })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Показать ответ' })).toBeNull();
   });
 
   it('оценка сохраняет вес и переключает карточку', async () => {
@@ -71,20 +71,15 @@ describe('TrainerPage', () => {
     expect(saved.onlyAgain).toBe(false);
 
     expect(
-      screen.queryByRole('heading', { level: 3, name: 'Ответ' }),
+      screen.queryByRole('complementary', { name: 'Разбор карточки' }),
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Карточка 1.8-2' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Назад/ })).toBeEnabled();
+    expect(screen.getByText(/Карточка 2 из 8/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /назад/i })).toBeEnabled();
   });
 
   it('берёт фильтр только «Повторить» из URL и показывает пустое состояние', () => {
     renderAt('/trainer/1.8?onlyAgain=1');
 
-    expect(
-      screen.getByRole('checkbox', { name: 'Только «Повторить»' }),
-    ).toBeChecked();
     expect(screen.getByText('Повторять нечего.')).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Показать все карточки' }),

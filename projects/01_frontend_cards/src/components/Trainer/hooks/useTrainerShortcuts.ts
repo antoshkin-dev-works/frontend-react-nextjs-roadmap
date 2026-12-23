@@ -7,17 +7,19 @@ type TrainerShortcutsOptions = {
   onReveal: () => void;
   onGrade: (grade: Grade) => void;
   onUndo: () => void;
+  onExit: () => void;
 };
 
 /**
  * Клавиатура тренажёра на document: Space/Enter — раскрыть, 1 — «Повторить»,
- * 2 — «Знаю», Z — «Назад». Правила те же, что в прототипе trainer.js.
+ * 2 — «Знаю», Z — «Назад», Esc — «Выйти». Правила те же, что в прототипе.
  */
 export function useTrainerShortcuts({
   canReveal,
   onReveal,
   onGrade,
   onUndo,
+  onExit,
 }: TrainerShortcutsOptions) {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -50,10 +52,12 @@ export function useTrainerShortcuts({
       } else if (event.code === 'KeyZ') {
         // code, а не key: на русской раскладке эта клавиша даёт «я»
         onUndo();
+      } else if (event.key === 'Escape') {
+        onExit();
       }
     }
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [canReveal, onReveal, onGrade, onUndo]);
+  }, [canReveal, onReveal, onGrade, onUndo, onExit]);
 }

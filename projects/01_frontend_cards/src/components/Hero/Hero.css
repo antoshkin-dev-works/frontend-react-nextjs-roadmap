@@ -1,69 +1,158 @@
 /* ---------- hero ---------- */
 
-/* clip — повёрнутые карточки колоды под демо не дают прокрутки вбок */
 .hero {
   overflow-x: clip;
-  padding-block: clamp(36px, 6vw, 72px) clamp(56px, 8vw, 104px);
+  padding-block: 64px 61px;
 }
 
-.hero__title {
-  max-width: 21em;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 1rem + 4vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.hero__body {
+.hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  margin-top: clamp(24px, 4vw, 48px);
-}
-
-@media (min-width: 960px) {
-  .hero__body {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    gap: 64px;
-    align-items: start;
-  }
+  grid-template-columns: minmax(0, 1fr) 478px;
+  column-gap: 120px;
+  align-items: start;
 }
 
 .hero__intro {
+  min-width: 0;
+}
+
+.hero__kicker {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  max-width: 34rem;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__kicker-mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+}
+
+.hero__title {
+  max-width: 680px;
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 67px;
+  line-height: 1.09;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
 .hero__lead {
-  margin: 0;
-  font-size: 1.125rem;
+  max-width: 560px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.58;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
+  gap: 12px 28px;
+  margin-top: 34px;
 }
 
 .hero__more {
   color: var(--ink);
+  font-size: 16px;
   font-weight: 500;
+  text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .hero__resume {
-  margin: -12px 0 0;
+  margin: 16px 0 0;
   font-weight: 500;
 }
 
-.hero__note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
+.hero__demo {
+  margin-top: 26px;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    padding-block: 44px 56px;
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+  }
+
+  .hero__title {
+    max-width: 600px;
+    font-size: 48px;
+  }
+
+  .hero__lead {
+    max-width: 540px;
+    font-size: 17px;
+  }
+
+  .hero__actions {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 28px 36px;
+  }
+
+  .hero__inner {
+    row-gap: 22px;
+  }
+
+  .hero__kicker {
+    display: none;
+  }
+
+  .hero__title {
+    margin-top: 0;
+    font-size: 36px;
+    line-height: 1.25;
+  }
+
+  .hero__lead {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    margin-top: 16px;
+    gap: 14px;
+  }
+
+  .hero__actions .cta {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 20px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__more {
+    align-self: center;
+    font-size: 15px;
+  }
+
+  .hero__demo {
+    margin-top: 0;
+  }
 }

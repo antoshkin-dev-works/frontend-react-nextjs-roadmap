@@ -58,33 +58,24 @@ describe('App', () => {
   it('открывает тренажёр на /trainer/all', () => {
     renderAt('/trainer/all');
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Фронтенд-карточки' }),
-    ).toBeInTheDocument();
+      screen.getByRole('link', { name: 'Фронтенд-карточки' }),
+    ).toHaveAttribute('href', '/');
+    expect(screen.getByText('Все колоды')).toBeInTheDocument();
     expect(
-      screen.getByRole('group', { name: 'Ответ на карточку' }),
+      screen.getByRole('button', { name: 'Показать ответ' }),
     ).toBeInTheDocument();
   });
 
   it('открывает тренажёр колоды на /trainer/:deckId', () => {
     renderAt('/trainer/1.8');
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Фронтенд-карточки' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^1\.8 / })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    expect(screen.getByText('Основы TypeScript')).toBeInTheDocument();
+    expect(screen.getByText(/Карточка \d+ из 8/)).toBeInTheDocument();
   });
 
   it('редиректит /trainer на /trainer/all', () => {
     renderAt('/trainer');
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Фронтенд-карточки' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^Все колоды / })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    expect(screen.getByText('Все колоды')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 
   it('показывает 404 со ссылкой на главную для неизвестного пути', () => {

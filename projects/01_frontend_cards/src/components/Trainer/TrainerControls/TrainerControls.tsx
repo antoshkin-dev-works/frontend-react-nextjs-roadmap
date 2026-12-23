@@ -1,7 +1,5 @@
 import type { RefObject } from 'react';
 import type { Deck } from '../../../data/decks';
-import type { Grade } from '../../../trainer/types';
-import { AgainIcon, BackIcon, KnowIcon, NextIcon } from '../icons';
 import './TrainerControls.css';
 
 export type ControlsMode = 'reveal' | 'grade' | 'done' | 'show-all' | 'none';
@@ -18,9 +16,7 @@ type TrainerControlsProps = {
   deckId: string;
   nextDeckInfo: NextDeckInfo | null;
   controlsRef: RefObject<HTMLDivElement | null>;
-  knowButtonRef: RefObject<HTMLButtonElement | null>;
   onReveal: () => void;
-  onGrade: (grade: Grade) => void;
   onUndo: () => void;
   onShowAll: () => void;
   onNextDeck: (deck: Deck) => void;
@@ -33,133 +29,86 @@ function TrainerControls({
   deckId,
   nextDeckInfo,
   controlsRef,
-  knowButtonRef,
   onReveal,
-  onGrade,
   onUndo,
   onShowAll,
   onNextDeck,
   onStay,
 }: TrainerControlsProps) {
   return (
-    <div
-      className="trainer-controls"
-      id="controls"
-      role="group"
-      aria-label="Ответ на карточку"
-      ref={controlsRef}
-    >
-      <button
-        className="trainer-controls__button trainer-controls__button--back button"
-        id="back"
-        type="button"
-        aria-keyshortcuts="Z"
-        disabled={!canUndo}
-        onClick={onUndo}
-      >
-        <BackIcon className="trainer-controls__icon icon" />
-        <span className="trainer-controls__label">Назад</span>
-        <kbd className="trainer-controls__key" aria-hidden="true">
-          Z
-        </kbd>
-      </button>
+    <div className="trainer-controls" ref={controlsRef}>
+      {mode === 'reveal' && (
+        <button
+          className="trainer-controls__primary button"
+          id="reveal"
+          type="button"
+          aria-keyshortcuts="Space"
+          onClick={onReveal}
+        >
+          Показать ответ
+        </button>
+      )}
 
-      <div className="trainer-controls__buttons">
-        {mode === 'reveal' && (
-          <button
-            className="trainer-controls__button trainer-controls__button--primary button"
-            id="reveal"
-            type="button"
-            aria-keyshortcuts="Space"
-            onClick={onReveal}
-          >
-            <span className="trainer-controls__label">Показать ответ</span>
-            <kbd className="trainer-controls__key" aria-hidden="true">
-              Пробел
-            </kbd>
-          </button>
-        )}
+      {mode === 'show-all' && (
+        <button
+          className="trainer-controls__primary button"
+          id="show-all"
+          type="button"
+          onClick={onShowAll}
+        >
+          Показать все карточки
+        </button>
+      )}
 
-        {mode === 'grade' && (
-          <>
+      {mode === 'done' && (
+        <div className="trainer-controls__done">
+          {nextDeckInfo && (
             <button
-              className="trainer-controls__button trainer-controls__button--again button"
-              id="again"
+              className="trainer-controls__primary trainer-controls__next button"
+              id="next-deck"
               type="button"
-              aria-keyshortcuts="1"
-              onClick={() => onGrade('again')}
+              onClick={() => onNextDeck(nextDeckInfo.deck)}
             >
-              <AgainIcon className="trainer-controls__icon icon" />
-              <span className="trainer-controls__text">
-                <span className="trainer-controls__label">Повторить</span>
-                <span className="trainer-controls__note">покажу чаще</span>
+              <span className="trainer-controls__next-note">
+                Следующая колода · знаю {nextDeckInfo.known} из{' '}
+                {nextDeckInfo.total}
               </span>
-              <kbd className="trainer-controls__key" aria-hidden="true">
-                1
-              </kbd>
-            </button>
-            <button
-              className="trainer-controls__button button"
-              id="know"
-              type="button"
-              aria-keyshortcuts="2"
-              ref={knowButtonRef}
-              onClick={() => onGrade('know')}
-            >
-              <KnowIcon className="trainer-controls__icon icon" />
-              <span className="trainer-controls__text">
-                <span className="trainer-controls__label">Знаю</span>
-                <span className="trainer-controls__note">покажу реже</span>
+              <span className="trainer-controls__next-label">
+                {nextDeckInfo.deck.id} {nextDeckInfo.deck.name}
               </span>
-              <kbd className="trainer-controls__key" aria-hidden="true">
-                2
-              </kbd>
             </button>
-          </>
-        )}
-
-        {mode === 'show-all' && (
+          )}
           <button
-            className="trainer-controls__button trainer-controls__button--primary button"
-            id="show-all"
+            className="trainer-controls__secondary button"
+            id="stay"
             type="button"
-            onClick={onShowAll}
+            onClick={onStay}
           >
-            Показать все карточки
+            {nextDeckInfo ? `Остаться в ${deckId}` : 'Продолжить'}
           </button>
-        )}
+        </div>
+      )}
 
-        {mode === 'done' && (
-          <>
-            {nextDeckInfo && (
-              <button
-                className="trainer-controls__button trainer-controls__button--primary trainer-controls__button--next button"
-                id="next-deck"
-                type="button"
-                onClick={() => onNextDeck(nextDeckInfo.deck)}
-              >
-                <span className="trainer-controls__text">
-                  <span className="trainer-controls__note">
-                    Следующая колода · знаю {nextDeckInfo.known} из{' '}
-                    {nextDeckInfo.total}
-                  </span>
-                  <span className="trainer-controls__label">
-                    {nextDeckInfo.deck.id} {nextDeckInfo.deck.name}
-                  </span>
-                </span>
-                <NextIcon className="trainer-controls__icon icon" />
-              </button>
-            )}
-            <button
-              className="trainer-controls__button trainer-controls__button--stay button"
-              id="stay"
-              type="button"
-              onClick={onStay}
-            >
-              {nextDeckInfo ? `Остаться в ${deckId}` : 'Продолжить'}
-            </button>
-          </>
-        )}
+      <div className="trainer-hints">
+        <span className="trainer-hint">
+          <kbd className="trainer-hint__key">Пробел</kbd>показать ответ
+        </span>
+        <span className="trainer-hint">
+          <kbd className="trainer-hint__key">1</kbd>повторить
+        </span>
+        <span className="trainer-hint">
+          <kbd className="trainer-hint__key">2</kbd>знаю
+        </span>
+        <button
+          className="trainer-hint trainer-hint--btn button"
+          id="back"
+          type="button"
+          aria-keyshortcuts="Z"
+          disabled={!canUndo}
+          onClick={onUndo}
+        >
+          <kbd className="trainer-hint__key">Z</kbd>назад
+        </button>
       </div>
     </div>
   );

@@ -1,68 +1,315 @@
-/* ---------- comfort ---------- */
+/* ---------- comfort (04 · интерфейс) ---------- */
 
-.comfort__grid {
+.comfort.section {
+  padding-bottom: 38px;
+}
+
+.comfort__layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 48px 64px;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  column-gap: 70px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.comfort__content {
+  min-width: 0;
 }
 
 .comfort__keys {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 14px 20px;
   margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.comfort__row {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  column-gap: 88px;
+  align-items: center;
+  min-height: 70px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.comfort__row:first-child {
+  border-top-color: var(--ink);
 }
 
 .comfort__term {
-  justify-self: start;
+  margin: 0;
 }
 
 .comfort__action {
-  margin: 0;
-  font-size: 1.0625rem;
-}
-
-.comfort__hint {
-  margin: 20px 0 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.comfort__list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 4px;
   margin: 0;
+}
+
+.comfort__action-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.comfort__action-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.comfort__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 60px;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* Квадратный маркер — как в легенде прогресса в тренажёре */
-.comfort__item {
-  position: relative;
-  padding-left: 24px;
+.comfort__feature {
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
 
-.comfort__item::before {
-  content: '';
+.comfort__feature-lead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- макет телефона ---------- */
+
+.comfort__phone {
+  display: flex;
+  justify-content: center;
+}
+
+.phone {
+  position: relative;
+  width: 260px;
+  height: 536px;
+  padding: 12px;
+  background: var(--ink);
+  border-radius: 44px;
+}
+
+.phone__notch {
   position: absolute;
-  top: 0.55em;
-  left: 0;
-  width: 10px;
-  height: 10px;
+  top: 20px;
+  left: 50%;
+  z-index: 2;
+  width: 56px;
+  height: 9px;
+  background: var(--ink);
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.phone__screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px 10px 10px;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 33px;
+}
+
+.phone__top {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 7.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.phone__bars {
+  display: flex;
+  gap: 3px;
+  margin-top: 7px;
+}
+
+.phone__bar {
+  flex: 1;
+  height: 3px;
+  background: var(--track);
+  border-radius: 2px;
+}
+
+.phone__bar--on {
+  background: var(--ink);
+}
+
+.phone__question {
+  margin: 12px 0 0;
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.phone__code {
+  margin: 8px 0 0;
+  padding: 7px 8px;
+  font-family: var(--font-mono);
+  font-size: 6.4px;
+  line-height: 1.55;
+  white-space: pre;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.phone__chips {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.phone__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 9px;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+}
+
+.phone__chip--ink {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.phone__chip--accent {
   background: var(--accent);
+}
+
+.phone__rule {
+  margin: 10px 0 0;
+  padding: 6px 7px;
+  font-size: 7.2px;
+  font-weight: 600;
+  line-height: 1.35;
+  background: var(--accent);
+}
+
+.phone__buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.phone__button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  font-size: 8px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--ink);
   border-radius: 3px;
 }
 
-/* Код в обычном тексте вне фрагментов карточек */
-.comfort__code,
-.faq__code {
-  padding: 0 0.3em;
+.phone__button--ink {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.phone__hint {
+  margin: 6px 0 2px;
   font-family: var(--font-mono);
-  font-size: 0.88em;
-  font-variant-ligatures: none;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: 5px;
+  font-size: 5.6px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .comfort__layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 30px;
+    margin-top: 30px;
+  }
+
+  .comfort__row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    column-gap: 30px;
+    min-height: 64px;
+  }
+
+  .comfort__features {
+    gap: 18px 26px;
+  }
+
+  .comfort__feature {
+    font-size: 14px;
+  }
+
+  .phone {
+    width: 240px;
+    height: 496px;
+    padding: 11px;
+    border-radius: 41px;
+  }
+
+  .phone__screen {
+    border-radius: 31px;
+  }
+}
+
+@media (max-width: 640px) {
+  .comfort__layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    margin-top: 24px;
+  }
+
+  .comfort__row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    column-gap: 16px;
+    min-height: 58px;
+    padding-block: 10px;
+  }
+
+  .comfort__action-title {
+    font-size: 15px;
+  }
+
+  .comfort__action-note {
+    display: none;
+  }
+
+  .comfort__features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .comfort__feature {
+    padding-top: 10px;
+    font-size: 14px;
+  }
+
+  .phone {
+    width: 224px;
+    height: 462px;
+    padding: 10px;
+    border-radius: 38px;
+  }
+
+  .phone__screen {
+    border-radius: 29px;
+  }
 }

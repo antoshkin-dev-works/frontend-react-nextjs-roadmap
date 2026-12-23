@@ -5,6 +5,7 @@ function Header() {
     <header className="header" id="top">
       <div className="header__wrapper container">
         <a className="header__logo" href="#top">
+          <span className="header__mark" aria-hidden="true" />
           Фронтенд-карточки
         </a>
         <nav className="header__nav" aria-label="Разделы страницы">
@@ -31,8 +32,8 @@ function Header() {
             </li>
           </ul>
         </nav>
-        <a className="header__cta cta cta--small" href="#demo">
-          Тренажёр
+        <a className="header__cta" href="#demo">
+          Тренажёр <span aria-hidden="true">→</span>
         </a>
       </div>
     </header>
