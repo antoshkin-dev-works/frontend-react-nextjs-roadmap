@@ -86,50 +86,15 @@ function Comfort() {
             </ul>
           </div>
 
-          <div className="comfort__phone" aria-hidden="true">
-            <div className="phone">
-              <div className="phone__notch" />
-              <div className="phone__screen">
-                <div className="phone__top">
-                  <span>1.5 · ASYNC</span>
-                  <span>1 / 8</span>
-                </div>
-                <div className="phone__bars">
-                  <span className="phone__bar phone__bar--on" />
-                  <span className="phone__bar" />
-                  <span className="phone__bar" />
-                  <span className="phone__bar" />
-                  <span className="phone__bar" />
-                  <span className="phone__bar" />
-                  <span className="phone__bar" />
-                  <span className="phone__bar" />
-                </div>
-                <p className="phone__question">
-                  В каком порядке выведутся буквы?
-                </p>
-                <pre className="phone__code">{`console.log('A');
-setTimeout(() => console.log('B'), 0);
-Promise.resolve()
-  .then(() => console.log('C'))
-  .then(() => console.log('D'));
-console.log('E');`}</pre>
-                <div className="phone__chips">
-                  <span className="phone__chip phone__chip--ink">A</span>
-                  <span className="phone__chip phone__chip--ink">E</span>
-                  <span className="phone__chip">C</span>
-                  <span className="phone__chip">D</span>
-                  <span className="phone__chip phone__chip--accent">B</span>
-                </div>
-                <p className="phone__rule">
-                  Синхронный код → все микрозадачи → одна макрозадача.
-                </p>
-                <div className="phone__buttons">
-                  <span className="phone__button">Повторить</span>
-                  <span className="phone__button phone__button--ink">Знаю</span>
-                </div>
-                <p className="phone__hint">ПРОБЕЛ · 1 · 2 · Z</p>
-              </div>
-            </div>
+          <div className="comfort__phone">
+            <img
+              className="comfort__phone-image"
+              src="/mobile-phone.png"
+              width={255}
+              height={508}
+              alt=""
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
