@@ -18,7 +18,7 @@
 | S02-T02 | Данные: парсер md-колод и unit-тесты | 3 | Junior | T01 | Done |
 | S02-T03 | Компонент Markdown для вопроса и ответа | 2 | Лид | T01 | Done |
 | S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | Done |
-| S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | In progress |
+| S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | Done |
 | S02-T06 | Экран тренажёра: колоды, прогресс, карточка, управление, клавиатура | 5 | Лид | T01, T03, T04, T05 | To do |
 | S02-T07 | Компонентные RTL-тесты тренажёра | 3 | Junior | T06 | To do |
 | S02-T08 | Переходы с лендинга в тренажёр и ссылки | 2 | Лид | T01, T02 | To do |
@@ -131,3 +131,9 @@
   lint, typecheck, build, format:check зелёные. Ревью в 3 раунда: хелпер
   `card` клал в `id` колоду, затем константу `'a'`; не было
   `history.test.ts`; CRLF → LF во всех файлах `src/trainer/`.
+- 2026-12-23 — S02-T05 → Done (junior): `src/storage/progress.ts`
+  (`PROGRESS_KEY = 'fe-cards:v1'`, `DEFAULT_PROGRESS`, `loadProgress`,
+  `saveProgress`, `clearProgress`), тесты `progress.test.ts` (15), всего
+  99 passed; lint, typecheck, build, format:check зелёные. Ревью в 1 раунд:
+  замечаний по коду тестов нет; CRLF → LF в `progress.ts` и
+  `progress.test.ts` — поправил лид.
