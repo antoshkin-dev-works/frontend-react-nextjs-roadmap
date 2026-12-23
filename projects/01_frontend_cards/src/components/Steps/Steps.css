@@ -86,12 +86,12 @@
 
 @media (max-width: 1100px) {
   .steps {
-    padding-block: 44px 56px;
+    padding-block: 44px 77px;
   }
 
   .steps__list {
     column-gap: 24px;
-    margin-top: 36px;
+    margin-top: 29px;
   }
 
   .steps__name {
@@ -105,12 +105,12 @@
 
 @media (max-width: 640px) {
   .steps {
-    padding-block: 36px 24px;
+    padding-block: 36px 14px;
   }
 
   .steps__list {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 26px;
+    margin-top: 18px;
   }
 
   .steps__item {

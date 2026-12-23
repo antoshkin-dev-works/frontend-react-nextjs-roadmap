@@ -96,13 +96,14 @@
 
 @media (max-width: 1100px) {
   .comfort.section {
-    padding-bottom: 60px;
+    padding-top: 45px;
+    padding-bottom: 64px;
   }
 
   .comfort__layout {
     grid-template-columns: minmax(0, 1fr) 240px;
     column-gap: 30px;
-    margin-top: 30px;
+    margin-top: 28px;
   }
 
   .comfort__row {
@@ -112,11 +113,14 @@
   }
 
   .comfort__features {
-    gap: 18px 26px;
+    gap: 20px 26px;
+    margin-top: 24px;
   }
 
   .comfort__feature {
+    padding-top: 12px;
     font-size: 14px;
+    line-height: 1.35;
   }
 
   .comfort__phone-image {
@@ -126,20 +130,21 @@
 
 @media (max-width: 640px) {
   .comfort.section {
-    padding-bottom: 44px;
+    padding-top: 32px;
+    padding-bottom: 50px;
   }
 
   .comfort__layout {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 28px;
-    margin-top: 24px;
+    row-gap: 30px;
+    margin-top: 20px;
   }
 
   .comfort__row {
     grid-template-columns: 68px minmax(0, 1fr);
     column-gap: 16px;
-    min-height: 58px;
-    padding-block: 10px;
+    min-height: 50px;
+    padding-block: 7px;
   }
 
   .comfort__action-title {
@@ -152,13 +157,14 @@
 
   .comfort__features {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 10px;
     margin-top: 20px;
   }
 
   .comfort__feature {
-    padding-top: 10px;
-    font-size: 14px;
+    padding-top: 9px;
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .comfort__phone {
