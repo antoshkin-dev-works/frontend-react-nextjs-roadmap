@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
 
 function renderAt(path = '/') {
@@ -12,6 +12,10 @@ function renderAt(path = '/') {
 }
 
 describe('App', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
   it('рендерит лендинг с главным заголовком', () => {
     renderAt('/');
 
@@ -51,23 +55,36 @@ describe('App', () => {
     ).toHaveAttribute('href', '#demo');
   });
 
-  it('открывает заглушку тренажёра на /trainer/all и /trainer/:deckId', () => {
+  it('открывает тренажёр на /trainer/all', () => {
     renderAt('/trainer/all');
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Тренажёр' }),
+      screen.getByRole('heading', { level: 1, name: 'Фронтенд-карточки' }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('group', { name: 'Ответ на карточку' }),
+    ).toBeInTheDocument();
+  });
 
+  it('открывает тренажёр колоды на /trainer/:deckId', () => {
     renderAt('/trainer/1.8');
     expect(
-      screen.getAllByRole('heading', { level: 1, name: 'Тренажёр' }),
-    ).toHaveLength(2);
+      screen.getByRole('heading', { level: 1, name: 'Фронтенд-карточки' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^1\.8 / })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
   });
 
   it('редиректит /trainer на /trainer/all', () => {
     renderAt('/trainer');
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Тренажёр' }),
+      screen.getByRole('heading', { level: 1, name: 'Фронтенд-карточки' }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Все колоды / })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
   });
 
   it('показывает 404 со ссылкой на главную для неизвестного пути', () => {

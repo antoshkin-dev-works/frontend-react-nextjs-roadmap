@@ -1,0 +1,22 @@
+/* ---------- trainer-page ---------- */
+/* Перенесено из 01_junior/cards/trainer.css (.page, .page__main) */
+
+.trainer-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.trainer-page__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Одна колонка до 720px, как в прототипе: .container из utilities шире —
+   1120px для лендинга */
+.trainer-page .container {
+  max-width: 720px;
+  padding-inline: 16px;
+}

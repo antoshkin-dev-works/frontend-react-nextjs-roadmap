@@ -11,6 +11,7 @@
   --ink: #14181e;
   --muted: #5a6473;
   --line: #d6dce4;
+  --track: #c5ccd6;
   --code-bg: #f4f6f9;
   --accent: #f7df1e;
   --accent-hover: #e9d00c;
@@ -18,6 +19,7 @@
   --accent-ink-hover: #2b313b;
   --accent-bg: #fff6c2;
   --again: #b4451f;
+  --again-bg: #fbe9e2;
   --focus: #2f6fdb;
   --shadow: 0 22px 44px -28px rgba(20, 24, 30, 0.45);
   --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
@@ -33,6 +35,7 @@
     --ink: #e6eaf0;
     --muted: #98a2b1;
     --line: #2a313b;
+    --track: #3a4350;
     --code-bg: #0f141a;
     --accent: #f7df1e;
     --accent-hover: #e9d00c;
@@ -40,6 +43,7 @@
     --accent-ink-hover: #2b313b;
     --accent-bg: #2b2810;
     --again: #ff9a76;
+    --again-bg: #331b13;
     --focus: #7aa7ff;
     --shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.9);
     color-scheme: dark;
@@ -53,6 +57,7 @@
   --ink: #e6eaf0;
   --muted: #98a2b1;
   --line: #2a313b;
+  --track: #3a4350;
   --code-bg: #0f141a;
   --accent: #f7df1e;
   --accent-hover: #e9d00c;
@@ -60,6 +65,7 @@
   --accent-ink-hover: #2b313b;
   --accent-bg: #2b2810;
   --again: #ff9a76;
+  --again-bg: #331b13;
   --focus: #7aa7ff;
   --shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.9);
   color-scheme: dark;

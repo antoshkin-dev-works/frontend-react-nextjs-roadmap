@@ -1,0 +1,188 @@
+/* ---------- trainer-card ---------- */
+/* Перенесено из 01_junior/cards/trainer.css (.card) с префиксом trainer- */
+
+.trainer-card {
+  min-width: 0;
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.trainer-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.trainer-card__id {
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.trainer-card__tag {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.trainer-card__weight {
+  margin-left: auto;
+  padding: 1px 8px;
+  font-size: 0.78rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.trainer-card__weight--often {
+  color: var(--again);
+  background: var(--again-bg);
+}
+
+.trainer-card__weight--rare {
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.trainer-card__answer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  scroll-margin-top: 16px;
+}
+
+.trainer-card__answer-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Заголовок карточки — первой строкой разбора: до ответа он подсказал бы
+   решение */
+.trainer-card__headline {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* code внутри заголовка рендерит Markdown — класс ему не задать */
+.trainer-card__headline code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92em;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+
+/* Разбор в колодах заканчивается абзацем «**Запомнить:** …» — правилом
+   карточки. Подсвечиваем его маркером: это и стоит унести с собой */
+.trainer-card__answer-text > p:last-child:has(> strong:first-child) {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--accent-bg);
+  border-radius: 10px;
+}
+
+/* Доп. правила markdown из trainer.css: списки в тексте карточки */
+.trainer-card .markdown p,
+.trainer-card .markdown ul {
+  margin: 0 0 12px;
+}
+
+.trainer-card .markdown ul {
+  padding-left: 1.2em;
+}
+
+.trainer-card .markdown li + li {
+  margin-top: 4px;
+}
+
+.trainer-card__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.trainer-card__summary-text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.trainer-card__summary-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.trainer-card__summary-note {
+  max-width: 46ch;
+  margin: 0;
+}
+
+.trainer-card__score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.trainer-card__score-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.trainer-card__notice {
+  margin: 0;
+  color: var(--muted);
+}
+
+.trainer-card__notice-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trainer-card__answer {
+    animation: trainer-card-answer-rise 180ms ease-out;
+  }
+}
+
+@keyframes trainer-card-answer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
