@@ -1,8 +1,17 @@
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { allDecks, decks } from '../../data/decks';
 import { formatCards } from '../../utils/formatCards';
 import Decks from './Decks';
+
+function renderDecks() {
+  return render(
+    <MemoryRouter>
+      <Decks />
+    </MemoryRouter>,
+  );
+}
 
 function itemOf(id: string): HTMLElement {
   const item = screen.getByText(id).closest('li');
@@ -12,13 +21,13 @@ function itemOf(id: string): HTMLElement {
 
 describe('Decks', () => {
   it('рендерит 12 пунктов списка (11 колод + «Все колоды»)', () => {
-    render(<Decks />);
+    renderDecks();
 
     expect(screen.getAllByRole('listitem')).toHaveLength(12);
   });
 
   it('содержит ожидаемые названия колод', () => {
-    render(<Decks />);
+    renderDecks();
 
     expect(screen.getByText('Основы JavaScript')).toBeInTheDocument();
     expect(screen.getByText('React: хуки')).toBeInTheDocument();
@@ -26,7 +35,7 @@ describe('Decks', () => {
   });
 
   it('показывает количество карточек через formatCards для 1.3, 1.4 и «все»', () => {
-    render(<Decks />);
+    renderDecks();
 
     const deck13 = decks.find((d) => d.id === '1.3');
     const deck14 = decks.find((d) => d.id === '1.4');
@@ -48,7 +57,7 @@ describe('Decks', () => {
   });
 
   it('помечает пункт «все» бейджем decks__id--all', () => {
-    render(<Decks />);
+    renderDecks();
 
     const allItem = screen
       .getByText('Все колоды вперемешку')
@@ -57,10 +66,25 @@ describe('Decks', () => {
     expect(badge).toHaveClass('decks__id', 'decks__id--all');
   });
 
-  it('не содержит ссылок на trainer.html', () => {
-    const { container } = render(<Decks />);
+  it('каждый пункт колоды — ссылка decks__link на /trainer/:id', () => {
+    renderDecks();
 
-    expect(container.querySelectorAll('a[href*="trainer"]')).toHaveLength(0);
-    expect(screen.queryAllByRole('link')).toHaveLength(0);
+    for (const deck of decks) {
+      const link = within(itemOf(deck.id)).getByRole('link');
+      expect(link).toHaveClass('decks__link');
+      expect(link).toHaveAttribute('href', `/trainer/${deck.id}`);
+    }
+  });
+
+  it('пункт «все» — ссылка decks__link на /trainer/all', () => {
+    renderDecks();
+
+    const allItem = screen
+      .getByText('Все колоды вперемешку')
+      .closest('li') as HTMLElement;
+    const link = within(allItem).getByRole('link');
+    expect(link).toHaveClass('decks__link', 'decks__all');
+    expect(link).toHaveAttribute('href', '/trainer/all');
+    expect(screen.getAllByRole('link')).toHaveLength(decks.length + 1);
   });
 });

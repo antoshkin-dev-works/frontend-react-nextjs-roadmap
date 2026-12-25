@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import './Footer.css';
 
 function Footer() {
@@ -50,27 +51,27 @@ function Footer() {
             <p className="footer__heading">Тренажёр</p>
             <ul className="footer__list">
               <li>
-                <a className="footer__link" href="#demo">
+                <Link className="footer__link" to="/trainer/all">
                   Начать тренировку
-                </a>
+                </Link>
               </li>
               <li>
-                <a className="footer__link" href="#demo">
+                <Link className="footer__link" to="/trainer/1.5">
                   Колода 1.5
-                </a>
+                </Link>
               </li>
               <li>
-                <a className="footer__link" href="#decks">
+                <Link className="footer__link" to="/trainer/all">
                   Все колоды
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
 
           <div className="footer__action">
-            <a className="footer__open" href="#demo">
+            <Link className="footer__open" to="/trainer/all">
               Открыть тренажёр <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </div>
         </div>
 

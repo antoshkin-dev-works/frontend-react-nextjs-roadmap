@@ -1,13 +1,14 @@
+import { Link } from 'react-router';
 import './Header.css';
 
 function Header() {
   return (
     <header className="header" id="top">
       <div className="header__wrapper container">
-        <a className="header__logo" href="#top">
+        <Link className="header__logo" to="/">
           <span className="header__mark" aria-hidden="true" />
           Фронтенд-карточки
-        </a>
+        </Link>
         <nav className="header__nav" aria-label="Разделы страницы">
           <ul className="header__list">
             <li className="header__item">
@@ -32,9 +33,9 @@ function Header() {
             </li>
           </ul>
         </nav>
-        <a className="header__cta" href="#demo">
+        <Link className="header__cta" to="/trainer/all">
           Тренажёр <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </header>
   );

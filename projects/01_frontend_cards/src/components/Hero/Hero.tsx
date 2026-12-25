@@ -1,9 +1,19 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { decks, totalCards } from '../../data/decks';
+import { loadProgress } from '../../storage/progress';
 import { formatCards, formatDecks } from '../../utils/formatCards';
 import './Hero.css';
 
 function Hero({ children }: { children?: ReactNode }) {
+  // Кто уже тренировался, тому главная кнопка предлагает продолжить — как
+  // showResume в прототипе. Недоступное хранилище loadProgress отдаёт пустотой.
+  const [progress] = useState(loadProgress);
+  const hasProgress = Object.keys(progress.weights).length > 0;
+  const known = Object.values(progress.weights).filter(
+    (weight) => weight < 1,
+  ).length;
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__wrapper container">
@@ -22,14 +32,19 @@ function Hero({ children }: { children?: ReactNode }) {
               и правило в одну строку. Что даётся трудно — попадается чаще.
             </p>
             <div className="hero__actions">
-              <a className="cta" href="#demo" data-start>
-                Начать тренировку <span aria-hidden="true">→</span>
-              </a>
+              <Link className="cta" to="/trainer/all" data-start>
+                {hasProgress ? 'Продолжить тренировку' : 'Начать тренировку'}{' '}
+                <span aria-hidden="true">→</span>
+              </Link>
               <a className="hero__more" href="#how">
                 Как проходит тренировка
               </a>
             </div>
-            <p className="hero__resume" id="hero-resume" hidden></p>
+            {known > 0 && (
+              <p className="hero__resume" id="hero-resume">
+                В «Знаю» уже {formatCards(known)}.
+              </p>
+            )}
           </div>
 
           {children}

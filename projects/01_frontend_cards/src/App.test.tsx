@@ -39,7 +39,7 @@ describe('App', () => {
     expect(missing).toEqual([]);
   });
 
-  it('призыв показывает число колод из данных и ведёт на #demo', () => {
+  it('призыв показывает число колод из данных и ведёт в тренажёр', () => {
     renderAt('/');
 
     const invite = screen.getByRole('region', {
@@ -52,7 +52,33 @@ describe('App', () => {
     ).toBeInTheDocument();
     expect(
       within(invite).getByRole('link', { name: 'Начать тренировку' }),
-    ).toHaveAttribute('href', '#demo');
+    ).toHaveAttribute('href', '/trainer/all');
+  });
+
+  it('шапка и подвал ведут в тренажёр, логотип — на главную', () => {
+    renderAt('/');
+
+    const header = screen.getByRole('banner');
+    expect(
+      within(header).getByRole('link', { name: 'Фронтенд-карточки' }),
+    ).toHaveAttribute('href', '/');
+    expect(
+      within(header).getByRole('link', { name: 'Тренажёр' }),
+    ).toHaveAttribute('href', '/trainer/all');
+
+    const footer = screen.getByRole('contentinfo');
+    expect(
+      within(footer).getByRole('link', { name: 'Открыть тренажёр' }),
+    ).toHaveAttribute('href', '/trainer/all');
+    expect(
+      within(footer).getByRole('link', { name: 'Начать тренировку' }),
+    ).toHaveAttribute('href', '/trainer/all');
+    expect(
+      within(footer).getByRole('link', { name: 'Колода 1.5' }),
+    ).toHaveAttribute('href', '/trainer/1.5');
+    expect(
+      within(footer).getByRole('link', { name: 'Все колоды' }),
+    ).toHaveAttribute('href', '/trainer/all');
   });
 
   it('открывает тренажёр на /trainer/all', () => {

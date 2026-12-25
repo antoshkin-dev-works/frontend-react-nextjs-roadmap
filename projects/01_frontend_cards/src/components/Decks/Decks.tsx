@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { allDecks, decks } from '../../data/decks';
 import { formatCards } from '../../utils/formatCards';
 import './Decks.css';
@@ -9,12 +10,14 @@ const rightDecks = decks.slice(splitAt);
 function DeckItem({ deck }: { deck: (typeof decks)[number] }) {
   return (
     <li className="decks__item">
-      <div className="decks__head">
-        <span className="decks__id">{deck.id}</span>
-        <h3 className="decks__name">{deck.name}</h3>
-        <span className="decks__count">{formatCards(deck.cardCount)}</span>
-      </div>
-      <p className="decks__topics">{deck.topics}</p>
+      <Link className="decks__link" to={`/trainer/${deck.id}`}>
+        <div className="decks__head">
+          <span className="decks__id">{deck.id}</span>
+          <h3 className="decks__name">{deck.name}</h3>
+          <span className="decks__count">{formatCards(deck.cardCount)}</span>
+        </div>
+        <p className="decks__topics">{deck.topics}</p>
+      </Link>
     </li>
   );
 }
@@ -53,17 +56,19 @@ function Decks() {
               ))}
             </ul>
             <ul className="decks__list decks__list--all">
-              <li className="decks__all">
-                <span className="decks__id decks__id--all">все</span>
-                <div className="decks__all-text">
-                  <h3 className="decks__name">{allDecks.name}</h3>
-                  <p className="decks__topics decks__topics--all">
-                    {allDecks.topics}
-                  </p>
-                </div>
-                <span className="decks__count decks__count--all">
-                  {formatCards(allDecks.cardCount)}
-                </span>
+              <li>
+                <Link className="decks__link decks__all" to="/trainer/all">
+                  <span className="decks__id decks__id--all">все</span>
+                  <div className="decks__all-text">
+                    <h3 className="decks__name">{allDecks.name}</h3>
+                    <p className="decks__topics decks__topics--all">
+                      {allDecks.topics}
+                    </p>
+                  </div>
+                  <span className="decks__count decks__count--all">
+                    {formatCards(allDecks.cardCount)}
+                  </span>
+                </Link>
               </li>
             </ul>
           </div>

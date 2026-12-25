@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { decks, totalCards } from '../../data/decks';
 import { formatDecks } from '../../utils/formatCards';
 import './Invite.css';
@@ -17,9 +18,9 @@ function Invite() {
           </p>
         </div>
         <div className="invite__side">
-          <a className="invite__cta cta" href="#demo">
+          <Link className="invite__cta cta" to="/trainer/all">
             Начать тренировку <span aria-hidden="true">→</span>
-          </a>
+          </Link>
           <p className="invite__caption">
             1.5 · Асинхронный JavaScript — первая колода
           </p>
