@@ -1,0 +1,127 @@
+/* ---------- trainer top bar ---------- */
+
+.trainer-top {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.trainer-top__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 70px;
+}
+
+.trainer-top__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.trainer-top__mark {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+}
+
+.trainer-top__deck {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trainer-top__deck-id {
+  padding: 3px 7px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+.trainer-top__count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.trainer-top__count--short {
+  display: none;
+}
+
+.trainer-top__esc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 8px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+
+.trainer-top__exit {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.trainer-top__exit:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .trainer-top__bar {
+    min-height: 63px;
+    gap: 12px;
+  }
+
+  .trainer-top__deck {
+    margin-left: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainer-top__bar {
+    min-height: 58px;
+    gap: 10px;
+  }
+
+  .trainer-top__logo {
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .trainer-top__deck,
+  .trainer-top__esc,
+  .trainer-top__count--full {
+    display: none;
+  }
+
+  .trainer-top__count--short {
+    display: inline;
+    margin-left: auto;
+    font-size: 13px;
+  }
+}

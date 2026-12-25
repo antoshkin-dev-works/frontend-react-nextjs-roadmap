@@ -17,17 +17,20 @@
 | S02-T01 | Роутинг, каркас маршрутов и страница 404 | 3 | Лид | — | Done |
 | S02-T02 | Данные: парсер md-колод и unit-тесты | 3 | Junior | T01 | Done |
 | S02-T03 | Компонент Markdown для вопроса и ответа | 2 | Лид | T01 | Done |
-| S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | To do |
-| S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | To do |
-| S02-T06 | Экран тренажёра: колоды, прогресс, карточка, управление, клавиатура | 5 | Лид | T01, T03, T04, T05 | To do |
-| S02-T07 | Компонентные RTL-тесты тренажёра | 3 | Junior | T06 | To do |
-| S02-T08 | Переходы с лендинга в тренажёр и ссылки | 2 | Лид | T01, T02 | To do |
+| S02-T04 | Логика повторения: веса, выбор, история + unit-тесты | 5 | Junior | T02 | Done |
+| S02-T05 | Хранение прогресса в `localStorage` + unit-тесты | 3 | Junior | T02 | Done |
+| S02-T06 | Экран тренажёра: колоды, прогресс, карточка, управление, клавиатура | 5 | Лид | T01, T03, T04, T05 | Done |
+| S02-T07 | Компонентные RTL-тесты тренажёра | 3 | Junior | T06 | Done |
+| S02-T08 | Переходы с лендинга в тренажёр и ссылки | 2 | Лид | T01, T02 | Done |
 | S02-T09 | Интеграция, README, приёмка и PR S02 | 2 | Лид | T06–T08 | To do |
+| S02-T10 | Редизайн лендинга и тренажёра по референсам | 8 | Лид | T06, T08 | Done |
+| S02-T11 | Мобильное меню лендинга по референсам | 3 | Junior | T10 | In progress |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с
 причиной в журнале.
 
-**Итого:** 28 SP (лид — 14, junior — 14).
+**Итого:** 39 SP (лид — 22, junior — 17); T10 и T11 добавлены в ходе
+спринта по просьбе заказчика.
 
 ## Порядок выполнения
 
@@ -123,3 +126,64 @@
   `Markdown` (`block`/`inline`, класс `markdown` + `className`, без
   `dangerouslySetInnerHTML`/`rehype-raw`), 4 теста (GFM, XSS, inline,
   className), всего 60 passed; lint, typecheck, build, format:check зелёные.
+- 2026-12-22 — S02-T04 → Done (junior): `src/trainer/types.ts` (`Grade`,
+  `Status`, `Weights`), `weights.ts` (`weightOf`, `statusOf`, `gradeWeight`,
+  `deckCards`, `countKnown`, `isLearned`, `pool`, `pickNext` с параметром
+  `random`, `nextDeck`), `history.ts` (`applyGrade`, `undoGrade`, лимит 20);
+  тесты `weights.test.ts` (16) и `history.test.ts` (8), всего 84 passed;
+  lint, typecheck, build, format:check зелёные. Ревью в 3 раунда: хелпер
+  `card` клал в `id` колоду, затем константу `'a'`; не было
+  `history.test.ts`; CRLF → LF во всех файлах `src/trainer/`.
+- 2026-12-23 — S02-T05 → Done (junior): `src/storage/progress.ts`
+  (`PROGRESS_KEY = 'fe-cards:v1'`, `DEFAULT_PROGRESS`, `loadProgress`,
+  `saveProgress`, `clearProgress`), тесты `progress.test.ts` (15), всего
+  99 passed; lint, typecheck, build, format:check зелёные. Ревью в 1 раунд:
+  замечаний по коду тестов нет; CRLF → LF в `progress.ts` и
+  `progress.test.ts` — поправил лид.
+- 2026-12-23 — S02-T06 → Done (лид): `TrainerPage` + компоненты
+  `src/components/Trainer/` (`TrainerHeader`, `TrainerDecks`,
+  `TrainerProgress`, `TrainerCard`, `TrainerControls`, `TrainerFooter`),
+  стили из `trainer.css` с префиксом `trainer-`, токены `--track` и
+  `--again-bg` в `tokens.css`; smoke-тесты `TrainerPage.test.tsx` (5) и
+  обновлённые тесты маршрутов, всего 105 passed; lint, typecheck, build,
+  format:check зелёные. В браузере (Playwright) сверены рендер и стили с
+  прототипом; найдено и исправлено: порядок импорта стилей в `main.tsx`
+  давал `.button` из utilities перебить кнопки и чипы тренажёра. Сборка
+  предупреждает о чанке >500 kB (карточки и react-markdown в главном
+  бандле) — кандидат в T09.
+- 2026-12-23 — S02-T10 → In progress (лид): новый редизайн проекта по
+  референсам `tasks/references/mockup-01…06` (лендинг и тренажёр, 1440/768/
+  390), пиксель-в-пиксель; одна задача на весь редизайн, отдельные задачи
+  на секции не создаются.
+- 2026-12-23 — S02-T10 → Done (лид): редизайн лендинга и тренажёра по
+  референсам 01–06, телефон из `mobile-phone.png`; границы секций и высоты
+  сведены с макетами на 1440 (5300 из 5302), 768 (6395 из 6394) и 390
+  (7229 из 7230); 103 passed, lint/typecheck/build/format:check зелёные.
+- 2026-12-23 — S02-T11 → To do (junior): мобильное меню по референсам
+  `mobile-menu-closed/open/active.png`; в карточке пошаговый план для
+  джуна — компонент, бургер, оверлей, активный пункт через
+  `IntersectionObserver`, фокус и `Escape`, блокировка прокрутки, тесты.
+- 2026-12-25 — S02-T07 → In progress (junior): порядок сдвинут — сначала
+  T07, затем T11. Карточка T07 поправлена: `TrainerPage.test.tsx` уже есть
+  (5 smoke-тестов лида из T06/T10), задача — дописать сценарии; ветка
+  `project/junior-frontend-cards`, базовый прогон 103 теста.
+- 2026-12-25 — S02-T07 → Done (junior): 19 новых RTL-сценариев в
+  `TrainerPage.test.tsx` (ответ и оценки, шапка, `onlyAgain`, итог колоды,
+  «Назад», сброс с таймером, клавиатура, сохранение после `unmount`), всего
+  122 passed; lint, typecheck, build, format:check зелёные. Ревью в 2 раунда:
+  хуки `beforeEach`/`afterEach` протекали в новые `describe`; `userEvent` +
+  fake timers виснет — тест таймера переведён на `fireEvent` + `act`; карточка
+  переписана под экран после редизайна T10.
+- 2026-12-25 — S02-T08 → In progress (лид): переходы лендинга в тренажёр
+  (`Link` в колодах, шапке, hero, призыве, подвале) и resume-подсказка из
+  прототипа; карточка сверена с экраном после T10 (класс `.header__cta`,
+  ссылки колонки «Тренажёр» в подвале).
+- 2026-12-25 — S02-T08 → Done (лид): колоды, шапка, hero, призыв и подвал
+  ведут на `/trainer/all` и `/trainer/:id`, hover/focus у `.decks__link`;
+  resume-подсказка в hero (`loadProgress`, «Продолжить тренировку», «В «Знаю»
+  уже N карточек»); `Hero.test.tsx` (4), обновлены `Decks.test.tsx` и
+  `App.test.tsx`, всего 128 passed; lint, typecheck, build, format:check
+  зелёные; проверено в браузере (ссылки, hover, resume, переход на
+  `/trainer/all`).
+- 2026-12-25 — S02-T11 → In progress (junior): мобильное меню лендинга по
+  референсам `mobile-menu-closed/open/active.png`.

@@ -1,68 +1,177 @@
-/* ---------- comfort ---------- */
+/* ---------- comfort (04 · интерфейс) ---------- */
 
-.comfort__grid {
+.comfort.section {
+  padding-bottom: 70px;
+}
+
+.comfort__layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 48px 64px;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  column-gap: 70px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.comfort__content {
+  min-width: 0;
 }
 
 .comfort__keys {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 14px 20px;
   margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.comfort__row {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  column-gap: 88px;
+  align-items: center;
+  min-height: 70px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.comfort__row:first-child {
+  border-top-color: var(--ink);
 }
 
 .comfort__term {
-  justify-self: start;
+  margin: 0;
 }
 
 .comfort__action {
-  margin: 0;
-  font-size: 1.0625rem;
-}
-
-.comfort__hint {
-  margin: 20px 0 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.comfort__list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 4px;
   margin: 0;
+}
+
+.comfort__action-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.comfort__action-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.comfort__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 60px;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* Квадратный маркер — как в легенде прогресса в тренажёре */
-.comfort__item {
-  position: relative;
-  padding-left: 24px;
+.comfort__feature {
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
 
-.comfort__item::before {
-  content: '';
-  position: absolute;
-  top: 0.55em;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-  border-radius: 3px;
+.comfort__feature-lead {
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* Код в обычном тексте вне фрагментов карточек */
-.comfort__code,
-.faq__code {
-  padding: 0 0.3em;
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  font-variant-ligatures: none;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: 5px;
+/* ---------- макет телефона (PNG из референсов) ---------- */
+
+.comfort__phone {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.comfort__phone-image {
+  display: block;
+  width: 252px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1100px) {
+  .comfort.section {
+    padding-top: 45px;
+    padding-bottom: 64px;
+  }
+
+  .comfort__layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 30px;
+    margin-top: 28px;
+  }
+
+  .comfort__row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    column-gap: 30px;
+    min-height: 64px;
+  }
+
+  .comfort__features {
+    gap: 20px 26px;
+    margin-top: 24px;
+  }
+
+  .comfort__feature {
+    padding-top: 12px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .comfort__phone-image {
+    width: 236px;
+  }
+}
+
+@media (max-width: 640px) {
+  .comfort.section {
+    padding-top: 32px;
+    padding-bottom: 50px;
+  }
+
+  .comfort__layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 30px;
+    margin-top: 20px;
+  }
+
+  .comfort__row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    column-gap: 16px;
+    min-height: 50px;
+    padding-block: 7px;
+  }
+
+  .comfort__action-title {
+    font-size: 15px;
+  }
+
+  .comfort__action-note {
+    display: none;
+  }
+
+  .comfort__features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .comfort__feature {
+    padding-top: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .comfort__phone {
+    justify-content: center;
+  }
+
+  .comfort__phone-image {
+    width: 224px;
+  }
 }

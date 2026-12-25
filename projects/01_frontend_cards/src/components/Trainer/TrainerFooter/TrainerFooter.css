@@ -1,0 +1,32 @@
+/* ---------- trainer footer ---------- */
+
+.trainer-footer__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 14px 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.trainer-footer__source {
+  margin: 0;
+}
+
+.trainer-footer__path {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+.trainer-footer__reset {
+  padding: 4px 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trainer-footer__reset--armed {
+  color: var(--again);
+}

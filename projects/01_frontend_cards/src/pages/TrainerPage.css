@@ -1,0 +1,110 @@
+/* ---------- trainer page ---------- */
+
+.trainer-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.trainer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 723px) 500px;
+  column-gap: 55px;
+  align-items: start;
+  flex: 1;
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+
+.trainer-main__left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100vh - 98px);
+}
+
+.trainer-main > .trainer-answer {
+  margin-top: 45px;
+}
+
+/* ---------- итог и пустые состояния ---------- */
+
+.trainer-summary,
+.trainer-empty {
+  padding: 24px 0 0;
+}
+
+.trainer-summary__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trainer-summary__title {
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.trainer-summary__text {
+  max-width: 46ch;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.trainer-summary__score {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.trainer-summary__score-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--ink);
+}
+
+.trainer-empty {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.trainer-empty b {
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .trainer-main {
+    display: block;
+    padding-top: 8px;
+  }
+
+  .trainer-main__left {
+    min-height: 0;
+  }
+
+  .trainer-main > .trainer-answer {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainer-main {
+    padding-top: 8px;
+  }
+
+  .trainer-main > .trainer-answer {
+    margin-top: 14px;
+  }
+
+  .trainer-summary__title {
+    font-size: 32px;
+  }
+}

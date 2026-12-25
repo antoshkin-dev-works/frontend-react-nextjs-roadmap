@@ -1,0 +1,391 @@
+/* ---------- trainer answer (панель разбора) ---------- */
+
+.trainer-answer {
+  position: sticky;
+  top: 125px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 640px;
+  height: calc(100vh - 152px);
+  padding: 20px 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  scroll-margin-top: 16px;
+}
+
+.trainer-answer__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trainer-answer__id {
+  padding: 3px 7px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+.trainer-answer__label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trainer-answer__session {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.trainer-answer__title {
+  margin: 14px 0 0;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.trainer-answer__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  margin-top: 16px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.trainer-block-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- вывод ---------- */
+
+.trainer-output__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.trainer-output__arrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.trainer-output__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.trainer-output__chip--ink {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.trainer-output__chip--accent {
+  background: var(--accent);
+}
+
+.trainer-output__value {
+  margin: 0;
+}
+
+.trainer-output__caption {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.trainer-output__rows {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.trainer-output__row {
+  display: grid;
+  grid-template-columns: 130px 88px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.trainer-output__row-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.trainer-output__row-value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.trainer-output__row-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- схема, код, суть, запомнить ---------- */
+
+.trainer-answer__scheme {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.trainer-answer__scheme code {
+  font: inherit;
+  white-space: pre;
+}
+
+.trainer-answer__code {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  font-variant-ligatures: none;
+  background: var(--code-bg);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+}
+
+.trainer-answer__code code {
+  font: inherit;
+  white-space: pre;
+}
+
+.trainer-answer__gist {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.trainer-answer__gist strong {
+  font-weight: 600;
+}
+
+.trainer-remember {
+  display: flex;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.trainer-remember__label {
+  flex: none;
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.trainer-remember__text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.trainer-remember .trainer-inline {
+  font-weight: 500;
+  background: rgba(14, 17, 22, 0.08);
+}
+
+/* ---------- оценка ---------- */
+
+.trainer-grade {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.trainer-grade__btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.trainer-grade__btn--ink {
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.trainer-grade__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+
+.trainer-grade__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trainer-grade__note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trainer-grade__btn--ink .trainer-grade__note {
+  color: #8f98a6;
+}
+
+.trainer-grade__note-text {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .trainer-answer {
+    position: static;
+    height: auto;
+    min-height: 0;
+    margin-top: 20px;
+  }
+
+  .trainer-answer__content {
+    overflow-y: visible;
+  }
+
+  .trainer-grade {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainer-answer {
+    margin-top: 14px;
+    padding: 14px 14px 0;
+  }
+
+  .trainer-answer__title {
+    font-size: 18px;
+  }
+
+  .trainer-answer__content {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .trainer-output__chips {
+    gap: 7px;
+  }
+
+  .trainer-output__chip {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .trainer-output__caption {
+    font-size: 12px;
+  }
+
+  .trainer-output__row {
+    grid-template-columns: 106px 76px minmax(0, 1fr);
+    column-gap: 6px;
+  }
+
+  .trainer-answer__gist {
+    font-size: 12.5px;
+  }
+
+  .trainer-remember {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .trainer-remember__text {
+    font-size: 12px;
+  }
+
+  /* Кнопки оценки — закреплённая панель внизу экрана */
+  .trainer-grade {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 14px -14px 0;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+
+  .trainer-grade__note-text {
+    display: none;
+  }
+
+  .trainer-grade__btn {
+    min-height: 42px;
+    padding: 6px 10px;
+  }
+
+  .trainer-grade__label {
+    font-size: 13px;
+  }
+}

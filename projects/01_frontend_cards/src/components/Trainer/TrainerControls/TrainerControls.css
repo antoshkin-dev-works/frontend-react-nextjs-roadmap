@@ -1,0 +1,120 @@
+/* ---------- trainer controls (низ левой колонки) ---------- */
+
+.trainer-controls {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding-top: 18px;
+  background: var(--bg);
+}
+
+.trainer-controls__primary,
+.trainer-controls__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.trainer-controls__primary:hover {
+  background: var(--accent-hover);
+}
+
+.trainer-controls__secondary {
+  background: var(--surface);
+}
+
+.trainer-controls__done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.trainer-controls__next {
+  flex: 1 1 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+.trainer-controls__next-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.trainer-controls__next-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.trainer-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  padding-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.trainer-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trainer-hint__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+
+.trainer-hint--btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 1100px) {
+  .trainer-hints {
+    display: none;
+  }
+
+  .trainer-controls {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainer-controls {
+    padding-top: 14px;
+  }
+
+  .trainer-controls__primary,
+  .trainer-controls__secondary {
+    width: 100%;
+    min-height: 44px;
+  }
+}

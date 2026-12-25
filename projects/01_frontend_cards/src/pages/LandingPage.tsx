@@ -8,6 +8,7 @@ import Header from '../components/Header/Header';
 import Hero from '../components/Hero/Hero';
 import Invite from '../components/Invite/Invite';
 import SkipLink from '../components/SkipLink/SkipLink';
+import Stats from '../components/Stats/Stats';
 import Steps from '../components/Steps/Steps';
 
 function LandingPage() {
@@ -19,6 +20,7 @@ function LandingPage() {
         <Hero>
           <DemoCard />
         </Hero>
+        <Stats />
         <Steps />
         <Anatomy />
         <Decks />

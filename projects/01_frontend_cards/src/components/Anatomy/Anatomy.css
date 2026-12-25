@@ -1,49 +1,500 @@
-/* ---------- anatomy ---------- */
-/* Разбор одной карточки по частям: слева — что это за часть, справа — она сама */
+/* ---------- anatomy (02 · разбор) ---------- */
 
-.anatomy__card {
+.anatomy.section {
+  padding-bottom: 54px;
+}
+
+.anatomy__layout {
+  display: grid;
+  grid-template-columns: 325px minmax(0, 1fr);
+  align-items: start;
+  margin-top: 38px;
+}
+
+/* ---------- список частей ---------- */
+
+.anatomy__list {
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
 }
 
-.anatomy__part {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px 40px;
-  padding: 22px 24px;
+.anatomy__item {
+  position: relative;
+  padding: 12px 12px 12px 40px;
+  border-top: 1px solid var(--line);
 }
 
-.anatomy__part + .anatomy__part {
-  border-top: 1px dashed var(--line);
+.anatomy__item:last-child {
+  border-bottom: 0;
 }
 
-@media (min-width: 760px) {
-  .anatomy__part {
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .anatomy__part {
-    padding: 18px 16px;
-  }
+.anatomy__num {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .anatomy__name {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1rem;
+  font-weight: 600;
+  font-size: 16px;
   line-height: 1.35;
 }
 
 .anatomy__note {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.anatomy__summary {
+  max-width: 290px;
+  margin: 20px 0 0;
+  font-size: 14px;
   line-height: 1.5;
+  color: var(--muted);
+}
+
+.anatomy__summary mark {
+  padding: 1px 3px;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* ---------- карточка-образец ---------- */
+
+.anatomy__card {
+  min-width: 0;
+  padding: 22px 24px 24px;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.anatomy__card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
+}
+
+.anatomy__card-title {
+  margin: 20px 0 0;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.anatomy__block {
+  min-width: 0;
+}
+
+.anatomy__block--question {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.anatomy__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.anatomy__label-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 18px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.anatomy__label-text {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.anatomy__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.anatomy__block--output .anatomy__text {
+  margin-top: 12px;
+}
+
+.anatomy__code {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  font-variant-ligatures: none;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.anatomy__code code,
+.anatomy__scheme code {
+  font: inherit;
+  white-space: pre;
+}
+
+.anatomy__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 24px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.anatomy__column {
+  min-width: 0;
+}
+
+.anatomy__column > .anatomy__block + .anatomy__block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.anatomy__output-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+
+.anatomy__out-key {
+  min-width: 62px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.anatomy__out-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+.anatomy__out-value--hl {
+  padding: 2px 6px;
+  background: var(--accent);
+}
+
+.anatomy__scheme {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.anatomy__inline {
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-ligatures: none;
+  background: rgba(14, 17, 22, 0.07);
+  border-radius: 3px;
+}
+
+.anatomy__highlight {
+  padding: 1px 3px;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.anatomy__remember {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  color: #ffffff;
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+.anatomy__remember-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.anatomy__remember-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.anatomy__remember-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* ---------- планшет ---------- */
+
+@media (max-width: 1100px) {
+  .anatomy.section {
+    padding-top: 44px;
+    padding-bottom: 53px;
+  }
+
+  .anatomy__layout {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .anatomy__parts {
+    margin-bottom: 23px;
+  }
+
+  .anatomy__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .anatomy__item {
+    padding: 10px 0 8px 30px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .anatomy__num {
+    top: 14px;
+  }
+
+  .anatomy__summary {
+    max-width: none;
+    margin-top: 18px;
+  }
+
+  .anatomy__card {
+    padding: 20px 24px 22px;
+  }
+
+  .anatomy__card-title {
+    margin-top: 18px;
+    font-size: 24px;
+  }
+
+  .anatomy__block--question {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .anatomy__code {
+    margin-top: 12px;
+    padding: 12px 14px;
+    line-height: 1.7;
+  }
+
+  .anatomy__columns {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .anatomy__column > .anatomy__block + .anatomy__block {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+
+  .anatomy__text {
+    font-size: 14px;
+  }
+
+  .anatomy__scheme {
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .anatomy__remember {
+    margin-top: 22px;
+    padding: 14px 14px;
+  }
+}
+
+/* ---------- мобильный ---------- */
+
+@media (max-width: 640px) {
+  .anatomy.section {
+    padding-top: 30px;
+    padding-bottom: 40px;
+  }
+
+  .anatomy__layout {
+    margin-top: 26px;
+  }
+
+  .anatomy__parts {
+    margin-bottom: 28px;
+  }
+
+  .anatomy__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 16px;
+  }
+
+  .anatomy__item {
+    padding: 0 0 0 28px;
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  .anatomy__name {
+    font-size: 15px;
+  }
+
+  .anatomy__note,
+  .anatomy__summary {
+    display: none;
+  }
+
+  .anatomy__card {
+    padding: 12px 12px 14px;
+  }
+
+  .anatomy__card-top {
+    font-size: 9px;
+    padding-bottom: 10px;
+  }
+
+  .anatomy__card-title {
+    margin-top: 12px;
+    font-size: 20px;
+  }
+
+  .anatomy__block--question {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .anatomy__label {
+    margin-bottom: 7px;
+  }
+
+  .anatomy__text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .anatomy__code {
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-size: 10.2px;
+    line-height: 1.66;
+  }
+
+  .anatomy__columns {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .anatomy__column {
+    display: contents;
+  }
+
+  .anatomy__column > .anatomy__block + .anatomy__block {
+    margin-top: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .anatomy__block--output {
+    order: 1;
+    padding-bottom: 12px;
+  }
+
+  .anatomy__block--scheme {
+    order: 2;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .anatomy__block--gist {
+    order: 3;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .anatomy__block--trap {
+    order: 4;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .anatomy__out-value {
+    font-size: 15px;
+  }
+
+  .anatomy__scheme {
+    font-size: 10.2px;
+    line-height: 1.6;
+  }
+
+  .anatomy__inline {
+    font-size: 11.5px;
+    padding: 1px 4px;
+  }
+
+  .anatomy__remember {
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 14px;
+    padding: 12px;
+  }
+
+  .anatomy__remember-text {
+    font-size: 12px;
+  }
+
+  .anatomy__remember-code {
+    font-size: 11px;
+  }
 }

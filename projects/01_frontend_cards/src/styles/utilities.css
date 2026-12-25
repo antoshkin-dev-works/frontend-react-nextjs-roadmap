@@ -1,7 +1,7 @@
 /*
-  Общие утилитарные классы лендинга: контейнер, скрытый текст, кнопки-ссылки,
-  клавиши, секции и «богатый текст» карточек. Перенесено из
-  01_junior/cards/index.css без изменения классов и значений.
+  Общие утилитарные классы: контейнер, скрытый текст, кнопки, клавиши,
+  секции и «богатый текст» карточек. Редизайн S02-T10: значения сняты с
+  референсов mockup-01…06.
 */
 
 /* ---------- Утилиты ---------- */
@@ -20,14 +20,20 @@
 
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1440px;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 80px;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 1100px) {
   .container {
-    padding-inline: 16px;
+    padding-inline: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 20px;
   }
 }
 
@@ -62,7 +68,8 @@
   font-weight: 600;
   color: var(--accent-ink);
   background: var(--accent);
-  border-radius: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
   text-decoration: none;
 }
 
@@ -71,109 +78,152 @@
 }
 
 /* ---------- cta ---------- */
-/* Ссылка-кнопка: все переходы в тренажёр — ссылки, а не кнопки */
+/* Ссылка-кнопка: жёлтая плашка с чёрной рамкой, все переходы — ссылки */
 
 .cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: 52px;
-  padding: 12px 22px;
+  padding: 14px 24px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.3;
   color: var(--accent-ink);
   background: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
   text-decoration: none;
 }
 
 .cta:hover {
   background: var(--accent-hover);
-  border-color: var(--accent-hover);
-}
-
-.cta--small {
-  min-height: 40px;
-  padding: 8px 16px;
-  font-size: 0.9375rem;
-  border-radius: 10px;
-}
-
-/* На жёлтой полосе — тёмная кнопка с жёлтым текстом */
-.cta--ink {
-  color: var(--accent);
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
-}
-
-.cta--ink:hover {
-  background: var(--accent-ink-hover);
-  border-color: var(--accent-ink-hover);
 }
 
 /* ---------- key ---------- */
-/* Клавиша — как в подсказках тренажёра */
+/* Клавиша — белая плашка с чёрной рамкой, как в подсказках тренажёра */
 
 .key {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2em;
-  padding: 1px 8px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px 12px;
   font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.2;
   color: var(--ink);
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-bottom-width: 3px;
-  border-radius: 6px;
-}
-
-.key--large {
-  min-width: 3.25rem;
-  min-height: 3.25rem;
-  padding: 8px 14px;
-  font-size: 1rem;
-  border-bottom-width: 4px;
-  border-radius: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
 }
 
 /* ---------- section ---------- */
 
 .section {
-  padding-block: clamp(56px, 8vw, 104px);
+  padding-block: 56px 64px;
+  border-top: 1px solid var(--ink);
+}
+
+.section__head {
+  display: grid;
+  grid-template-columns: 325px minmax(0, 1fr);
+  align-items: start;
+}
+
+.section__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 3px 5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.section__label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .section__header {
-  max-width: 40rem;
-  margin-bottom: clamp(28px, 4vw, 48px);
+  min-width: 0;
 }
 
 .section__title {
   margin: 0;
   font-family: var(--font-display);
+  max-width: 660px;
   font-weight: 700;
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
-  line-height: 1.2;
+  font-size: 42px;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .section__lead {
-  margin: 12px 0 0;
+  max-width: 700px;
+  margin: 16px 0 0;
   color: var(--muted);
-  font-size: 1.125rem;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1100px) {
+  .section__head {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .section__title {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 36px 40px;
+  }
+
+  .section__head {
+    display: block;
+  }
+
+  .section__meta {
+    margin-bottom: 14px;
+  }
+
+  .section__title {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .section__lead {
+    margin-top: 12px;
+    font-size: 15px;
+  }
 }
 
 /* ---------- markdown ---------- */
-/*
-  Фрагменты карточек — тот же «богатый текст», что генерирует marked в
-  тренажёре, поэтому и стили те же: блок задаёт их тегам внутри себя.
-*/
+/* «Богатый текст» карточек: блок задаёт стили тегам внутри себя */
 
 .markdown {
   min-width: 0;
@@ -203,10 +253,8 @@
   font-size: 0.86em;
   font-variant-ligatures: none;
   background: var(--code-bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   border-radius: 5px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .markdown pre {
@@ -214,8 +262,8 @@
   padding: 12px 14px;
   overflow-x: auto;
   background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
 }
 
 .markdown pre code {

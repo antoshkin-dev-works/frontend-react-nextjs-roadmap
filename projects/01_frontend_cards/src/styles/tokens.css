@@ -1,26 +1,29 @@
 /*
-  Токены дизайна лендинга «Фронтенд-карточек» — перенесены из прототипа
-  01_junior/cards/index.css: палитра, шрифты, тени, тёмная тема.
+  Токены дизайна «Фронтенд-карточек» — редизайн S02-T10 по референсам
+  .claude/sprints/S02-trainer/tasks/references: палитра снята с макетов,
+  тёмная тема повторяет принцип прототипа.
 */
 
 /* ---------- Токены ---------- */
 
 :root {
-  --bg: #eef1f4;
+  --bg: #eef0f2;
   --surface: #ffffff;
-  --ink: #14181e;
-  --muted: #5a6473;
-  --line: #d6dce4;
-  --code-bg: #f4f6f9;
-  --accent: #f7df1e;
-  --accent-hover: #e9d00c;
-  --accent-ink: #14181e;
+  --ink: #0e1116;
+  --muted: #4c5563;
+  --line: #c5cbd2;
+  --line-soft: #dce0e5;
+  --track: #c5cbd2;
+  --code-bg: #f6f7f9;
+  --accent: #f5dc1e;
+  --accent-hover: #e8d016;
+  --accent-ink: #0e1116;
   --accent-ink-hover: #2b313b;
-  --accent-bg: #fff6c2;
+  --accent-bg: #f5dc1e;
   --again: #b4451f;
+  --again-bg: #fbe9e2;
   --focus: #2f6fdb;
-  --shadow: 0 22px 44px -28px rgba(20, 24, 30, 0.45);
-  --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono:
     'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -33,15 +36,17 @@
     --ink: #e6eaf0;
     --muted: #98a2b1;
     --line: #2a313b;
+    --line-soft: #222831;
+    --track: #3a4350;
     --code-bg: #0f141a;
-    --accent: #f7df1e;
-    --accent-hover: #e9d00c;
-    --accent-ink: #14181e;
+    --accent: #f5dc1e;
+    --accent-hover: #e8d016;
+    --accent-ink: #0e1116;
     --accent-ink-hover: #2b313b;
-    --accent-bg: #2b2810;
+    --accent-bg: #f5dc1e;
     --again: #ff9a76;
+    --again-bg: #331b13;
     --focus: #7aa7ff;
-    --shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.9);
     color-scheme: dark;
   }
 }
@@ -53,14 +58,16 @@
   --ink: #e6eaf0;
   --muted: #98a2b1;
   --line: #2a313b;
+  --line-soft: #222831;
+  --track: #3a4350;
   --code-bg: #0f141a;
-  --accent: #f7df1e;
-  --accent-hover: #e9d00c;
-  --accent-ink: #14181e;
+  --accent: #f5dc1e;
+  --accent-hover: #e8d016;
+  --accent-ink: #0e1116;
   --accent-ink-hover: #2b313b;
-  --accent-bg: #2b2810;
+  --accent-bg: #f5dc1e;
   --again: #ff9a76;
+  --again-bg: #331b13;
   --focus: #7aa7ff;
-  --shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
 }
