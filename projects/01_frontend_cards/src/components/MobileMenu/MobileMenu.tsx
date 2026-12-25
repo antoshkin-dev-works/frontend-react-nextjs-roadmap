@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import './MobileMenu.css';
 
 const MENU_ITEMS = [
@@ -11,7 +11,38 @@ const MENU_ITEMS = [
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const activeId = '1';
+  const activeId = 'decks';
+
+  useEffect(() => {
+    closeRef.current?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') onClose();
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  // function handleNavigate(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  //   event.preventDefault();
+  //   onClose();
+  //   requestAnimationFrame(() => {
+  //     document.getElementById(id)?.scrollIntoView();
+  //     window.history.pushState(null, '', `#${id}`);
+  //   });
+  // }
   return (
     <div
       className="mobile-menu"
