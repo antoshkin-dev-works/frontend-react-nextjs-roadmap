@@ -82,6 +82,10 @@
   background: var(--accent);
 }
 
+.header__burger {
+  display: none;
+}
+
 @media (max-width: 1100px) {
   .header__wrapper {
     gap: 20px;
@@ -99,13 +103,35 @@
   }
 
   .header__cta {
+    display: none;
+  }
+
+  .header__burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 7px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
     margin-left: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .header__burger-line {
+    width: 24px;
+    height: 2px;
+    background-color: var(--ink);
   }
 }
 
 @media (max-width: 640px) {
   .header__wrapper {
-    min-height: 55px;
+    min-height: 60px;
   }
 
   .header__logo {
