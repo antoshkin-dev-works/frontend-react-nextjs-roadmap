@@ -24,7 +24,7 @@
 | S02-T08 | Переходы с лендинга в тренажёр и ссылки | 2 | Лид | T01, T02 | Done |
 | S02-T09 | Интеграция, README, приёмка и PR S02 | 2 | Лид | T06–T08 | To do |
 | S02-T10 | Редизайн лендинга и тренажёра по референсам | 8 | Лид | T06, T08 | Done |
-| S02-T11 | Мобильное меню лендинга по референсам | 3 | Junior | T10 | To do |
+| S02-T11 | Мобильное меню лендинга по референсам | 3 | Junior | T10 | In progress |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с
 причиной в журнале.
@@ -185,3 +185,5 @@
   `App.test.tsx`, всего 128 passed; lint, typecheck, build, format:check
   зелёные; проверено в браузере (ссылки, hover, resume, переход на
   `/trainer/all`).
+- 2026-12-25 — S02-T11 → In progress (junior): мобильное меню лендинга по
+  референсам `mobile-menu-closed/open/active.png`.
