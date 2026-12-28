@@ -32,6 +32,8 @@ export default [
       '01_junior/1.13_routing/',
       '01_junior/1.14_testing_basics/',
       '01_junior/1.15_web_security_basics/',
+      // Vite-проекты Middle (02_middle): свой конфиг и свой npm run lint
+      '02_middle/2.1_typescript_advanced/',
       // Pet-проекты со своим конфигом и своим npm run lint
       'projects/',
     ],

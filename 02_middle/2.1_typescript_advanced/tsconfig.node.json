@@ -1,0 +1,24 @@
+{
+  // Файлы, которые работают в Node, а не в браузере: конфиг Vite.
+  // Отдельно от tsconfig.json, чтобы типы Node не попали в файлы страницы.
+  // Запуск — в npm run typecheck
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "noEmit": true,
+    // Vite загружает конфиг как есть, поэтому импорт — с расширением .ts
+    "allowImportingTsExtensions": true,
+
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["vite.config.ts"]
+}

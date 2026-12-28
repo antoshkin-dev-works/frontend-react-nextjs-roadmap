@@ -161,6 +161,24 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
 
+  block-2-1:
+    name: Block 2.1 — eslint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 02_middle/2.1_typescript_advanced
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 02_middle/2.1_typescript_advanced/package-lock.json
+      - run: npm ci
+      # Только lint: ошибки типов в нерешённых task-файлах (включая
+      # Unused '@ts-expect-error') — это и есть задания, как у tsc Блока 1.8
+      - run: npm run lint
+
   project-01-frontend-cards:
     name: Project 01 — eslint + tsc + tests + build
     runs-on: ubuntu-latest

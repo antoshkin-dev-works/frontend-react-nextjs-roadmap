@@ -438,8 +438,9 @@ CI/CD.
 > Подпапки блоков 2.x и demo/task-файлы разворачиваются только после перехода с Junior —
 > но темы и содержание блоков размечены целиком уже сейчас, как ориентир программы.
 
-### Блок 2.1. TypeScript продвинутый (2 недели) `[ ]`
-- [ ] Generics глубже: constraints, defaults, generic-компоненты и хуки
+### Блок 2.1. TypeScript продвинутый (2 недели) `[~]`
+- [~] Generics глубже: constraints, defaults, generic-компоненты и хуки —
+      `01_generics_deep.demo.tsx`, `02_generics_deep.task.tsx`
 - [ ] Utility types: `Partial`, `Pick`, `Omit`, `Record`, `Readonly` и другие из коробки
 - [ ] Discriminated unions и exhaustive checking (`never`)
 - [ ] Type narrowing: type guards, `in`, `instanceof`, пользовательские предикаты
