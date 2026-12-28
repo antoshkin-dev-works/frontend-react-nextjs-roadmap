@@ -16,6 +16,60 @@
 
 ---
 
+## 2026-12-28 — Блок 2.1: сверка Middle, развёртывание 02_middle, старт блока
+
+- Что сделано:
+  - Разминка — в записи выше (1.14-6, 1.14-7, 1.15-4 — «нет»); новых
+    карточек не спрашивали, продолжение дня.
+  - Плановая сверка программы Middle с актуальной документацией (CLAUDE.md —
+    при развёртывании `02_middle`, первая из двух): расхождений, требующих
+    правки ROADMAP, нет. Проверено: Next.js 16.5.x (Cache Components и
+    `"use cache"`, `proxy.ts` вместо `middleware.ts`, `revalidateTag` с
+    профилем — есть в 2.7/2.11; Next.js 17 ждут в начале 2027); React 19.3
+    (09.09.2026) — сверх 19.2 в 2.2 добавились стабильные `<ViewTransition>`
+    и Fragment refs, `browser()`, Trusted Types; React Compiler 1.0 стабилен
+    (07.10.2025), его ESLint-правила входят в `eslint-plugin-react-hooks`;
+    TypeScript 6.0 (23.03.2026) — `strict`/`module: esnext`/`target: es2025`
+    по умолчанию, устарели `moduleResolution: node`, `baseUrl`, `target: es5`;
+    TanStack Query для React — v5 (5.105.x), v6 пока в планах; Better Auth:
+    Auth.js — часть Better Auth с 22.09.2025, Vercel приобрёл Better Auth
+    07.07.2026 (MIT); Prisma 7 (19.11.2025) — Rust-free клиент по умолчанию,
+    обязательный `output`, driver adapters, `prisma.config.ts` (Prisma 8 — RC).
+  - Кандидаты (в программу не берутся — заморозка, на следующую сверку):
+    темы React 19.3 в 2.2; правила компилятора в `eslint-plugin-react-hooks`
+    в 2.2; TypeScript 7.0 (компилятор на Go); Next.js 17 (Turbopack вместо
+    webpack); детали Prisma 7 в 2.12; релиз TanStack Query v6 для React.
+  - Развёрнут `02_middle`: README-указатель и 17 блоков 2.1–2.17 с README
+    (темы из ROADMAP, план файлов, ассессмент, указатель статуса); README
+    корня: 0 → Junior ✅, Junior → Middle 🔄, дерево `02_middle`.
+  - Блок 2.1 — каркас (Vite + React 19 + TypeScript strict, `check.tsx`,
+    viewer из 1.15): `tsconfig.json` с `noUncheckedIndexedAccess: true`;
+    CI-джоба `block-2-1` (только lint — ошибки типов в нерешённых заданиях и
+    есть задания, как у tsc Блока 1.8) и игнор в корневом
+    `eslint.config.mjs`; `main.tsx` адаптирован под noUncheckedIndexedAccess
+    (`Object.entries` вместо индексного доступа).
+  - Тема 1 «Generics глубже» — demo 01 (6 пунктов: constraint, `keyof` +
+    `K extends keyof T`, аргумент типа по умолчанию, generic-компонент,
+    generic-хук, явный тип у `useState`) и task 01 (8 заданий: 6 база,
+    1 сложнее, 1 ревью-вопрос; проверки `checkRender`/`checkRun` + `@ts-expect-error` в
+    `typeChecks`). Эталон прогнан: tsc и lint зелёные, все 7 автопроверок ✓
+    в браузере; в выдаче — плейсхолдеры (lint зелёный, tsc показывает 8
+    ожидаемых ошибок в task-файле). ROADMAP: блок 2.1 → `[~]`, тема 1 → `[~]`.
+- Проблемы/вопросы:
+  - `main.tsx` из 1.15 не переживает `noUncheckedIndexedAccess` (`loaders[ключ]`
+    и `files[0]` — «возможно undefined») — в 2.1 исправлено; при развёртывании
+    следующих Vite-блоков Middle учесть.
+  - В `typeChecks` вызов сеттера прямо в теле компонента ловит
+    `react-hooks/set-state-in-render` — вызовы надо прятать в обработчик
+    (найдено на demo 01).
+  - В задании 6 ✓ по поведению проходит и до правки: сигнал там — только tsc
+    (это написано в условии задания).
+- Следующий шаг: менти читает `01_generics_deep.demo.tsx` (стенд:
+  http://localhost:5173/#01_generics_deep.demo) и называет непонятные пункты;
+  после правок demo — решение `02_generics_deep.task.tsx`.
+
+---
+
 ## 2026-12-28 — Pet-проект «Фронтенд-карточки»: S02-T11 и T09 закрыты, спринт готов к PR
 
 - Что сделано:
