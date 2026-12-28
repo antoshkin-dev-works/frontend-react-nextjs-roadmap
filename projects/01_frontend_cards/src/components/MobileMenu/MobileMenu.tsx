@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
 import './MobileMenu.css';
 
 const MENU_ITEMS = [
@@ -10,8 +11,27 @@ const MENU_ITEMS = [
 ];
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
+  const [activeId, setActiveId] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const activeId = 'decks';
+  // const activeId = 'decks';
+
+  useEffect(() => {
+    const sections = MENU_ITEMS.map((item) =>
+      document.getElementById(item.id),
+    ).filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -35,14 +55,15 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     };
   }, []);
 
-  // function handleNavigate(event: MouseEvent<HTMLAnchorElement>, id: string) {
-  //   event.preventDefault();
-  //   onClose();
-  //   requestAnimationFrame(() => {
-  //     document.getElementById(id)?.scrollIntoView();
-  //     window.history.pushState(null, '', `#${id}`);
-  //   });
-  // }
+  function handleNavigate(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    event.preventDefault();
+    onClose();
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+      window.history.pushState(null, '', `#${id}`);
+    });
+  }
+
   return (
     <div
       className="mobile-menu"
@@ -87,7 +108,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
               <a
                 className="mobile-menu__link"
                 href={`#${item.id}`}
-                // onClick={(event) => handleNavigate(event, item.id)}
+                onClick={(event) => handleNavigate(event, item.id)}
               >
                 <span className="mobile-menu__num">{item.num}</span>
                 <span className="mobile-menu__title">
@@ -113,7 +134,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         <a
           className="cta mobile-menu__cta"
           href="#demo"
-          // onClick={(event) => handleNavigate(event, 'demo')}
+          onClick={(event) => handleNavigate(event, 'demo')}
         >
           Начать тренировку <span aria-hidden="true">→</span>
         </a>
