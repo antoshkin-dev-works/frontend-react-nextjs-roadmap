@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import MobileMenu from '../MobileMenu/MobileMenu';
 import './Header.css';
@@ -6,6 +6,15 @@ import './Header.css';
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (wasOpen.current && !menuOpen) {
+      buttonRef.current?.focus();
+    }
+
+    wasOpen.current = menuOpen;
+  }, [menuOpen]);
 
   return (
     <header className="header" id="top">
