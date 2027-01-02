@@ -16,6 +16,36 @@
 
 ---
 
+## 2027-01-02 — Проект: выделение FrontDeck в отдельный продукт
+
+- Что сделано:
+  - Проект «Фронтенд-карточки» (`projects/01_frontend_cards`) выделен в отдельный
+    репозиторий [antoshkin-dev-works/frontdeck](https://github.com/antoshkin-dev-works/frontdeck)
+    с полной историей (60 коммитов через `git subtree split`), локальная копия —
+    `Desktop\frontdeck`.
+  - В новом репо: колоды перенесены в `content/decks/*.cards.md` (путь glob
+    поправлен), ребрендинг в FrontDeck (шапка, подвал, меню, title/OG, favicon,
+    ключ `frontdeck:v1`), свои Prettier, CI (format/lint/typecheck/тесты/build),
+    `.htaccess` SPA-fallback, README, MIT-лицензия. Проверки зелёные: 137 тестов,
+    build 427.5 kB.
+  - Сайт опубликован на Timeweb: `http://frontdeck.ru` (site `frontdeck`,
+    `public_html`), `.htaccess` работает — F5 на `/trainer/all` держит маршрут.
+    Деплой пока ручной: `npm run build` → zip содержимого `dist/` → файловый
+    менеджер Timeweb (zip с обратными слэшами Timeweb «сплющивает» — собирать
+    только с прямыми `/`).
+  - Курс очищен: папка `projects/01_frontend_cards/` удалена, джоба
+    `project-01-frontend-cards` убрана из `tooling.yml`, в `projects/README.md`
+    добавлена строка-указатель, в ROADMAP — пометка о переносе. Учебные колоды
+    `01_junior/cards/` остались в курсе.
+- Проблемы/вопросы:
+  - SSL Let's Encrypt ещё не выпущен: панель Timeweb показывала «DNS записи ещё не
+    обновились» (жёлтый значок), хотя DNS уже отвечает `188.225.23.151`; при заказе
+    выключить платную «Настройку защищенного соединения (99 ₽/мес)».
+  - Автодеплой через GitHub Actions + FTP не настроен (секреты FTP не заведены) —
+    кандидат, когда надоест ручная заливка.
+- Следующий шаг: дождаться обновления статуса домена в панели и выпустить SSL;
+  дальнейшая разработка продукта (S03: форма карточки, REST API) — в репо `frontdeck`.
+
 ## 2026-12-28 — Блок 2.1: сверка Middle, развёртывание 02_middle, старт блока
 
 - Что сделано:
