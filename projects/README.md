@@ -27,7 +27,7 @@
 
 | Уровень | Проект | Где | Деплой |
 |---|---|---|---|
-| Junior | FrontDeck — карточки для подготовки к интервью по фронтенду (выделен из курса 2027-01-02) | [antoshkin-dev-works/frontdeck](https://github.com/antoshkin-dev-works/frontdeck) | [frontdeck.ru](https://frontdeck.ru) |
+| Junior | FrontDeck — карточки для подготовки к интервью по фронтенду (выделен из курса 2027-01-02) | [antoshkin-dev-works/frontdeck](https://github.com/antoshkin-dev-works/frontdeck) | [frontdeck.ru](http://frontdeck.ru) |
 
 ## Статус
 

@@ -410,7 +410,7 @@ frontend-react-nextjs-roadmap/
 
 > **Пометка 2027-01-02.** Проект выделен в отдельный репозиторий
 > [antoshkin-dev-works/frontdeck](https://github.com/antoshkin-dev-works/frontdeck) и
-> опубликован на [frontdeck.ru](https://frontdeck.ru); подпапка `projects/01_frontend_cards/`
+> опубликован на [frontdeck.ru](http://frontdeck.ru); подпапка `projects/01_frontend_cards/`
 > из курса удалена, история проекта перенесена целиком. Дальнейшая разработка
 > (вторая итерация, S03) идёт в новом репозитории; в курсе остаются учебные колоды
 > `01_junior/cards/`.
