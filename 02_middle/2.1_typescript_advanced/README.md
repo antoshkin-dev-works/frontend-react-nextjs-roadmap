@@ -28,7 +28,7 @@
 
 ## Как запустить
 В папке `02_middle/2.1_typescript_advanced`:
-- `npm ci` → `npm run dev` → http://localhost:5173/#01_generics_deep.demo
+- `npm ci` → `npm run dev` → `http://localhost:5173/#01_generics_deep.demo`
   (`npm run dev` показывает список файлов блока; файл — в адресе после `#`);
 - `npm run typecheck` и `npm run lint` — проверка перед сдачей задания.
 
